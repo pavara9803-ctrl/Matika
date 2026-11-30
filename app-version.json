@@ -13,11 +13,11 @@
     "date": "2026-11-30"
   },
   "macos": {
-    "version": "1.0.9",
-    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/macos-v1.0.9/Abhidhamma-Matika.dmg",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/macos-v1.0.9",
-    "size": 13736229,
-    "date": "2026-11-29"
+    "version": "1.0.10",
+    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/macos-v1.0.10/Abhidhamma-Matika.dmg",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/macos-v1.0.10",
+    "size": 13754538,
+    "date": "2026-11-30"
   },
   "linux": {
     "version": "1.0.10",
