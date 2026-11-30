@@ -842,6 +842,7 @@ MX_I18N.add({
  "අනාගත වන්නාවූ සිත් 89, චෛතසික 52, රූප 28.": "89 cittas that are future, 52 cetasikas, 28 rūpas.",
  "අනාගත විපාක සිත් 36, චෛතසික 38, කර්මජ රූප 20.": "36 future resultant cittas, 38 cetasikas, 20 kamma-born rūpas.",
  "අනොත්තප්ප චෛතසිකය.": "The anottappa cetasika.",
+ "අප්‍රමාණ ධර්ම අරමුණු කරන සිත් — ඒකාන්ත 8, අනේකාන්ත 11. චෛතසික 36 (අප්‍රමාණ්‍ය හැර) / 33.": "Cittas that take the illimitable as object — 8 invariable, 11 variable. Cetasikas 36 (excluding the illimitables) / 33.",
  "අප්‍රමාණ ධර්ම අරමුණු කරන සිත් — ඒකාන්ත 8, අනේකාන්ත 11. චෛතසික 36 / 33.": "Cittas that take the illimitable as object — 8 invariable, 11 variable. Cetasikas 36 / 33.",
  "අප්‍රීතික සිත් සමසැත්තෑව, තත් සම්ප්‍රයුක්ත එක් පණස් චෛතසිකය, සප්‍රීතික සිත් එක්පණසෙහි ප්‍රීති චෛතසික එක්පණස, අටවිසි රූපය, නිර්වාණ ධාතුව.": "The 70 cittas without joy (pīti) and their 51 associated cetasikas; the 51 pīti cetasikas in the 51 cittas accompanied by joy; the 28 rūpas; the Nibbāna element.",
  "අර්හත් ඵල සිත් 1, චෛතසික 36.": "1 arahatta-fruition citta, 36 cetasikas.",
