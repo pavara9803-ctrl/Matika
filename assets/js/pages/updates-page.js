@@ -5,7 +5,7 @@
     kicker: { si: 'යාවත්කාලීන සටහන්', en: 'Update notes', my: 'အပ်ဒိတ်မှတ်စုများ', zh: '更新说明', 'zh-Hant': '更新說明' },
     title: { si: 'නිවැරදි කළ කරුණු', en: 'Corrected points', my: 'ပြင်ဆင်ထားသော အချက်များ', zh: '已更正的内容', 'zh-Hant': '已更正的內容' },
     lead: {
-      si: 'ඇප් එකේ තොරතුරු නිවැරදි කළ සෑම අවස්ථාවකම, කුමක් වෙනස් කළාදැයි මෙහි සටහන් වේ. අදාළ පදයට කෙලින්ම යාමට “පිටුවේ බලන්න” ඔබන්න.',
+      si: 'මෘදුකාංගයේ තොරතුරු නිවැරදි කරන සෑම අවස්ථාවකම, වෙනස් කළේ කුමක් දැයි මෙහි සටහන් වේ. අදාළ පදයට සෘජුව ම යාමට “පිටුවේ බලන්න” ඔබන්න.',
       en: 'Whenever information in the app is corrected, what changed is recorded here. Tap “View in page” to jump straight to the term.',
       my: 'အက်ပ်ထဲရှိ အချက်အလက်များကို ပြင်ဆင်တိုင်း ဘာပြောင်းလဲသည်ကို ဤနေရာတွင် မှတ်တမ်းတင်ထားသည်။ သက်ဆိုင်ရာ ပုဒ်သို့ တိုက်ရိုက်သွားရန် “စာမျက်နှာတွင်ကြည့်ရန်” ကို နှိပ်ပါ။',
       zh: '应用内的信息每次更正，都会在此记录改动内容。点击“在页面中查看”可直接跳到相应条目。',
@@ -22,7 +22,7 @@
     go: { si: 'පිටුවේ බලන්න', en: 'View in page', my: 'စာမျက်နှာတွင်ကြည့်ရန်', zh: '在页面中查看', 'zh-Hant': '在頁面中查看' },
     isNew: { si: 'අලුත්', en: 'New', my: 'အသစ်', zh: '新', 'zh-Hant': '新' },
     items: { si: 'නිවැරදි කිරීම්', en: 'corrections', my: 'ပြင်ဆင်ချက်', zh: '项更正', 'zh-Hant': '項更正' },
-    reportH: { si: 'දෝෂයක් දුටුවාද?', en: 'Found an error?', my: 'အမှားတစ်ခု တွေ့ပါသလား။', zh: '发现错误了吗？', 'zh-Hant': '發現錯誤了嗎？' },
+    reportH: { si: 'දෝෂයක් දුටුවේ ද?', en: 'Found an error?', my: 'အမှားတစ်ခု တွေ့ပါသလား။', zh: '发现错误了吗？', 'zh-Hant': '發現錯誤了嗎？' },
     reportT: {
       si: 'ධර්ම කරුණක හෝ පරිවර්තනයක වැරදීමක් ඔබට පෙනේ නම් අපට දන්වන්න. එය පරීක්ෂා කර බලා, නිවැරදි කළ යුතු නම් සකස් කර මෙම පිටුවේ සටහන් කරන්නෙමු.',
       en: 'If you notice a mistake in a point of Dhamma or in a translation, please let us know. We will check it and, if it needs correcting, fix it and record it on this page.',
@@ -31,7 +31,7 @@
       'zh-Hant': '如果您發現法義內容或譯文有誤，請告知我們。我們會核實，如需更正，將予以修改並記錄在此頁面。'
     },
     reportB: { si: 'දෝෂයක් දන්වන්න', en: 'Report an error', my: 'အမှားကို အကြောင်းကြားရန်', zh: '报告错误', 'zh-Hant': '回報錯誤' },
-    empty: { si: 'තවම නිවැරදි කළ කරුණු සටහන් කර නැත.', en: 'No corrections recorded yet.', my: 'ပြင်ဆင်ချက် မှတ်တမ်း မရှိသေးပါ။', zh: '尚无更正记录。', 'zh-Hant': '尚無更正記錄。' }
+    empty: { si: 'තව ම නිවැරදි කළ කරුණු සටහන් කර නොමැත.', en: 'No corrections recorded yet.', my: 'ပြင်ဆင်ချက် မှတ်တမ်း မရှိသေးပါ။', zh: '尚无更正记录。', 'zh-Hant': '尚無更正記錄。' }
   };
   var filter = 'all';
   var newIds = {};
