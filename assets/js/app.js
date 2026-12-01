@@ -49,8 +49,38 @@
   // Play Store හි යෙදුමේ package id (.well-known/assetlinks.json හි package_name සමඟ සමාන විය යුතුයි)
   var APP_PACKAGE_NAME = 'app.vercel.matika_snowy.twa';
 
+  // ඇප් එකේ ප්‍රසිද්ධ වෙබ් ලිපිනය — බෙදාගැනීමේදී මෙය යැවිය යුතුයි.
+  // (Android ඇප් එකේදී location.href = appassets.androidplatform.net/…,
+  //  Windows ඇප් එකේදී tauri.localhost/… වන බැවින් ඒවා බෙදාගැනීම නිෂ්ඵලයි)
+  var SITE_URL = 'https://matika-snowy.vercel.app/';
+
+  // Android ඇප් එකේ bridge එක (තිබේ නම්)
+  function nativeBridge() {
+    try {
+      var n = window.MatikaNative;
+      return (n && typeof n === 'object') ? n : null;
+    } catch (e) { return null; }
+  }
+
+  function publicUrl() {
+    try {
+      var h = location.hostname || '';
+      if (/^https?:$/i.test(location.protocol) &&
+          h && h.indexOf('androidplatform') < 0 && h.indexOf('tauri') < 0 &&
+          h !== 'localhost' && h !== '127.0.0.1') {
+        return location.href;
+      }
+    } catch (e) {}
+    return SITE_URL;
+  }
+
   function rateThisApp() {
     var playStoreUrl = 'https://play.google.com/store/apps/details?id=' + APP_PACKAGE_NAME;
+    // Android ඇප් එක තුළ: Play Store ඇප් එක කෙලින්ම විවෘත කරයි
+    var n = nativeBridge();
+    if (n && typeof n.openPlayStore === 'function') {
+      try { n.openPlayStore(); return; } catch (e) {}
+    }
     try {
       if (/android/i.test(navigator.userAgent)) {
         // Android: intent:// ලින්ක් එක Play Store ඇප් එක (com.android.vending) කෙලින්ම විවෘත කරයි.
@@ -76,8 +106,16 @@
     var shareData = {
       title: 'අභිධර්ම මාතිකා අධ්‍යයනය',
       text: 'අභිධර්ම මාතිකා අධ්‍යයනය සඳහා වූ මෙම යෙදුම භාවිතා කර බලන්න.',
-      url: window.location.href
+      url: publicUrl()
     };
+    // Android ඇප් එක තුළ navigator.share නැත — native share sheet එක භාවිත කරයි
+    var n = nativeBridge();
+    if (n && typeof n.shareApp === 'function') {
+      try {
+        n.shareApp(shareData.title + '\n\n' + shareData.text + '\n\n' + shareData.url);
+        return;
+      } catch (e) {}
+    }
     if (navigator.share) {
       navigator.share(shareData).catch(function (err) {
         if (err.name !== 'AbortError') fallbackShare(shareData);
@@ -246,7 +284,6 @@
       case 'install': window.installApp(); break;
       case 'rate': rateThisApp(); break;
       case 'share': shareThisApp(); break;
-      case 'star': rateThisApp(); break;
       case 'about': window.location.href = 'about.html'; break;
       case 'help': window.location.href = 'help.html'; break;
       case 'video': window.location.href = 'help.html#video'; break;

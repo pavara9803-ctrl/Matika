@@ -155,18 +155,6 @@ body { font-family: 'Noto Serif Sinhala', 'Inter', serif; -webkit-tap-highlight-
 <link rel="stylesheet" href="assets/css/matika-ui.css">
 <link rel="stylesheet" href="assets/css/tailwind-built.css">
 </head>
-<script>
-window.addEventListener('load', function() {
-  console.log('=== DEBUG ===');
-  console.log('app.js loaded?', typeof window.toggleMenu);
-  console.log('installApp?', typeof window.installApp);
-  console.log('menuAction?', typeof window.menuAction);
-  console.log('navigateTo?', typeof window.navigateTo);
-  console.log('toggleDarkMode?', typeof window.toggleDarkMode);
-  console.log('custom-menu exists?', !!document.getElementById('custom-menu'));
-  console.log('=============');
-});
-</script>
 <body class="is-home h-full flex flex-col text-slate-800 dark:text-slate-100 bg-amber-50/30 dark:bg-slate-900 antialiased">
 <!-- බෝ කොළ icon (Bodhi leaf) — නහර රුකක ශාඛා ලෙස; අන්තර්ගත රුක බොත්තම සහ මාතෘකා තීරුව සඳහා -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -216,9 +204,6 @@ window.addEventListener('load', function() {
         </button>
         <button onclick="menuAction('share')" class="w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700">
             <i class="fa-solid fa-share-nodes text-blue-500 text-lg w-5"></i> මෙම යෙදුම බෙදාගන්න
-        </button>
-        <button onclick="menuAction('star')" class="w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700">
-            <i class="fa-solid fa-star text-yellow-500 text-lg w-5"></i> 0 තරු යෙදුම
         </button>
         <button onclick="menuAction('about')" class="w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700">
             <i class="fa-solid fa-circle-info text-saffron-600 text-lg w-5"></i> මෙම යෙදුම ගැන
