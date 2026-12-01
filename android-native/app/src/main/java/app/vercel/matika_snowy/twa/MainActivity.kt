@@ -1,8 +1,10 @@
 package app.vercel.matika_snowy.twa
 
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
@@ -78,6 +80,18 @@ class MainActivity : ComponentActivity() {
         fun requestReview() {
             runOnUiThread { launchReview() }
         }
+
+        /** Play Store හි ඇප් එකේ පිටුව විවෘත කරයි ("තරු යොදන්න") */
+        @JavascriptInterface
+        fun openPlayStore() {
+            runOnUiThread { openPlaylisting() }
+        }
+
+        /** Android බෙදාගැනීමේ පුවරුව (share sheet) විවෘත කරයි */
+        @JavascriptInterface
+        fun shareApp(text: String?) {
+            runOnUiThread { shareText(text ?: "") }
+        }
     }
 
     /** සුරකින ලද අකුරු ප්‍රමාණය; පෙරනිමිය: දුරකථන 90%, ටැබ්ලට් 100% */
@@ -124,8 +138,10 @@ class MainActivity : ComponentActivity() {
                 ): Boolean {
                     val url = request.url
                     if (url.host == WebViewAssetLoader.DEFAULT_DOMAIN) return false
-                    // බාහිර සබැඳි බ්‍රවුසරයෙන් විවෘත කරයි
-                    startActivity(Intent(Intent.ACTION_VIEW, url))
+                    // බාහිර සබැඳි: intent:// / market:// ද නිවැරදිව හසුරුවයි
+                    // (පෙර: intent:// URI එකක් ACTION_VIEW ලෙස යැවීමෙන් කිසිවක් සිදු නොවී
+                    //  "තරු යොදන්න" බොත්තම ක්‍රියා විරහිත වී තිබුණි)
+                    openExternal(url)
                     return true
                 }
 
@@ -243,6 +259,66 @@ class MainActivity : ComponentActivity() {
                 } catch (e: Exception) { /* නිශ්ශබ්දව නවතී */ }
             }
         } catch (e: Exception) { /* Play Store නැති / sideload කළ අනුවාද */ }
+    }
+
+    // ------------------------------------------------------------------
+    // බාහිර සබැඳි / Play Store / බෙදාගැනීම
+    // ------------------------------------------------------------------
+
+    /** http, mailto, tel, intent://, market:// ආදී සෑම බාහිර සබැඳියක්ම ආරක්ෂිතව විවෘත කරයි */
+    private fun openExternal(url: Uri) {
+        val raw = url.toString()
+        try {
+            if (url.scheme == "intent") {
+                val intent = Intent.parseUri(raw, Intent.URI_INTENT_SCHEME)
+                try {
+                    startActivity(intent)
+                } catch (e: ActivityNotFoundException) {
+                    val fallback = intent.getStringExtra("browser_fallback_url")
+                    if (!fallback.isNullOrEmpty()) {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(fallback)))
+                    }
+                }
+                return
+            }
+            startActivity(Intent(Intent.ACTION_VIEW, url))
+        } catch (e: Exception) {
+            // හසුරුවන ඇප් එකක් නැත — ඇප් එක crash නොවිය යුතුයි
+        }
+    }
+
+    /** Play Store ඇප් එකේ මෙම ඇප් එකේ පිටුව (නැත්නම් වෙබ් පිටුව) */
+    private fun openPlaylisting() {
+        val pkg = packageName
+        try {
+            startActivity(
+                Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg")).apply {
+                    setPackage("com.android.vending")
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+            )
+        } catch (e: Exception) {
+            try {
+                startActivity(
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse("https://play.google.com/store/apps/details?id=$pkg")
+                    )
+                )
+            } catch (e2: Exception) { /* නිශ්ශබ්දව නවතී */ }
+        }
+    }
+
+    /** Android share sheet */
+    private fun shareText(text: String) {
+        if (text.isBlank()) return
+        try {
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, text)
+            }
+            startActivity(Intent.createChooser(send, null))
+        } catch (e: Exception) { /* නිශ්ශබ්දව නවතී */ }
     }
 
     companion object {
