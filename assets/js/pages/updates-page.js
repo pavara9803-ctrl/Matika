@@ -31,9 +31,24 @@
       'zh-Hant': '如果您發現法義內容或譯文有誤，請告知我們。我們會核實，如需更正，將予以修改並記錄在此頁面。'
     },
     reportB: { si: 'දෝෂයක් දන්වන්න', en: 'Report an error', my: 'အမှားကို အကြောင်းကြားရန်', zh: '报告错误', 'zh-Hant': '回報錯誤' },
+    tabFix: { si: 'නිවැරදි කළ කරුණු', en: 'Corrections', my: 'ပြင်ဆင်ချက်များ', zh: '更正', 'zh-Hant': '更正' },
+    tabAdd: { si: 'අලුතින් එක් කළ කරුණු', en: 'Newly added points', my: 'အသစ်ထည့်သွင်းထားသော အချက်များ', zh: '新增内容', 'zh-Hant': '新增內容' },
+    leadAdd: {
+      si: 'මූලාශ්‍රයට අනුව මෘදුකාංගයට අලුතින් එක් කළ පාළි පාඨ, අර්ථ විවරණ සහ සටහන් මෙහි දැක්වේ. අදාළ පදයට සෘජුව ම යාමට “පිටුවේ බලන්න” ඔබන්න.',
+      en: 'Pāli texts, explanations and notes newly added to the app from the source are listed here. Tap “View in page” to jump straight to the term.',
+      my: 'မူရင်းအတိုင်း အက်ပ်ထဲသို့ အသစ်ထည့်သွင်းထားသော ပါဠိစာသား၊ အနက်ဖွင့်ချက်နှင့် မှတ်ချက်များကို ဤနေရာတွင် ဖော်ပြထားသည်။ “စာမျက်နှာတွင်ကြည့်ရန်” ကို နှိပ်၍ သက်ဆိုင်ရာပုဒ်သို့ တိုက်ရိုက်သွားပါ။',
+      zh: '此处列出依原典新增到应用中的巴利文句、释义与说明。点击“在页面中查看”可直接跳到相应条目。',
+      'zh-Hant': '此處列出依原典新增到應用中的巴利文句、釋義與說明。點擊「在頁面中查看」可直接跳到相應條目。'
+    },
+    added: { si: 'එක් කළ පාඨය', en: 'Added text', my: 'ထည့်သွင်းသော စာသား', zh: '新增文句', 'zh-Hant': '新增文句' },
+    itemsAdd: { si: 'එක් කිරීම්', en: 'additions', my: 'ထည့်သွင်းချက်', zh: '项新增', 'zh-Hant': '項新增' },
+    emptyAdd: { si: 'තව ම අලුතින් එක් කළ කරුණු සටහන් කර නොමැත.', en: 'No additions recorded yet.', my: 'ထည့်သွင်းချက် မှတ်တမ်း မရှိသေးပါ။', zh: '尚无新增记录。', 'zh-Hant': '尚無新增記錄。' },
     empty: { si: 'තව ම නිවැරදි කළ කරුණු සටහන් කර නොමැත.', en: 'No corrections recorded yet.', my: 'ပြင်ဆင်ချက် မှတ်တမ်း မရှိသေးပါ။', zh: '尚无更正记录。', 'zh-Hant': '尚無更正記錄。' }
   };
   var filter = 'all';
+  var tab = /(^|[?&])tab=add(&|$)/.test(location.search) ? 'add' : 'fix';
+  function isAdd(it) { return it.type === 'add'; }
+  function inTab(it) { return tab === 'add' ? isAdd(it) : !isAdd(it); }
   var newIds = {};
 
   function lang() { return (window.MX_I18N && window.MX_I18N.lang && window.MX_I18N.lang()) || 'si'; }
@@ -50,11 +65,18 @@
   function render() {
     var data = window.MX_UPDATES.list();
     var set = function (id, k) { var e = document.getElementById(id); if (e) e.textContent = L(UI[k]); };
-    set('up-kicker', 'kicker'); set('up-title', 'title'); set('up-lead', 'lead');
-    document.title = L(UI.title) + ' - මාතිකා';
+    set('up-kicker', 'kicker'); set('up-title', tab === 'add' ? 'tabAdd' : 'title'); set('up-lead', tab === 'add' ? 'leadAdd' : 'lead');
+    document.title = L(tab === 'add' ? UI.tabAdd : UI.title) + ' - මාතිකා';
+
+    var nFix = 0, nAdd = 0;
+    data.forEach(function (r) { (r.items || []).forEach(function (it) { if (isAdd(it)) nAdd++; else nFix++; }); });
+    var te = document.getElementById('up-tabs');
+    if (te) te.innerHTML =
+      '<button type="button" role="tab" data-t="fix" aria-selected="' + (tab === 'fix') + '"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>' + esc(L(UI.tabFix)) + '<span class="up-tab__n">' + nFix + '</span></button>' +
+      '<button type="button" role="tab" data-t="add" aria-selected="' + (tab === 'add') + '"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i>' + esc(L(UI.tabAdd)) + '<span class="up-tab__n">' + nAdd + '</span></button>';
 
     var areas = [];
-    data.forEach(function (r) { (r.items || []).forEach(function (it) { (it.areas || []).forEach(function (a) { if (areas.indexOf(a) < 0) areas.push(a); }); }); });
+    data.forEach(function (r) { (r.items || []).forEach(function (it) { if (!inTab(it)) return; (it.areas || []).forEach(function (a) { if (areas.indexOf(a) < 0) areas.push(a); }); }); });
     var fh = '';
     if (areas.length > 1) {
       fh = '<button type="button" class="ca-chip" data-f="all" aria-pressed="' + (filter === 'all') + '">' + esc(L(UI.all)) + '</button>';
@@ -67,32 +89,40 @@
     var out = '<aside class="up-report" data-no-i18n><h2>' + esc(L(UI.reportH)) + '</h2><p>' + esc(L(UI.reportT)) +
       '</p><a class="up-report__b" href="' + esc(window.MX_UPDATES.root()) + 'index.html?feedback=1"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> ' + esc(L(UI.reportB)) + '</a></aside>';
     data.forEach(function (r) {
-      var its = (r.items || []).filter(function (it) { return filter === 'all' || (it.areas || []).indexOf(filter) >= 0; });
+      var its = (r.items || []).filter(function (it) { return inTab(it) && (filter === 'all' || (it.areas || []).indexOf(filter) >= 0); });
       if (!its.length) return;
       out += '<section class="up-rel"><div class="up-rel__h"><h2>' + esc(L(r.title)) + '</h2>' +
         (newIds[r.id] ? '<span class="up-new">' + esc(L(UI.isNew)) + '</span>' : '') +
-        '<span class="up-rel__d">' + esc(fmtDate(r.date)) + ' · ' + its.length + ' ' + esc(L(UI.items)) + '</span></div>';
+        '<span class="up-rel__d">' + esc(fmtDate(r.date)) + ' · ' + its.length + ' ' + esc(L(tab === 'add' ? UI.itemsAdd : UI.items)) + '</span></div>';
       its.forEach(function (it) {
         var wh = (it.where || []).map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>');
-        out += '<article class="up-item">' + (wh ? '<p class="up-where">' + wh + '</p>' : '') +
+        out += '<article class="up-item' + (isAdd(it) ? ' up-item--add' : '') + '">' + (wh ? '<p class="up-where">' + wh + '</p>' : '') +
           '<p class="up-what" data-no-i18n>' + esc(L(it.what)) + '</p>';
         if (it.before || it.after) {
           out += '<div class="up-cmp" data-no-i18n>' +
             (it.before ? '<p class="up-q up-q--b"><b>' + esc(L(UI.before)) + '</b>' + esc(it.before) + '</p>' : '') +
-            (it.after ? '<p class="up-q up-q--a"><b>' + esc(L(UI.after)) + '</b>' + esc(it.after) + '</p>' : '') + '</div>';
+            (it.after ? '<p class="up-q up-q--a"><b>' + esc(L(isAdd(it) ? UI.added : UI.after)) + '</b>' + esc(it.after) + '</p>' : '') + '</div>';
         }
         if (it.link) out += '<a class="up-go" href="' + esc(fixLink(it.link)) + '" data-no-i18n><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>' + esc(L(UI.go)) + '</a>';
         out += '</article>';
       });
       out += '</section>';
     });
-    document.getElementById('up-list').innerHTML = out || '<p class="up-empty" data-no-i18n>' + esc(L(UI.empty)) + '</p>';
+    document.getElementById('up-list').innerHTML = out || '<p class="up-empty" data-no-i18n>' + esc(L(tab === 'add' ? UI.emptyAdd : UI.empty)) + '</p>';
   }
 
   function init() {
     window.MX_UPDATES.ready(function () {
       window.MX_UPDATES.unseenReleases().forEach(function (r) { newIds[r.id] = true; });   // "අලුත්" ලකුණ සඳහා (බැලූ බව සටහන් කිරීමට පෙර)
       window.MX_UPDATES.markSeen();
+      render();
+    });
+    var te = document.getElementById('up-tabs');
+    if (te) te.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-t]'); if (!b) return;
+      var t = b.getAttribute('data-t'); if (t === tab) return;
+      tab = t; filter = 'all';
+      try { history.replaceState(null, '', location.pathname + (tab === 'add' ? '?tab=add' : '')); } catch (x) {}
       render();
     });
     document.getElementById('up-filters').addEventListener('click', function (e) {

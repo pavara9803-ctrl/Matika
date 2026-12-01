@@ -37,17 +37,31 @@ window.MATIKA_UPDATES = [
     },
     items: [
       {
+        type: 'add',
         areas: ['paramattha'],
         where: ['සතර පරමාර්ථ', 'චෛතසික', 'හැඳින්වීම', 'සම්ප්‍රයෝග ලක්ෂණ සතර (කාඩ්පත්)'],
         what: {
-          si: 'කාඩ්පත් හතරට ඉහළින් “එකුප්පාදනිරොධා ච, එකාලම්බණවත්ථුකා; චෙතොයුත්තා ද්විපඤ්ඤාස, ධම්මා චෙතසිකා මතා.” (අභි.සං) ගාථාව සහ එහි අර්ථය එක් කරන ලදී. එක් එක් කාඩ්පතට පාළි පදය (එකුප්පාදා, එකනිරොධා, එකාලම්බණා, එකවත්ථුකා) සහ නිවැරදි අර්ථය යොදන ලදී. “එකට නැතිවීම” යටතේ ද “සිත සමඟ එකවර” ලෙස ම තිබූ අර්ථය “සිත හා එකට ම නිරුද්ධ වීම” ලෙසත්, “සිතට නිඃශ්‍රය” යන්න “සිත උපදනා තැන ම ඉපදීම” ලෙසත් නිවැරදි කරන ලදී.',
-          en: 'Added the verse “ekuppādanirodhā ca, ekālambaṇavatthukā; cetoyuttā dvipaññāsa, dhammā cetasikā matā” (Abhidhammattha Saṅgaha) with its meaning above the four cards. Each card now shows the Pāli term (ekuppādā, ekanirodhā, ekālambaṇā, ekavatthukā) and its correct meaning. The “ceasing together” card, which had repeated “simultaneously with the citta”, now reads “ceasing together with the citta”, and “support of the citta” is corrected to “arising in the very place where the citta arises”.',
-          my: 'ကတ်လေးကတ်အထက်တွင် “ဧကုပ္ပါဒနိရောဓာ စ၊ ဧကာလမ္ဗဏဝတ္ထုကာ။ စေတောယုတ္တာ ဒွိပညာသ၊ ဓမ္မာ စေတသိကာ မတာ။” (အဘိဓမ္မတ္ထသင်္ဂဟ) ဂါထာနှင့် ၎င်း၏ အနက်ကို ထည့်ထားသည်။ ကတ်တစ်ခုစီတွင် ပါဠိပုဒ်နှင့် မှန်ကန်သော အနက်ကို ဖော်ပြထားပြီး “အတူတကွ ချုပ်ခြင်း” ကတ်၏ “စိတ်နှင့် တစ်ပြိုင်နက်” ကို “စိတ်နှင့်အတူပင် ချုပ်ခြင်း” ဟုလည်းကောင်း၊ “စိတ်၏ မှီရာ” ကို “စိတ်ဖြစ်ရာ နေရာ၌ပင် ဖြစ်ခြင်း” ဟုလည်းကောင်း ပြင်ဆင်ထားသည်။',
-          zh: '在四张卡片上方增补《摄阿毗达摩义论》偈颂“ekuppādanirodhā ca, ekālambaṇavatthukā; cetoyuttā dvipaññāsa, dhammā cetasikā matā”及其释义。每张卡片标出巴利词（ekuppādā、ekanirodhā、ekālambaṇā、ekavatthukā）与正确释义；“俱灭”卡片原重复“与心同时”，现改为“与心俱灭”，“心的依止”改为“于心生起之处而生”。',
-          'zh-Hant': '在四張卡片上方增補《攝阿毗達摩義論》偈頌「ekuppādanirodhā ca, ekālambaṇavatthukā; cetoyuttā dvipaññāsa, dhammā cetasikā matā」及其釋義。每張卡片標出巴利詞（ekuppādā、ekanirodhā、ekālambaṇā、ekavatthukā）與正確釋義；「俱滅」卡片原重複「與心同時」，現改為「與心俱滅」，「心的依止」改為「於心生起之處而生」。'
+          si: 'කාඩ්පත් හතරට ඉහළින් “එකුප්පාදනිරොධා ච, එකාලම්බණවත්ථුකා; චෙතොයුත්තා ද්විපඤ්ඤාස, ධම්මා චෙතසිකා මතා.” (අභි.සං) ගාථාව සහ එහි අර්ථය ද, එක් එක් කාඩ්පතට පාළි පදය (එකුප්පාදා, එකනිරොධා, එකාලම්බණා, එකවත්ථුකා) ද එක් කරන ලදී.',
+          en: 'Added the verse “ekuppādanirodhā ca, ekālambaṇavatthukā; cetoyuttā dvipaññāsa, dhammā cetasikā matā” (Abhidhammattha Saṅgaha) with its meaning above the four cards, and the Pāli term (ekuppādā, ekanirodhā, ekālambaṇā, ekavatthukā) on each card.',
+          my: 'ကတ်လေးကတ်အထက်တွင် “ဧကုပ္ပါဒနိရောဓာ စ၊ ဧကာလမ္ဗဏဝတ္ထုကာ။ စေတောယုတ္တာ ဒွိပညာသ၊ ဓမ္မာ စေတသိကာ မတာ။” (အဘိဓမ္မတ္ထသင်္ဂဟ) ဂါထာနှင့် ၎င်း၏ အနက်ကို၎င်း၊ ကတ်တစ်ခုစီတွင် ပါဠိပုဒ်ကို၎င်း ထည့်ထားသည်။',
+          zh: '在四张卡片上方增补《摄阿毗达摩义论》偈颂“ekuppādanirodhā ca, ekālambaṇavatthukā; cetoyuttā dvipaññāsa, dhammā cetasikā matā”及其释义，并在每张卡片标出巴利词（ekuppādā、ekanirodhā、ekālambaṇā、ekavatthukā）。',
+          'zh-Hant': '在四張卡片上方增補《攝阿毗達摩義論》偈頌「ekuppādanirodhā ca, ekālambaṇavatthukā; cetoyuttā dvipaññāsa, dhammā cetasikā matā」及其釋義，並在每張卡片標出巴利詞（ekuppādā、ekanirodhā、ekālambaṇā、ekavatthukā）。'
+        },
+        after: '“එකුප්පාදනිරොධා ච, එකාලම්බණවත්ථුකා; චෙතොයුත්තා ද්විපඤ්ඤාස, ධම්මා චෙතසිකා මතා.” — සිත හා එකට උපදනා, සිත හා එකට නිරුද්ධ වන, සිත ගන්නා අරමුණ ම ගන්නා, සිත උපදනා වස්තුව ම ඇසුරු කොට උපදනා, සිත හා යෙදෙන ධර්ම පනස් දෙක චෛතසික යැයි දත යුතු ය.',
+        link: 'paramattha/caitasika.html'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['සතර පරමාර්ථ', 'චෛතසික', 'හැඳින්වීම', 'සම්ප්‍රයෝග ලක්ෂණ සතර (කාඩ්පත්)'],
+        what: {
+          si: '“එකට නැතිවීම” කාඩ්පතේ ද “සිත සමඟ එකවර” ලෙස ම තිබූ අර්ථය “සිත හා එකට ම නිරුද්ධ වීම” ලෙසත්, “එකම වස්තුව” කාඩ්පතේ “සිතට නිඃශ්‍රය” යන්න “සිත උපදනා තැන ම ඉපදීම” ලෙසත් නිවැරදි කරන ලදී. අනෙක් කාඩ්පත් දෙකේ අර්ථ ද සම්පූර්ණ කරන ලදී.',
+          en: 'The “ceasing together” card, which had repeated “simultaneously with the citta”, now reads “ceasing together with the citta”, and “support of the citta” on the “same base” card is corrected to “arising in the very place where the citta arises”. The meanings on the other two cards were completed too.',
+          my: '“အတူတကွ ချုပ်ခြင်း” ကတ်၌ ထပ်နေသော “စိတ်နှင့် တစ်ပြိုင်နက်” ကို “စိတ်နှင့်အတူပင် ချုပ်ခြင်း” ဟုလည်းကောင်း၊ “ဝတ္ထုတစ်ခုတည်း” ကတ်၌ “စိတ်၏ မှီရာ” ကို “စိတ်ဖြစ်ရာ နေရာ၌ပင် ဖြစ်ခြင်း” ဟုလည်းကောင်း ပြင်ဆင်ထားပြီး ကျန်ကတ်နှစ်ခု၏ အနက်ကိုလည်း ပြည့်စုံစေထားသည်။',
+          zh: '“俱灭”卡片原重复“与心同时”，现改为“与心俱灭”；“同一依处”卡片的“心的依止”改为“于心生起之处而生”；另两张卡片的释义亦已补全。',
+          'zh-Hant': '「俱滅」卡片原重複「與心同時」，現改為「與心俱滅」；「同一依處」卡片的「心的依止」改為「於心生起之處而生」；另兩張卡片的釋義亦已補全。'
         },
         before: 'එකට ඉපදීම — සිත සමඟ එකවර; එකට නැතිවීම — සිත සමඟ එකවර; එකම අරමුණ — සිත ගන්නා අරමුණ; එකම වස්තුව — සිතට නිඃශ්‍රය',
-        after: 'එකුප්පාදා — එකට ඉපදීම; එකනිරොධා — එකට නිරුද්ධ වීම (සිත හා එකට ම නිරුද්ධ වීම); එකාලම්බණා — එකම අරමුණ (සිතින් ගන්නා අරමුණ ම ගැනීම); එකවත්ථුකා — එකම වස්තුව (සිත උපදනා තැන ම ඉපදීම)',
+        after: 'එකට ඉපදීම — මදකුදු පෙර පසු නො වී සිත හා එකට ඉපදීම; එකට නිරුද්ධ වීම — සිත හා එකට ම නිරුද්ධ වීම; එකම අරමුණ — සිතින් ගන්නා අරමුණ ම ගැනීම; එකම වස්තුව — සිත උපදනා තැන ම ඉපදීම',
         link: 'paramattha/caitasika.html'
       }
     ]
@@ -64,6 +78,7 @@ window.MATIKA_UPDATES = [
     },
     items: [
       {
+        type: 'add',
         areas: ['tika'],
         where: ['තික මාතිකා', '13. පරිත්තාරම්මණ ත්‍රිකය', 'අප්පමාණාරම්මණා ධම්මා', 'අභිධෙය්‍යාර්ථ විස්තරය', 'තත් සම්ප්‍රයුක්ත චෛතසික (ඒකාන්ත)'],
         what: {
@@ -78,6 +93,7 @@ window.MATIKA_UPDATES = [
         link: 'matika/tika-matika.html?t=12&p=2&open=abhidheya'
       },
       {
+        type: 'add',
         areas: ['tika'],
         where: ['තික මාතිකා', '13. පරිත්තාරම්මණ ත්‍රිකය', 'අප්පමාණාරම්මණා ධම්මා', 'පද අර්ථය / ස්වරූපාර්ථ'],
         what: {
@@ -148,6 +164,7 @@ window.MATIKA_UPDATES = [
         link: 'matika/tika-matika.html?t=12&p=1&open=abhidheya'
       },
       {
+        type: 'add',
         areas: ['tika'],
         where: ['තික මාතිකා', '13. පරිත්තාරම්මණ ත්‍රිකය', 'මහග්ගතාරම්මණා ධම්මා', 'විශේෂ සටහන්', 'අප්‍රමාණ්‍ය සහ විරති චෛතසික නොයෙදීම'],
         what: {
@@ -162,6 +179,7 @@ window.MATIKA_UPDATES = [
         link: 'matika/tika-matika.html?t=12&p=1&open=vishesha'
       },
       {
+        type: 'add',
         areas: ['tika'],
         where: ['තික මාතිකා', '13. පරිත්තාරම්මණ ත්‍රිකය', 'අප්පමාණාරම්මණා ධම්මා', 'සංග්‍රහ විස්තරය', 'සත්‍ය වශයෙන්'],
         what: {
@@ -171,11 +189,11 @@ window.MATIKA_UPDATES = [
           zh: '增补说明：8 个出世间心、28 个非道支心所及果心中的 36 个心所为谛所不摄。',
           'zh-Hant': '增補說明：8 個出世間心、28 個非道支心所及果心中的 36 個心所為諦所不攝。'
         },
-        before: '—',
         after: '(ලෝකෝත්තර සිත් 8, මාර්ග සිත් 4 හි මාර්ගාංග 8 හැර ඉතිරි චෛතසික 28 සහ ඵල සිත් 4 හි චෛතසික 36 සත්‍ය විනිර්මුක්තයි.)',
         link: 'matika/tika-matika.html?t=12&p=2&open=sangraha'
       },
       {
+        type: 'add',
         areas: ['tika'],
         where: ['තික මාතිකා', '13. පරිත්තාරම්මණ ත්‍රිකය', 'අප්පමාණාරම්මණා ධම්මා', 'විශේෂ සටහන්'],
         what: {
@@ -203,6 +221,7 @@ window.MATIKA_UPDATES = [
     },
     items: [
       {
+        type: 'add',
         areas: ['tika'],
         where: ['තික මාතිකා', '12. පරිත්ත ත්‍රිකය', 'පරිත්තා ධම්මා', 'පද අර්ථය', 'නිරුක්ති අර්ථය'],
         what: {
@@ -231,6 +250,7 @@ window.MATIKA_UPDATES = [
         link: 'matika/tika-matika.html?t=11&p=1&open=vishesha'
       },
       {
+        type: 'add',
         areas: ['tika'],
         where: ['තික මාතිකා', '12. පරිත්ත ත්‍රිකය', 'පරිත්තා ධම්මා', 'නිරුක්ති විශ්ලේෂණය', 'පරිත්ත'],
         what: {
@@ -240,11 +260,11 @@ window.MATIKA_UPDATES = [
           zh: '依原典增补“小”的第二种词源“parittaṃ viyāti = parittā”，将欲界诸法与小事物相似的解释置于其下，并增补定义：“小——因力量微小，而与四周有界限的事物相似。”',
           'zh-Hant': '依原典增補「小」的第二種詞源「parittaṃ viyāti = parittā」，將欲界諸法與小事物相似的解釋置於其下，並增補定義：「小——因力量微小，而與四周有界限的事物相似。」'
         },
-        before: '—',
         after: 'පරිත්තං වියාති = පරිත්තා — “පරිත්තා - ස්වල්පානුභාව ඇති බව හේතුවෙන් හාත්පසින් පිරිසිඳීම් ඇති වස්තූන් හා සමඟ සමාන වන” යැයි අර්ථ දැක්වීම සුදුසු වේ.',
         link: 'matika/tika-matika.html?t=11&p=0&open=nirukthi'
       },
       {
+        type: 'add',
         areas: ['tika'],
         where: ['තික මාතිකා', '12. පරිත්ත ත්‍රිකය', 'අප්පමාණා ධම්මා', 'නිරුක්ති විශ්ලේෂණය', 'පමාණ / අප්පමාණ (නය 2)'],
         what: {
@@ -254,7 +274,6 @@ window.MATIKA_UPDATES = [
           zh: '依原典增补两句：“量”的例子之后加“嗔等亦应依此方式理解”；“无量”第二种方法之后加“复注以不同于义注的方式加以解释”。',
           'zh-Hant': '依原典增補兩句：「量」的例子之後加「嗔等亦應依此方式理解」；「無量」第二種方法之後加「復註以不同於義註的方式加以解釋」。'
         },
-        before: '—',
         after: 'ද්වේෂ ආදිය සමඟ ද මෙම ක්‍රමය අනුව සලකනු. / ටීකාවෙහි අටුවාවේ එන ක්‍රමයට වෙනස් ආකාරයකින් විවරණය කර ඇත.',
         link: 'matika/tika-matika.html?t=11&p=2&open=nirukthi'
       }
@@ -753,6 +772,7 @@ window.MATIKA_UPDATES = [
         link: 'matika/tika-matika.html?t=4&p=1&open=sangraha'
       },
       {
+        type: 'add',
         areas: ['tika'],
         where: ['තික මාතිකා', '05. සංකිලිට්ඨ ත්‍රිකය', 'අසංකිලිට්ඨසංකිලේසිකා ධම්මා', 'සංග්‍රහ විස්තරය', 'ධාතු වශයෙන්'],
         what: {
@@ -1273,6 +1293,7 @@ window.MATIKA_UPDATES = [
     },
     items: [
       {
+        type: 'add',
         areas: ['tika'],
         where: ['තික මාතිකා', '01. කුසල ත්‍රිකය', 'කුසලා ධම්මා', 'නිරුක්ති විශ්ලේෂණය'],
         what: {
