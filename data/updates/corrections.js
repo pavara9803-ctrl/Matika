@@ -26,6 +26,33 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-01-1',
+    date: '2026-12-01',
+    title: {
+      si: 'චෛතසිකය: සම්ප්‍රයෝග ලක්ෂණ සතරට පාළි ගාථාව හා නිවැරදි අර්ථය',
+      en: 'Cetasika: the Pāli verse and correct meanings for the four characteristics of association',
+      my: 'စေတသိက် - သမ္ပယောဂလက္ခဏာ လေးပါးအတွက် ပါဠိဂါထာနှင့် မှန်ကန်သော အနက်',
+      zh: '心所：相应四相的巴利偈与正确释义',
+      'zh-Hant': '心所：相應四相的巴利偈與正確釋義'
+    },
+    items: [
+      {
+        areas: ['paramattha'],
+        where: ['සතර පරමාර්ථ', 'චෛතසික', 'හැඳින්වීම', 'සම්ප්‍රයෝග ලක්ෂණ සතර (කාඩ්පත්)'],
+        what: {
+          si: 'කාඩ්පත් හතරට ඉහළින් “එකුප්පාදනිරොධා ච, එකාලම්බණවත්ථුකා; චෙතොයුත්තා ද්විපඤ්ඤාස, ධම්මා චෙතසිකා මතා.” (අභි.සං) ගාථාව සහ එහි අර්ථය එක් කළා. එක් එක් කාඩ්පතට පාළි පදය (එකුප්පාදා, එකනිරොධා, එකාලම්බණා, එකවත්ථුකා) සහ නිවැරදි අර්ථය යෙදුවා. “එකට නැතිවීම” යටතේ ද “සිත සමඟ එකවර” ලෙස ම තිබූ අර්ථය “සිත හා එකට ම නිරුද්ධ වීම” ලෙසත්, “සිතට නිඃශ්‍රය” යන්න “සිත උපදනා තැන ම ඉපදීම” ලෙසත් නිවැරදි කළා.',
+          en: 'Added the verse “ekuppādanirodhā ca, ekālambaṇavatthukā; cetoyuttā dvipaññāsa, dhammā cetasikā matā” (Abhidhammattha Saṅgaha) with its meaning above the four cards. Each card now shows the Pāli term (ekuppādā, ekanirodhā, ekālambaṇā, ekavatthukā) and its correct meaning. The “ceasing together” card, which had repeated “simultaneously with the citta”, now reads “ceasing together with the citta”, and “support of the citta” is corrected to “arising in the very place where the citta arises”.',
+          my: 'ကတ်လေးကတ်အထက်တွင် “ဧကုပ္ပါဒနိရောဓာ စ၊ ဧကာလမ္ဗဏဝတ္ထုကာ။ စေတောယုတ္တာ ဒွိပညာသ၊ ဓမ္မာ စေတသိကာ မတာ။” (အဘိဓမ္မတ္ထသင်္ဂဟ) ဂါထာနှင့် ၎င်း၏ အနက်ကို ထည့်ထားသည်။ ကတ်တစ်ခုစီတွင် ပါဠိပုဒ်နှင့် မှန်ကန်သော အနက်ကို ဖော်ပြထားပြီး “အတူတကွ ချုပ်ခြင်း” ကတ်၏ “စိတ်နှင့် တစ်ပြိုင်နက်” ကို “စိတ်နှင့်အတူပင် ချုပ်ခြင်း” ဟုလည်းကောင်း၊ “စိတ်၏ မှီရာ” ကို “စိတ်ဖြစ်ရာ နေရာ၌ပင် ဖြစ်ခြင်း” ဟုလည်းကောင်း ပြင်ဆင်ထားသည်။',
+          zh: '在四张卡片上方增补《摄阿毗达摩义论》偈颂“ekuppādanirodhā ca, ekālambaṇavatthukā; cetoyuttā dvipaññāsa, dhammā cetasikā matā”及其释义。每张卡片标出巴利词（ekuppādā、ekanirodhā、ekālambaṇā、ekavatthukā）与正确释义；“俱灭”卡片原重复“与心同时”，现改为“与心俱灭”，“心的依止”改为“于心生起之处而生”。',
+          'zh-Hant': '在四張卡片上方增補《攝阿毗達摩義論》偈頌「ekuppādanirodhā ca, ekālambaṇavatthukā; cetoyuttā dvipaññāsa, dhammā cetasikā matā」及其釋義。每張卡片標出巴利詞（ekuppādā、ekanirodhā、ekālambaṇā、ekavatthukā）與正確釋義；「俱滅」卡片原重複「與心同時」，現改為「與心俱滅」，「心的依止」改為「於心生起之處而生」。'
+        },
+        before: 'එකට ඉපදීම — සිත සමඟ එකවර; එකට නැතිවීම — සිත සමඟ එකවර; එකම අරමුණ — සිත ගන්නා අරමුණ; එකම වස්තුව — සිතට නිඃශ්‍රය',
+        after: 'එකුප්පාදා — එකට ඉපදීම; එකනිරොධා — එකට නිරුද්ධ වීම (සිත හා එකට ම නිරුද්ධ වීම); එකාලම්බණා — එකම අරමුණ (සිතින් ගන්නා අරමුණ ම ගැනීම); එකවත්ථුකා — එකම වස්තුව (සිත උපදනා තැන ම ඉපදීම)',
+        link: 'paramattha/caitasika.html'
+      }
+    ]
+  },
+  {
     id: '2026-11-30-5',
     date: '2026-11-30',
     title: {

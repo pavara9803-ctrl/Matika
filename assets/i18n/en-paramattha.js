@@ -1,6 +1,13 @@
 /* en-paramattha.js — සතර පරමාර්ථ පිටු (චිත්ත, චෛතසික, රූප, නිබ්බාන) : සිංහල → English
    පාලි පාඨ (සිංහල අකුරින්) රෝම අකුරට (IAST) ලිප්‍යන්තරණය කර ඇත. */
 MX_I18N.add({
+ "“එකුප්පාදනිරොධා ච, එකාලම්බණවත්ථුකා; චෙතොයුත්තා ද්විපඤ්ඤාස, ධම්මා චෙතසිකා මතා.”": "“ekuppādanirodhā ca, ekālambaṇavatthukā; cetoyuttā dvipaññāsa, dhammā cetasikā matā.”",
+ "සිත හා එකට උපදනා, සිත හා එකට නිරුද්ධ වන, සිත ගන්නා අරමුණ ම ගන්නා, සිත උපදනා වස්තුව ම ඇසුරු කොට උපදනා, සිත හා යෙදෙන ධර්ම පනස් දෙක චෛතසික යැයි දත යුතු ය.": "The fifty-two dhammas that are joined with the citta — arising together with it, ceasing together with it, taking the same object as it, and arising with the same base as it — are to be known as cetasikas.",
+ "එකුප්පාදා": "ekuppādā",
+ "එකනිරොධා": "ekanirodhā",
+ "එකාලම්බණා": "ekālambaṇā",
+ "එකවත්ථුකා": "ekavatthukā",
+ "එකට නිරුද්ධ වීම": "Ceasing together",
  "චෛතසිකයක් එබූ විට එහි විස්තරය, යෙදෙන සිත්, ලක්ඛණ, රස, පච්චුපට්ඨාන, පදට්ඨාන පෙන්වයි. සිතක් තෝරා ඒ සිතට යෙදෙන චෛතසික බැලිය හැක.": "When you tap a cetasika, its description, the cittas it arises with, and its characteristic, function, manifestation and proximate cause are shown. You can also choose a citta to see which cetasikas arise with it.",
  "රූපයක් එබූ විට එහි ලක්ඛණ, රස, පච්චුපට්ඨාන, පදට්ඨාන පෙන්වයි. විභාග සහ සමුට්ඨාන අනුව රූප තෝරා බැලිය හැක.": "When you tap a rūpa, its characteristic, function, manifestation and proximate cause are shown. You can also choose rūpas by classification and by origin (samuṭṭhāna).",
  "අරමුණ සිතන්නේ ය, එනම් අරමුණ දැන ගන්නේ ය යන අර්ථයෙන් චිත්ත නම් වේ.": "It is called citta because it thinks (cinteti) of an object — that is, it knows (vijānāti) the object.",
