@@ -100,7 +100,7 @@
       '<a class="mxu-go" href="' + ROOT + 'updates.html" aria-label="නිවැරදි කළ කරුණු බැලීමට">' +
         '<svg class="mxu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h9"/></svg>' +
-        '<span class="mxu-tx"><strong>මෘදුකාංගය යාවත්කාලීන විය</strong><span>නිවැරදි කළ කරුණු බැලීමට මෙය ස්පර්ශ කරන්න</span></span>' +
+        '<span class="mxu-tx"><strong>The app has been updated</strong><span>Tap here to see the corrected points</span></span>' +
         '<span class="mxu-n" aria-hidden="true">' + n + '</span>' +
       '</a>' +
       '<button type="button" class="mxu-x" aria-label="පසුව">×</button>';
