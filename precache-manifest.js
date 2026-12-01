@@ -1,4 +1,4 @@
-self.PRECACHE_VERSION = "vfd24fd73fc";
+self.PRECACHE_VERSION = "vd2a85ce4d5";
 self.PRECACHE_CORE = [
   "./about.html",
   "./android/twa-manifest.json",
