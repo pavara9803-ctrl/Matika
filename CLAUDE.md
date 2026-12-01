@@ -4,6 +4,7 @@
 ඇප් එකේ තොරතුරු (මාතිකා, අර්ථ විස්තර, සිත්/චෛතසික නම්, ගණන් ආදිය) නිවැරදි කරන සෑම විටම:
 1. `data/updates/corrections.js` හි ඉහළින්ම අලුත් සටහනක් (අද්විතීය `id`, `date`, `title`, `items[]`) එක් කරන්න.
    - සෑම item එකකම `areas`, `where`, `what` (si, en, my, zh, zh-Hant), `before`, `after`, `link`.
+   - මූලාශ්‍රයෙන් අලුතින් එක් කළ කරුණක් නම් (වැරදීමක් නිවැරදි කිරීමක් නොවේ නම්) item එකට `type: 'add'` යොදන්න; එවිට එය updates.html හි “අලුතින් එක් කළ කරුණු” කොටසේ පෙනේ. එවැනි item වලට `before` නොයොදා, එක් කළ පාඨය `after` හි දක්වන්න.
    - තික පිටුව සඳහා `link`: `matika/tika-matika.html?t=<ත්‍රිකය 0 සිට>&p=<පදය 0 සිට>&open=<nirukthi|abhidheya|sangraha|vishesha>`.
    - දුක සඳහා `link`: `matika/duka-matika.html?g=<ගොච්ඡක අංකය>&d=<දුක අංකය>&k=<පදය 0|1>`; සුත්තන්ත සඳහා: `matika/suttanta-matika.html?d=<දුකය 0 සිට>&p=<පදය 0|1>`.
 2. `node tools/generate-precache.js` ධාවනය කරන්න (ඕනෑම ගොනු වෙනසකට පසු).
