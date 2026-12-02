@@ -47,6 +47,7 @@
   };
   var filter = 'all';
   var tab = /(^|[?&])tab=add(&|$)/.test(location.search) ? 'add' : 'fix';
+  var autoTab = !/(^|[?&])tab=/.test(location.search);
   function isAdd(it) { return it.type === 'add'; }
   function inTab(it) { return tab === 'add' ? isAdd(it) : !isAdd(it); }
   var newIds = {};
@@ -64,6 +65,13 @@
 
   function render() {
     var data = window.MX_UPDATES.list();
+    // fix සටහන් නොමැතිව එක් කිරීම් පමණක් ඇති විට, එක් කිරීම් ටැබය පෙරනිමියෙන් විවෘත කරන්න
+    if (autoTab && data && data.length) {
+      autoTab = false;
+      var hasFix = false, hasAdd = false;
+      data.forEach(function (r) { (r.items || []).forEach(function (it) { if (it.type === 'add') hasAdd = true; else hasFix = true; }); });
+      if (hasAdd && !hasFix) tab = 'add';
+    }
     var set = function (id, k) { var e = document.getElementById(id); if (e) e.textContent = L(UI[k]); };
     set('up-kicker', 'kicker'); set('up-title', tab === 'add' ? 'tabAdd' : 'title'); set('up-lead', tab === 'add' ? 'leadAdd' : 'lead');
     document.title = L(tab === 'add' ? UI.tabAdd : UI.title) + ' - මාතිකා';
