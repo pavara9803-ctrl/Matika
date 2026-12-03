@@ -36,6 +36,7 @@
   var dicts = { en: {}, my: {}, zh: {}, 'zh-Hant': {} };       // සිංහල (සාමාන්‍යකරණය කළ) → පරිවර්තනය
   var patterns = { en: [], my: [], zh: [], 'zh-Hant': [] };    // [RegExp, replacement|function] — ඉලක්කම් අඩංගු පාඨ සඳහා
   var lang = 'si';
+  var applied = false;     /* DOM එක දැනට පරිවර්තිත තත්ත්වයේ ඇත්ද */
   var listeners = [];
   var observer = null;
   var loaded = {};
@@ -98,16 +99,16 @@
   }
 
   function doAttrs(el) {
+    if (!el.hasAttributes()) return;
     for (var i = 0; i < ATTRS.length; i++) {
       var a = ATTRS[i];
-      if (!el.hasAttribute(a)) continue;
       var cur = el.getAttribute(a);
-      el.__mxa = el.__mxa || {};
-      var rec = el.__mxa[a];
+      if (cur == null) continue;
+      var rec = el.__mxa && el.__mxa[a];
       if (rec && cur === rec.t) continue;
       var en = lookup(cur);
-      if (en == null) { delete el.__mxa[a]; continue; }
-      el.__mxa[a] = { o: cur, t: en };
+      if (en == null) { if (rec) delete el.__mxa[a]; continue; }
+      (el.__mxa || (el.__mxa = {}))[a] = { o: cur, t: en };
       el.setAttribute(a, en);
     }
   }
@@ -123,32 +124,40 @@
   function doAttrsH(el) { doAttrs(el); doHtml(el); }
   function undoAttrsH(el) { undoHtml(el); undoAttrs(el); }
 
+  /* DOM ගස සෘජුව (firstChild/nextSibling) ගමන් කරයි — TreeWalker + JS filter එකට වඩා
+     බොහෝ වේගවත් (සෑම node එකකටම JS callback එකක් නැත). */
+  function visit(el, fn, attrFn) {
+    attrFn(el);                               /* doHtml මගින් el හි දරුවන් නැවත සැකසිය හැක — ඉන්පසු ගමන් කරයි */
+    for (var c = el.firstChild; c; c = c.nextSibling) {
+      var t = c.nodeType;
+      if (t === 3) fn(c);
+      else if (t === 1) {
+        if (SKIP[c.nodeName]) {
+          /* <textarea> ඇතුළත පාඨය නොවෙනස් — නමුත් එහි placeholder / title පරිවර්තනය කරයි */
+          if (c.nodeName === 'TEXTAREA' && !c.hasAttribute('data-no-i18n')) doAttrs(c);
+        } else if (!c.hasAttribute('data-no-i18n')) {
+          visit(c, fn, attrFn);
+        }
+      }
+    }
+  }
+
   function walk(root, fn, attrFn) {
     if (!root) return;
     if (root.nodeType === 3) { if (!skipNode(root)) fn(root); return; }
-    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 9) root = root.body;
+    if (!root || (root.nodeType !== 1 && root.nodeType !== 11)) return;
     if (root.nodeType === 1) {
-      if (SKIP[root.nodeName] || root.hasAttribute('data-no-i18n') || skipNode(root)) return;
-      attrFn(root);
-    }
-    var base = root.nodeType === 9 ? root.body : root;
-    if (!base) return;
-    var w = document.createTreeWalker(base, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        if (n.nodeType === 1 && (SKIP[n.nodeName] || n.hasAttribute('data-no-i18n'))) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
+      if (SKIP[root.nodeName]) {
+        if (root.nodeName === 'TEXTAREA' && !root.hasAttribute('data-no-i18n') && !skipNode(root)) doAttrs(root);
+        return;
       }
-    });
-    var n;
-    while ((n = w.nextNode())) {
-      if (n.nodeType === 3) fn(n); else attrFn(n);
+      if (root.hasAttribute('data-no-i18n') || skipNode(root)) return;
+      visit(root, fn, attrFn);
+      return;
     }
-    /* <textarea> ඇතුළත පාඨය නොවෙනස් — නමුත් එහි placeholder / title පරිවර්තනය කරයි */
-    if (base.querySelectorAll) {
-      [].forEach.call(base.querySelectorAll('textarea'), function (ta) {
-        if (!ta.hasAttribute('data-no-i18n') && !skipNode(ta)) attrFn(ta);
-      });
-    }
+    /* DocumentFragment */
+    for (var c = root.firstChild; c; c = c.nextSibling) walk(c, fn, attrFn);
   }
 
 
@@ -156,49 +165,87 @@
      <p>සිංහල <strong>සිංහල</strong> ...</p> වැනි අංගයක් (block-level අංග නැති, උප-අංග ඇති) එක් පරිවර්තන
      ඒකකයක් ලෙස සලකයි. යතුර: innerHTML, ඉන් සිංහල නැති අංග ⟦n⟧ ලෙසත්, සිංහල ඇති අංග <n>…</n> ලෙසත් ආදේශ කර ඇත. */
   var BLOCKSEL = 'div,p,ul,ol,li,table,thead,tbody,tr,td,th,h1,h2,h3,h4,h5,h6,section,article,blockquote,details,summary,pre,dl,dt,dd,header,footer,nav,main,figure,form,select,textarea';
+  var BLOCK = {};
+  BLOCKSEL.split(',').forEach(function (n) { BLOCK[n.toUpperCase()] = 1; });
   function isCand(el) {
-    return el.nodeType === 1 && el.children.length > 0 && !SKIP[el.nodeName] && SIN.test(el.textContent) && !el.querySelector(BLOCKSEL);
+    if (el.nodeType !== 1 || !el.firstElementChild || SKIP[el.nodeName]) return false;
+    /* ඉක්මන් ප්‍රතික්ෂේපය: සෘජු දරුවෙකු block අංගයක් නම් (විශාල container) — සම්පූර්ණ උප-ගස පරීක්ෂා නොකරයි */
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) if (BLOCK[c.nodeName]) return false;
+    return SIN.test(el.textContent) && !el.querySelector(BLOCKSEL);
   }
   function esc(x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function sig(el) {
-    var holes = [], tags = [];
+    var holes = [], holeNodes = [], tags = [];
     function rec(node) {
       var s = '';
       for (var c = node.firstChild; c; c = c.nextSibling) {
         if (c.nodeType === 3) s += esc(c.nodeValue);
         else if (c.nodeType === 1) {
-          if (!SIN.test(c.textContent)) { holes.push(c.outerHTML); s += '⟦' + holes.length + '⟧'; }
+          if (!SIN.test(c.textContent)) { holes.push(c.outerHTML); holeNodes.push(c); s += '⟦' + holes.length + '⟧'; }
           else { tags.push(c); var i = tags.length; s += '<' + i + '>' + rec(c) + '</' + i + '>'; }
         }
       }
       return s;
     }
-    return { key: norm(rec(el)), holes: holes, tags: tags };
+    return { key: norm(rec(el)), holes: holes, holeNodes: holeNodes, tags: tags };
   }
-  function buildHtml(en, sg) {
-    var ok = true;
-    var out = en.replace(/<(\/?)(\d+)>/g, function (m, sl, n) {
-      var c = sg.tags[+n - 1]; if (!c) { ok = false; return ''; }
-      if (sl) return '</' + c.nodeName.toLowerCase() + '>';
-      var o = c.cloneNode(false).outerHTML; return o.slice(0, o.lastIndexOf('</'));
-    }).replace(/⟦(\d+)⟧/g, function (m, n) {
-      var h = sg.holes[+n - 1]; if (h == null) { ok = false; return ''; } return h;
-    });
-    return ok ? out : null;
+
+  /* මුල් දරු node ලැයිස්තු සුරකියි (මුල් අංගය පළමුව, ඉන්පසු tags ලේඛන පිළිවෙළින්) */
+  function saveKids(el, tags) {
+    var out = [{ n: el, k: [].slice.call(el.childNodes) }];
+    for (var i = 0; i < tags.length; i++) out.push({ n: tags[i], k: [].slice.call(tags[i].childNodes) });
+    return out;
+  }
+  function restoreKids(saved) {
+    for (var i = 0; i < saved.length; i++) {
+      var n = saved[i].n, k = saved[i].k;
+      while (n.firstChild) n.removeChild(n.firstChild);
+      for (var j = 0; j < k.length; j++) n.appendChild(k[j]);
+    }
+  }
+  /* පරිවර්තිත සැකිල්ල (<n>…</n>, ⟦n⟧) මුල් අංගම (node) නැවත භාවිත කර ගොඩනගයි.
+     innerHTML භාවිත නොකරන නිසා බොත්තම් / සබැඳිවල click handlers සහ JS යොමු (references) නොනැසේ. */
+  var TOK = /<(\/?)(\d+)>|⟦(\d+)⟧/g;
+  function applyTemplate(el, en, sg) {
+    var nodes = [el].concat(sg.tags), i;
+    for (i = 0; i < nodes.length; i++) { var n = nodes[i]; while (n.firstChild) n.removeChild(n.firstChild); }
+    var stack = [el], last = 0, m, used = {};
+    TOK.lastIndex = 0;
+    while ((m = TOK.exec(en))) {
+      if (m.index > last) stack[stack.length - 1].appendChild(document.createTextNode(en.slice(last, m.index)));
+      last = TOK.lastIndex;
+      if (m[3]) {
+        var h = sg.holeNodes[+m[3] - 1];
+        if (!h || used['h' + m[3]]) return false;
+        used['h' + m[3]] = 1;
+        stack[stack.length - 1].appendChild(h);
+      } else {
+        var t = sg.tags[+m[2] - 1];
+        if (!t) return false;
+        if (m[1]) { if (stack[stack.length - 1] !== t) return false; stack.pop(); }
+        else { if (used['t' + m[2]]) return false; used['t' + m[2]] = 1; stack[stack.length - 1].appendChild(t); stack.push(t); }
+      }
+    }
+    if (last < en.length) stack[stack.length - 1].appendChild(document.createTextNode(en.slice(last)));
+    return stack.length === 1;
   }
   function doHtml(el) {
-    if (el.__mxh && el.innerHTML === el.__mxh.t) return;
-    if (!isCand(el)) { el.__mxh = undefined; return; }
+    var st = el.__mxh;
+    if (st) {
+      if (el.textContent === st.tt) return;   /* දැනටමත් පරිවර්තිතයි, වෙනසක් නැත */
+      el.__mxh = undefined;                    /* පිටුවේ කේතය අන්තර්ගතය වෙනස් කර ඇත */
+    }
+    if (!isCand(el)) return;
     var sg = sig(el), en = dget(sg.key);
-    if (en == null) { el.__mxh = undefined; return; }
-    var out = buildHtml(en, sg);
-    if (out == null) return;
-    var o = el.innerHTML;
-    el.innerHTML = out;
-    el.__mxh = { o: o, t: el.innerHTML };
+    if (en == null) return;
+    var saved = saveKids(el, sg.tags);
+    if (!applyTemplate(el, en, sg)) { restoreKids(saved); return; }
+    el.__mxh = { s: saved, tt: el.textContent };
   }
   function undoHtml(el) {
-    if (el.__mxh && el.innerHTML === el.__mxh.t) el.innerHTML = el.__mxh.o;
+    var st = el.__mxh;
+    if (!st) return;
+    if (el.textContent === st.tt) restoreKids(st.s);
     el.__mxh = undefined;
   }
   /* පරිවර්තන යතුරු එකතු කිරීම (මෙවලම් සඳහා): root තුළ ඇති ඒකක (සිංහල) */
@@ -238,8 +285,10 @@
     LANGS.forEach(function (l) { html.classList.toggle('lang-' + l.code, lang === l.code); });
     html.classList.toggle('lang-tr', lang !== 'si');   /* පරිවර්තිත (සිංහල නොවන) දසුන */
     if (lang === 'my') ensureFont('my');
-    walk(document, undoText, undoAttrsH);               /* භාෂා දෙකක් අතර මාරුවේදී ද පළමුව මුල් පාඨයට */
-    if (lang !== 'si') walk(document, doText, doAttrsH);
+    /* භාෂා දෙකක් අතර මාරුවේදී ද පළමුව මුල් පාඨයට — කිසිවක් පරිවර්තනය කර නැති නම් (පිටුව load වූ විට) මඟ හරියි */
+    if (applied) walk(document, undoText, undoAttrsH);
+    applied = false;
+    if (lang !== 'si') { walk(document, doText, doAttrsH); applied = true; }
     doHead();
     updateButtons();
     observe();
