@@ -429,16 +429,31 @@
     return ['en-common.js', 'en-app.js'];
   }
 
+  /* loaded[f]: 'loading' (ඉල්ලා ඇත, තවම ක්‍රියාත්මක වී නැත) | 'done'.
+     ඉක්මන් භාෂා මාරුවකදී (උදා: my → en → my) දෙවන ඉල්ලීම තවම පූරණය වෙමින් පවතින
+     ගොනුව "පූරණය වී ඇතැයි" සලකා කලින්ම මාරු නොවීමට — එම ගොනුව අවසන් වන තුරු බලා සිටී.
+     (පෙර: අඩක් පූරණය වූ ශබ්දකෝෂ සමඟ මාරු වී, වෙනත් භාෂාවක පාඨ මිශ්‍ර වී පෙනුණි.) */
+  var waiters = {};
   function loadDicts(code, done) {
-    var files = dictFiles(code).filter(function (f) { return !loaded[f]; });
+    var files = dictFiles(code).filter(function (f) { return loaded[f] !== 'done'; });
     if (!files.length) { done(); return; }
     var left = files.length;
-    pending += left;
+    function one() { if (--left === 0) done(); }
     files.forEach(function (f) {
-      loaded[f] = true;
+      if (loaded[f] === 'loading') { waiters[f].push(one); return; }
+      loaded[f] = 'loading';
+      waiters[f] = [one];
+      pending++;
       var s = document.createElement('script');
       s.src = ROOT + 'assets/i18n/' + f;
-      s.onload = s.onerror = function () { pending--; if (--left === 0) done(); };
+      s.onload = s.onerror = function (e) {
+        /* දෝෂයකදී (offline ආදී) ඊළඟ මාරුවේදී නැවත උත්සාහ කිරීමට */
+        if (e && e.type === 'error') delete loaded[f]; else loaded[f] = 'done';
+        pending--;
+        var w = waiters[f] || [];
+        delete waiters[f];
+        w.forEach(function (fn) { fn(); });
+      };
       document.head.appendChild(s);
     });
   }
@@ -482,10 +497,12 @@
   var reduceMotion = false;
   try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-  function commit(l) {
+  function commit(l, seq) {
     var changed = l !== lang;
     var anchor = scrollAnchor();
     function run() {
+      /* View Transition මගින් ප්‍රමාද වූ run — මේ අතරතුර වෙනත් භාෂාවක් තෝරා ඇත්නම් නොකරයි */
+      if (seq != null && seq !== switchSeq) return;
       lang = l;
       applyAll();
       keepAnchor(anchor);
@@ -508,14 +525,14 @@
     l = validLang(l);
     try { localStorage.setItem(KEY, l); } catch (e) {}
     var seq = ++switchSeq;
-    if (l === 'si') { commit(l); return; }
+    if (l === 'si') { commit(l, seq); return; }
     ensureFont(l);
     var busyT = setTimeout(function () { if (seq === switchSeq) setBusy(true); }, 120);
     loadDicts(l, function () {
       fontsReady(l, 1500, function () {
         clearTimeout(busyT);
         if (seq !== switchSeq) return;      /* මේ අතරතුර වෙනත් භාෂාවක් තෝරා ඇත */
-        commit(l);
+        commit(l, seq);
       });
     });
   }
