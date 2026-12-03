@@ -22,14 +22,14 @@
     "notes": "පිටු මාරුව ක්ෂණිකයි; භාෂා මාරුවේදී සෙලවීම / load වන පෙනුම ඉවත් කළා."
   },
   "linux": {
-    "version": "1.0.15",
-    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.15/Abhidhamma-Matika.deb",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/linux-v1.0.15",
-    "size": 7331472,
-    "url2": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.15/Abhidhamma-Matika.AppImage",
+    "version": "1.0.16",
+    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.16/Abhidhamma-Matika.deb",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/linux-v1.0.16",
+    "size": 7332898,
+    "url2": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.16/Abhidhamma-Matika.AppImage",
     "size2": 85834232,
     "label2": ".AppImage (ඕනෑම distro)",
     "date": "2026-12-03",
-    "notes": "පිටු මාරුව ක්ෂණිකයි; භාෂා මාරුවේදී සෙලවීම / load වන පෙනුම ඉවත් කළා."
+    "notes": "පිටු මාරුව සාමාන්‍ය ඇප් එකක් මෙන් — load වන පෙනුම ඉවත් කළා."
   }
 }
