@@ -1,4 +1,4 @@
-self.PRECACHE_VERSION = "vb6d750ac46";
+self.PRECACHE_VERSION = "v129118a36b";
 self.PRECACHE_CORE = [
   "./about.html",
   "./android/twa-manifest.json",
@@ -26,6 +26,7 @@ self.PRECACHE_CORE = [
   "./assets/js/font-size.js",
   "./assets/js/home-search.js",
   "./assets/js/home-tree.js",
+  "./assets/js/i18n-boot.js",
   "./assets/js/i18n.js",
   "./assets/js/matika-theme.js",
   "./assets/js/matika-ui.js",
