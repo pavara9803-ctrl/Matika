@@ -29,6 +29,52 @@
     if (card) card.classList.add('is-playing');
   }
 
+  /* ---------- භාෂාව අනුව වීඩියෝව මාරු කිරීම ----------
+     data-yt       = සිංහල වීඩියෝව
+     data-yt-alt   = සිංහල නොවන භාෂාවකදී පෙන්විය යුතු වීඩියෝව          */
+
+  function curLang() {
+    try {
+      return (window.MX_I18N && window.MX_I18N.lang && window.MX_I18N.lang()) || 'si';
+    } catch (e) { return 'si'; }
+  }
+
+  function facade(btn, id) {
+    btn.innerHTML =
+      '<img class="ytf__img" src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" ' +
+      'width="480" height="360" loading="lazy" referrerpolicy="no-referrer">' +
+      '<span class="ytf__btn" aria-hidden="true"><i class="fa-solid fa-play"></i></span>';
+    btn.dataset.loaded = '';
+    var img = btn.querySelector('.ytf__img');
+    if (img) img.addEventListener('error', function () { img.style.display = 'none'; });
+    var card = btn.closest ? btn.closest('.vg-home') : null;
+    if (card) card.classList.remove('is-playing');
+  }
+
+  function applyLang(root) {
+    var list = (root || document).querySelectorAll('.ytf[data-yt-alt]');
+    for (var i = 0; i < list.length; i++) {
+      var btn = list[i];
+      if (!btn.dataset.ytSi) btn.dataset.ytSi = btn.getAttribute('data-yt') || '';
+      var si = btn.dataset.ytSi;
+      var alt = btn.getAttribute('data-yt-alt');
+      var want = (curLang() !== 'si' && alt) ? alt : si;
+      var now = btn.getAttribute('data-yt');
+      if (want === now) continue;
+
+      btn.setAttribute('data-yt', want);
+      facade(btn, want);
+
+      /* එම card එකේ ඇති YouTube සබැඳිද මාරු කරයි */
+      var card = btn.closest ? (btn.closest('.vg-home') || btn.closest('.vg__card')) : null;
+      if (!card) continue;
+      var links = card.querySelectorAll('a[href*="youtu.be/"], a[href*="watch?v="]');
+      for (var j = 0; j < links.length; j++) {
+        links[j].href = 'https://youtu.be/' + want;
+      }
+    }
+  }
+
   function init(root) {
     var list = (root || document).querySelectorAll('.ytf[data-yt]');
     for (var i = 0; i < list.length; i++) {
@@ -45,11 +91,24 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { init(); });
-  } else {
-    init();
+  var bound = false;
+  function bindLang() {
+    applyLang();
+    if (!bound && window.MX_I18N && window.MX_I18N.onChange) {
+      bound = true;
+      window.MX_I18N.onChange(function () { applyLang(); });
+    }
   }
 
-  window.MX_YT = { init: init };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { init(); bindLang(); });
+  } else {
+    init();
+    bindLang();
+  }
+  /* i18n.js මෙයට පසුව load වන බැවින් නැවත උත්සාහ කරයි */
+  document.addEventListener('DOMContentLoaded', bindLang);
+  window.addEventListener('load', bindLang);
+
+  window.MX_YT = { init: init, applyLang: applyLang };
 })();
