@@ -1,32 +1,35 @@
 {
   "android": {
-    "versionCode": 43,
-    "versionName": "3.0.22",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/android-v3.0.22-code43",
+    "versionCode": 44,
+    "versionName": "3.0.23",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/android-v3.0.23-code44",
     "date": "2026-12-03"
   },
   "windows": {
-    "version": "1.0.22",
-    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/windows-v1.0.22/Abhidhamma-Matika-Setup.exe",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/windows-v1.0.22",
-    "size": 8302457,
-    "date": "2026-12-03"
+    "version": "1.0.23",
+    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/windows-v1.0.23/Abhidhamma-Matika-Setup.exe",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/windows-v1.0.23",
+    "size": 8305617,
+    "date": "2026-12-03",
+    "notes": "පිටු මාරුව ක්ෂණිකයි; භාෂා මාරුවේදී සෙලවීම / load වන පෙනුම ඉවත් කළා."
   },
   "macos": {
-    "version": "1.0.15",
-    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/macos-v1.0.15/Abhidhamma-Matika.dmg",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/macos-v1.0.15",
-    "size": 13876930,
-    "date": "2026-12-03"
+    "version": "1.0.16",
+    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/macos-v1.0.16/Abhidhamma-Matika.dmg",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/macos-v1.0.16",
+    "size": 13884271,
+    "date": "2026-12-03",
+    "notes": "පිටු මාරුව ක්ෂණිකයි; භාෂා මාරුවේදී සෙලවීම / load වන පෙනුම ඉවත් කළා."
   },
   "linux": {
-    "version": "1.0.14",
-    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.14/Abhidhamma-Matika.deb",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/linux-v1.0.14",
-    "size": 7327754,
-    "url2": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.14/Abhidhamma-Matika.AppImage",
-    "size2": 85830136,
+    "version": "1.0.15",
+    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.15/Abhidhamma-Matika.deb",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/linux-v1.0.15",
+    "size": 7331472,
+    "url2": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.15/Abhidhamma-Matika.AppImage",
+    "size2": 85834232,
     "label2": ".AppImage (ඕනෑම distro)",
-    "date": "2026-12-03"
+    "date": "2026-12-03",
+    "notes": "පිටු මාරුව ක්ෂණිකයි; භාෂා මාරුවේදී සෙලවීම / load වන පෙනුම ඉවත් කළා."
   }
 }
