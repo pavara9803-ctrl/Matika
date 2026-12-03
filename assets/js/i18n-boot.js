@@ -89,19 +89,59 @@
     'a,button,summary,label,select,input,[role="button"],[onclick]{touch-action:manipulation}';
   (document.head || html).appendChild(st);
 
-  var timer = null;
-  function reveal() {
-    clearTimeout(timer);
-    html.classList.remove('mx-i18n-wait');
+  /* ---------- පිටුව "එකවර" පෙන්වීම ----------
+     පිටුවේ කොටස් කෑලි කෑලි ඇඳෙමින් (header → අන්තර්ගතය → JS මගින් සාදන ලැයිස්තු) සහ
+     fade/slide සජීවිකරණ සමඟ පෙනීම "load වන" හැඟීමක් ඇති කළේය. දැන් පිටුව සම්පූර්ණයෙන්
+     සැකසී (DOMContentLoaded හසුරුවන්නන් සියල්ල ධාවනය වී, පරිවර්තනයද යෙදී) අවසන් වූ පසු
+     එකවරම පෙන්වයි; පිටුව විවෘත වන විට ඇති ඇතුළුවීමේ සජීවිකරණ ඉවත් කරයි. */
+  var dcl = false;
+  document.addEventListener('DOMContentLoaded', function () { dcl = true; });
+
+  /* Android ඇප් එක: පැරණි තිරයේ රූපය (cover) ඉවත් කිරීමට සංඥාව */
+  function nativeReady() {
+    try { if (window.MatikaNative && window.MatikaNative.pageReady) window.MatikaNative.pageReady(); } catch (e) {}
   }
+  /* Back මගින් මතකයේ (bfcache) සිට නැවත පෙන්වූ පිටුව — scripts නැවත ධාවනය නොවේ */
+  window.addEventListener('pageshow', function (e) { if (e.persisted) nativeReady(); });
+
+  var timer = null, shown = false;
+  function show() {
+    if (shown) return;
+    shown = true;
+    clearTimeout(timer);
+    /* පිටුව විවෘත වන විට පමණක් ඇති ඇතුළුවීමේ සජීවිකරණ (fade-in / slide) — ඉවත් කරයි */
+    try {
+      var els = document.querySelectorAll('.fade-in,.fade-in-up');
+      for (var i = 0; i < els.length; i++) els[i].classList.remove('fade-in', 'fade-in-up');
+    } catch (e) {}
+    html.classList.remove('mx-i18n-wait');
+    nativeReady();
+  }
+  function reveal() {
+    if (shown) return;
+    /* DOMContentLoaded තවම නැත්නම්: පිටුවේ හසුරුවන්නන් (ලැයිස්තු ඇඳීම) අවසන් වූ පසුව */
+    if (!dcl && document.readyState !== 'complete') {
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(show, 0); });
+      return;
+    }
+    show();
+  }
+
+  html.classList.add('mx-i18n-wait');
+  /* i18n.js කිසියම් හේතුවකින් පූරණය නොවුණහොත් පිටුව සදහටම සැඟවී නොසිටීමට */
+  timer = setTimeout(show, 2500);
 
   if (lang !== 'si') {
     html.setAttribute('lang', lang);
-    html.classList.add('lang-' + lang, 'lang-tr', 'mx-i18n-wait');
+    html.classList.add('lang-' + lang, 'lang-tr');
     preload(lang);
     font(lang);
-    /* i18n.js කිසියම් හේතුවකින් පූරණය නොවුණහොත් පිටුව සදහටම සැඟවී නොසිටීමට */
-    timer = setTimeout(reveal, 2500);
+    /* i18n.js සහ ශබ්දකෝෂ HTML පිටුව parse වන අතරතුරම පූරණය / ක්‍රියාත්මක කරයි —
+       DOMContentLoaded වන විට පරිවර්තනය දැනටමත් බොහෝ දුරට අවසන් (පෙර: ඉන් පසුව පමණක් ආරම්භ විය) */
+    var sc = document.createElement('script');
+    sc.src = ROOT + 'assets/js/i18n.js';
+    sc.async = false;
+    (document.head || html).appendChild(sc);
   }
 
   window.MX_I18N_BOOT = {

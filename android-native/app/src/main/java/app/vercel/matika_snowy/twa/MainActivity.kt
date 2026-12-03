@@ -3,9 +3,16 @@ package app.vercel.matika_snowy.twa
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.Rect
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.PixelCopy
+import android.view.View
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
@@ -14,12 +21,14 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.widget.ImageView
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.drawToBitmap
 import androidx.webkit.WebViewAssetLoader
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
@@ -34,6 +43,17 @@ import com.google.android.play.core.review.ReviewManagerFactory
 class MainActivity : ComponentActivity() {
 
     private lateinit var webView: WebView
+
+    // ---- පිටු මාරුව: සාමාන්‍ය Android ඇප් එකක් මෙන් ----
+    // සබැඳියක් එබූ විට පැරණි තිරයේ රූපයක් (cover) WebView මත තබා, නව පිටුව සම්පූර්ණයෙන්
+    // සැකසී (i18n-boot.js → MatikaNative.pageReady()) ඇඳීමට සූදානම් වූ පසු එය මෘදුව ඉවත් කරයි.
+    // එවිට හිස් තිරයක්, කෑලි කෑලි ඇඳීමක් හෝ "load වන" පෙනුමක් නොපෙනේ.
+    private lateinit var cover: ImageView
+    private var coverBmp: Bitmap? = null
+    private var coverSeq = 0L
+    private var navPending = false
+    private val ui = Handler(Looper.getMainLooper())
+    private val coverTimeout = Runnable { hideCover() }
 
     // ---- Play Store in-app update ("නව අනුවාදයක් ඇත" දැනුම්දීම) ----
     private lateinit var appUpdateManager: AppUpdateManager
@@ -87,6 +107,12 @@ class MainActivity : ComponentActivity() {
             runOnUiThread { openPlaylisting() }
         }
 
+        /** නව පිටුව සම්පූර්ණයෙන් සැකසී පෙන්වීමට සූදානම් (i18n-boot.js) */
+        @JavascriptInterface
+        fun pageReady() {
+            runOnUiThread { hideCover() }
+        }
+
         /** Android බෙදාගැනීමේ පුවරුව (share sheet) විවෘත කරයි */
         @JavascriptInterface
         fun shareApp(text: String?) {
@@ -137,7 +163,17 @@ class MainActivity : ComponentActivity() {
                     view: WebView, request: WebResourceRequest
                 ): Boolean {
                     val url = request.url
-                    if (url.host == WebViewAssetLoader.DEFAULT_DOMAIN) return false
+                    if (url.host == WebViewAssetLoader.DEFAULT_DOMAIN) {
+                        if (!request.isForMainFrame || request.isRedirect) return false
+                        val target = url.toString()
+                        val cur = view.url
+                        // එම පිටුවේම #කොටසකට යාම — පිටුව නැවත පූරණය නොවේ
+                        if (cur != null && stripFragment(cur) == stripFragment(target) && url.fragment != null) return false
+                        if (navPending) return true
+                        navPending = true
+                        captureThen { navPending = false; view.loadUrl(target) }
+                        return true
+                    }
                     // බාහිර සබැඳි: intent:// / market:// ද නිවැරදිව හසුරුවයි
                     // (පෙර: intent:// URI එකක් ACTION_VIEW ලෙස යැවීමෙන් කිසිවක් සිදු නොවී
                     //  "තරු යොදන්න" බොත්තම ක්‍රියා විරහිත වී තිබුණි)
@@ -145,8 +181,16 @@ class MainActivity : ComponentActivity() {
                     return true
                 }
 
+                override fun onReceivedError(
+                    view: WebView, request: WebResourceRequest, error: android.webkit.WebResourceError
+                ) {
+                    super.onReceivedError(view, request, error)
+                    if (request.isForMainFrame) hideCover()
+                }
+
                 override fun onPageFinished(view: WebView, url: String?) {
                     super.onPageFinished(view, url)
+                    hideCover()         // pageReady() නොලැබුණු පිටු සඳහා (ආරක්ෂිත විකල්පය)
                     pushUpdateState()   // සෑම පිටුවකම යාවත්කාලීන දැනුම්දීම පෙන්වීමට
                 }
             }
@@ -154,10 +198,22 @@ class MainActivity : ComponentActivity() {
 
         // WebView එක padding නොසලකන නිසා, එය FrameLayout එකක් තුළ දමා
         // එම FrameLayout එකට status bar / navigation bar / keyboard ඉඩ (padding) දෙයි.
+        cover = ImageView(this).apply {
+            scaleType = ImageView.ScaleType.FIT_XY
+            visibility = View.GONE
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
         val container = FrameLayout(this).apply {
             setBackgroundColor(Color.parseColor("#3F0A0C"))
             addView(
                 webView,
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                )
+            )
+            addView(
+                cover,
                 FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
@@ -177,7 +233,16 @@ class MainActivity : ComponentActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (webView.canGoBack()) webView.goBack() else finish()
+                if (!webView.canGoBack()) { finish(); return }
+                // වෙනත් පිටුවකට ආපසු යන විට පමණක් cover (එම පිටුවේ overlay/view වසන විට නොවේ)
+                val list = webView.copyBackForwardList()
+                val prev = list.getItemAtIndex(list.currentIndex - 1)?.url
+                val cur = webView.url
+                if (prev != null && cur != null && stripFragment(prev) != stripFragment(cur)) {
+                    if (navPending) return
+                    navPending = true
+                    captureThen { navPending = false; webView.goBack() }
+                } else webView.goBack()
             }
         })
 
@@ -204,7 +269,77 @@ class MainActivity : ComponentActivity() {
         webView.saveState(outState)
     }
 
+    // ------------------------------------------------------------------
+    // පිටු මාරුවේ cover (පැරණි තිරයේ රූපය)
+    // ------------------------------------------------------------------
+    private fun stripFragment(u: String): String {
+        val i = u.indexOf('#')
+        return if (i >= 0) u.substring(0, i) else u
+    }
+
+    /** දැන් පෙනෙන තිරයේ රූපය ගෙන cover ලෙස පෙන්වා, ඉන්පසු action (නව පිටුවට යාම) ධාවනය කරයි */
+    private fun captureThen(action: () -> Unit) {
+        val w = webView.width
+        val h = webView.height
+        if (w <= 0 || h <= 0) { action(); return }
+        val bmp = coverBmp?.takeIf { it.width == w && it.height == h && !it.isRecycled && cover.visibility != View.VISIBLE }
+            ?: try { Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888) } catch (e: Throwable) { null }
+        if (bmp == null) { action(); return }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            try {
+                val loc = IntArray(2)
+                webView.getLocationInWindow(loc)
+                PixelCopy.request(
+                    window, Rect(loc[0], loc[1], loc[0] + w, loc[1] + h), bmp,
+                    { result ->
+                        if (result == PixelCopy.SUCCESS) showCover(bmp)
+                        action()
+                    },
+                    ui
+                )
+                return
+            } catch (e: Throwable) { /* පහත විකල්පය */ }
+        }
+        try { showCover(webView.drawToBitmap()) } catch (e: Throwable) { /* cover නැතිව */ }
+        action()
+    }
+
+    private fun showCover(bmp: Bitmap) {
+        coverBmp = bmp
+        coverSeq++
+        cover.animate().cancel()
+        cover.setImageBitmap(bmp)
+        cover.alpha = 1f
+        cover.visibility = View.VISIBLE
+        ui.removeCallbacks(coverTimeout)
+        ui.postDelayed(coverTimeout, 2500)   // කුමක් වුවද තත්පර 2.5කින් ඉවත් කරයි
+    }
+
+    /** නව පිටුව WebView තුළ ඇඳීමට සූදානම් වූ පසු cover එක මෘදුව (120ms) ඉවත් කරයි */
+    private fun hideCover() {
+        if (!::cover.isInitialized || cover.visibility != View.VISIBLE) return
+        ui.removeCallbacks(coverTimeout)
+        val seq = coverSeq
+        val fade = Runnable {
+            if (seq != coverSeq) return@Runnable
+            cover.animate().alpha(0f).setDuration(120).withEndAction {
+                if (seq == coverSeq) {
+                    cover.visibility = View.GONE
+                    cover.setImageDrawable(null)
+                }
+            }.start()
+        }
+        try {
+            webView.postVisualStateCallback(seq, object : WebView.VisualStateCallback() {
+                override fun onComplete(requestId: Long) { fade.run() }
+            })
+        } catch (e: Throwable) {
+            fade.run()
+        }
+    }
+
     override fun onDestroy() {
+        ui.removeCallbacksAndMessages(null)
         webView.destroy()
         super.onDestroy()
     }
