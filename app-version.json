@@ -14,11 +14,12 @@
     "notes": "පිටු මාරුව ක්ෂණිකයි; භාෂා මාරුවේදී සෙලවීම / load වන පෙනුම ඉවත් කළා."
   },
   "macos": {
-    "version": "1.0.15",
-    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/macos-v1.0.15/Abhidhamma-Matika.dmg",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/macos-v1.0.15",
-    "size": 13876930,
-    "date": "2026-12-03"
+    "version": "1.0.16",
+    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/macos-v1.0.16/Abhidhamma-Matika.dmg",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/macos-v1.0.16",
+    "size": 13884271,
+    "date": "2026-12-03",
+    "notes": "පිටු මාරුව ක්ෂණිකයි; භාෂා මාරුවේදී සෙලවීම / load වන පෙනුම ඉවත් කළා."
   },
   "linux": {
     "version": "1.0.15",
