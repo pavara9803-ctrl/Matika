@@ -26,6 +26,89 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-03-2',
+    date: '2026-12-03',
+    title: {
+      si: 'චීන පරිවර්තනය: “නික්ෂේප කාණ්ඩ” වැරදියට 《发趣论》 (පට්ඨාන) ලෙස පරිවර්තනය වී තිබූ තැන් නිවැරදි කිරීම',
+      en: 'Chinese translation: places where “Nikkhepakaṇḍa” was wrongly rendered as 《发趣论》 (Paṭṭhāna) corrected',
+      my: 'တရုတ်ဘာသာပြန် - “နိက္ခေပကဏ္ဍ” ကို 《发趣论》 (ပဋ္ဌာန်း) ဟု မှားယွင်း ပြန်ဆိုထားသည့် နေရာများ ပြင်ဆင်ခြင်း',
+      zh: '中文译文：更正把“Nikkhepakaṇḍa”误译为《发趣论》（Paṭṭhāna）之处',
+      'zh-Hant': '中文譯文：更正把“Nikkhepakaṇḍa”誤譯為《發趣論》（Paṭṭhāna）之處'
+    },
+    items: [
+      {
+        areas: ['tika'],
+        where: ['තික මාතිකා', '17. උප්පන්න ත්‍රිකය', 'අනුප්පන්නා ධම්මා', 'පදාර්ථ · නිරුක්ති විශ්ලේෂණය · විශේෂ සටහන්'],
+        what: {
+          si: 'චීන පරිවර්තනයේ “නික්ෂේප කාණ්ඩ” (ධම්මසඞ්ගණියේ නික්ෂේප කාණ්ඩය) වැරදියට 《发趣论》 (පට්ඨාන) ලෙස පරිවර්තනය වී තිබුණි. එය 《法集论·概说品》 ලෙස නිවැරදි කරන ලදී.',
+          en: 'In the Chinese translation, “Nikkhepakaṇḍa” (the Nikkhepa section of the Dhammasaṅgaṇī) had been wrongly rendered as 《发趣论》 (the Paṭṭhāna). It was corrected to 《法集论·概说品》.',
+          my: 'တရုတ်ဘာသာပြန်တွင် “နိက္ခေပကဏ္ဍ” (ဓမ္မသင်္ဂဏီ၏ နိက္ခေပကဏ္ဍ) ကို 《发趣论》 (ပဋ္ဌာန်း) ဟု မှားယွင်းစွာ ပြန်ဆိုထားသည်။ ၎င်းကို 《法集论·概说品》 ဟု ပြင်ဆင်ထားသည်။',
+          zh: '中文译文中把“Nikkhepakaṇḍa”（《法集论》的概说品）误译为《发趣论》（Paṭṭhāna），现已更正为《法集论·概说品》。',
+          'zh-Hant': '中文譯文中把“Nikkhepakaṇḍa”（《法集論》的概說品）誤譯為《發趣論》（Paṭṭhāna），現已更正為《法集論·概說品》。'
+        },
+        before: '依《发趣论》（Nikkhepakaṇḍa）注释…',
+        after: '依《法集论·概说品》（Nikkhepakaṇḍa）注释…',
+        link: 'matika/tika-matika.html?t=16&p=1&open=nirukthi'
+      },
+      {
+        areas: ['tika'],
+        where: ['තික මාතිකා', '17. උප්පන්න ත්‍රිකය', 'උප්පාදිනො ධම්මා', 'නිරුක්ති විශ්ලේෂණය', 'මෛත්‍රී බෝධිසත්ව උදාහරණය'],
+        what: {
+          si: 'චීන පරිවර්තනයේ “නික්ෂේප කාණ්ඩ” (ධම්මසඞ්ගණියේ නික්ෂේප කාණ්ඩය) වැරදියට 《发趣论》 (පට්ඨාන) ලෙස පරිවර්තනය වී තිබුණි. එය 《法集论·概说品》 ලෙස නිවැරදි කරන ලදී.',
+          en: 'In the Chinese translation, “Nikkhepakaṇḍa” (the Nikkhepa section of the Dhammasaṅgaṇī) had been wrongly rendered as 《发趣论》 (the Paṭṭhāna). It was corrected to 《法集论·概说品》.',
+          my: 'တရုတ်ဘာသာပြန်တွင် “နိက္ခေပကဏ္ဍ” (ဓမ္မသင်္ဂဏီ၏ နိက္ခေပကဏ္ဍ) ကို 《发趣论》 (ပဋ္ဌာန်း) ဟု မှားယွင်းစွာ ပြန်ဆိုထားသည်။ ၎င်းကို 《法集论·概说品》 ဟု ပြင်ဆင်ထားသည်။',
+          zh: '中文译文中把“Nikkhepakaṇḍa”（《法集论》的概说品）误译为《发趣论》（Paṭṭhāna），现已更正为《法集论·概说品》。',
+          'zh-Hant': '中文譯文中把“Nikkhepakaṇḍa”（《法集論》的概說品）誤譯為《發趣論》（Paṭṭhāna），現已更正為《法集論·概說品》。'
+        },
+        before: '这是依《发趣论》注释的巴利文而说。',
+        after: '这是依《法集论·概说品》注释的巴利文而说。',
+        link: 'matika/tika-matika.html?t=16&p=2&open=nirukthi'
+      },
+      {
+        areas: ['duka'],
+        where: ['දුක මාතිකා', '09. පරාමාස ගොච්ඡකය', 'පරාමාස දුකය', 'පරාමාසා ධම්මා', 'නිරුක්ති විශ්ලේෂණය'],
+        what: {
+          si: 'චීන පරිවර්තනයේ “නික්ෂේප කාණ්ඩ” (ධම්මසඞ්ගණියේ නික්ෂේප කාණ්ඩය) වැරදියට 《发趣论》 (පට්ඨාන) ලෙස පරිවර්තනය වී තිබුණි. එය 《法集论·概说品》 ලෙස නිවැරදි කරන ලදී.',
+          en: 'In the Chinese translation, “Nikkhepakaṇḍa” (the Nikkhepa section of the Dhammasaṅgaṇī) had been wrongly rendered as 《发趣论》 (the Paṭṭhāna). It was corrected to 《法集论·概说品》.',
+          my: 'တရုတ်ဘာသာပြန်တွင် “နိက္ခေပကဏ္ဍ” (ဓမ္မသင်္ဂဏီ၏ နိက္ခေပကဏ္ဍ) ကို 《发趣论》 (ပဋ္ဌာန်း) ဟု မှားယွင်းစွာ ပြန်ဆိုထားသည်။ ၎င်းကို 《法集论·概说品》 ဟု ပြင်ဆင်ထားသည်။',
+          zh: '中文译文中把“Nikkhepakaṇḍa”（《法集论》的概说品）误译为《发趣论》（Paṭṭhāna），现已更正为《法集论·概说品》。',
+          'zh-Hant': '中文譯文中把“Nikkhepakaṇḍa”（《法集論》的概說品）誤譯為《發趣論》（Paṭṭhāna），現已更正為《法集論·概說品》。'
+        },
+        before: 'Katame dhammā parāmāsā? Diṭṭhiparāmāso——《发趣论》（Nikkhepakaṇḍa）巴利文。',
+        after: 'Katame dhammā parāmāsā? Diṭṭhiparāmāso——《法集论·概说品》（Nikkhepakaṇḍa）巴利文。',
+        link: 'matika/duka-matika.html?g=9&d=1&k=0'
+      },
+      {
+        areas: ['duka'],
+        where: ['දුක මාතිකා', '10. මහන්තර දුකය', 'අජ්ඣත්තික දුකය', 'අජ්ඣත්තිකා ධම්මා'],
+        what: {
+          si: 'චීන පරිවර්තනයේ “නික්ෂේප කාණ්ඩ” (ධම්මසඞ්ගණියේ නික්ෂේප කාණ්ඩය) වැරදියට 《发趣论》 (පට්ඨාන) ලෙස පරිවර්තනය වී තිබුණි. එය 《法集论·概说品》 ලෙස නිවැරදි කරන ලදී.',
+          en: 'In the Chinese translation, “Nikkhepakaṇḍa” (the Nikkhepa section of the Dhammasaṅgaṇī) had been wrongly rendered as 《发趣论》 (the Paṭṭhāna). It was corrected to 《法集论·概说品》.',
+          my: 'တရုတ်ဘာသာပြန်တွင် “နိက္ခေပကဏ္ဍ” (ဓမ္မသင်္ဂဏီ၏ နိက္ခေပကဏ္ဍ) ကို 《发趣论》 (ပဋ္ဌာန်း) ဟု မှားယွင်းစွာ ပြန်ဆိုထားသည်။ ၎င်းကို 《法集论·概说品》 ဟု ပြင်ဆင်ထားသည်။',
+          zh: '中文译文中把“Nikkhepakaṇḍa”（《法集论》的概说品）误译为《发趣论》（Paṭṭhāna），现已更正为《法集论·概说品》。',
+          'zh-Hant': '中文譯文中把“Nikkhepakaṇḍa”（《法集論》的概說品）誤譯為《發趣論》（Paṭṭhāna），現已更正為《法集論·概說品》。'
+        },
+        before: '在《发趣论》（Nikkhepakaṇḍa）巴利文中佛陀说：“Katame dhammā ajjhattikā? …”',
+        after: '在《法集论·概说品》（Nikkhepakaṇḍa）巴利文中佛陀说：“Katame dhammā ajjhattikā? …”',
+        link: 'matika/duka-matika.html?g=10&d=12&k=0'
+      },
+      {
+        areas: ['duka'],
+        where: ['දුක මාතිකා', '10. මහන්තර දුකය', 'අජ්ඣත්තික දුකය', 'බාහිරා ධම්මා'],
+        what: {
+          si: 'චීන පරිවර්තනයේ “නික්ෂේප කාණ්ඩ” (ධම්මසඞ්ගණියේ නික්ෂේප කාණ්ඩය) වැරදියට 《发趣论》 (පට්ඨාන) ලෙස පරිවර්තනය වී තිබුණි. එය 《法集论·概说品》 ලෙස නිවැරදි කරන ලදී.',
+          en: 'In the Chinese translation, “Nikkhepakaṇḍa” (the Nikkhepa section of the Dhammasaṅgaṇī) had been wrongly rendered as 《发趣论》 (the Paṭṭhāna). It was corrected to 《法集论·概说品》.',
+          my: 'တရုတ်ဘာသာပြန်တွင် “နိက္ခေပကဏ္ဍ” (ဓမ္မသင်္ဂဏီ၏ နိက္ခေပကဏ္ဍ) ကို 《发趣论》 (ပဋ္ဌာန်း) ဟု မှားယွင်းစွာ ပြန်ဆိုထားသည်။ ၎င်းကို 《法集论·概说品》 ဟု ပြင်ဆင်ထားသည်။',
+          zh: '中文译文中把“Nikkhepakaṇḍa”（《法集论》的概说品）误译为《发趣论》（Paṭṭhāna），现已更正为《法集论·概说品》。',
+          'zh-Hant': '中文譯文中把“Nikkhepakaṇḍa”（《法集論》的概說品）誤譯為《發趣論》（Paṭṭhāna），現已更正為《法集論·概說品》。'
+        },
+        before: '在《发趣论》（Nikkhepakaṇḍa）巴利文中佛陀说：“Katame dhammā bāhirā? …”',
+        after: '在《法集论·概说品》（Nikkhepakaṇḍa）巴利文中佛陀说：“Katame dhammā bāhirā? …”',
+        link: 'matika/duka-matika.html?g=10&d=12&k=1'
+      }
+    ]
+  },
+  {
     id: '2026-12-03',
     date: '2026-12-03',
     title: {
