@@ -280,6 +280,33 @@ function renderGochhakaNotes(gochhaka) {
   });
 }
 
+// මිශ්‍රක දුකයක අමතර විස්තර (මූලාශ්‍ර නය, පද දෙකේ ස්වරූපාර්ථ/සංග්‍රහ, මුක්ත ධර්ම, සප්පදේස/නාම) — ඇති විට පමණක්
+function mishrakaExtraHtml(m) {
+  var T = function(s) { return window.MX_I18N ? MX_I18N.t(s) : s; };
+  var html = '';
+  var tags = [m.source, m.padesa, m.nama].filter(Boolean);
+  if (tags.length) {
+    html += '<div class="flex flex-wrap gap-1 mt-2">' + tags.map(function(t) {
+      return '<span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-100 dark:bg-slate-700 text-purple-800 dark:text-purple-200">' + t + '</span>';
+    }).join('') + '</div>';
+  }
+  if (Array.isArray(m.padas) && m.padas.length) {
+    html += '<div class="mt-2 space-y-1">' + m.padas.map(function(p, i) {
+      if (!p) return '';
+      return '<div class="bg-white dark:bg-slate-800 border border-purple-100 dark:border-slate-700 rounded p-2">' +
+        '<p class="text-[11px] font-bold text-purple-900 dark:text-purple-200"><span>' + (i + 1) + '.</span> <span>' + (p.name || '') + '</span></p>' +
+        (p.svartha ? '<p class="text-[10px] text-slate-700 dark:text-slate-300 text-justify mt-1"><b>' + T('ස්වරූපාර්ථය') + ':</b> <span>' + p.svartha + '</span></p>' : '') +
+        (p.sangraha ? '<p class="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5"><b>' + T('සංග්‍රහය') + ':</b> <span>' + p.sangraha + '</span></p>' : '') +
+      '</div>';
+    }).join('') + '</div>';
+  }
+  if (m.mukta) {
+    html += '<div class="mt-2 bg-amber-50 dark:bg-slate-800 border-l-4 border-amber-400 p-2 rounded">' +
+      '<p class="text-[10px] text-slate-700 dark:text-slate-300 text-justify"><b>' + T('දුක මුක්ත ධර්ම') + ':</b> <span>' + m.mukta + '</span></p></div>';
+  }
+  return html;
+}
+
 function renderMishrakaDukas(gochhaka) {
   var container = document.getElementById('duka-mishraka-container');
   if (!container) return;
@@ -308,7 +335,7 @@ function renderMishrakaDukas(gochhaka) {
       '<p class="text-xs text-slate-700 dark:text-slate-300 mb-2 text-justify">' + m.desc + '</p>' +
       '<div class="bg-white dark:bg-slate-800 border-l-4 border-purple-500 p-2 rounded">' +
         '<p class="text-[10px] text-slate-600 dark:text-slate-400 text-justify">' + m.note + '</p>' +
-      '</div>';
+      '</div>' + mishrakaExtraHtml(m);
     container.appendChild(card);
   });
 }
