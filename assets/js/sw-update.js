@@ -7,6 +7,17 @@
 (function () {
   'use strict';
   if (!('serviceWorker' in navigator)) return;
+  // Android ඇප් එක (WebViewAssetLoader): ගොනු දැනටමත් දුරකථනයේම ඇත — Service Worker එකට
+  // appassets.androidplatform.net වෙත network එකෙන් ළඟා විය නොහැකි නිසා එය නිෂ්ඵල ලෙස
+  // network ඉල්ලීම් යවා පිටු මාරුව පමා කරයි. එබැවින් එහිදී ලියාපදිංචි නොකර, පැරණි ඒවා ඉවත් කරයි.
+  if (location.hostname === 'appassets.androidplatform.net') {
+    try {
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        rs.forEach(function (r) { r.unregister(); });
+      }).catch(function () {});
+    } catch (e) {}
+    return;
+  }
 
   // sw.js ලිපිනය — මෙම ගොනුවේ ලිපිනයෙන් මූලය සොයයි (/matika/ වැනි උප-පිටුවලටත් නිවැරදි වේ)
   var cs = document.currentScript, src = (cs && cs.src) || '';

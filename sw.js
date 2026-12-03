@@ -1,5 +1,6 @@
 // ============================================================
 // sw.js - Service Worker for Offline Support
+// Version: 26.0.0 (html/js/css: cache එකෙන් වහාම, පසුබිමේ යාවත්කාලීන — ක්ෂණික පිටු මාරුව)
 // Version: 25.0.0 (core/later precache; install අසාර්ථක වුවහොත් අඩක් cache වූ අනුවාදයක් නොපවතී; clear-cache පසු ස්වයං-අලුත්වැඩියාව)
 // Version: 24.0.0 (html/js/css/json: network-first නමුත් තත්පර 1.5-2ක් තුළ පිළිතුරු නොලැබුණහොත් cache එක වහාම පෙන්වයි —
 //   දත්ත අවසන් / සංඥාව දුර්වල විට ඇප් එක පමාවීම නැති කිරීමට; නව අනුවාදය සක්‍රිය වන්නේ පරිශීලකයා යාවත්කාලීන කිරීමට එබූ විට පමණි)
@@ -167,58 +168,41 @@ self.addEventListener('fetch', (event) => {
 });
 
 // ============================================================
-// "Network-first, but fast": cache එකේ පිටපතක් තිබේ නම්, network එක
-// timeoutMs ඇතුළත පිළිතුරු නොදුන්නොත් (දත්ත අවසන් / සංඥාව දුර්වල / lie-fi)
-// වහාම cache එක පෙන්වයි. network ඉල්ලීම පසුබිමේ දිගටම ක්‍රියාත්මක වී
-// cache එක අලුත් කරයි (ඊළඟ වතාවේ නව අනුවාදය පෙනේ).
-// cache එකේ පිටපතක් නැති නම් පමණක් network එක සම්පූර්ණයෙන්ම බලා සිටී.
+// cache නැති රූප/fonts/CDN සඳහා උපරිම බලා සිටීම
 // ============================================================
-const HTML_TIMEOUT_MS = 2000;
-const CODE_TIMEOUT_MS = 1500;
-const ASSET_FETCH_TIMEOUT_MS = 8000; // cache නැති රූප/fonts/CDN සඳහා උපරිම බලා සිටීම
+const ASSET_FETCH_TIMEOUT_MS = 8000;
 
-async function networkFirstFast(event, request, timeoutMs, fetchOptions) {
-  const cached = await caches.match(request, { ignoreSearch: true });
+// HTML පිටු: cache එකේ ඇත්නම් **වහාම** දෙයි (සාමාන්‍ය Android ඇප් එකක් මෙන් ක්ෂණික පිටු මාරුව);
+// පසුබිමේ network එකෙන් අලුත් පිටපත ගෙන cache එක යාවත්කාලීන කරයි (ඊළඟ විවෘත කිරීමේදී නව අනුවාදය).
+// පෙර network-first නිසා සෑම පිටු මාරුවකදීම තත්පර 2ක් දක්වා network එකට බලා සිටියේය.
+// ?t=..&p=.. වැනි query නොසලකා එක් පිටපතක් පමණක් තබා ගනී.
+async function handleHTMLRequest(event, request) {
+  const url = new URL(request.url);
+  const key = url.origin + url.pathname;
+  const cache = await caches.open(CACHE_NAME);
+  let cached = await cache.match(key);
+  if (!cached) cached = await caches.match(request, { ignoreSearch: true });
+  if (!cached && url.pathname.endsWith('/')) cached = await cache.match(key + 'index.html');
 
-  const networkPromise = fetch(request, fetchOptions || {}).then(async (res) => {
-    if (res && res.status === 200) {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(request, res.clone());
+  const network = fetch(request).then(async (res) => {
+    if (res && res.status === 200 && res.type === 'basic' && !res.redirected) {
+      await cache.put(key, res.clone());
     }
     return res;
   });
 
-  // cache නැත → network එකම බලා සිටින්න (අසාර්ථක වුවහොත් caller හසුරුවයි)
-  if (!cached) return networkPromise;
-
-  // පසුබිමේ බාගැනීම නොකැඩී cache යාවත්කාලීන වීමට ඉඩ දෙන්න
-  networkPromise.catch(() => {});
-  try { event.waitUntil(networkPromise.catch(() => {})); } catch (e) {}
-
-  let timer;
-  const timeout = new Promise((resolve) => { timer = setTimeout(() => resolve(null), timeoutMs); });
-  try {
-    const res = await Promise.race([networkPromise, timeout]);
-    clearTimeout(timer);
-    if (res && res.status < 500) return res;
-    return cached; // timeout හෝ server දෝෂයක්
-  } catch (error) {
-    clearTimeout(timer);
-    return cached; // network දෝෂයක් (offline)
+  if (cached) {
+    network.catch(() => {});
+    try { event.waitUntil(network.catch(() => {})); } catch (e) {}
+    return cached;
   }
-}
 
-async function handleHTMLRequest(event, request) {
   try {
-    return await networkFirstFast(event, request, HTML_TIMEOUT_MS);
+    return await network;
   } catch (error) {
-    console.log('[SW] Network failed for HTML, using cache:', request.url);
-    const cachedResponse = await caches.match(request, { ignoreSearch: true });
-    if (cachedResponse) return cachedResponse;
-
+    console.log('[SW] Network failed for HTML, no cache:', request.url);
     const offlinePage = await caches.match(OFFLINE_URL);
     if (offlinePage) return offlinePage;
-    
     return new Response(
       '<html><body style="font-family:sans-serif;text-align:center;padding:2rem;">' +
       '<h1>නොබැඳි තත්ත්වයේ සිටී</h1>' +
@@ -229,7 +213,7 @@ async function handleHTMLRequest(event, request) {
   }
 }
 
-// js / css / json ගොනු සෑම විටම network-first (වෙනස්කම් වහාම පෙනේ; offline විට cache භාවිතා වේ)
+// එම ආයතනයේ js / css / json ගොනු
 function isCodeAsset(url) {
   return url.origin === self.location.origin && /\.(js|css|json)$/i.test(url.pathname);
 }
@@ -276,9 +260,11 @@ async function handleAssetRequest(event, request) {
     }
   }
 
+  // js / css / json: cache එකෙන් වහාම, පසුබිමේ යාවත්කාලීන (stale-while-revalidate) —
+  // පෙර network-first නිසා සෑම පිටුවකම ගොනු ගණනාවක් සඳහා තත්පර 1.5ක් දක්වා බලා සිටියේය.
   if (isCodeAsset(url)) {
     try {
-      return await networkFirstFast(event, request, CODE_TIMEOUT_MS, { cache: 'no-cache' });
+      return await staleWhileRevalidate(event, request);
     } catch (error) {
       console.warn('[SW] Fetch failed:', request.url, error.message);
       return new Response('', { status: 408, statusText: 'Offline - Resource not available' });

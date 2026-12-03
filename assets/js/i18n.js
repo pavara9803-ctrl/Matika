@@ -26,13 +26,8 @@
     { code: 'zh', short: '简体', name: '简体中文', ready: true },
     { code: 'zh-Hant', short: '繁體', name: '繁體中文', ready: true }
   ];
-  /* බිඳෙන ගොනු (404) පූරණය නොකිරීමට: සූදානම් වූ පරිවර්තන ගොනු මෙහි ලියන්න. */
-  var AVAILABLE = {
-    my: ['my-app.js', 'my-common.js', 'my-duka.js', 'my-paramattha.js', 'my-paramattha2.js', 'my-paramattha3.js',
-         'my-matika.js', 'my-sabbattika.js', 'my-suttanta.js', 'my-tika.js', 'my-nibbana.js', 'my-vithi.js', 'my-paramattha4.js', 'my-pali.js'],
-    zh: ['zh-app.js', 'zh-common.js', 'zh-sabbattika.js', 'zh-tika.js', 'zh-duka.js', 'zh-suttanta.js', 'zh-matika.js', 'zh-paramattha.js', 'zh-paramattha3.js', 'zh-paramattha2.js', 'zh-nibbana.js', 'zh-vithi.js', 'zh-paramattha4.js', 'zh-pali.js'],
-    'zh-Hant': ['zh-Hant-app.js', 'zh-Hant-common.js', 'zh-Hant-sabbattika.js', 'zh-Hant-tika.js', 'zh-Hant-duka.js', 'zh-Hant-suttanta.js', 'zh-Hant-matika.js', 'zh-Hant-paramattha.js', 'zh-Hant-paramattha3.js', 'zh-Hant-paramattha2.js', 'zh-Hant-nibbana.js', 'zh-Hant-vithi.js', 'zh-Hant-paramattha4.js', 'zh-Hant-pali.js']
-  };
+  /* පරිවර්තන ගොනු ලැයිස්තුව (AVAILABLE) සහ අකුරු — i18n-boot.js හි (පිටුවේ <head> හි පූරණය වේ) */
+  var BOOT = window.MX_I18N_BOOT || null;
   var dicts = { en: {}, my: {}, zh: {}, 'zh-Hant': {} };       // සිංහල (සාමාන්‍යකරණය කළ) → පරිවර්තනය
   var patterns = { en: [], my: [], zh: [], 'zh-Hant': [] };    // [RegExp, replacement|function] — ඉලක්කම් අඩංගු පාඨ සඳහා
   var lang = 'si';
@@ -398,52 +393,45 @@
     updateButtons();
   }
 
-  /* ---------- මියන්මාර් / චීන අකුරු (font) ---------- */
-  var FONTS = {
-    my: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap',
-    zh: 'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap'
-  };
-  var fontLoaded = {};
-  function ensureFont(code) {
-    if (fontLoaded[code] || !FONTS[code] || !document.head) return;
-    fontLoaded[code] = true;
-    var l = document.createElement('link');
-    l.rel = 'stylesheet'; l.href = FONTS[code];
-    document.head.appendChild(l);
+  /* ---------- මියන්මාර් / චීන අකුරු (font) — i18n-boot.js ---------- */
+  function ensureFont(code) { if (BOOT) BOOT.font(code); }
+
+  /* අකුරු පූරණය වන තෙක් (උපරිම ms) බලා සිටී — පසුව අකුරු මාරු වී පාඨය "පැනීම" වළක්වයි */
+  function fontsReady(code, ms, cb) {
+    var done = false;
+    function go() { if (!done) { done = true; cb(); } }
+    if (code !== 'my' || !document.fonts || !document.fonts.load) { go(); return; }
+    var fam = '"Noto Sans Myanmar"', sample = 'ကခဂ';
+    setTimeout(go, ms);
+    try {
+      Promise.all([document.fonts.load('16px ' + fam, sample), document.fonts.load('700 16px ' + fam, sample)])
+        .then(go, go);
+    } catch (e) { go(); }
+  }
+
+  /* පරිවර්තනය යෙදූ පසු සැඟවූ පිටුව පෙන්වයි (i18n-boot.js) */
+  function reveal() {
+    if (BOOT) BOOT.reveal();
+    else document.documentElement.classList.remove('mx-i18n-wait');
   }
 
   /* ---------- පරිවර්තන ගොනු පූරණය ---------- */
-  function dictFiles() {
-    var p = location.pathname;
-    var files = ['en-common.js', 'en-app.js'];
-    if (/\/paramattha\//.test(p)) files.push('en-paramattha.js', 'en-paramattha2.js', 'en-paramattha3.js', 'en-paramattha4.js');
-    if (/\/paramattha\/nibbana\.html/.test(p)) files.push('en-nibbana.js');
-    if (/\/paramattha\/citta\.html/.test(p)) files.push('en-vithi.js');
-    if (/\/matika\//.test(p)) files.push('en-matika.js', 'en-pali.js');
-    if (/\/sabbattika\.html/.test(p)) files.push('en-sabbattika.js');
-    if (/\/tika-matika\.html/.test(p)) files.push('en-tika.js');
-    if (/\/duka-matika\.html/.test(p)) files.push('en-duka.js');
-    if (/\/suttanta-matika\.html/.test(p)) files.push('en-suttanta.js');
-    /* මියන්මාර් / චීන: එම පිටුවටම අදාළ <භාෂා>-*.js (සූදානම් ඒවා පමණි); English ගොනු ආපසු පිළිතුර (fallback) */
-    if (lang !== 'en' && lang !== 'si') {
-      var ok = AVAILABLE[lang] || [];
-      files.slice().forEach(function (f) {
-        var g = f.replace(/^en-/, lang + '-');
-        if (ok.indexOf(g) >= 0) files.push(g);
-      });
-    }
-    return files;
+  function dictFiles(code) {
+    if (code === 'si') return [];
+    if (BOOT) return BOOT.files(code);
+    return ['en-common.js', 'en-app.js'];
   }
 
-  function loadDicts(done) {
-    var files = dictFiles().filter(function (f) { return !loaded[f]; });
+  function loadDicts(code, done) {
+    var files = dictFiles(code).filter(function (f) { return !loaded[f]; });
     if (!files.length) { done(); return; }
-    pending = files.length;
+    var left = files.length;
+    pending += left;
     files.forEach(function (f) {
       loaded[f] = true;
       var s = document.createElement('script');
       s.src = ROOT + 'assets/i18n/' + f;
-      s.onload = s.onerror = function () { if (--pending === 0) done(); };
+      s.onload = s.onerror = function () { pending--; if (--left === 0) done(); };
       document.head.appendChild(s);
     });
   }
@@ -453,13 +441,76 @@
     for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === l && LANGS[i].ready) return l;
     return 'si';
   }
+  /* ---------- භාෂා මාරුව: සෙලවීමකින් තොරව ----------
+     • නව භාෂාවේ ශබ්දකෝෂ සහ අකුරු පූරණය වන තුරු පිටුව පැරණි භාෂාවෙන්ම නොසෙල්වී තබයි.
+     • ඉන්පසු එකවරම (එක් frame එකක) මාරු කරයි — හැකි නම් මෘදු crossfade (View Transition).
+     • පාඨයේ දිග වෙනස් වුවද, තිරයේ ඉහළ පෙනෙන කොටස එම ස්ථානයේම රඳවා තබයි (පිටුව "පැනීම" නැත). */
+  var switchSeq = 0;
+  function scrollAnchor() {
+    if ((window.pageYOffset || document.documentElement.scrollTop) < 4 || !document.elementFromPoint) return null;
+    var y = Math.max(8, Math.min(window.innerHeight * 0.35, 220));
+    var el = document.elementFromPoint(window.innerWidth / 2, y);
+    /* පරිවර්තනයේදී ඉවත් / නැවත සැකසිය හැකි inline අංග (<strong>, <span>…) වෙනුවට ඒවා දරන block අංගය */
+    while (el && el.parentElement && !BLOCK[el.nodeName] && el.parentElement !== document.body) el = el.parentElement;
+    /* පිටුව භාෂා මාරුවේදී කොටසක් නැවත අඳිනවා නම් (අංගය ඉවත් වේ) — ඉතිරි වන මුතුන් අංගයක් භාවිත කරයි */
+    var list = [];
+    for (var n = el; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+      list.push({ el: n, top: n.getBoundingClientRect().top });
+    }
+    return list.length ? list : null;
+  }
+  function keepAnchor(list) {
+    if (!list) return;
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      if (!a.el.isConnected) continue;
+      var d = a.el.getBoundingClientRect().top - a.top;
+      if (Math.abs(d) > 1) window.scrollBy(0, d);
+      return;
+    }
+  }
+  function setBusy(on) {
+    document.documentElement.classList.toggle('mx-i18n-busy', on);
+  }
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  function commit(l) {
+    var changed = l !== lang;
+    var anchor = scrollAnchor();
+    function run() {
+      lang = l;
+      applyAll();
+      keepAnchor(anchor);
+      if (changed) fire();
+      keepAnchor(anchor);
+      /* පිටුවේ නැවත ඇඳීම් (MutationObserver පරිවර්තනය) microtask වලින් පසු — නැවතත් රඳවයි */
+      return Promise.resolve().then(function () {
+        keepAnchor(anchor);
+        if (window.requestAnimationFrame) requestAnimationFrame(function () { keepAnchor(anchor); });
+      });
+    }
+    setBusy(false);
+    if (changed && document.startViewTransition && !reduceMotion) {
+      try { document.startViewTransition(run); return; } catch (e) {}
+    }
+    run();
+  }
+
   function setLang(l) {
     l = validLang(l);
     try { localStorage.setItem(KEY, l); } catch (e) {}
-    var changed = l !== lang;
-    lang = l;
-    if (l !== 'si') loadDicts(function () { applyAll(); if (changed) fire(); });
-    else { applyAll(); if (changed) fire(); }
+    var seq = ++switchSeq;
+    if (l === 'si') { commit(l); return; }
+    ensureFont(l);
+    var busyT = setTimeout(function () { if (seq === switchSeq) setBusy(true); }, 120);
+    loadDicts(l, function () {
+      fontsReady(l, 1500, function () {
+        clearTimeout(busyT);
+        if (seq !== switchSeq) return;      /* මේ අතරතුර වෙනත් භාෂාවක් තෝරා ඇත */
+        commit(l);
+      });
+    });
   }
 
   function fire() {
@@ -504,8 +555,17 @@
   function start() {
     try { injectToggle(); } catch (e) { if (window.console) console.warn('[i18n] toggle', e); }
     initObserver();
-    if (lang !== 'si') loadDicts(function () { applyAll(); fire(); });
-    else applyAll();
+    if (lang !== 'si') {
+      ensureFont(lang);
+      loadDicts(lang, function () {
+        applyAll(); fire();
+        /* පරිවර්තිත පාඨය පළමු ඇඳීමේදීම — අකුරු සඳහා උපරිම 400ms පමණක් බලා සිටී */
+        fontsReady(lang, 400, reveal);
+      });
+    } else {
+      applyAll();
+      reveal();
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
@@ -526,6 +586,10 @@
     'html.lang-my [lang="si"],html.lang-zh [lang="si"],html.lang-zh-Hant [lang="si"]{font-family:"Noto Serif Sinhala",serif}' +
     /* භාෂා මෙනුව */
     '.mx-lang-wrap{position:relative;display:inline-block}' +
+    /* භාෂා මාරුව: ශබ්දකෝෂ පූරණය වන විට බොත්තම මත කුඩා දර්ශකයක්; crossfade කෙටි කාලයක් */
+    'html.mx-i18n-busy .mx-lang-btn{opacity:.55;cursor:progress}' +
+    'html.mx-i18n-busy,html.mx-i18n-busy *{cursor:progress}' +
+    '::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}' +
     '.mx-lang-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:10rem;background:#fffaf0;color:#3b1010;border:1px solid #f59e0b;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:4px;z-index:70;text-align:left}' +
     '.mx-lang-menu[hidden]{display:none}' +
     '.mx-lang-menu button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:8px;font-size:15px;line-height:1.6;background:none;border:0;cursor:pointer;color:inherit;font-family:inherit}' +
