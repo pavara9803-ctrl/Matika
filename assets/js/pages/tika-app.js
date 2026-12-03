@@ -821,6 +821,8 @@ function removeTikaBookmark(id) {
 // ============================================================
 function handleTikaSearch(query) {
   var clearBtn = document.getElementById('tika-search-clear');
+  var about = document.getElementById('tika-about');
+  if (about) about.classList.toggle('hidden', !!(query && query.trim()));
   if (!query || query.trim() === '') {
     if (clearBtn) clearBtn.classList.add('hidden');
     renderTikaList();
@@ -880,6 +882,8 @@ function handleTikaSearch(query) {
 }
 
 function clearTikaSearch() {
+  var about = document.getElementById('tika-about');
+  if (about) about.classList.remove('hidden');
   var input = document.getElementById('tika-search');
   if (input) input.value = '';
   var clearBtn = document.getElementById('tika-search-clear');

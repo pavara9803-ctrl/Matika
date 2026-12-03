@@ -1223,3 +1223,26 @@ a, button, summary, label, select, [role="button"], [onclick],
 .vg-home.is-playing { display: block; padding: 0; }
 .vg-home.is-playing .vg-home__media { width: 100%; border-radius: 0; }
 .vg-home.is-playing .vg-home__body { padding: 12px 14px 14px; }
+
+/* ත්‍රික පිළිබඳව — තික ලැයිස්තුවේ අවසාන සාරාංශය */
+.ta-card { margin-top: 20px; background: #fff; border: 1px solid var(--m-rule, #e8d9b8); border-radius: 16px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(63,10,12,.06); font-size: 15.5px; line-height: 1.75; }
+:root.dark .ta-card { background: #1e293b; border-color: #334155; }
+.ta-card p { margin: 0 0 8px; text-align: justify; }
+.ta-h { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 18px; font-weight: 700; color: var(--m-lacquer, #581113); }
+:root.dark .ta-h { color: #fcd34d; }
+.ta-h i { color: #d97706; }
+.ta-intro { opacity: .75; font-size: 14px; }
+.ta-sub { margin: 16px 0 6px; font-size: 16px; font-weight: 700; color: var(--m-lacquer, #701a1d); border-bottom: 1px solid var(--m-rule, #f1e6cc); padding-bottom: 4px; }
+:root.dark .ta-sub { color: #fbbf24; border-color: #334155; }
+.ta-defs { margin: 0 0 8px; padding-left: 1.2em; }
+.ta-defs li { margin-bottom: 4px; }
+.ta-quote { margin: 8px 0 4px; padding: 10px 14px; border-left: 3px solid #d97706; background: rgba(245,158,11,.08); border-radius: 0 10px 10px 0; font-size: 14.5px; }
+.ta-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ta-chip { display: inline-block; padding: 5px 12px; border: 1px solid var(--m-rule, #e8d9b8); border-radius: 999px; font-size: 14px; text-decoration: none; color: inherit; background: rgba(245,158,11,.06); }
+.ta-chip:hover { background: rgba(245,158,11,.18); }
+.ta-chip:focus-visible, .ta-more a:focus-visible { outline: 2.5px solid #d97706; outline-offset: 2px; }
+:root.dark .ta-chip { border-color: #475569; background: rgba(251,191,36,.06); }
+.ta-more { margin: 16px 0 0; }
+.ta-more a { color: #b45309; font-weight: 600; text-decoration: none; }
+:root.dark .ta-more a { color: #fbbf24; }
+.ta-more a:hover { text-decoration: underline; }
