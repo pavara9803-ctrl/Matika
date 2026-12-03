@@ -234,8 +234,47 @@ function isCodeAsset(url) {
   return url.origin === self.location.origin && /\.(js|css|json)$/i.test(url.pathname);
 }
 
+// විශාල අන්තර්ගත ගොනු (භාෂා ශබ්දකෝෂ — 1 MB+, මාතිකා/පරමාර්ථ දත්ත):
+// cache එකේ ඇත්නම් වහාම දෙයි; පසුබිමේ network එකෙන් පරීක්ෂා කර, ගොනුව වෙනස් වී ඇත්නම්
+// පමණක් cache එක අලුත් කරයි (ඊළඟ පිටුවේදී නව අනුවාදය). පෙර network-first නිසා
+// සිංහල නොවන භාෂාවකදී සෑම පිටුවකම MB ගණනක් බාගැනීමට (තත්පර 1.5ක් දක්වා) බලා සිටියේය.
+function isBigContentAsset(url) {
+  return url.origin === self.location.origin &&
+    /\.js$/i.test(url.pathname) &&
+    (url.pathname.indexOf('/assets/i18n/') !== -1 || url.pathname.indexOf('/data/') !== -1);
+}
+
+async function staleWhileRevalidate(event, request) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request, { ignoreSearch: true });
+  const network = fetch(request, { cache: 'no-cache' }).then(async (res) => {
+    if (res && res.status === 200) {
+      const etag = res.headers.get('etag');
+      const old = cached && cached.headers.get('etag');
+      // වෙනසක් නැත්නම් MB ගණනක් නැවත cache එකට ලිවීම මඟ හරියි
+      if (!cached || !etag || etag !== old) await cache.put(request, res.clone());
+    }
+    return res;
+  });
+  if (cached) {
+    try { event.waitUntil(network.catch(() => {})); } catch (e) {}
+    return cached;
+  }
+  return network;
+}
+
 async function handleAssetRequest(event, request) {
   const url = new URL(request.url);
+
+  if (isBigContentAsset(url)) {
+    try {
+      return await staleWhileRevalidate(event, request);
+    } catch (error) {
+      const fallback = await caches.match(request, { ignoreSearch: true });
+      if (fallback) return fallback;
+      return new Response('', { status: 408, statusText: 'Offline - Resource not available' });
+    }
+  }
 
   if (isCodeAsset(url)) {
     try {
