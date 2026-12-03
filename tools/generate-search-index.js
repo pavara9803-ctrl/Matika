@@ -57,7 +57,7 @@ goch.forEach(g => {
     const extra = sections({ mukta: d.mukta });
     push('duka', name, g.title + ' › ' + d.number + '. ' + d.name, 'matika/duka-matika.html?g=' + g.id + '&d=' + d.number + '&k=' + k, d.pali, sections(rest).concat(extra));
   }));
-  (g.mishrakaDukas || []).forEach(m => push('duka', m.name, g.title + ' › මිශ්‍රක දුක', 'matika/duka-matika.html?g=' + g.id, m.pali, sections({ desc: m.desc, note: m.note })));
+  (g.mishrakaDukas || []).forEach(m => push('duka', m.name, g.title + ' › මිශ්‍රක දුක', 'matika/duka-matika.html?g=' + g.id, m.pali, sections({ desc: m.desc, note: m.note, svartha: (m.padas || []).map(p => [p.name, p.svartha].filter(Boolean).join(' — ')), mukta: m.mukta })));
   (g.notes || []).forEach(n => push('duka', n.title, g.title + ' › ගොච්ඡක සටහන්', 'matika/duka-matika.html?g=' + g.id, '', sections({ c: n.content })));
 });
 // සුත්තන්ත
