@@ -362,6 +362,8 @@
       it.setAttribute('data-lang', l.code);
       it.setAttribute('lang', l.code);
       it.textContent = l.name;
+      /* ඇඟිල්ල තැබූ සැණින් (click එකට පෙර) පූරණය ආරම්භ කරයි */
+      it.addEventListener('pointerdown', function () { warm(l.code); });
       it.addEventListener('click', function (e) { e.stopPropagation(); closeMenus(); setLang(l.code); });
       menu.appendChild(it);
     });
@@ -371,6 +373,8 @@
       closeMenus();
       menu.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
+      /* මෙනුව විවෘත කළ සැණින් අනෙක් භාෂාවල ශබ්දකෝෂ පසුබිමින් පූරණය — තේරූ විට ප්‍රමාදයක් නැත */
+      if (open) LANGS.forEach(function (l) { if (l.ready) warm(l.code); });
     });
     wrap.appendChild(btn);
     wrap.appendChild(menu);
@@ -458,6 +462,22 @@
     });
   }
 
+  /* පසුබිම් පූර්ව-පූරණය: භාෂාව තෝරා ගැනීමට පෙරම ශබ්දකෝෂ සහ අකුරු සූදානම් කරයි.
+     ශබ්දකෝෂ add() මගින් එක් වන්නේ මතකයට පමණි — දැනට පෙනෙන භාෂාව වෙනස් නොවේ. */
+  function warm(code) {
+    if (!code || code === 'si' || code === lang) return;
+    ensureFont(code);
+    loadDicts(code, function () {});
+  }
+  var LAST = 'matika-lang-last';   /* අවසන් වරට භාවිත කළ සිංහල නොවන භාෂාව */
+  function warmLast() {
+    var l = null;
+    try { l = localStorage.getItem(LAST); } catch (e) {}
+    if (!l || l === lang || validLang(l) !== l) return;
+    var go = function () { warm(l); };
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500);
+  }
+
   /* ---------- API ---------- */
   function validLang(l) {
     for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === l && LANGS[i].ready) return l;
@@ -526,10 +546,11 @@
     try { localStorage.setItem(KEY, l); } catch (e) {}
     var seq = ++switchSeq;
     if (l === 'si') { commit(l, seq); return; }
+    try { localStorage.setItem(LAST, l); } catch (e) {}
     ensureFont(l);
     var busyT = setTimeout(function () { if (seq === switchSeq) setBusy(true); }, 120);
     loadDicts(l, function () {
-      fontsReady(l, 1500, function () {
+      fontsReady(l, 400, function () {
         clearTimeout(busyT);
         if (seq !== switchSeq) return;      /* මේ අතරතුර වෙනත් භාෂාවක් තෝරා ඇත */
         commit(l, seq);
@@ -576,6 +597,7 @@
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   lang = validLang((q && q[1]) || saved || 'si');
   if (q) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
+  if (lang !== 'si') { try { localStorage.setItem('matika-lang-last', lang); } catch (e) {} }
 
   /* ආරම්භය:
      • i18n-boot.js මගින් <head> හිදීම පූරණය වුවහොත් (සිංහල නොවන භාෂා): ශබ්දකෝෂ වහාම පූරණය
@@ -596,6 +618,7 @@
       applyAll();
       reveal();
     }
+    warmLast();
   }
   function start() {
     if (domReady) return;
