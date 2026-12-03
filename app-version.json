@@ -6,12 +6,12 @@
     "date": "2026-12-03"
   },
   "windows": {
-    "version": "1.0.25",
-    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/windows-v1.0.25/Abhidhamma-Matika-Setup.exe",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/windows-v1.0.25",
-    "size": 8352193,
+    "version": "1.0.26",
+    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/windows-v1.0.26/Abhidhamma-Matika-Setup.exe",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/windows-v1.0.26",
+    "size": 8352371,
     "date": "2026-12-03",
-    "notes": "භාෂාව ඉක්මනින් මාරු කළ විට පාඨ මිශ්‍ර වී පෙනීම නිවැරදි කළා."
+    "notes": "භාෂා මාරුව වේගවත් කළා; ඉක්මනින් මාරු කළ විට පාඨ මිශ්‍ර වීම නිවැරදි කළා."
   },
   "macos": {
     "version": "1.0.17",
