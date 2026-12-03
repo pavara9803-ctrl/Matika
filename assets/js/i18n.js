@@ -16,7 +16,7 @@
   var SCRIPT = document.currentScript && document.currentScript.src;
   var ROOT = SCRIPT ? SCRIPT.replace(/assets\/js\/i18n\.js(\?.*)?$/, '') : './';
   var ATTRS = ['title', 'aria-label', 'placeholder', 'alt'];
-  var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1, CODE: 1 };
+  var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1, CODE: 1, HEAD: 1, TITLE: 1 };
 
   /* භාෂා ලැයිස්තුව. READY=false නම් තේරීම් මෙනුවේ නොපෙන්වයි (පරිවර්තනය තවම සූදානම් නැත). */
   var LANGS = [
@@ -28,7 +28,7 @@
   ];
   /* පරිවර්තන ගොනු ලැයිස්තුව (AVAILABLE) සහ අකුරු — i18n-boot.js හි (පිටුවේ <head> හි පූරණය වේ) */
   var BOOT = window.MX_I18N_BOOT || null;
-  var dicts = { en: {}, my: {}, zh: {}, 'zh-Hant': {} };       // සිංහල (සාමාන්‍යකරණය කළ) → පරිවර්තනය
+  var dicts = { en: Object.create(null), my: Object.create(null), zh: Object.create(null), 'zh-Hant': Object.create(null) };  // සිංහල (සාමාන්‍යකරණය කළ) → පරිවර්තනය
   var patterns = { en: [], my: [], zh: [], 'zh-Hant': [] };    // [RegExp, replacement|function] — ඉලක්කම් අඩංගු පාඨ සඳහා
   var lang = 'si';
   var applied = false;     /* DOM එක දැනට පරිවර්තිත තත්ත්වයේ ඇත්ද */
@@ -37,10 +37,16 @@
   var loaded = {};
   var pending = 0;
 
-  function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+  /* වේගවත් මාර්ගය: දැනටමත් සාමාන්‍යකරණය වූ පාඨයක් (බොහෝමයක්) නැවත සකසන්නේ නැත */
+  var ODDWS = /[^\S ]| {2}|^ | $/;
+  function norm(s) {
+    s = String(s);
+    return ODDWS.test(s) ? s.replace(/\s+/g, ' ').trim() : s;
+  }
 
   /* ---------- පරිවර්තනය ---------- */
-  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  /* ශබ්දකෝෂ Object.create(null) — prototype නැති නිසා සෘජු සෙවීම ආරක්ෂිතයි සහ වේගවත් */
+  var has = function (o, k) { return o[k] !== undefined; };
   /* සෙවුම් පිළිවෙළ: තෝරාගත් භාෂාව → English (පරිවර්තනයක් නැති විට) */
   function chain() { return lang === 'si' ? [] : lang === 'en' ? ['en'] : [lang, 'en']; }
   function dget(k) {
@@ -49,8 +55,8 @@
     return null;
   }
   function lookup(s) {
+    if (!SIN.test(s)) return null;            /* සිංහල නැති (හිස් / ඉලක්කම් / English) — ඉක්මනින් ඉවතට */
     var k = norm(s);
-    if (!k || !SIN.test(k)) return null;
     var c = chain();
     for (var j = 0; j < c.length; j++) {
       if (has(dicts[c[j]], k)) return dicts[c[j]][k];
@@ -259,7 +265,7 @@
 
   var origTitle = null;
   function doHead() {
-    if (origTitle === null) origTitle = document.title;
+    if (!origTitle) origTitle = document.title;   /* i18n.js <head> හි කලින් ධාවනය වුවහොත් <title> තවම නැති විය හැක */
     var en = lang !== 'si' ? lookup(origTitle) : null;
     document.title = en != null ? en : origTitle;
     var metas = document.querySelectorAll(
@@ -290,8 +296,9 @@
   }
 
   function observe() {
-    if (!observer || !document.body) return;
-    observer.observe(document.body, {
+    if (!observer) return;
+    /* පිටුව parse වන අතරතුර (body තවම නැති විට) ද — parser එක් කරන අංග එසැණින් පරිවර්තනය වේ */
+    observer.observe(document.documentElement, {
       childList: true, subtree: true, characterData: true,
       attributes: true, attributeFilter: ATTRS
     });
@@ -528,7 +535,8 @@
     add: function (obj, code) {
       code = dicts[code] ? code : 'en';
       dictVersion++;
-      for (var k in obj) if (has(obj, k)) dicts[code][norm(k)] = obj[k];
+      var d = dicts[code], own = Object.prototype.hasOwnProperty;
+      for (var k in obj) if (own.call(obj, k)) d[norm(k)] = obj[k];
       if (lang !== 'si' && document.body && pending === 0) applyAll(); /* පූරණය වන අතර නොකරයි — අවසානයේ එක් වරක් */
     },
     addPatterns: function (arr, code) { code = patterns[code] ? code : 'en'; patterns[code] = patterns[code].concat(arr); },
@@ -552,21 +560,42 @@
   lang = validLang((q && q[1]) || saved || 'si');
   if (q) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
 
-  function start() {
-    try { injectToggle(); } catch (e) { if (window.console) console.warn('[i18n] toggle', e); }
-    initObserver();
+  /* ආරම්භය:
+     • i18n-boot.js මගින් <head> හිදීම පූරණය වුවහොත් (සිංහල නොවන භාෂා): ශබ්දකෝෂ වහාම පූරණය
+       කර, පිටුව parse වන අතරතුරම පරිවර්තනය කරයි (MutationObserver).
+     • DOMContentLoaded වූ පසු: භාෂා බොත්තම, අවසන් සම්පූර්ණ පරිවර්තන ගමන, පසුව පිටුව පෙන්වයි. */
+  var domReady = false, dictsReady = false, started = false;
+  function finish() {
+    if (!domReady || !dictsReady || started) return;
+    started = true;
     if (lang !== 'si') {
-      ensureFont(lang);
-      loadDicts(lang, function () {
-        applyAll(); fire();
-        /* පරිවර්තිත පාඨය පළමු ඇඳීමේදීම — අකුරු සඳහා උපරිම 400ms පමණක් බලා සිටී */
-        fontsReady(lang, 400, reveal);
-      });
+      /* පෙර ගමනින් පරිවර්තිත node මඟ හැරේ — ඉතිරි වූ ඒවා පමණක් */
+      if (applied) { walk(document, doText, doAttrsH); doHead(); updateButtons(); }
+      else applyAll();
+      fire();
+      /* අකුරු සඳහා උපරිම 400ms පමණක් බලා සිටී */
+      fontsReady(lang, 400, reveal);
     } else {
       applyAll();
       reveal();
     }
   }
+  function start() {
+    if (domReady) return;
+    domReady = true;
+    try { injectToggle(); } catch (e) { if (window.console) console.warn('[i18n] toggle', e); }
+    finish();
+  }
+
+  initObserver();
+  if (lang !== 'si') {
+    ensureFont(lang);
+    loadDicts(lang, function () {
+      dictsReady = true;
+      if (!domReady) applyAll();      /* මෙතෙක් parse වූ කොටස; ඉතිරිය MutationObserver මගින් */
+      finish();
+    });
+  } else dictsReady = true;
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
