@@ -26,6 +26,61 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-03-10',
+    date: '2026-12-03',
+    title: {
+      si: 'හේතු ගොච්ඡකය: පාළි දීර්ඝ “ූ” සහ “ඛෝ පන” නිවැරදි කිරීම',
+      en: 'Hetu Gocchaka: Pali long “ū” and “kho pana” corrected',
+      my: 'ဟေတုဂေါစ္ဆက - ပါဠိ ဒီဃ “ူ” နှင့် “ခေါ ပန” ပြင်ဆင်ခြင်း',
+      zh: '因类：更正巴利长音“ū”及“kho pana”',
+      'zh-Hant': '因類：更正巴利長音「ū」及「kho pana」'
+    },
+    items: [
+      {
+        areas: ['duka'],
+        where: ['දුක මාතිකා', '01. හේතු ගොච්ඡකය', 'හේතු දුකය', 'න හේතූ ධම්මා'],
+        what: {
+          si: 'පාළි දීර්ඝ ස්වරය නිවැරදි කරන ලදී: “න හේතු ධම්මා” → “න හේතූ ධම්මා” (පාළි පාඨය, පද නම සහ පද බෙදීම).',
+          en: 'The Pali long vowel was corrected: “na hetu dhammā” → “na hetū dhammā” (Pali text, term name and word division).',
+          my: 'ပါဠိ ဒီဃသရကို ပြင်ဆင်ထားသည်- “န ဟေတု ဓမ္မာ” → “န ဟေတူ ဓမ္မာ” (ပါဠိစာသား၊ ပုဒ်အမည်နှင့် ပုဒ်ခွဲခြင်း)။',
+          zh: '更正巴利长元音：“na hetu dhammā”→“na hetū dhammā”（巴利文、词名及词分解）。',
+          'zh-Hant': '更正巴利長元音：「na hetu dhammā」→「na hetū dhammā」（巴利文、詞名及詞分解）。'
+        },
+        before: 'හේතු ධම්මා - න හේතු ධම්මාති',
+        after: 'හේතු ධම්මා - න හේතූ ධම්මාති',
+        link: 'matika/duka-matika.html?g=1&d=1&k=1'
+      },
+      {
+        areas: ['duka'],
+        where: ['දුක මාතිකා', '01. හේතු ගොච්ඡකය', 'න හේතු සහේතුක දුකය'],
+        what: {
+          si: 'පාළි පාඨය, පද නම් දෙක සහ පද බෙදීමේ ප්‍රතිඵලය “න හේතු බෝ පන ධම්මා …” සිට “න හේතූ ඛෝ පන ධම්මා …” ලෙස නිවැරදි කරන ලදී.',
+          en: 'The Pali text, both term names and the result of the word division were corrected from “na hetu bo pana dhammā …” to “na hetū kho pana dhammā …”.',
+          my: 'ပါဠိစာသား၊ ပုဒ်အမည်နှစ်ခုနှင့် ပုဒ်ခွဲခြင်း၏ ရလဒ်ကို “န ဟေတု ဗော ပန ဓမ္မာ …” မှ “န ဟေတူ ခေါ ပန ဓမ္မာ …” သို့ ပြင်ဆင်ထားသည်။',
+          zh: '巴利文、两个词名及词分解的结果由“na hetu bo pana dhammā …”更正为“na hetū kho pana dhammā …”。',
+          'zh-Hant': '巴利文、兩個詞名及詞分解的結果由「na hetu bo pana dhammā …」更正為「na hetū kho pana dhammā …」。'
+        },
+        before: 'න හේතු බෝ පන ධම්මා සහේතුකාපි - න හේතු බෝ පන ධම්මා අහේතුකාපි',
+        after: 'න හේතූ ඛෝ පන ධම්මා සහේතුකාපි - න හේතූ ඛෝ පන ධම්මා අහේතුකාපි',
+        link: 'matika/duka-matika.html?g=1&d=6&k=0'
+      },
+      {
+        areas: ['duka'],
+        where: ['දුක මාතිකා', '01. හේතු ගොච්ඡකය', 'මිශ්‍රක දුක'],
+        what: {
+          si: 'තුන්වන මිශ්‍රක දුකයේ පාළි පාඨයේ දීර්ඝ ස්වරය නිවැරදි කරන ලදී (පස්වන මිශ්‍රක දුකය සමඟ ගැළපේ).',
+          en: 'The long vowel in the Pali text of the third mixed duka was corrected (now consistent with the fifth mixed duka).',
+          my: 'တတိယ ရောနှောဒုက၏ ပါဠိစာသားရှိ ဒီဃသရကို ပြင်ဆင်ထားသည် (ပဉ္စမ ရောနှောဒုကနှင့် ကိုက်ညီသည်)။',
+          zh: '更正第三个混合二法巴利文中的长元音（与第五个混合二法一致）。',
+          'zh-Hant': '更正第三個混合二法巴利文中的長元音（與第五個混合二法一致）。'
+        },
+        before: 'හෙතු ධම්මා සහෙතුකාපි අහෙතුකාපි',
+        after: 'හෙතූ ධම්මා සහෙතුකාපි අහෙතුකාපි',
+        link: 'matika/duka-matika.html?g=1'
+      }
+    ]
+  },
+  {
     id: '2026-12-03-9',
     date: '2026-12-03',
     title: {
@@ -220,7 +275,7 @@ window.MATIKA_UPDATES = [
       },
       {
         areas: ['duka'],
-        where: ['දුක මාතිකා', '01. හේතු ගොච්ඡකය', 'න හේතු සහේතුක දුකය', 'න හේතු බෝ පන ධම්මා අහේතුකාපි', 'ස්කන්ධ · ආයතන · ධාතු · සත්‍ය'],
+        where: ['දුක මාතිකා', '01. හේතු ගොච්ඡකය', 'න හේතු සහේතුක දුකය', 'න හේතූ ඛෝ පන ධම්මා අහේතුකාපි', 'ස්කන්ධ · ආයතන · ධාතු · සත්‍ය'],
         what: {
           si: 'සංඛාරක්ඛන්ධය “සංඛාර චෛතසික 10” ලෙසත්, ධම්මායතනය / ධම්ම ධාතුව “චෛතසික 12, සුඛුම රූප 16, නිර්වාණය” ලෙසත් නිවැරදි කර, දුක්ඛ සත්‍යයෙන් මෝහය ඉවත් කරන ලදී (අහේතුක සිත් 18, චෛතසික 12, රූප 28).',
           en: 'The aggregate of formations was corrected to “10 saṅkhāra cetasikas”, the dhamma base / dhamma element to “12 cetasikas, 16 subtle rūpas, Nibbāna”, and moha was removed from the truth of suffering (18 rootless cittas, 12 cetasikas, 28 rūpas).',
