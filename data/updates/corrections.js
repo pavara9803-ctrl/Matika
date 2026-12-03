@@ -26,6 +26,47 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-03-5',
+    date: '2026-12-03',
+    title: {
+      si: 'අජ්ඣත්ත ත්‍රිකය: බහිද්ධා පදයේ පද බෙදීම නිවැරදි කිරීම; බාහිර රූපවලට ඉන්ද්‍රියබද්ධ/අනින්ද්‍රියබද්ධ සටහන එක් කිරීම',
+      en: 'Ajjhatta Triad: the word division of bahiddhā corrected; a note on indriyabaddha/anindriyabaddha rūpas added to the external rūpas',
+      my: 'အဇ္ဈတ္တတိက - ဗဟိဒ္ဓါ ပုဒ်ခွဲခြင်း ပြင်ဆင်ခြင်း၊ ပြင်ပရုပ်များတွင် ဣန္ဒြိယဗဒ္ဓ/အနိန္ဒြိယဗဒ္ဓ မှတ်ချက် ထည့်ခြင်း',
+      zh: '内三法：更正“外”一句的词分解；在外色中增补与诸根相连／不相连的注记',
+      'zh-Hant': '內三法：更正「外」一句的詞分解；在外色中增補與諸根相連／不相連的註記'
+    },
+    items: [
+      {
+        areas: ['tika'],
+        where: ['තික මාතිකා', '20. අජ්ඣත්ත ත්‍රිකය', 'බහිද්ධා ධම්මා', 'පදාර්ථය', 'පද බෙදීම'],
+        what: {
+          si: 'පද බෙදීම අනෙක් පද දෙකේ ආකෘතියට ගැළපෙන සේ “බහි + ද්ධා ධම්මා” නොව “බහිද්ධ + ආ ධම්මා” ලෙස නිවැරදි කරන ලදී.',
+          en: 'The word division was corrected from “bahi + ddhā dhammā” to “bahiddha + ā dhammā”, matching the form used for the other two terms.',
+          my: 'ပုဒ်ခွဲခြင်းကို အခြားပုဒ်နှစ်ပုဒ်၏ ပုံစံနှင့် ကိုက်ညီစေရန် “ဗဟိ + ဒ္ဓါ ဓမ္မာ” မှ “ဗဟိဒ္ဓ + အာ ဓမ္မာ” သို့ ပြင်ဆင်ထားသည်။',
+          zh: '词分解由“bahi + ddhā dhammā”更正为“bahiddha + ā dhammā”，与另外两句的格式一致。',
+          'zh-Hant': '詞分解由「bahi + ddhā dhammā」更正為「bahiddha + ā dhammā」，與另外兩句的格式一致。'
+        },
+        before: 'බහි + ද්ධා ධම්මා = බහිද්ධා ධම්මා',
+        after: 'බහිද්ධ + ආ ධම්මා = බහිද්ධා ධම්මා',
+        link: 'matika/tika-matika.html?t=19&p=1'
+      },
+      {
+        type: 'add',
+        areas: ['tika'],
+        where: ['තික මාතිකා', '20. අජ්ඣත්ත ත්‍රිකය', 'බහිද්ධා ධම්මා', 'අභිධෙය්‍යාර්ථ විස්තරය', 'බාහිර රූප'],
+        what: {
+          si: 'බාහිර රූපවලට ඉන්ද්‍රියබද්ධ සහ අනින්ද්‍රියබද්ධ රූප දෙවර්ගයම ඇතුළත් බව එක් කරන ලදී.',
+          en: 'Added that the external rūpas include both kinds: those bound to the faculties (indriyabaddha) and those not bound to the faculties (anindriyabaddha).',
+          my: 'ပြင်ပ ရုပ်များတွင် ဣန္ဒြိယဗဒ္ဓ နှင့် အနိန္ဒြိယဗဒ္ဓ ရုပ် နှစ်မျိုးလုံး ပါဝင်ကြောင်း ထည့်သွင်းထားသည်။',
+          zh: '增补：外色包括与诸根相连（indriyabaddha）和不与诸根相连（anindriyabaddha）两类。',
+          'zh-Hant': '增補：外色包括與諸根相連（indriyabaddha）和不與諸根相連（anindriyabaddha）兩類。'
+        },
+        after: 'මෙයට බාහිර සත්ව සන්තානයන්හි ඇති ඉන්ද්‍රියබද්ධ රූප සහ සත්ව සන්තානයන්ට අයත් නොවන අනින්ද්‍රියබද්ධ රූප යන දෙවර්ගයම ඇතුළත් වේ.',
+        link: 'matika/tika-matika.html?t=19&p=1&open=abhidheya'
+      }
+    ]
+  },
+  {
     id: '2026-12-03-4',
     date: '2026-12-03',
     title: {
