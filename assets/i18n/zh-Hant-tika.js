@@ -2200,3 +2200,12 @@ MX_I18N.add({
  "තික සහ දුක වර්ගීකරණය සබ්බත්තික මාතිකා පිටුවේ විස්තරාත්මකව බලන්න": "三法與二法的分類詳見「總攝論母」頁面",
  "සප්පදෙසනිප්පදෙසවසෙන ද්වෙ කොට්ඨාසා හොන්ති. තෙසු හි නව තිකා එකසත්තති ච දුකා සප්පදෙසානං රූපාරූපධම්මානං පරිග්ගහිතත්තා සප්පදෙසා නාම. අවසෙසා තෙරස තිකා එකසත්තති ච දුකා නිප්පදෙසා නාම. (ධම්.සඞ්.අ)": "Sappadesanippadesavasena dve koṭṭhāsā honti. tesu hi nava tikā ekasattati ca dukā sappadesānaṃ rūpārūpadhammānaṃ pariggahitattā sappadesā nāma. avasesā terasa tikā ekasattati ca dukā nippadesā nāma. (Dhs-a.)"
 }, 'zh-Hant');
+/* ==== SKANDHA-SI (auto) ==== */
+MX_I18N.add({
+  "රූපස්කන්ධය": "色蘊（rūpakkhandha）",
+  "වේදනාස්කන්ධය": "受蘊（vedanākkhandha）",
+  "සංඥාස්කන්ධය": "想蘊（saññākkhandha）",
+  "සංස්කාරස්කන්ධය": "行蘊（saṅkhārakkhandha）",
+  "විඥානස්කන්ධය": "識蘊（viññāṇakkhandha）"
+}, 'zh-Hant');
+/* ==== /SKANDHA-SI ==== */

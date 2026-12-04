@@ -1123,3 +1123,12 @@ MX_I18N.addPatterns([[/^ස්වරූපාර්ථ වශයෙන්: (.+?)
   return 'In terms of essential meaning: ' + body + ' Aggregates: ' + a + ' | Sense bases: ' + b + ' | Elements: ' + c + ' | Truths: ' + d + tail;
 }]]);
 MX_I18N.addPatterns([[/^(\d+) පද$/, function (m, n) { return n + (n === '1' ? ' term' : ' terms'); }]]);
+/* ==== SKANDHA-SI (auto) ==== */
+MX_I18N.add({
+  "රූපස්කන්ධය": "Matter aggregate (rūpakkhandha)",
+  "වේදනාස්කන්ධය": "Feeling aggregate (vedanākkhandha)",
+  "සංඥාස්කන්ධය": "Perception aggregate (saññākkhandha)",
+  "සංස්කාරස්කන්ධය": "Formations aggregate (saṅkhārakkhandha)",
+  "විඥානස්කන්ධය": "Consciousness aggregate (viññāṇakkhandha)"
+});
+/* ==== /SKANDHA-SI ==== */
