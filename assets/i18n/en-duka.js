@@ -3269,3 +3269,21 @@ MX_I18N.add({
  "ඔඝවිප්පයුත්තා ධම්මා ඔඝාපි": "Oghavippayuttā dhammā oghāpi",
  "ඔඝවිප්පයුත්තා ධම්මා නො ඔඝාපි": "Oghavippayuttā dhammā no oghāpi"
 });
+/* 2026-12-04 — ඕඝ නිරුක්ති පාළිය (ඔ) */
+MX_I18N.add({
+ "**පද බෙදීම:** ඔඝ + ආ + ධම්මා = ඔඝා ධම්මා\n\n**නිරුක්ති අර්ථය:** \"ඔහනන්ති ඔසීදාපෙන්තීති = ඔඝා\" — යමෙකුගේ සන්තානයෙහි ලෝභ දිට්ඨි මෝහ යන මේ පාප ධර්ම ඇත්නම්, ඒ පුද්ගලයා සංසාර වට්ටයෙහි ගිල්වා දමත්තුයි ඕඝ නම් වන්නාහ.\n\n**අභිධෙය්‍යාර්ථය:** ලෝභ, දිට්ඨි, මෝහ යන ඕඝ ධර්ම 3.\n\n**විශේෂ සටහන:** කාමෝඝෝ, භවෝඝෝ, දිට්ඨෝඝෝ, අවිජ්ජෝඝෝ යන ඕඝ 4කි. කාමෝඝය හා භවෝඝය ලෝභය යි; දිට්ඨෝඝය දිට්ඨිය යි; අවිජ්ජෝඝය මෝහය යි.": "**Word division:** ogha + ā + dhammā = oghā dhammā\n\n**Etymological meaning:** \"ohananti osīdāpentīti = oghā\" — They are called \"ogha\" (floods) because, if these evil dhammas — lobha, diṭṭhi and moha — exist in a person's continuum, they sink that person in the round of saṃsāra.\n\n**Denotation (essential meaning):** 3 flood dhammas: lobha, diṭṭhi, moha.\n\n**Special note:** There are four floods: the flood of sensual desire (kāmogha), the flood of existence (bhavogha), the flood of views (diṭṭhogha) and the flood of ignorance (avijjogha). The floods of sensual desire and of existence are lobha; the flood of views is diṭṭhi; the flood of ignorance is moha.",
+ "ඔහනන්ති ඔසීදාපෙන්තීති = ඔඝා": "ohananti osīdāpentīti = oghā",
+ "න ඔඝා = නො ඔඝා": "na oghā = no oghā",
+ "**පද බෙදීම:** ඔඝනිය + ආ + ධම්මා = ඔඝනියා ධම්මා\n\n**නිරුක්ති අර්ථය:** \"ඔඝෙහි අතික්කමිතබ්බා = ඔඝනියා\" — අරමුණු කිරීම් වශයෙන් ඕඝයන් විසින් ගිලගනිත්නුයි ඕඝනීය නම් වෙති.\n\n**අභිධෙය්‍යාර්ථය:** ලෞකික සිත් 81, චෛතසික 52, රූප 28.\n\n**විශේෂ සටහන:** ඕඝ ධර්මයන්ට හිත වූ නොහොත් ඕඝයන් හට අරමුණු වන්නා වූ නිස්සත්ව නිර්ජීව පරමාර්ථ ස්වභාව ධර්මයෝ ඇත්තාහ.": "**Word division:** oghaniya + ā + dhammā = oghaniyā dhammā\n\n**Etymological meaning:** \"oghehi atikkamitabbā = oghaniyā\" — They are called \"oghanīya\" (fit to be flooded) because, by way of being taken as object, they are swallowed by the floods.\n\n**Denotation (essential meaning):** 81 mundane cittas, 52 cetasikas, 28 rūpas.\n\n**Special note:** There are ultimate-reality phenomena, devoid of a being and of a soul that are suitable for the flood dhammas, that is, that are objects of the floods."
+});
+/* ==== I18N-GAPS 01-05 (auto) ==== */
+MX_I18N.add({
+  "ලෞකික සිත් 68": "68 mundane cittas",
+  "සංඛාර චෛතසික 36 + මෝහය": "36 formations (saṅkhāra) cetasikas + moha",
+  "අකුසල් සිත් දොළොස ද, ද්වේෂ මූල මෝහ මූල සිත් සතරෙහි මෝහය වර්ජිත චෛතසික සත්විස්ස ද ලැබෙන්නාහ.": "The 12 akusala cittas and the 27 cetasikas, excluding moha in the four cittas rooted in dosa and moha, are obtained.",
+  "දොළොස් අකුසල් සිත් වර්ජිත ලෞකික සිත් එකුන් සැත්තැව ද, තත්සම්ප්‍රයුක්ත ආශ්‍රව ධර්ම වර්ජිත අටතිස් චෛතසිකය ද, දෝස මූල මෝහ මූල සිත් සතරෙහි මෝහය ද, අටවිසි රූපය ද ලැබෙන්නාහ.": "The 69 mundane cittas excluding the 12 akusala cittas, the 38 associated cetasikas, moha in the four cittas rooted in dosa and moha, and the 28 rūpas are obtained.",
+  "මෝහ මූල සිත් දෙක ද, කුසල් 21, විපාක 36, ක්‍රියා 20 යන සිත් සත්සැත්තෑව ද, දිට්ඨිගත විප්පයුත්ත සිත් සතරෙහි ලෝභය ද, ද්වේෂ සිත් දෙකෙහි ද්වේෂය ද, ලෝභ දිට්ඨි මාන දෝස ඉස්සා මච්ඡරිය කුක්කුච්ච ථීනමිද්ධ වර්ජිත තෙසාළිස් චෛතසිකය ද, අටවිසි රූපය ද, නිර්වාණය ද ලැබෙන්නාහ.": "The 2 delusion-rooted cittas, the 77 cittas (21 kusala, 36 vipāka, 20 kiriya), lobha in the 4 cittas dissociated from wrong view, dosa in the 2 hatred-rooted cittas, the 43 cetasikas excluding lobha, diṭṭhi, māna, dosa, issā, macchariya, kukkucca, thīna and middha, the 28 rūpas and Nibbāna are obtained.",
+  "ලෝභ මූල දෝස මූල සිත් දශය වර්ජිත ලෞකික සිත් 71 ද, චෛතසික 43 ද, දිට්ඨිගත විප්පයුත්ත සිත්වල ලෝභය ද, ද්වේෂය ද, රූප 28 ද ලැබෙන්නාහ.": "The 71 mundane cittas excluding the 10 greed-rooted and hatred-rooted cittas, the 43 cetasikas, lobha in the cittas dissociated from wrong view, dosa, and the 28 rūpas are obtained.",
+  "දොළොස් අකුසල් සිත් වර්ජිත ලෞකික සිත් එකුන් සැත්තෑව ද, තත්සම්ප්‍රයුක්ත අටතිස් චෛතසිකය ද, දෝස මූල මෝහ මූල සිත් සතරෙහි මෝහය ද, අටවිසි රූපය ද ලැබෙන්නාහ.": "The 69 mundane cittas excluding the 12 akusala cittas, the 38 associated cetasikas, moha in the four cittas rooted in dosa and moha, and the 28 rūpas are obtained."
+});
+/* ==== /I18N-GAPS 01-05 ==== */
