@@ -1247,3 +1247,8 @@ a, button, summary, label, select, [role="button"], [onclick],
 .ta-more a { color: #b45309; font-weight: 600; text-decoration: none; }
 :root.dark .ta-more a { color: #fbbf24; }
 .ta-more a:hover { text-decoration: underline; }
+
+/* ගොච්ඡක සටහන් වගු (duka-app.js noteTableHtml) — tailwind-built.css හි නොමැති utility */
+.align-top { vertical-align: top; }
+.bg-white\/40 { background-color: rgb(255 255 255 / 0.4); }
+.dark\:bg-slate-800\/40:is(.dark *) { background-color: rgb(43 33 28 / 0.4); }
