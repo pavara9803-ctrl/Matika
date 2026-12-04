@@ -13,12 +13,11 @@
     "date": "2026-12-04"
   },
   "macos": {
-    "version": "1.0.18",
-    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/macos-v1.0.18/Abhidhamma-Matika.dmg",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/macos-v1.0.18",
-    "size": 13977720,
-    "date": "2026-12-03",
-    "notes": "භාෂා මාරුව වේගවත් කළා; ඉක්මනින් මාරු කළ විට පාඨ මිශ්‍ර වීම නිවැරදි කළා."
+    "version": "1.0.19",
+    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/macos-v1.0.19/Abhidhamma-Matika.dmg",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/macos-v1.0.19",
+    "size": 14152633,
+    "date": "2026-12-04"
   },
   "linux": {
     "version": "1.0.18",
