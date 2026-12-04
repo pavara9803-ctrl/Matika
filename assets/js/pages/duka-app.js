@@ -239,6 +239,78 @@ function openGochhaka(gochhakaId) {
   window.scrollTo(0, 0);
 }
 
+// සටහනක content එකේ "|" සහිත පේළි 2කට වඩා ඇත්නම් ඒවා වගුවක් ලෙස පෙන්වයි.
+//  - පළමු පේළිය = ශීර්ෂය
+//  - "| ..." ලෙස ආරම්භ වන පේළියක පළමු කොටුව හිස් නම්, ඉහළ කොටුව rowspan ලෙස එක් වේ (දුකයේ නම)
+//  - ශීර්ෂයේ තීරු අඩු නම් ආරම්භයට හිස් තීරු එකතු වේ
+//  - "|" නැති පේළි සාමාන්‍ය ඡේද ලෙස පෙන්වයි
+function noteTableHtml(lines) {
+  var rows = lines.map(function(l) {
+    var cells = l.split('|').map(function(s) { return s.trim(); });
+    if (cells.length > 1 && cells[cells.length - 1] === '') cells.pop(); // අවසාන "|"
+    return cells;
+  });
+  var cols = rows.reduce(function(m, r) { return Math.max(m, r.length); }, 0);
+  var head = rows[0].slice();
+  while (head.length < cols) head.unshift('');
+  var body = rows.slice(1).map(function(r) {
+    r = r.slice();
+    while (r.length < cols) r.push('');
+    return r;
+  });
+
+  // පළමු තීරුවේ හිස් කොටු ඉහළ කොටුවට rowspan ලෙස එක් කිරීම
+  var spans = body.map(function() { return 1; });
+  var anchor = -1;
+  body.forEach(function(r, i) {
+    if (r[0] === '' && anchor >= 0) { spans[anchor]++; spans[i] = 0; }
+    else anchor = i;
+  });
+
+  var isNum = function(s) { return /^([0-9၀-၉]+|×|-)$/.test(s); };
+  var th = 'border border-amber-200 dark:border-slate-600 px-2 py-1 font-bold text-maroon-900 dark:text-saffron-200 bg-amber-100 dark:bg-slate-800 whitespace-nowrap';
+  var td = 'border border-amber-200 dark:border-slate-600 px-2 py-1 align-top';
+
+  var html = '<div class="overflow-x-auto mt-1"><table class="w-full border-collapse text-[11px] text-slate-700 dark:text-slate-300">';
+  html += '<thead><tr>' + head.map(function(c) {
+    return '<th class="' + th + (isNum(c) || c.length <= 2 ? ' text-center' : ' text-left') + '">' + c + '</th>';
+  }).join('') + '</tr></thead><tbody>';
+  body.forEach(function(r, i) {
+    html += '<tr class="' + (i % 2 ? 'bg-white/40 dark:bg-slate-800/40' : '') + '">';
+    r.forEach(function(c, j) {
+      if (j === 0) {
+        if (spans[i] === 0) return;
+        html += '<td class="' + td + ' font-bold text-maroon-900 dark:text-saffron-200"' +
+          (spans[i] > 1 ? ' rowspan="' + spans[i] + '"' : '') + '>' + c + '</td>';
+      } else {
+        html += '<td class="' + td + (isNum(c) ? ' text-center' : '') + '">' + c + '</td>';
+      }
+    });
+    html += '</tr>';
+  });
+  return html + '</tbody></table></div>';
+}
+
+function noteContentHtml(content) {
+  var lines = String(content == null ? '' : content).split('\n');
+  var out = '', buf = [], para = [];
+  var flushPara = function() {
+    if (para.length) out += '<p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed text-justify">' + para.join('<br>') + '</p>';
+    para = [];
+  };
+  var flushTable = function() {
+    if (buf.length >= 2) out += noteTableHtml(buf);
+    else if (buf.length) para = para.concat(buf);
+    buf = [];
+  };
+  lines.forEach(function(l) {
+    if (l.indexOf('|') !== -1) { flushPara(); buf.push(l); }
+    else { flushTable(); flushPara(); if (l.trim()) para.push(l); }
+  });
+  flushTable(); flushPara();
+  return out;
+}
+
 function renderGochhakaNotes(gochhaka) {
   var container = document.getElementById('duka-list-notes');
   if (!container) return;
@@ -256,7 +328,7 @@ function renderGochhakaNotes(gochhaka) {
     div.className = 'bg-amber-50 dark:bg-slate-900 border border-amber-200 dark:border-slate-700 rounded-lg p-3 mb-2';
     div.innerHTML =
       '<div class="font-bold text-sm text-maroon-900 dark:text-saffron-200 mb-1">' + note.title + '</div>' +
-      '<p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed text-justify">' + note.content + '</p>';
+      noteContentHtml(note.content);
     container.appendChild(div);
   });
 }
