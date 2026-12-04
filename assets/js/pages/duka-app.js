@@ -193,30 +193,11 @@ function renderGochhakaList() {
     var num = document.createElement('span'); num.className = 'tl-num'; num.textContent = String(gochhaka.id);
     var ttl = document.createElement('span'); ttl.className = 'tl-title'; ttl.textContent = gochhaka.title || '';
     var cnt = document.createElement('span'); cnt.className = 'tl-count'; cnt.textContent = 'දුක ' + totalDukas;
-    head.appendChild(num); head.appendChild(ttl); head.appendChild(cnt);
+    var chev = document.createElement('i'); chev.className = 'fa-solid fa-chevron-right tl-chev'; chev.setAttribute('aria-hidden', 'true');
+    head.appendChild(num); head.appendChild(ttl); head.appendChild(cnt); head.appendChild(chev);
     card.appendChild(head);
 
-    var ul = document.createElement('ul');
-    ul.className = 'tl-padas';
-    function addRow(label, text, handler) {
-      var li = document.createElement('li');
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'tl-pada'; b.onclick = handler;
-      var n = document.createElement('span'); n.className = 'tl-pn'; n.textContent = label;
-      var t = document.createElement('span'); t.className = 'tl-pt'; t.textContent = text;
-      var c = document.createElement('i'); c.className = 'fa-solid fa-chevron-right tl-chev'; c.setAttribute('aria-hidden', 'true');
-      b.appendChild(n); b.appendChild(t); b.appendChild(c);
-      li.appendChild(b); ul.appendChild(li);
-    }
-    dukas.forEach(function(d, i) {
-      if (!d) return;
-      addRow(String(d.number || (i + 1)), d.name || '', function() { openDukaDirect(gochhaka, d, 0); });
-    });
-    mishraka.forEach(function(m) {
-      if (!m) return;
-      addRow('•', m.name || '', function() { openGochhaka(gochhaka.id); });
-    });
-    card.appendChild(ul);
+    // ගොච්ඡක නම් පමණක් පෙන්වයි; ගොච්ඡකයක් ක්ලික් කළ විට එහි දුක ලැයිස්තුව (openGochhaka) පෙනේ
     container.appendChild(card);
   });
 }
