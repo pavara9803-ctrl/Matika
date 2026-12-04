@@ -1546,4 +1546,4 @@ MX_I18N.add({
 /* Restore translations overridden after the spelling correction. */
 MX_I18N.add({
  "චෛතසික 52, සුඛුම රූප 16, නිර්වාණය": "စေတသိက် ၅၂၊ သုခုမရုပ် ၁၆၊ နိဗ္ဗာန်"
-});
+}, 'my');
