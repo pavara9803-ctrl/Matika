@@ -3077,3 +3077,31 @@ MX_I18N.add({
  "(ක) සංයොජනා චෙව ධම්මා සංයොජනසම්පයුත්තා ච. (ඛ) සංයොජනසම්පයුත්තා චෙව ධම්මා නො ච සංයොජනා.": "(a) Saṃyojanā ceva dhammā saṃyojanasampayuttā ca. (b) Saṃyojanasampayuttā ceva dhammā no ca saṃyojanā.",
  "(ක) සංයොජනවිප්පයුත්තා ඛො පන ධම්මා සංයොජනියාපි. (ඛ) අසංයොජනියාපි.": "(a) Saṃyojanavippayuttā kho pana dhammā saṃyojaniyāpi. (b) Asaṃyojaniyāpi."
 }, 'zh-Hant');
+
+/* 2026-12-04 — දුක 01–04 පද නාම මූල පාළියේ ආකාරයට */
+MX_I18N.add({
+ "හෙතූ ධම්මා": "因法（Hetū dhammā）",
+ "න හෙතූ ධම්මා": "非因法（Na hetū dhammā）",
+ "සහෙතුකා ධම්මා": "有因之法（Sahetukā dhammā）",
+ "අහෙතුකා ධම්මා": "無因之法（Ahetukā dhammā）",
+ "හෙතුසම්පයුත්තා ධම්මා": "因相應之法（Hetusampayuttā dhammā）",
+ "හෙතුවිප්පයුත්තා ධම්මා": "因不相應之法（Hetuvippayuttā dhammā）",
+ "හෙතූ චෙව ධම්මා සහෙතුකා ච": "是因且有因之法（Hetū ceva dhammā sahetukā ca）",
+ "හෙතූ චෙව ධම්මා හෙතුසම්පයුත්තා ච": "是因且與因相應之法（Hetū ceva dhammā hetusampayuttā ca）",
+ "සඞ්ඛතා ධම්මා": "有為法（Saṅkhatā dhammā）",
+ "අසඞ්ඛතා ධම්මා": "無為法（Asaṅkhatā dhammā）",
+ "රූපිනො ධම්මා": "色法（Rūpino dhammā）",
+ "අරූපිනො ධම්මා": "非色法（Arūpino dhammā）",
+ "ලොකියා ධම්මා": "世間法（Lokiyā dhammā）",
+ "ලොකුත්තරා ධම්මා": "出世間法（Lokuttarā dhammā）",
+ "ආසවසම්පයුත්තා ධම්මා": "漏相應之法（Āsavasampayuttā dhammā）",
+ "ආසවවිප්පයුත්තා ධම්මා": "漏不相應之法（Āsavavippayuttā dhammā）",
+ "සාසවා චෙව ධම්මා නො ච ආසවා": "是有漏而非漏之法（Sāsavā ceva dhammā no ca āsavā）",
+ "ආසවසම්පයුත්තා චෙව ධම්මා නො ච ආසවා": "與漏相應而非漏之法（Āsavasampayuttā ceva dhammā no ca āsavā）",
+ "සංයොජනා ධම්මා": "結法（Saṃyojanā dhammā）",
+ "නො සංයොජනා ධම්මා": "非結法（No saṃyojanā dhammā）",
+ "සංයොජනියා ධම්මා": "結所繫之法（Saṃyojaniyā dhammā）",
+ "අසංයොජනියා ධම්මා": "非結所繫之法（Asaṃyojaniyā dhammā）",
+ "සංයොජනසම්පයුත්තා ධම්මා": "結相應之法（Saṃyojanasampayuttā dhammā）",
+ "සංයොජනවිප්පයුත්තා ධම්මා": "結不相應之法（Saṃyojanavippayuttā dhammā）"
+}, 'zh-Hant');

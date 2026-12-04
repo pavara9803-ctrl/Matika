@@ -3001,3 +3001,31 @@ MX_I18N.add({
  "(ක) සංයොජනා චෙව ධම්මා සංයොජනසම්පයුත්තා ච. (ඛ) සංයොජනසම්පයුත්තා චෙව ධම්මා නො ච සංයොජනා.": "(a) Saṃyojanā ceva dhammā saṃyojanasampayuttā ca. (b) Saṃyojanasampayuttā ceva dhammā no ca saṃyojanā.",
  "(ක) සංයොජනවිප්පයුත්තා ඛො පන ධම්මා සංයොජනියාපි. (ඛ) අසංයොජනියාපි.": "(a) Saṃyojanavippayuttā kho pana dhammā saṃyojaniyāpi. (b) Asaṃyojaniyāpi."
 });
+
+/* 2026-12-04 — දුක 01–04 පද නාම මූල පාළියේ ආකාරයට */
+MX_I18N.add({
+ "හෙතූ ධම්මා": "Hetū dhammā",
+ "න හෙතූ ධම්මා": "Na hetū dhammā",
+ "සහෙතුකා ධම්මා": "Sahetukā dhammā",
+ "අහෙතුකා ධම්මා": "Ahetukā dhammā",
+ "හෙතුසම්පයුත්තා ධම්මා": "Hetusampayuttā dhammā",
+ "හෙතුවිප්පයුත්තා ධම්මා": "Hetuvippayuttā dhammā",
+ "හෙතූ චෙව ධම්මා සහෙතුකා ච": "Hetū ceva dhammā sahetukā ca",
+ "හෙතූ චෙව ධම්මා හෙතුසම්පයුත්තා ච": "Hetū ceva dhammā hetusampayuttā ca",
+ "සඞ්ඛතා ධම්මා": "Saṅkhatā dhammā",
+ "අසඞ්ඛතා ධම්මා": "Asaṅkhatā dhammā",
+ "රූපිනො ධම්මා": "Rūpino dhammā",
+ "අරූපිනො ධම්මා": "Arūpino dhammā",
+ "ලොකියා ධම්මා": "Lokiyā dhammā",
+ "ලොකුත්තරා ධම්මා": "Lokuttarā dhammā",
+ "ආසවසම්පයුත්තා ධම්මා": "Āsavasampayuttā dhammā",
+ "ආසවවිප්පයුත්තා ධම්මා": "Āsavavippayuttā dhammā",
+ "සාසවා චෙව ධම්මා නො ච ආසවා": "Sāsavā ceva dhammā no ca āsavā",
+ "ආසවසම්පයුත්තා චෙව ධම්මා නො ච ආසවා": "Āsavasampayuttā ceva dhammā no ca āsavā",
+ "සංයොජනා ධම්මා": "Saṃyojanā dhammā",
+ "නො සංයොජනා ධම්මා": "No saṃyojanā dhammā",
+ "සංයොජනියා ධම්මා": "Saṃyojaniyā dhammā",
+ "අසංයොජනියා ධම්මා": "Asaṃyojaniyā dhammā",
+ "සංයොජනසම්පයුත්තා ධම්මා": "Saṃyojanasampayuttā dhammā",
+ "සංයොජනවිප්පයුත්තා ධම්මා": "Saṃyojanavippayuttā dhammā"
+});
