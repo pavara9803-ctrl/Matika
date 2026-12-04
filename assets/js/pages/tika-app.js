@@ -111,7 +111,7 @@ function renderTikaList() {
     return;
   }
 
-  // ලැයිස්තුව: ත්‍රිකය අනුව කාඩ්පතක්; ඒ තුළ පද එකින් එක පේළියක් ලෙස (ඕනෑම පදයක් ඔබා කෙලින්ම විවෘත කළ හැක)
+  // ලැයිස්තුව: ත්‍රිකය අනුව කාඩ්පතක් (ත්‍රික නම පමණි)
   tikaFullData.forEach(function(tika, index) {
     var card = document.createElement('section');
     card.className = 'tl-card';
@@ -126,31 +126,16 @@ function renderTikaList() {
     var ttl = document.createElement('span');
     ttl.className = 'tl-title';
     ttl.textContent = tika.title || '';
-    head.appendChild(num); head.appendChild(ttl);
+    var cnt = document.createElement('span');
+    cnt.className = 'tl-count';
+    cnt.textContent = 'පද ' + (tika.padas || []).length;
+    var chev = document.createElement('i');
+    chev.className = 'fa-solid fa-chevron-right tl-chev';
+    chev.setAttribute('aria-hidden', 'true');
+    head.appendChild(num); head.appendChild(ttl); head.appendChild(cnt); head.appendChild(chev);
     card.appendChild(head);
 
-    var ul = document.createElement('ul');
-    ul.className = 'tl-padas';
-    (tika.padas || []).forEach(function(p, pIdx) {
-      var li = document.createElement('li');
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'tl-pada';
-      b.onclick = function() { openTikaDetail(index); selectTikaPada(pIdx); };
-      var n = document.createElement('span');
-      n.className = 'tl-pn';
-      n.textContent = String(pIdx + 1);
-      var t = document.createElement('span');
-      t.className = 'tl-pt';
-      t.textContent = p.name;
-      var c = document.createElement('i');
-      c.className = 'fa-solid fa-chevron-right tl-chev';
-      c.setAttribute('aria-hidden', 'true');
-      b.appendChild(n); b.appendChild(t); b.appendChild(c);
-      li.appendChild(b);
-      ul.appendChild(li);
-    });
-    card.appendChild(ul);
+    // ත්‍රික නම් පමණක් පෙන්වයි; ත්‍රිකයක් ක්ලික් කළ විට එහි පද සහිත විස්තරය (openTikaDetail) පෙනේ
     container.appendChild(card);
   });
 }
