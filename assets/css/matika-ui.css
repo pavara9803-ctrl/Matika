@@ -986,6 +986,7 @@
 :root.dark .tl-card { background: #1e293b; border-color: #334155; }
 .tl-head { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; background: linear-gradient(90deg, rgba(245,158,11,.16), rgba(245,158,11,.04)); border-bottom: 1px solid var(--m-rule, #e8d9b8); }
 :root.dark .tl-head { background: linear-gradient(90deg, rgba(251,191,36,.14), rgba(251,191,36,.03)); border-color: #334155; }
+.tl-head:last-child { border-bottom: 0; }
 .tl-head:hover { background: rgba(245,158,11,.22); }
 .tl-head:focus-visible, .tl-pada:focus-visible { outline: 2.5px solid #d97706; outline-offset: -3px; }
 .tl-num { flex: none; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font: 700 15px/1 inherit; background: var(--m-lacquer, #701a1d); color: #fde68a; }
