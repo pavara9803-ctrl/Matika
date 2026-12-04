@@ -687,22 +687,10 @@ function renderSuttantaList() {
     head.onclick = function() { openSuttantaMatikaDetails(index); };
     var num = document.createElement('span'); num.className = 'tl-num'; num.textContent = String(index + 1);
     var ttl = document.createElement('span'); ttl.className = 'tl-title'; ttl.textContent = item.title || '';
-    head.appendChild(num); head.appendChild(ttl);
+    var chev = document.createElement('i'); chev.className = 'fa-solid fa-chevron-right tl-chev'; chev.setAttribute('aria-hidden', 'true');
+    head.appendChild(num); head.appendChild(ttl); head.appendChild(chev);
     card.appendChild(head);
-    var ul = document.createElement('ul');
-    ul.className = 'tl-padas';
-    (item.padas || []).forEach(function(p, pIdx) {
-      var li = document.createElement('li');
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'tl-pada';
-      b.onclick = function() { openSuttantaMatikaDetails(index, pIdx); };
-      var n = document.createElement('span'); n.className = 'tl-pn'; n.textContent = String(pIdx + 1);
-      var t = document.createElement('span'); t.className = 'tl-pt'; t.textContent = p.name;
-      var c = document.createElement('i'); c.className = 'fa-solid fa-chevron-right tl-chev'; c.setAttribute('aria-hidden', 'true');
-      b.appendChild(n); b.appendChild(t); b.appendChild(c);
-      li.appendChild(b); ul.appendChild(li);
-    });
-    card.appendChild(ul);
+    // දුක නම් පමණක් පෙන්වයි; ක්ලික් කළ විට එහි පද සහිත විස්තරය (openSuttantaMatikaDetails) පෙනේ
     container.appendChild(card);
   });
 }
