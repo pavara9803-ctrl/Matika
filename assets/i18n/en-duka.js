@@ -3403,3 +3403,79 @@ MX_I18N.add({
   "නො ඔඝා": "no oghā"
 });
 /* ==== /NIRUKTI-PALI 03-06-07 ==== */
+/* ==== MULA-PALI 08 (auto) ==== */
+MX_I18N.add({
+  "(ක) නීවරණා ධම්මා. (ඛ) නො නීවරණා ධම්මා.": "(a) Nīvaraṇā dhammā. (b) No nīvaraṇā dhammā.",
+  "(ක) නීවරණියා ධම්මා. (ඛ) අනීවරණියා ධම්මා.": "(a) Nīvaraṇiyā dhammā. (b) Anīvaraṇiyā dhammā.",
+  "(ක) නීවරණසම්පයුත්තා ධම්මා. (ඛ) නීවරණවිප්පයුත්තා ධම්මා.": "(a) Nīvaraṇasampayuttā dhammā. (b) Nīvaraṇavippayuttā dhammā.",
+  "නීවරණසම්පයුත්තා ධම්මා": "Nīvaraṇasampayuttā dhammā",
+  "**පද බෙදීම:** නීවරණ + සම්පයුත්ත + ආ + ධම්මා = නීවරණසම්පයුත්තා ධම්මා **නිරුක්ති අර්ථය:** නීවරණ ධර්මයන් සමඟ ඒකෝත්පාදාදී සතර සම්ප්‍රයෝග ලක්ෂණයෙන් මිශ්‍ර වූ ධර්ම \"නීවරණ සම්පයුත්ත\" නම් වේ. **අභිධෙය්‍යාර්ථය:** අකුසල් සිත් 12, තත්සම්ප්‍රයුක්ත චෛතසික 27. **විශේෂ සටහන:** නීවරණය ධර්මයන්හි සර්වාකුසල සාධාරණ වන්නා වූ උද්ධච්ච සහ මෝහය ඇතුලත් වේ. එම නිසා අකුසල චිත්ත - චෛතසික සමඟ සම්ප්‍රයුක්ත නොවන්නා වූ නීවරණයක් නැත.": "**Word division:** nīvaraṇa + sampayutta + ā + dhammā = nīvaraṇasampayuttā dhammā\n\n**Etymological meaning:** Dhammas mixed with the hindrance dhammas by the four characteristics of association — such as arising together — are called \"nīvaraṇasampayutta\" (associated with the hindrances).\n\n**Denotation (essential meaning):** 12 akusala cittas, 27 associated cetasikas.\n\n**Special note:** Among the hindrance dhammas are included restlessness and moha, which are common to all akusala. Therefore there is no hindrance that is not associated with akusala cittas and cetasikas.",
+  "නීවරණවිප්පයුත්තා ධම්මා": "Nīvaraṇavippayuttā dhammā",
+  "**පද බෙදීම:** නීවරණ + විප්පයුත්ත + ආ + ධම්මා = නීවරණවිප්පයුත්තා ධම්මා **නිරුක්ති අර්ථය:** නීවරණ ධර්මයන් සමඟ මිශ්‍ර නොවූ ධර්ම \"නීවරණ විප්පයුත්ත\" නම් වේ. **අභිධෙය්‍යාර්ථය:** දොළොස් අකුසල් සිත් වර්ජිත ඉතිරි සත්සැත්තෑ චිත්තය, තත්සම්ප්‍රයුක්ත අටතිස් චෛතසිකය, රූප 28, නිර්වාණය. **විශේෂ සටහන:** නීවරණ සම්ප්‍රයුක්ත සිත් හැර සෙසු සියලු සිත් \"නීවරණ විප්පයුත්ත\" වේ.": "**Word division:** nīvaraṇa + vippayutta + ā + dhammā = nīvaraṇavippayuttā dhammā\n\n**Etymological meaning:** Dhammas not mixed with the hindrance dhammas are called \"nīvaraṇavippayutta\" (dissociated from the hindrances).\n\n**Denotation (essential meaning):** The remaining 77 cittas excluding the 12 akusala cittas, the 38 associated cetasikas, 28 rūpas, Nibbāna.\n\n**Special note:** All cittas other than those associated with the hindrances are \"nīvaraṇavippayutta\".",
+  "(ක) නීවරණා චෙව ධම්මා නීවරණියා ච. (ඛ) නීවරණියා චෙව ධම්මා නො ච නීවරණා.": "(a) Nīvaraṇā ceva dhammā nīvaraṇiyā ca. (b) Nīvaraṇiyā ceva dhammā no ca nīvaraṇā.",
+  "**පද බෙදීම:** නීවරණියා + චෙව + ධම්මා + නො + ච + නීවරණා = නීවරණියා චෙව ධම්මා නො ච නීවරණා **නිරුක්ති අර්ථය:** නීවරණයන්ට අරමුණු වන්නා වූ ද එහෙත් නීවරණ නම් නොවූ ද ධර්ම. **අභිධෙය්‍යාර්ථය:** ලෞකික සිත් 81, නීවරණ ධර්ම වර්ජිත සූසාළිස් චෛතසිකය, රූප 28.": "**Word division:** nīvaraṇiyā + ceva + dhammā + no + ca + nīvaraṇā = nīvaraṇiyā ceva dhammā no ca nīvaraṇā\n\n**Etymological meaning:** Dhammas that are objects of the hindrances but are not themselves called hindrances.\n\n**Denotation (essential meaning):** 81 mundane cittas, 44 cetasikas excluding the hindrance dhammas, 28 rūpas.",
+  "(ක) නීවරණා චෙව ධම්මා නීවරණසම්පයුත්තා ච. (ඛ) නීවරණසම්පයුත්තා චෙව ධම්මා නො ච නීවරණා.": "(a) Nīvaraṇā ceva dhammā nīvaraṇasampayuttā ca. (b) Nīvaraṇasampayuttā ceva dhammā no ca nīvaraṇā.",
+  "**පද බෙදීම:** නීවරණසම්පයුත්තා + චෙව + ධම්මා + නො + ච + නීවරණා = නීවරණසම්පයුත්තා චෙව ධම්මා නො ච නීවරණා **නිරුක්ති අර්ථය:** නීවරණ ධර්මයන් සමඟ සම්ප්‍රයුක්ත වූ එහෙත් නීවරණ නම් නොවූ ධර්ම. **අභිධෙය්‍යාර්ථය:** අකුසල් සිත් 12, නීවරණ ධර්ම අට වර්ජිත තත්සම්ප්‍රයුක්ත එකුන්විසි චෛතසිකය.": "**Word division:** nīvaraṇasampayuttā + ceva + dhammā + no + ca + nīvaraṇā = nīvaraṇasampayuttā ceva dhammā no ca nīvaraṇā\n\n**Etymological meaning:** Dhammas that are associated with the hindrance dhammas but are not themselves called hindrances.\n\n**Denotation (essential meaning):** 12 akusala cittas, 19 associated cetasikas excluding the eight hindrance dhammas.",
+  "(ක) නීවරණවිප්පයුත්තා ඛො පන ධම්මා නීවරණියාපි. (ඛ) අනීවරණියාපි.": "(a) Nīvaraṇavippayuttā kho pana dhammā nīvaraṇiyāpi. (b) Anīvaraṇiyāpi.",
+  "නීවරණවිප්පයුත්තා ඛො පන ධම්මා නීවරණියාපි": "Nīvaraṇavippayuttā kho pana dhammā nīvaraṇiyāpi",
+  "**පද බෙදීම:** නීවරණවිප්පයුත්තා + ඛො + පන + ධම්මා + නීවරණියාපි = නීවරණවිප්පයුත්තා ඛො පන ධම්මා නීවරණියාපි **නිරුක්ති අර්ථය:** නීවරණ ධර්මයන් සමග මිශ්‍ර නොවූ ද එහෙත් නීවරණයන්ට අරමුණු වන්නා වූ ද ධර්ම. **අභිධෙය්‍යාර්ථය:** දොළොස් අකුසල් සිත් වර්ජිත ලෞකික සිත් 69, තත්සම්ප්‍රයුක්ත අටතිස් චෛතසිකය, දෝස විචිකිච්ඡා, රූප 28.": "**Word division:** nīvaraṇavippayuttā + kho + pana + dhammā + nīvaraṇiyāpi = nīvaraṇavippayuttā kho pana dhammā nīvaraṇiyāpi\n\n**Etymological meaning:** Dhammas that are not mixed with the hindrance dhammas but are objects of the hindrances.\n\n**Denotation (essential meaning):** 69 mundane cittas excluding the 12 akusala cittas, the 38 associated cetasikas, dosa and vicikicchā, 28 rūpas.",
+  "නීවරණවිප්පයුත්තා ඛො පන ධම්මා අනීවරණියාපි": "Nīvaraṇavippayuttā kho pana dhammā anīvaraṇiyāpi",
+  "**පද බෙදීම:** නීවරණවිප්පයුත්තා + ඛො + පන + ධම්මා + අනීවරණියාපි = නීවරණවිප්පයුත්තා ඛො පන ධම්මා අනීවරණියාපි **නිරුක්ති අර්ථය:** නීවරණ ධර්මයන් සමග මිශ්‍ර නොවූ ද නීවරණයන්ට අරමුණු නොවන්නා වූ ද ධර්ම. **අභිධෙය්‍යාර්ථය:** ලෝකෝත්තර සිත් 8, චෛතසික 36, නිර්වාණය.": "**Word division:** nīvaraṇavippayuttā + kho + pana + dhammā + anīvaraṇiyāpi = nīvaraṇavippayuttā kho pana dhammā anīvaraṇiyāpi\n\n**Etymological meaning:** Dhammas that are not mixed with the hindrance dhammas and are not objects of the hindrances.\n\n**Denotation (essential meaning):** 8 supramundane cittas, 36 cetasikas, Nibbāna."
+});
+/* ==== /MULA-PALI 08 ==== */
+/* ==== NIRUKTI-PALI 08 (auto) ==== */
+MX_I18N.add({
+  "**පද බෙදීම:** නීවරණ + ආ + ධම්මා = නීවරණා ධම්මා\n\n**නිරුක්ති අර්ථය:** \"චිත්තං නීවරන්ති පරියොනද්ධන්තීති = නීවරණා\" — කුසල් සිත් හාත්පසින් වළකාගෙන ධ්‍යාන මාර්ග ඵලයන්ට පැමිණිය නොහැකි සේ බාධා කරන බැවින් නීවරණ නම් වෙති.\n\n**අභිධෙය්‍යාර්ථය:** ලෝභ, ද්වේෂ, ථීන, මිද්ධ, උද්ධච්ච, කුක්කුච්ච, විචිකිච්ඡා, මෝහ යන නීවරණ ධර්ම 8.\n\n**විශේෂ සටහන:** කාමච්ඡන්දනීවරණ, බ්‍යාපාදනීවරණ, ථීනමිද්ධනීවරණ, උද්ධච්චකුක්කුච්චනීවරණ, විචිකිච්ඡානීවරණ, අවිජ්ජානීවරණ යන නීවරණ 6කි.": "**Word division:** nīvaraṇa + ā + dhammā = nīvaraṇā dhammā\n\n**Etymological meaning:** \"cittaṃ nīvaranti pariyonaddhantīti = nīvaraṇā\" — They are called \"nīvaraṇa\" (hindrances) because they completely obstruct wholesome cittas and prevent one from reaching jhāna, the paths and the fruits.\n\n**Denotation (essential meaning):** 8 hindrance dhammas: lobha, dosa, thīna, middha, uddhacca, kukkucca, vicikicchā, moha.\n\n**Special note:** There are six hindrances: the hindrance of sensual desire (kāmacchandanīvaraṇa), of ill will (byāpādanīvaraṇa), of sloth and torpor (thīnamiddhanīvaraṇa), of restlessness and remorse (uddhaccakukkuccanīvaraṇa), of doubt (vicikicchānīvaraṇa) and of ignorance (avijjānīvaraṇa).",
+  "චිත්තං නීවරන්ති පරියොනද්ධන්තීති = නීවරණා": "cittaṃ nīvaranti pariyonaddhantīti = nīvaraṇā"
+});
+/* ==== /NIRUKTI-PALI 08 ==== */
+
+/* 2026-12-04 — නීවරණ ගොච්ඡක නිවැරදි කිරීම් සහ මිශ්‍රක දුක පරිවර්තන */
+MX_I18N.add({
+ "නීවරණ ගොච්ඡකයට අයත් දුක මාතිකා 06 (මිශ්‍රක දුක 5 සමඟ)": "6 duka matikas of the Nīvaraṇa Gocchaka (with 5 mixed dukas)",
+ "දෝස, ථීන, මිද්ධ, උද්ධච්ච, කුක්කුච්ච, විචිකිච්ඡා, මෝහ යන සත දුක්ඛ සත්‍යයකි, ලෝභය සමුදය සත්‍යයකි.": "The seven — dosa, thīna, middha, uddhacca, kukkucca, vicikicchā, moha — are the truth of suffering; lobha is the truth of origin.",
+ "දෝස, ථීන, මිද්ධ, උද්ධච්ච, කුක්කුච්ච, විචිකිච්ඡා, මෝහ (7)": "dosa, thīna, middha, uddhacca, kukkucca, vicikicchā, moha (7)",
+ "**පද බෙදීම:** නීවරණ + විප්පයුත්ත + ආ + ධම්මා = නීවරණවිප්පයුත්තා ධම්මා\n\n**නිරුක්ති අර්ථය:** නීවරණ ධර්මයන් සමඟ මිශ්‍ර නොවූ ධර්ම \"නීවරණ විප්පයුත්ත\" නම් වේ.\n\n**අභිධෙය්‍යාර්ථය:** කුසල විපාක ක්‍රියා සිත් 77, චෛතසික 38, රූප 28, නිර්වාණය.\n\n**විශේෂ සටහන:** නීවරණ සම්ප්‍රයුක්ත සිත් හැර සෙසු සියලු සිත් \"නීවරණ විප්පයුත්ත\" වේ.": "**Word division:** nīvaraṇa + vippayutta + ā + dhammā = nīvaraṇavippayuttā dhammā\n\n**Etymological meaning:** Dhammas not mixed with the hindrance dhammas are called \"nīvaraṇavippayutta\" (dissociated from the hindrances).\n\n**Denotation (essential meaning):** 77 kusala, vipāka and kiriya cittas, 38 cetasikas, 28 rūpas, Nibbāna.\n\n**Special note:** All cittas other than those associated with the hindrances are \"nīvaraṇavippayutta\".",
+ "චෛතසික 38 + සුඛුම රූප 16 + නිර්වාණය": "38 cetasikas + 16 subtle rūpas + Nibbāna",
+ "ලෞකික සිත් 69 (අකුසල් හැර) + චෛතසික 38 + රූප 28": "69 mundane cittas (excluding the akusala) + 38 cetasikas + 28 rūpas",
+ "**පද බෙදීම:** නීවරණා + චෙව + ධම්මා + නීවරණසම්පයුත්තා + ච = නීවරණා චෙව ධම්මා නීවරණසම්පයුත්තා ච\n\n**නිරුක්ති අර්ථය:** නීවරණ නම් වූ ද නීවරණ ධර්මයන් සමඟ සම්ප්‍රයුක්ත වූ ද ධර්ම.\n\n**අභිධෙය්‍යාර්ථය:** ලෝභ, ද්වේෂ, ථීන, මිද්ධ, උද්ධච්ච, කුක්කුච්ච, විචිකිච්ඡා, මෝහ යන නීවරණ ධර්ම 8.": "**Word division:** nīvaraṇā + ceva + dhammā + nīvaraṇasampayuttā + ca = nīvaraṇā ceva dhammā nīvaraṇasampayuttā ca\n\n**Etymological meaning:** Dhammas that are called hindrances and are also associated with the hindrance dhammas.\n\n**Denotation (essential meaning):** The 8 hindrance dhammas: lobha, dosa, thīna, middha, uddhacca, kukkucca, vicikicchā, moha.",
+ "නීවරණවිප්පයුත්තා පදයේ ස්වරූපාර්ථ: කුසල විපාක ක්‍රියා සිත් 77, චෛතසික 38, රූප 28, නිර්වාණය.": "Essential meaning of the term nīvaraṇavippayuttā: 77 kusala, vipāka and kiriya cittas, 38 cetasikas, 28 rūpas, Nibbāna.",
+ "දොළොස් අකුසල් සිත් වර්ජිත ලෞකික සිත් එකුන් සැත්තෑව (69), තත්සම්ප්‍රයුක්ත අටතිස් චෛතසිකය, රූප 28.": "The 69 mundane cittas excluding the 12 akusala cittas, the 38 associated cetasikas, 28 rūpas.",
+ "**පද බෙදීම:** නීවරණවිප්පයුත්තා + ඛො + පන + ධම්මා + නීවරණියාපි = නීවරණවිප්පයුත්තා ඛො පන ධම්මා නීවරණියාපි\n\n**නිරුක්ති අර්ථය:** නීවරණ ධර්මයන් සමග මිශ්‍ර නොවූ ද එහෙත් නීවරණයන්ට අරමුණු වන්නා වූ ද ධර්ම.\n\n**අභිධෙය්‍යාර්ථය:** දොළොස් අකුසල් සිත් වර්ජිත ලෞකික සිත් 69, තත්සම්ප්‍රයුක්ත අටතිස් චෛතසිකය, රූප 28.": "**Word division:** nīvaraṇavippayuttā + kho + pana + dhammā + nīvaraṇiyāpi = nīvaraṇavippayuttā kho pana dhammā nīvaraṇiyāpi\n\n**Etymological meaning:** Dhammas that are not mixed with the hindrance dhammas but are objects of the hindrances.\n\n**Denotation (essential meaning):** The 69 mundane cittas excluding the 12 akusala cittas, the 38 associated cetasikas, 28 rūpas.",
+ "චෛතසික 38 + සුඛුම රූප 16": "38 cetasikas + 16 subtle rūpas",
+ "නො නීවරණ නීවරණිය අනීවරණිය දුකය (මිශ්‍රක)": "No Nīvaraṇa Nīvaraṇiya Anīvaraṇiya Duka (Mixed)",
+ "නො නීවරණා ධම්මා නීවරණියාපි අනීවරණියාපි": "No nīvaraṇā dhammā nīvaraṇiyāpi anīvaraṇiyāpi",
+ "නො නීවරණා - නීවරණ නම් නොවූ ද; නීවරණියාපි - නීවරණයන්ට අරමුණු වූ ද; අනීවරණියාපි - නීවරණයන්ට අරමුණු නොවූ ද ධර්මයෝ ඇත්තාහ.": "There are dhammas that are not hindrances yet are objects of the hindrances; and dhammas that are not hindrances and are not objects of the hindrances.",
+ "නො නීවරණා ධම්මා නීවරණියාපි": "No nīvaraṇā dhammā nīvaraṇiyāpi",
+ "ලෞකික සිත් 81, නීවරණ ධර්ම වර්ජිත චෛතසික 44, රූප 28.": "81 mundane cittas, 44 cetasikas excluding the hindrance dhammas, 28 rūpas.",
+ "නො නීවරණා ධම්මා අනීවරණියාපි": "No nīvaraṇā dhammā anīvaraṇiyāpi",
+ "ලෝභ, ද්වේෂ, ථීන, මිද්ධ, උද්ධච්ච, කුක්කුච්ච, විචිකිච්ඡා, මෝහ යන නීවරණ ධර්ම 8. (නීවරණා ධම්මා පදයේ ස්වරූපාර්ථ)": "The 8 hindrance dhammas: lobha, dosa, thīna, middha, uddhacca, kukkucca, vicikicchā, moha. (Essential meaning of the term nīvaraṇā dhammā)",
+ "නො නීවරණ නීවරණසම්පයුත්ත නීවරණවිප්පයුත්ත දුකය (මිශ්‍රක)": "No Nīvaraṇa Nīvaraṇasampayutta Nīvaraṇavippayutta Duka (Mixed)",
+ "නො නීවරණා ධම්මා නීවරණසම්පයුත්තාපි නීවරණවිප්පයුත්තාපි": "No nīvaraṇā dhammā nīvaraṇasampayuttāpi nīvaraṇavippayuttāpi",
+ "නීවරණ නොවන ධර්ම, නීවරණසම්පයුත්ත වශයෙනුත් නීවරණවිප්පයුත්ත වශයෙනුත් බෙදා දැක්වේ.": "Dhammas that are not hindrances are shown divided into nīvaraṇasampayutta and nīvaraṇavippayutta.",
+ "නො නීවරණා ධම්මා නීවරණසම්පයුත්තාපි": "No nīvaraṇā dhammā nīvaraṇasampayuttāpi",
+ "අකුසල් සිත් 12, නීවරණ ධර්ම වර්ජිත චෛතසික 19.": "12 akusala cittas, 19 cetasikas excluding the hindrance dhammas.",
+ "නො නීවරණා ධම්මා නීවරණවිප්පයුත්තාපි": "No nīvaraṇā dhammā nīvaraṇavippayuttāpi",
+ "නීවරණිය නීවරණසම්පයුත්ත නීවරණවිප්පයුත්ත දුකය (මිශ්‍රක)": "Nīvaraṇiya Nīvaraṇasampayutta Nīvaraṇavippayutta Duka (Mixed)",
+ "නීවරණියා ධම්මා නීවරණසම්පයුත්තාපි නීවරණවිප්පයුත්තාපි": "Nīvaraṇiyā dhammā nīvaraṇasampayuttāpi nīvaraṇavippayuttāpi",
+ "නීවරණිය ධර්ම, නීවරණසම්පයුත්ත වශයෙනුත් නීවරණවිප්පයුත්ත වශයෙනුත් බෙදා දැක්වේ.": "The nīvaraṇiya dhammas are shown divided into nīvaraṇasampayutta and nīvaraṇavippayutta.",
+ "නීවරණියා ධම්මා නීවරණසම්පයුත්තාපි": "Nīvaraṇiyā dhammā nīvaraṇasampayuttāpi",
+ "නීවරණියා ධම්මා නීවරණවිප්පයුත්තාපි": "Nīvaraṇiyā dhammā nīvaraṇavippayuttāpi",
+ "අකුසල් සිත් වර්ජිත ලෞකික සිත් 69, තත්සම්ප්‍රයුක්ත චෛතසික 38, රූප 28.": "69 mundane cittas excluding the akusala cittas, their 38 associated cetasikas, 28 rūpas.",
+ "ලෝකෝත්තර සිත් 8, චෛතසික 36, නිර්වාණය. (අනීවරණියා ධම්මා පදයේ ස්වරූපාර්ථ)": "8 supramundane cittas, 36 cetasikas, Nibbāna. (Essential meaning of the term anīvaraṇiyā dhammā)",
+ "නීවරණිය නීවරණ නො නීවරණ දුකය (මිශ්‍රක)": "Nīvaraṇiya Nīvaraṇa No Nīvaraṇa Duka (Mixed)",
+ "නීවරණියා ධම්මා නීවරණාපි නො නීවරණාපි": "Nīvaraṇiyā dhammā nīvaraṇāpi no nīvaraṇāpi",
+ "නීවරණිය ධර්ම, නීවරණ වශයෙනුත් නො නීවරණ වශයෙනුත් බෙදා දැක්වේ.": "The nīvaraṇiya dhammas are shown divided into nīvaraṇa and no nīvaraṇa.",
+ "නීවරණියා ධම්මා නීවරණාපි": "Nīvaraṇiyā dhammā nīvaraṇāpi",
+ "නීවරණියා ධම්මා නො නීවරණාපි": "Nīvaraṇiyā dhammā no nīvaraṇāpi",
+ "නීවරණසම්පයුත්ත නීවරණ නො නීවරණ දුකය (මිශ්‍රක)": "Nīvaraṇasampayutta Nīvaraṇa No Nīvaraṇa Duka (Mixed)",
+ "නීවරණසම්පයුත්තා ධම්මා නීවරණාපි නො නීවරණාපි": "Nīvaraṇasampayuttā dhammā nīvaraṇāpi no nīvaraṇāpi",
+ "නීවරණසම්පයුත්ත ධර්ම, නීවරණ වශයෙනුත් නො නීවරණ වශයෙනුත් බෙදා දැක්වේ.": "The nīvaraṇasampayutta dhammas are shown divided into nīvaraṇa and no nīvaraṇa.",
+ "නීවරණසම්පයුත්තා ධම්මා නීවරණාපි": "Nīvaraṇasampayuttā dhammā nīvaraṇāpi",
+ "නීවරණසම්පයුත්තා ධම්මා නො නීවරණාපි": "Nīvaraṇasampayuttā dhammā no nīvaraṇāpi",
+ "අකුසල් සිත් වර්ජිත සිත් 77, චෛතසික 38, රූප 28, නිර්වාණය. (නීවරණවිප්පයුත්තා ධම්මා පදයේ ස්වරූපාර්ථ)": "77 cittas excluding the akusala cittas, 38 cetasikas, 28 rūpas, Nibbāna. (Essential meaning of the term nīvaraṇavippayuttā dhammā)"
+});
+/* 2026-12-04 — නීවරණ 6.1 ස්වරූපාර්ථ */
+MX_I18N.add({
+  "දොළොස් අකුසල් සිත් වර්ජිත ලෞකික සිත් එකුන් සැත්තෑව ද, තත්සම්ප්‍රයුක්ත අටතිස් චෛතසිකය ද, අටවිසි රූපය ද ලැබෙන්නාහ.": "The 69 mundane cittas excluding the 12 akusala cittas, the 38 associated cetasikas and the 28 rūpas are obtained."
+});
