@@ -2161,3 +2161,6 @@ MX_I18N.add({
   "විඥානස්කන්ධය": "Consciousness aggregate (viññāṇakkhandha)"
 });
 /* ==== /SKANDHA-SI ==== */
+/* ==== SVARTHA-ZH (auto) ==== */
+MX_I18N.add({"සිත් 89, චෛතසික 52, සූක්ෂ්ම රූප 16, නිර්වාණය.":"89 cittas, 52 cetasikas, 16 subtle rūpas, Nibbāna."});
+/* ==== /SVARTHA-ZH ==== */
