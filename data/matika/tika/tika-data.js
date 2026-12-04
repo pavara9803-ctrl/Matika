@@ -10,11 +10,11 @@
 
 function makeSkandha(rupa, vedana, sanna, sankhara, vinnana) {
   return [
-    { num: 1, name: 'රූපක්ඛන්ධෝ', value: rupa },
-    { num: 2, name: 'වේදනාක්ඛන්ධෝ', value: vedana },
-    { num: 3, name: 'සඤ්ඤාක්ඛන්ධෝ', value: sanna },
-    { num: 4, name: 'සංඛාරක්ඛන්ධෝ', value: sankhara },
-    { num: 5, name: 'විඤ්ඤාණක්ඛන්ධෝ', value: vinnana }
+    { num: 1, name: 'රූපස්කන්ධය', value: rupa },
+    { num: 2, name: 'වේදනාස්කන්ධය', value: vedana },
+    { num: 3, name: 'සංඥාස්කන්ධය', value: sanna },
+    { num: 4, name: 'සංස්කාරස්කන්ධය', value: sankhara },
+    { num: 5, name: 'විඥානස්කන්ධය', value: vinnana }
   ];
 }
 

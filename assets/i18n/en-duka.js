@@ -3086,3 +3086,12 @@ MX_I18N.add({
   "**පද බෙදීම:** හෙතු + විප්පයුත්ත + ආ + ධම්මා = හෙතුවිප්පයුත්තා ධම්මා **නිරුක්ති අර්ථය:** \"හෙතුනා විප්පයුත්තාති = හෙතුවිප්පයුත්තා\" — හේතු ධර්මයන් සමඟ ඒකෝත්පාදාදී ලක්ෂණ නැත්තාවූ ධර්මයෝ \"හෙතුවිප්පයුත්තා\" නම් වේ. **අභිධෙය්‍යාර්ථය:** අහේතුක සිත් 18, ඡන්දය හැර චෛතසික 12, මෝහ මූල දෙසිත්හි මෝහය, රූප 28, නිර්වාණය.": "**Word division:** hetu + vippayutta + ā + dhammā = hetuvippayuttā dhammā\n\n**Etymological meaning:** \"hetunā vippayuttāti = hetuvippayuttā\" — Dhammas that lack the characteristic of arising together with the root dhammas, and so on, are called \"hetuvippayuttā\" (dissociated from roots).\n\n**Denotation (essential meaning):** 18 rootless cittas, 12 cetasikas excluding chanda, moha in the two moha-rooted cittas, 28 rūpas, Nibbāna."
 });
 /* ==== /SPLIT-PLUS 01 ==== */
+/* ==== SKANDHA-SI (auto) ==== */
+MX_I18N.add({
+  "රූපස්කන්ධය": "Matter aggregate (rūpakkhandha)",
+  "වේදනාස්කන්ධය": "Feeling aggregate (vedanākkhandha)",
+  "සංඥාස්කන්ධය": "Perception aggregate (saññākkhandha)",
+  "සංස්කාරස්කන්ධය": "Formations aggregate (saṅkhārakkhandha)",
+  "විඥානස්කන්ධය": "Consciousness aggregate (viññāṇakkhandha)"
+});
+/* ==== /SKANDHA-SI ==== */
