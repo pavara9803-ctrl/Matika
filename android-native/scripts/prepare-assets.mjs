@@ -1,7 +1,6 @@
 // වෙබ් අඩවියේ ගොනු Android ඇප් එකේ assets වෙත පිටපත් කරයි (build වන විට).
 //  • Font Awesome CDN සබැඳිය → ඇප් එක ඇතුළේ ඇති පිටපතට (offline සඳහා)
-//  • index.html: <html data-mx-lang-home> (භාෂා බොත්තම මුල් පිටුවේ පමණක්)
-//  • i18n.js: භාෂා බොත්තම මුල් පිටුවේ පමණක් පෙන්වන ආරක්ෂකය නැවත යොදයි
+//  • භාෂා මාරු බොත්තම වෙබ් අඩවියේ මෙන්ම සෑම පිටුවකම ශීර්ෂයේ පෙනේ (i18n.js වෙනස් නොකර පිටපත් කරයි)
 //  • vendor/fontawesome ගොනු cdnjs වෙතින් බාගත කරයි (git තුළ තබා ගන්නේ නැත)
 // ධාවනය: node android-native/scripts/prepare-assets.mjs   (repo මුලේ සිට)
 import { cpSync, rmSync, mkdirSync, readdirSync, statSync, readFileSync, writeFileSync, unlinkSync, existsSync } from 'node:fs';
@@ -30,11 +29,8 @@ const NATIVE_SCRIPTS =
   '<script src="/assets/js/native-update.js" defer></script>\n' +
   '<script src="/assets/js/native-review.js" defer></script>\n';
 
-function fixHtml(text, isIndex) {
+function fixHtml(text) {
   text = text.replace(FA_CDN, FA_LOCAL);
-  if (isIndex) {
-    text = text.replace('<html lang="si" class="h-full">', '<html lang="si" class="h-full" data-mx-lang-home>');
-  }
   if (!text.includes('native-update.js')) {
     if (!text.includes('</body>')) throw new Error('HTML පිටුවක </body> හමු නොවීය');
     text = text.replace('</body>', NATIVE_SCRIPTS + '</body>');
@@ -67,7 +63,7 @@ let count = 0;
 for (const f of ROOT_FILES) {
   const src = join(root, f);
   if (!existsSync(src)) continue;
-  if (f.endsWith('.html')) writeFileSync(join(assets, f), fixHtml(readFileSync(src, 'utf8'), f === 'index.html'));
+  if (f.endsWith('.html')) writeFileSync(join(assets, f), fixHtml(readFileSync(src, 'utf8')));
   else cpSync(src, join(assets, f));
   count++;
 }
@@ -88,19 +84,8 @@ for (const folder of ['assets', 'data', 'matika', 'paramattha']) {
     if (rel.startsWith('assets/js/') && SKIP_JS.has(name)) return;
     const dest = join(assets, rel);
     mkdirSync(dirname(dest), { recursive: true });
-    if (name.endsWith('.html')) writeFileSync(dest, fixHtml(readFileSync(src, 'utf8'), false));
-    else if (rel === 'assets/js/i18n.js') {
-      let t = readFileSync(src, 'utf8');
-      const old = "    var header = document.querySelector('body > header') || document.querySelector('header');";
-      const neu = "    /* භාෂා මාරු බොත්තම මුල් පිටුවේ පමණක් (index.html හි <html data-mx-lang-home>) */\n" +
-        "    if (!document.documentElement.hasAttribute('data-mx-lang-home')) return;\n" +
-        "    var header = document.querySelector('header.home-header') || document.querySelector('body > header') || document.querySelector('header');";
-      if (!t.includes('data-mx-lang-home')) {
-        if (!t.includes(old)) throw new Error('i18n.js: injectToggle() හි අපේක්ෂිත පේළිය හමු නොවීය');
-        t = t.replace(old, neu);
-      }
-      writeFileSync(dest, t);
-    } else cpSync(src, dest);
+    if (name.endsWith('.html')) writeFileSync(dest, fixHtml(readFileSync(src, 'utf8')));
+    else cpSync(src, dest);
     count++;
   });
 }
