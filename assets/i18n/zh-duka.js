@@ -3048,3 +3048,32 @@ MX_I18N.add({
  "සංයෝජනවිප්පයුත්තා ධම්මා සංයෝජනාපි": "Saṃyojanavippayuttā dhammā saṃyojanāpi",
  "සංයෝජනවිප්පයුත්තා ධම්මා නො සංයෝජනාපි": "Saṃyojanavippayuttā dhammā no saṃyojanāpi"
 }, 'zh');
+
+/* 2026-12-04 — දුක 01–04 pali: මූල පාළියේ (ක)/(ඛ) ආකාරය */
+MX_I18N.add({
+ "(ක) හෙතූ ධම්මා. (ඛ) න හෙතූ ධම්මා.": "(a) Hetū dhammā. (b) Na hetū dhammā.",
+ "(ක) සහෙතුකා ධම්මා. (ඛ) අහෙතුකා ධම්මා.": "(a) Sahetukā dhammā. (b) Ahetukā dhammā.",
+ "(ක) හෙතුසම්පයුත්තා ධම්මා. (ඛ) හෙතුවිප්පයුත්තා ධම්මා.": "(a) Hetusampayuttā dhammā. (b) Hetuvippayuttā dhammā.",
+ "(ක) හෙතූ චෙව ධම්මා සහෙතුකා ච. (ඛ) සහෙතුකා චෙව ධම්මා න ච හෙතූ.": "(a) Hetū ceva dhammā sahetukā ca. (b) Sahetukā ceva dhammā na ca hetū.",
+ "(ක) හෙතූ චෙව ධම්මා හෙතුසම්පයුත්තා ච. (ඛ) හෙතුසම්පයුත්තා චෙව ධම්මා න ච හෙතූ.": "(a) Hetū ceva dhammā hetusampayuttā ca. (b) Hetusampayuttā ceva dhammā na ca hetū.",
+ "(ක) න හෙතූ ඛො පන ධම්මා සහෙතුකාපි. (ඛ) අහෙතුකාපි.": "(a) Na hetū kho pana dhammā sahetukāpi. (b) Ahetukāpi.",
+ "(ක) සප්පච්චයා ධම්මා. (ඛ) අප්පච්චයා ධම්මා.": "(a) Sappaccayā dhammā. (b) Appaccayā dhammā.",
+ "(ක) සඞ්ඛතා ධම්මා. (ඛ) අසඞ්ඛතා ධම්මා.": "(a) Saṅkhatā dhammā. (b) Asaṅkhatā dhammā.",
+ "(ක) සනිදස්සනා ධම්මා. (ඛ) අනිදස්සනා ධම්මා.": "(a) Sanidassanā dhammā. (b) Anidassanā dhammā.",
+ "(ක) සප්පටිඝා ධම්මා. (ඛ) අප්පටිඝා ධම්මා.": "(a) Sappaṭighā dhammā. (b) Appaṭighā dhammā.",
+ "(ක) රූපිනො ධම්මා. (ඛ) අරූපිනො ධම්මා.": "(a) Rūpino dhammā. (b) Arūpino dhammā.",
+ "(ක) ලොකියා ධම්මා. (ඛ) ලොකුත්තරා ධම්මා.": "(a) Lokiyā dhammā. (b) Lokuttarā dhammā.",
+ "(ක) කෙනචි විඤ්ඤෙය්‍යා ධම්මා. (ඛ) කෙනචි න විඤ්ඤෙය්‍යා ධම්මා.": "(a) Kenaci viññeyyā dhammā. (b) Kenaci na viññeyyā dhammā.",
+ "(ක) ආසවා ධම්මා. (ඛ) නො ආසවා ධම්මා.": "(a) Āsavā dhammā. (b) No āsavā dhammā.",
+ "(ක) සාසවා ධම්මා. (ඛ) අනාසවා ධම්මා.": "(a) Sāsavā dhammā. (b) Anāsavā dhammā.",
+ "(ක) ආසවසම්පයුත්තා ධම්මා. (ඛ) ආසවවිප්පයුත්තා ධම්මා.": "(a) Āsavasampayuttā dhammā. (b) Āsavavippayuttā dhammā.",
+ "(ක) ආසවා චෙව ධම්මා සාසවා ච. (ඛ) සාසවා චෙව ධම්මා නො ච ආසවා.": "(a) Āsavā ceva dhammā sāsavā ca. (b) Sāsavā ceva dhammā no ca āsavā.",
+ "(ක) ආසවා චෙව ධම්මා ආසවසම්පයුත්තා ච. (ඛ) ආසවසම්පයුත්තා චෙව ධම්මා නො ච ආසවා.": "(a) Āsavā ceva dhammā āsavasampayuttā ca. (b) Āsavasampayuttā ceva dhammā no ca āsavā.",
+ "(ක) ආසවවිප්පයුත්තා ඛො පන ධම්මා සාසවාපි. (ඛ) අනාසවාපි.": "(a) Āsavavippayuttā kho pana dhammā sāsavāpi. (b) Anāsavāpi.",
+ "(ක) සංයොජනා ධම්මා. (ඛ) නො සංයොජනා ධම්මා.": "(a) Saṃyojanā dhammā. (b) No saṃyojanā dhammā.",
+ "(ක) සංයොජනියා ධම්මා. (ඛ) අසංයොජනියා ධම්මා.": "(a) Saṃyojaniyā dhammā. (b) Asaṃyojaniyā dhammā.",
+ "(ක) සංයොජනසම්පයුත්තා ධම්මා. (ඛ) සංයොජනවිප්පයුත්තා ධම්මා.": "(a) Saṃyojanasampayuttā dhammā. (b) Saṃyojanavippayuttā dhammā.",
+ "(ක) සංයොජනා චෙව ධම්මා සංයොජනියා ච. (ඛ) සංයොජනියා චෙව ධම්මා නො ච සංයොජනා.": "(a) Saṃyojanā ceva dhammā saṃyojaniyā ca. (b) Saṃyojaniyā ceva dhammā no ca saṃyojanā.",
+ "(ක) සංයොජනා චෙව ධම්මා සංයොජනසම්පයුත්තා ච. (ඛ) සංයොජනසම්පයුත්තා චෙව ධම්මා නො ච සංයොජනා.": "(a) Saṃyojanā ceva dhammā saṃyojanasampayuttā ca. (b) Saṃyojanasampayuttā ceva dhammā no ca saṃyojanā.",
+ "(ක) සංයොජනවිප්පයුත්තා ඛො පන ධම්මා සංයොජනියාපි. (ඛ) අසංයොජනියාපි.": "(a) Saṃyojanavippayuttā kho pana dhammā saṃyojaniyāpi. (b) Asaṃyojaniyāpi."
+}, 'zh');
