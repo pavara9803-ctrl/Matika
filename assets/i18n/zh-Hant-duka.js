@@ -3473,3 +3473,9 @@ MX_I18N.add({
  "යොගවිප්පයුත්තා ධම්මා යොගාපි": "Yogavippayuttā dhammā yogāpi",
  "යොගවිප්පයුත්තා ධම්මා නො යොගාපි": "Yogavippayuttā dhammā no yogāpi"
 }, 'zh-Hant');
+/* ==== NIRUKTI-PALI 03-06-07 (auto) ==== */
+MX_I18N.add({
+  "න යොගා = නො යොගා": "na yogā = no yogā",
+  "නො ඔඝා": "no oghā"
+}, 'zh-Hant');
+/* ==== /NIRUKTI-PALI 03-06-07 ==== */
