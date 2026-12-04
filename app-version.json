@@ -21,14 +21,13 @@
     "notes": "භාෂා මාරුව වේගවත් කළා; ඉක්මනින් මාරු කළ විට පාඨ මිශ්‍ර වීම නිවැරදි කළා."
   },
   "linux": {
-    "version": "1.0.17",
-    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.17/Abhidhamma-Matika.deb",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/linux-v1.0.17",
-    "size": 7377978,
-    "url2": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.17/Abhidhamma-Matika.AppImage",
-    "size2": 85875192,
+    "version": "1.0.18",
+    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.18/Abhidhamma-Matika.deb",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/linux-v1.0.18",
+    "size": 7461766,
+    "url2": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.18/Abhidhamma-Matika.AppImage",
+    "size2": 85965304,
     "label2": ".AppImage (ඕනෑම distro)",
-    "date": "2026-12-03",
-    "notes": "භාෂා මාරුව වේගවත් කළා; ඉක්මනින් මාරු කළ විට පාඨ මිශ්‍ර වීම නිවැරදි කළා."
+    "date": "2026-12-04"
   }
 }
