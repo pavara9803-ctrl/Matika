@@ -26,6 +26,33 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-04-13',
+    date: '2026-12-04',
+    title: {
+      si: 'ඕඝ ගොච්ඡකය: නිරුක්ති පාළිය මූල පාළියට අනුව',
+      en: 'Ogha Gocchaka: etymology Pali per the root text',
+      my: 'ဩဃဂေါစ္ဆက - မူလပါဠိအတိုင်း နိရုတ္တိပါဠိ',
+      zh: '暴流类：依根本巴利更正词源巴利文',
+      'zh-Hant': '暴流類：依根本巴利更正詞源巴利文'
+    },
+    items: [
+      {
+        areas: ['duka'],
+        where: ['දුක මාතිකා', '06. ඕඝ ගොච්ඡකය', 'නිරුක්ති'],
+        what: {
+          si: 'මූල පාළියට අනුව නිරුක්ති පාළියේ දිගු "ඕ" කෙටි "ඔ" කරන ලදී: 1.1 "ඔහනන්ති ඔසීදාපෙන්තීති = ඔඝා" (නිරුක්තිය සහ පදාර්ථය), 1.2 "න ඔඝා = නො ඔඝා", 2.1 පදාර්ථයේ "ඔඝෙහි අතික්කමිතබ්බා = ඔඝනියා", සහ 4.2 / 5.2 හි "… න ච ඕඝා" → "… නො ච ඔඝා".',
+          en: 'Following the root text, the long "ō" in the etymology Pali was corrected to short "o": 1.1 "ohananti osīdāpentīti = oghā" (etymology and word meaning), 1.2 "na oghā = no oghā", 2.1 word meaning "oghehi atikkamitabbā = oghaniyā", and in 4.2 / 5.2 "… na ca oghā" → "… no ca oghā".',
+          my: 'မူလပါဠိအတိုင်း နိရုတ္တိပါဠိကို ပြင်ဆင်ခဲ့သည် — ၁.၁ "ဩဟနန္တိ ဩသီဒါပေန္တီတိ = ဩဃာ"၊ ၁.၂ "န ဩဃာ = နော ဩဃာ"၊ ၂.၁ ပုဒ်အနက်ရှိ "ဩဃေဟိ အတိက္ကမိတဗ္ဗာ = ဩဃနိယာ"၊ ၄.၂ / ၅.၂ တွင် "… န စ ဩဃာ" → "… နော စ ဩဃာ"။',
+          zh: '依根本巴利更正词源巴利文：1.1“ohananti osīdāpentīti = oghā”（词源与词义）、1.2“na oghā = no oghā”、2.1 词义中的“oghehi atikkamitabbā = oghaniyā”，以及 4.2 / 5.2 中“… na ca oghā”→“… no ca oghā”。',
+          'zh-Hant': '依根本巴利更正詞源巴利文：1.1「ohananti osīdāpentīti = oghā」（詞源與詞義）、1.2「na oghā = no oghā」、2.1 詞義中的「oghehi atikkamitabbā = oghaniyā」，以及 4.2 / 5.2 中「… na ca oghā」→「… no ca oghā」。'
+        },
+        before: 'ඕහනන්ති ඕසීදාපෙන්තී\'ති = ඕඝා; න ඕඝා = නො ඕඝා; න ච ඕඝා',
+        after: 'ඔහනන්ති ඔසීදාපෙන්තීති = ඔඝා; න ඔඝා = නො ඔඝා; නො ච ඔඝා',
+        link: 'matika/duka-matika.html?g=6&d=1&k=0'
+      }
+    ]
+  },
+  {
     id: '2026-12-04-12',
     date: '2026-12-04',
     title: {
