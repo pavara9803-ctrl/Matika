@@ -26,6 +26,117 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-05',
+    date: '2026-12-05',
+    title: {
+      si: 'චිත්ත පරමාර්ථය — චිත්තවීථි කොටසේ නිවැරදි කිරීම්',
+      en: 'Citta paramattha — corrections in the mental-process (vīthi) section',
+      my: 'စိတ်ပရမတ် — ဝီထိအပိုင်း ပြင်ဆင်ချက်များ',
+      zh: '心胜义法 — 心路部分的订正',
+      'zh-Hant': '心勝義法 — 心路部分的訂正'
+    },
+    items: [
+      {
+        areas: ['paramattha'],
+        where: ['චිත්තවීථි'],
+        what: {
+          si: 'අතීත භවඞ්ගය “අරමුණ ඉපිද ද්වාරයට පැමිණෙන තෙක් ඉක්ම යන භවඞ්ග” ලෙස නිවැරදි කළා; අට්ඨකථාවල “භවඞ්ගුපච්ඡේද” යනු ආවර්ජන සිත බව නිවැරදි කළා.',
+          en: 'Corrected atīta-bhavaṅga as “the bhavaṅgas that pass until the arisen object reaches the door”; corrected that in the Commentaries “bhavaṅgupaccheda” refers to the adverting citta.',
+          my: 'အတီတဘဝင်ကို “အာရုံဖြစ်ပေါ်ပြီး ဒွါရသို့ ရောက်သည်အထိ ကျော်လွန်သွားသော ဘဝင်” ဟု ပြင်ဆင်ခဲ့သည်; အဋ္ဌကထာများတွင် “ဘဝင်္ဂုပစ္ဆေဒ” သည် အာဝဇ္ဇနစိတ်ဖြစ်ကြောင်း ပြင်ဆင်ခဲ့သည်။',
+          zh: '将过去有分订正为“所缘生起至到达门为止所经过的有分”；订正义注中“有分断”指转向心。',
+          'zh-Hant': '將過去有分訂正為「所緣生起至到達門為止所經過的有分」；訂正義註中「有分斷」指轉向心。'
+        },
+        before: 'අරමුණ ඉන්ද්‍රියයට ගැටුණු පසු පහළ වන භවඞ්ග',
+        after: 'අරමුණ ඉපිද ද්වාරයෙහි ගැටී ප්‍රකට වන තෙක් ඉක්ම යන භවඞ්ග',
+        link: 'paramattha/citta.html#sec-vithi'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['චිත්තවීථි'],
+        what: {
+          si: 'තදාරම්මණ නොලැබෙන අවස්ථාව අතිඉෂ්ට අරමුණ ලෙසත්, ජවන–තදාරම්මණ වේදනා නීතිය ක්‍රියා ජවනවලට අදාළ බවත්, ද්වේෂ ජවන 2 + මහාක්‍රියා උපෙක්ෂා 4 ට පසු උපෙක්ෂා තදාරම්මණ 6 ලැබෙන බවත් (ඒකාන්ත), තදාරම්මණයට හේතු තුනේ “කාමාවචර අරමුණ” ද නිවැරදි කළා.',
+          en: 'Corrected: the case without tadārammaṇa concerns an extremely desirable object; the feeling rule between javana and tadārammaṇa applies to functional javanas; after the 6 javanas (2 hateful + 4 great-functional with equanimity) the 6 equanimous tadārammaṇas arise (invariably); and “a sense-sphere object” restored among the three conditions of tadārammaṇa.',
+          my: 'တဒါရုံ မရသည့်အခြေအနေကို အလွန်ကောင်းသော အာရုံဟုလည်းကောင်း၊ ဇော–တဒါရုံ ဝေဒနာ စည်းမျဉ်းသည် ကြိယာဇောနှင့် သက်ဆိုင်ကြောင်းလည်းကောင်း၊ ဒေါသဇော ၂ + မဟာကြိယာ ဥပေက္ခာ ၄ ပြီးနောက် ဥပေက္ခာ တဒါရုံ ၆ ရကြောင်း (ဧကန်)လည်းကောင်း၊ တဒါရုံ၏ အကြောင်း ၃ ပါးတွင် “ကာမာဝစရ အာရုံ” ကိုလည်းကောင်း ပြင်ဆင်ခဲ့သည်။',
+          zh: '订正：无彼所缘的情况是极可意所缘；速行与彼所缘的受之规则适用于唯作速行；2个嗔速行与4个大唯作舍俱速行之后必生6个舍俱彼所缘；并在彼所缘的三因中补回“欲界所缘”。',
+          'zh-Hant': '訂正：無彼所緣的情況是極可意所緣；速行與彼所緣的受之規則適用於唯作速行；2個瞋速行與4個大唯作捨俱速行之後必生6個捨俱彼所緣；並在彼所緣的三因中補回「欲界所緣」。'
+        },
+        before: 'අතිමහන්ත අනිෂ්ට අරමුණ',
+        after: 'අතිඉෂ්ට අරමුණ (බුදුරජාණන් වහන්සේගේ රූපය ආදී)',
+        link: 'paramattha/citta.html#sec-vithi'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['චිත්තවීථි'],
+        what: {
+          si: 'අර්පණා ජවනය මන්දප්‍රඥයාට 5 වැන්න, තික්ඛප්‍රඥයාට 4 වැන්න ලෙස නිවැරදි කළා; ස්වප්න වීථියේ කුසල/අකුසල ජවන ලැබෙන බව නිවැරදි කළා; අතීතග්‍රහණ වීථියේ විභූත අරමුණකට තදාරම්මණ දෙකක් ලැබෙන බව සහ එක් අක්ෂර ශබ්දයකට සමූහග්‍රහණ වීථි අවශ්‍ය නොවන බව නිවැරදි කළා.',
+          en: 'Corrected the absorption javana to the 5th for the dull-witted and the 4th for the keen-witted; corrected that wholesome/unwholesome javanas do occur in the dream process; corrected that a clear object in the past-grasping process gets two tadārammaṇas, and that a single-syllable sound needs no aggregate-grasping process.',
+          my: 'အပ္ပနာဇောကို ပညာနုသူအတွက် ၅ ခုမြောက်၊ ပညာထက်သူအတွက် ၄ ခုမြောက်ဟု ပြင်ဆင်ခဲ့သည်; အိပ်မက်ဝီထိတွင် ကုသိုလ်/အကုသိုလ်ဇော ဖြစ်ကြောင်း ပြင်ဆင်ခဲ့သည်; အတီတဂ္ဂဟဏဝီထိတွင် ထင်ရှားသော အာရုံအတွက် တဒါရုံ ၂ ကြိမ် ရကြောင်းနှင့် အက္ခရာတစ်လုံး အသံအတွက် သမူဟဂ္ဂဟဏဝီထိ မလိုကြောင်း ပြင်ဆင်ခဲ့သည်။',
+          zh: '订正安止速行：钝慧者为第5个，利慧者为第4个；订正梦路中会生起善/不善速行；订正过去取路中明显所缘有两个彼所缘，单音节之声不需聚取路。',
+          'zh-Hant': '訂正安止速行：鈍慧者為第5個，利慧者為第4個；訂正夢路中會生起善/不善速行；訂正過去取路中明顯所緣有兩個彼所緣，單音節之聲不需聚取路。'
+        },
+        before: 'මන්දප්‍රඥයාට 4 වැන්න, තික්ඛප්‍රඥයාට 5 වැන්න',
+        after: 'මන්දප්‍රඥයාට පස්වැනි ජවනයත්, තික්ඛප්‍රඥයාට සතරවැනි ජවනයත්',
+        link: 'paramattha/citta.html#sec-vithi'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['චිත්තවීථි'],
+        what: {
+          si: 'නිරෝධසමාපත්තියේ විදර්ශනාව විඤ්ඤාණඤ්චායතනය දක්වා බවත් ආකිඤ්චඤ්ඤායතනයෙන් නැගිට පූර්වකෘත්‍ය සතර කරන බවත්, අරූප භවයේ නොලැබෙන හේතුවත් නිවැරදි කළා. මරණාසන්න වීථියේ අභිනව ප්‍රතිසන්ධිය මරණාසන්න ජවන ගත් අරමුණම ගන්නා බව, අසඤ්ඤසත්තයෙන් චුත වූ පසු සහේතුක ප්‍රතිසන්ධි 8, ශුද්ධාවාස අනාගාමීන් පිළිබඳ කොටස, සහ පරිනිර්වාණ වීථියේ කර්මාදිය අරමුණු නොවන බව හා ප්‍රත්‍යවේක්ෂණ වීථියේ ජවන පස්වරක් බව නිවැරදි කළා.',
+          en: 'Corrected: in cessation attainment, insight is practised up to the base of infinite consciousness, and on emerging from the base of nothingness the four preliminary duties are done; the reason it is not obtained in the formless realm. In the near-death process, the new rebirth-linking takes the very object of the near-death javana; after passing away from the non-percipient realm there are 8 rooted rebirth-linkings; the passage on non-returners in the Pure Abodes; and in the parinibbāna process kamma etc. are not objects and the reviewing process has five javanas.',
+          my: 'နိရောဓသမာပတ်တွင် ဝိပဿနာကို ဝိညာဏဉ္စာယတနအထိ ပြုကြောင်း၊ အာကိဉ္စညာယတနမှ ထ၍ ပုဗ္ဗကိစ္စ ၄ ပါး ပြုကြောင်းနှင့် အရူပဘုံတွင် မရသည့် အကြောင်းကို ပြင်ဆင်ခဲ့သည်။ မရဏာသန္နဝီထိတွင် ပဋိသန္ဓေသစ်သည် မရဏာသန္နဇော ယူသော အာရုံကိုပင် ယူကြောင်း၊ အသညသတ်မှ စုတေပြီးနောက် သဟိတ်ပဋိသန္ဓေ ၈ ပါး၊ သုဒ္ဓါဝါသ အနာဂါမ်များ အပိုင်း၊ ပရိနိဗ္ဗာနဝီထိတွင် ကံစသည် အာရုံမဖြစ်ကြောင်းနှင့် ပစ္စဝေက္ခဏဝီထိတွင် ဇော ၅ ကြိမ် ဖြစ်ကြောင်း ပြင်ဆင်ခဲ့သည်။',
+          zh: '订正：灭尽定中观禅修至识无边处，从无所有处出定后作四种前行事；以及无色界不得灭尽定的原因。临死路中新结生取临死速行之同一所缘；无想有情死后有8种有因结生；净居天不还者一段；般涅槃路中业等不为所缘，省察路有五个速行。',
+          'zh-Hant': '訂正：滅盡定中觀禪修至識無邊處，從無所有處出定後作四種前行事；以及無色界不得滅盡定的原因。臨死路中新結生取臨死速行之同一所緣；無想有情死後有8種有因結生；淨居天不還者一段；般涅槃路中業等不為所緣，省察路有五個速行。'
+        },
+        before: 'පෙර චුතියේ අරමුණ',
+        after: 'මරණාසන්න ජවන ගත් අරමුණම',
+        link: 'paramattha/citta.html#sec-vithi'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['චිත්තවීථි'],
+        what: {
+          si: 'නිරෝධසමාපත්තියේ චිත්තජ රූප නිරුද්ධ වන්නේ දහසයවන චිත්තක්ෂණයේදී බවත්, මරණයේදී කුඩා චිත්තක්ෂණ 48කට පසු බවත් නිවැරදි කළා.',
+          en: 'Corrected that in cessation attainment mind-born rūpa ceases at the 16th mind-moment, and at death after 48 minor mind-moments.',
+          my: 'နိရောဓသမာပတ်တွင် စိတ္တဇရုပ် ချုပ်သည်မှာ ၁၆ ခုမြောက် စိတ္တက္ခဏ၌ဖြစ်ကြောင်းနှင့် သေခြင်း၌ ခဏငယ် ၄၈ ခု ပြီးနောက်ဖြစ်ကြောင်း ပြင်ဆင်ခဲ့သည်။',
+          zh: '订正灭尽定中心生色于第16心刹那灭，死亡时于48个小心刹那之后灭。',
+          'zh-Hant': '訂正滅盡定中心生色於第16心剎那滅，死亡時於48個小心剎那之後滅。'
+        },
+        before: 'දසවන / 51',
+        after: 'දහසයවන / 48',
+        link: 'paramattha/citta.html#sec-vithi'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['චිත්තවීථි'],
+        what: {
+          si: 'ලෞකික අභිඤ්ඤා වීථි සටහන් 26 සහ 27හි ගෝත්‍රභූ ස්ථානයේ “වෝ” → “ගෝ” ලෙස නිවැරදි කළා (මූලාශ්‍ර පොතේ දෝෂයක්).',
+          en: 'In process diagrams 26 and 27 (mundane direct knowledge), corrected “vo” → “go” at the gotrabhū position (an error in the source book).',
+          my: 'လောကီ အဘိညာဉ်ဝီထိ ပုံ ၂၆ နှင့် ၂၇ တွင် ဂေါတြဘူ နေရာ၌ “ဝေါ” ကို “ဂေါ” ဟု ပြင်ဆင်ခဲ့သည် (မူရင်းစာအုပ်၏ အမှား)။',
+          zh: '在世间神通路图26、27中，将种姓位置的“vo”订正为“go”（原书之误）。',
+          'zh-Hant': '在世間神通路圖26、27中，將種姓位置的「vo」訂正為「go」（原書之誤）。'
+        },
+        before: 'වෝ',
+        after: 'ගෝ',
+        link: 'paramattha/citta.html#sec-vithi'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['චිත්තවීථි'],
+        what: {
+          si: 'අක්ෂර වින්‍යාසය නිවැරදි කළා: චෝදන → වෝදාන, එල → ඵල, වුලදුක්ඛක්ඛන්ධ → චූළදුක්ඛක්ඛන්ධ, අතුලඥාණ → අතුලඤාණ; පාළි පාඨ (ඉච්චෙවං, ඨිතිකාල, විය ච, යාවමතකළෙබර) මූල පාළි ආකාරයට.',
+          en: 'Corrected spellings: codana → vodāna, ela → phala, culadukkhakkhandha → cūḷadukkhakkhandha, atulañāṇa; Pāli passages (iccevaṃ, ṭhitikāla, viya ca, yāvamatakaḷebara) per the root Pāli.',
+          my: 'စာလုံးပေါင်း ပြင်ဆင်ခဲ့သည်- ဝေါဒါန၊ ဖလ၊ စူဠဒုက္ခက္ခန္ဓ၊ အတုလဉာဏ; ပါဠိ စာပိုဒ်များ (ဣစ္စေဝံ၊ ဌိတိကာလ၊ ဝိယ စ၊ ယာဝမတကဠေဗရ) ကို မူလပါဠိအတိုင်း ပြင်ခဲ့သည်။',
+          zh: '订正拼写：vodāna、phala、cūḷadukkhakkhandha、atulañāṇa；巴利文（iccevaṃ、ṭhitikāla、viya ca、yāvamatakaḷebara）依根本巴利。',
+          'zh-Hant': '訂正拼寫：vodāna、phala、cūḷadukkhakkhandha、atulañāṇa；巴利文（iccevaṃ、ṭhitikāla、viya ca、yāvamatakaḷebara）依根本巴利。'
+        },
+        before: 'චෝදන, එල, වුලදුක්ඛක්ඛන්ධ, අතුලඥාණ',
+        after: 'වෝදාන, ඵල, චූළදුක්ඛක්ඛන්ධ, අතුලඤාණ',
+        link: 'paramattha/citta.html#sec-vithi'
+      }
+    ]
+  },
+  {
     id: '2026-12-04-19',
     date: '2026-12-04',
     title: {
