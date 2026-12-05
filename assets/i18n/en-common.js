@@ -379,14 +379,12 @@ MX_I18N.add({
  "තවත් වීඩියෝ සහ මඟපෙන්වීම": "More videos and guide"
 }, 'en');
 /* ==== RATE-PROMPT (auto) ==== */
-/* Play Store තරු ඉල්ලීමේ කාඩ්පත (native-review.js) සහ About පිටුවේ "ඇප් එක ඇගයීමට" */
+/* "මෙම යෙදුමට තරු යොදන්න" කාඩ්පත (rate-card.js) සහ About පිටුවේ "ඇප් එක ඇගයීමට" */
 MX_I18N.add({
  "🙏 ඔබේ ධර්ම අධ්‍යයනයට මෙය උපකාරී වේද?": "🙏 Is this helping your Dhamma study?",
  "අභිධම්ම මාතිකා ඇප් එක ඔබට ප්‍රයෝජනවත් නම්, Play Store හි තරු යොදා කෙටි අදහසක් ලියන්න. එවිට ධර්මය හදාරන තවත් අයට මෙය පහසුවෙන් සොයා ගත හැකියි. ඔබේ අවංක අදහස ඇප් එක දියුණු කිරීමටද උපකාරී වේ.": "If the Abhidhamma Matika app is useful to you, please rate it on the Play Store and write a short review. This helps others who study the Dhamma to find it easily. Your honest opinion also helps us improve the app.",
  "⭐ තරු යොදන්න": "⭐ Rate the app",
- "පසුව": "Later",
- "එපා": "No thanks",
- "ඇප් එක ඇගයීම": "Rate the app",
+ "දැන් නොවේ": "Not now",
  "ඇප් එක ඇගයීමට": "Rate the app",
  "අභිධම්ම මාතිකා ඇප් එක ඔබට ප්‍රයෝජනවත් නම්, Play Store හි තරු යොදා ඔබේ අවංක අදහස ලියන්න. එවිට ධර්මය හදාරන තවත් අයට මෙය පහසුවෙන් සොයා ගත හැකියි.": "If the Abhidhamma Matika app is useful to you, please rate it on the Play Store and share your honest opinion. This helps others who study the Dhamma to find it easily.",
  "Play Store හි තරු යොදන්න": "Rate on the Play Store"
