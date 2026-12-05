@@ -580,3 +580,12 @@ body { height: auto !important; min-height: 100vh; }
 :root.dark .vg-k { background: #155e75; }
 :root.dark .vg-u { background: #3f6212; }
 :root.dark .vg-tag { background: rgba(0, 0, 0, .3); color: #e9d5ff; }
+/* ==== PERF-VITHI (auto) ==== */
+/* චිත්තවීථි කොටස ඉතා දිගුයි (අංග 3000+). තිරයේ නොපෙනෙන කාඩ්පත් සහ රූපසටහන් ඇඳීම බ්‍රවුසරය මඟ හරියි;
+   එවිට කොටස් අතර මාරු වීම සහ පිටුව අනුචලනය ඉක්මන් වේ. "auto" මඟින් එක් වරක් ඇඳි ප්‍රමාණය මතක තබා ගනී. */
+#sec-vithi .vt-card,
+#sec-vithi figure.vg {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+/* ==== /PERF-VITHI ==== */

@@ -136,6 +136,9 @@
     var uid = 0;
 
     function visible(el) {
+      /* checkVisibility() style පමණක් බලයි — ශීර්ෂ සියල්ලේ layout බලෙන් ගණනය නොකරයි (දිගු පිටුවල හිරවීම වළකියි).
+         වසා ඇති <details> තුළ ඇති ශීර්ෂද නිවැරදිව ඉවත් කරයි. පැරණි බ්‍රවුසරවලට පහත ක්‍රමය. */
+      if (el.checkVisibility) return el.checkVisibility({ visibilityProperty: true });
       if (!el.offsetParent && getComputedStyle(el).position !== 'fixed') return false;
       var r = el.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
