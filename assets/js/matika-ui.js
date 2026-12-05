@@ -177,7 +177,8 @@
         num.className = 'm-toc__n';
         num.textContent = it.lvl === 2 ? String(n) : '';
         var txt = document.createElement('span');
-        txt.textContent = h.getAttribute('data-toc') || h.textContent.replace(/\s+/g, ' ').trim();
+        var dt = h.getAttribute('data-toc'); if (dt && window.MX_I18N && MX_I18N.t) dt = MX_I18N.t(dt); /* TOC-I18N */
+        txt.textContent = dt || h.textContent.replace(/\s+/g, ' ').trim();
         a.appendChild(num); a.appendChild(txt);
         a.addEventListener('click', function (e) {
           e.preventDefault();
