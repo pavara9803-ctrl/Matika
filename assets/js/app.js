@@ -74,6 +74,16 @@
     return SITE_URL;
   }
 
+  // "මෙම යෙදුමට තරු යොදන්න" — කාඩ්පත (rate-card.js) පූරණය කර පෙන්වයි; අසාර්ථක නම් කෙලින්ම Play Store
+  function openRateCard() {
+    if (window.MX_RATE) { window.MX_RATE.open(); return; }
+    var sc = document.createElement('script');
+    sc.src = 'assets/js/rate-card.js';
+    sc.onload = function () { if (window.MX_RATE) window.MX_RATE.open(); else rateThisApp(); };
+    sc.onerror = rateThisApp;
+    document.head.appendChild(sc);
+  }
+
   function rateThisApp() {
     var playStoreUrl = 'https://play.google.com/store/apps/details?id=' + APP_PACKAGE_NAME;
     // Android ඇප් එක තුළ: Play Store ඇප් එක කෙලින්ම විවෘත කරයි
@@ -282,7 +292,7 @@
     if (menu) menu.classList.add('hidden');
     switch (action) {
       case 'install': window.installApp(); break;
-      case 'rate': rateThisApp(); break;
+      case 'rate': openRateCard(); break;
       case 'share': shareThisApp(); break;
       case 'about': window.location.href = 'about.html'; break;
       case 'help': window.location.href = 'help.html'; break;

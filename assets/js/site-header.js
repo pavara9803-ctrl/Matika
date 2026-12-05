@@ -99,6 +99,16 @@
       if (a === 'about' || a === 'help' || a === 'updates') { location.href = ROOT + a + '.html'; return; }
       if (a === 'feedback') { location.href = ROOT + 'index.html?feedback=1'; return; }
       var nat = (window.MatikaNative && typeof window.MatikaNative === 'object') ? window.MatikaNative : null;
+      if (a === 'rate' && !window.MX_RATE_DIRECT) {
+        /* කාඩ්පත (rate-card.js) පූරණය කර පෙන්වයි; අසාර්ථක නම් කෙලින්ම Play Store */
+        if (window.MX_RATE) { window.MX_RATE.open(); return; }
+        var sc = document.createElement('script');
+        sc.src = ROOT + 'assets/js/rate-card.js';
+        sc.onload = function () { if (window.MX_RATE) window.MX_RATE.open(); else { window.MX_RATE_DIRECT = 1; window.menuAction('rate'); window.MX_RATE_DIRECT = 0; } };
+        sc.onerror = function () { window.MX_RATE_DIRECT = 1; window.menuAction('rate'); window.MX_RATE_DIRECT = 0; };
+        document.head.appendChild(sc);
+        return;
+      }
       if (a === 'rate') {
         var u = 'https://play.google.com/store/apps/details?id=' + PKG;
         if (nat && typeof nat.openPlayStore === 'function') { try { nat.openPlayStore(); return; } catch (e) {} }
