@@ -649,3 +649,9 @@ MX_I18N.add({
  "සෝවාන් මාර්ග සිතට පෙර ඇති පෘථග්ජන ගෝත්‍රය ඉක්මවා ආර්ය ගෝත්‍රයට පැමිණීමට හේතු වන සිත “ගෝත්‍රභූ” ය (ප්‍රධාන වශයෙන්). මතු මාර්ගයන්ට පෙර පහළ වන ඥානය පෘථග්ජන ගෝත්‍රය ඉක්මවීමක් නොවන බැවින් “ගෝත්‍රභූ” යන නම ලබන්නේ සදිසූපචාර වශයෙන් පමණි; ඇතැම් කෙලෙස්වලින් පිරිසිදු වන බැවිනුත් අත්‍යන්ත පාරිශුද්ධ නිර්වාණය අරමුණු කරන බැවිනුත් එය “වෝදාන” (පාරිශුද්ධ) යයි කියනු ලැබේ.": "The citta before the stream-entry path citta, which causes one to pass beyond the worldling lineage and reach the noble lineage, is (principally) “change-of-lineage”. The knowledge that arises before the higher paths does not pass beyond the worldling lineage, so it is called “change-of-lineage” only figuratively (by similarity); because it is purified from some defilements and takes the utterly pure Nibbāna as object, it is called “vodāna” (purification)."
 });
 /* ==== /VITHI-FIX ==== */
+
+/* ==== VITHI-FULL (auto) ==== */
+MX_I18N.add({
+ "මූලාශ්‍රය: <1>අභිධර්ම චිත්තවීථි විනිශ්චය</1> — පූජ්‍ය කඩුවෙල අතුලඤාණ හිමි සම්පාදිත (පළමු මුද්‍රණය 2026 ජුනි; ISBN 978-624-6357-14-6; ථෙරවාද ප්‍රකාශන සමිතිය, සද්ධාතිස්සාරාම මහාවිහාරය, කටුකැලියාව, අනුරාධපුරය). මෙම කොටසෙහි ඇත්තේ අවසරය ඇතිව ඇතුළත් කළ එම ග්‍රන්ථයේ සම්පූර්ණ පාඨයයි. වීථි රූපසටහන් සහ වගු මෙහි නැවත සකස් කර ඇත; පොතේ හමු වූ මුද්‍රණ දෝෂ කිහිපයක් නිවැරදි කර ඇත.": "Source: <1>Abhidharma Cittavīthi Viniścaya</1> — compiled by Ven. Kaduwela Athulagnana (first printing June 2026; ISBN 978-624-6357-14-6; Theravāda Prakāśana Samiti, Saddhātissārāma Mahāvihāra, Katukeliyawa, Anuradhapura). This section contains the full text of that book, included with permission. The vīthi charts and tables have been re-drawn here, and a few misprints found in the book have been corrected. (The full text is currently available in Sinhala only.)"
+});
+/* ==== /VITHI-FULL ==== */
