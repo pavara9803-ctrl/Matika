@@ -8,13 +8,15 @@ const ROOT = path.join(__dirname, '..');
 const SKIP_DIRS = new Set(['node_modules', '.git', 'screenshots', 'tools', '.well-known', 'desktop', 'desktop-app', 'android-native']);
 // app-version.json = ඇප් අනුවාද ලෙජරය (Windows/Android build එකකදී වෙනස් වේ; වෙබ් cache එකට අදාළ නැත)
 const SKIP_FILES = new Set(['vercel.json', 'app-version.json', 'google8495547c2c561a1f.html', 'sw.js', 'precache-manifest.js', 'generate-precache.js', 'tailwind.min.css', 'tailwind_min.css']);
+// Windows Store tile / splash අයිකන (Square44x44Logo.scale-400.png ආදී, MB 7+) — ඇප් එක ධාවනයේදී භාවිත නොවේ; offline cache එකට අවශ්‍ය නැත
+const WIN_TILE = /^(Square\d+x\d+Logo|Wide\d+x\d+Logo|LargeTile|SmallTile|SplashScreen|StoreLogo)\./;
 const EXT = /\.(html|js|css|json|png|jpe?g|svg|webp|ico|woff2?|ttf)$/i;
 const files = [];
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, e.name);
     if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walk(full); }
-    else if (EXT.test(e.name) && !SKIP_FILES.has(e.name)) files.push(full);
+    else if (EXT.test(e.name) && !SKIP_FILES.has(e.name) && !WIN_TILE.test(e.name)) files.push(full);
   }
 })(ROOT);
 files.sort();
@@ -29,11 +31,19 @@ const isLater = f => {
   if (rel[0] === 'assets' && rel[1] === 'icons') return !CORE_ICONS.has(rel[rel.length - 1]);
   return false;
 };
-const core = [], later = [];
-files.forEach(f => { hash.update(fs.readFileSync(f)); (isLater(f) ? later : core).push(toUrl(f)); });
+const core = [], later = [], fileHash = {};
+// fileHash = එක් එක් ගොනුවේ SHA-256 (මුල් අකුරු 16) — නව අනුවාදයක් install වන විට වෙනස් නොවූ ගොනු
+// network එකෙන් නැවත බා නොගෙන පැරණි cache එකෙන් පිටපත් කිරීමට sw.js භාවිත කරයි.
+files.forEach(f => {
+  const buf = fs.readFileSync(f), u = toUrl(f);
+  hash.update(buf);
+  fileHash[u] = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 16);
+  (isLater(f) ? later : core).push(u);
+});
 const version = 'v' + hash.digest('hex').slice(0, 10);
 fs.writeFileSync(path.join(ROOT, 'precache-manifest.js'),
   'self.PRECACHE_VERSION = ' + JSON.stringify(version) + ';\n' +
   'self.PRECACHE_CORE = ' + JSON.stringify(core, null, 2) + ';\n' +
-  'self.PRECACHE_LATER = ' + JSON.stringify(later, null, 2) + ';\n');
+  'self.PRECACHE_LATER = ' + JSON.stringify(later, null, 2) + ';\n' +
+  'self.PRECACHE_HASH = ' + JSON.stringify(fileHash, null, 0) + ';\n');
 console.log('✅ core ' + core.length + ' + later ' + later.length + ' ගොනු ලැයිස්තුගත කළා. version = ' + version);
