@@ -1,5 +1,6 @@
 // ============================================================
 // sw.js - Service Worker for Offline Support
+// Version: 27.0.0 (නව අනුවාදයකදී වෙනස් නොවූ ගොනු පැරණි cache එකෙන් පිටපත් කරයි — බාගන්නේ වෙනස් වූ ගොනු පමණි; LATER බාගැනීම සෙමින්)
 // Version: 26.0.0 (html/js/css: cache එකෙන් වහාම, පසුබිමේ යාවත්කාලීන — ක්ෂණික පිටු මාරුව)
 // Version: 25.0.0 (core/later precache; install අසාර්ථක වුවහොත් අඩක් cache වූ අනුවාදයක් නොපවතී; clear-cache පසු ස්වයං-අලුත්වැඩියාව)
 // Version: 24.0.0 (html/js/css/json: network-first නමුත් තත්පර 1.5-2ක් තුළ පිළිතුරු නොලැබුණහොත් cache එක වහාම පෙන්වයි —
@@ -44,10 +45,46 @@ const CDN_ASSETS = [
 ];
 
 // ============================================================
+// වෙනස් නොවූ ගොනු පැරණි cache එකෙන් පිටපත් කිරීම
+// ============================================================
+// පෙර සෑම නව අනුවාදයකදීම ගොනු 280+ (MB 45ක් පමණ) network එකෙන් නැවත බාගත් නිසා, ඔන්ලයින් විට
+// ටික වේලාවක් පිටු / බොත්තම් මාරුව හිර විය. දැන් precache-manifest.js හි PRECACHE_HASH (SHA-256)
+// සමඟ ගැළපෙන පැරණි පිටපතක් ඇත්නම් එය පිටපත් කරයි; බාගන්නේ වෙනස් වූ ගොනු පමණි.
+const FILE_HASH = self.PRECACHE_HASH || {};
+let oldCachesP = null;
+function oldCaches() {
+  if (!oldCachesP) oldCachesP = caches.keys().then((names) => Promise.all(
+    names.filter((n) => n !== CACHE_NAME && n.indexOf('abhidhamma-matika-') === 0).reverse().map((n) => caches.open(n))));
+  return oldCachesP;
+}
+async function sha16(buf) {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+  let h = '';
+  for (let i = 0; i < 8; i++) h += d[i].toString(16).padStart(2, '0');
+  return h;
+}
+async function copyFromOld(cache, url) {
+  const want = FILE_HASH[url] || (url === './' ? FILE_HASH['./index.html'] : undefined);
+  if (!want || !self.crypto || !crypto.subtle) return false;
+  try {
+    for (const c of await oldCaches()) {
+      const r = await c.match(url);
+      if (!r || !r.ok) continue;
+      const buf = await r.arrayBuffer();
+      if (await sha16(buf) !== want) continue;
+      await cache.put(url, new Response(buf, { status: r.status, statusText: r.statusText, headers: r.headers }));
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+// ============================================================
 // 1. INSTALL EVENT
 // ============================================================
 // එක් ගොනුවක් cache කරයි. network දෝෂයක් → throw (install අසාර්ථක). 404 → ගොනුව මඟ හැර ඉදිරියට.
 async function putOne(cache, url) {
+  if (await copyFromOld(cache, url)) return;   // වෙනස් නොවූ ගොනුවක් — network එක අවශ්‍ය නැත
   const res = await fetch(new Request(url, { cache: 'reload' }));
   if (res.ok) { await cache.put(url, res); return; }
   if (res.status === 404) { console.warn('[SW] Missing (404), skipped:', url); return; }
@@ -90,8 +127,10 @@ function fillLater() {
     const cache = await caches.open(CACHE_NAME);
     const todo = [];
     for (const u of LATER_ASSETS) { if (!(await cache.match(u))) todo.push(u); }
-    for (let i = 0; i < todo.length; i += 4) {
-      await Promise.allSettled(todo.slice(i, i + 4).map((u) => putOne(cache, u)));
+    // පිටුවේ ඉල්ලීම්වලට ඉඩ තබමින් සෙමින් (වරකට 2, අතරින් අතර විරාමයක්) බාගනී
+    for (let i = 0; i < todo.length; i += 2) {
+      await Promise.allSettled(todo.slice(i, i + 2).map((u) => putOne(cache, u)));
+      await new Promise((r) => setTimeout(r, 300));
     }
   })().finally(() => { laterRunning = null; });
   return laterRunning;
@@ -111,6 +150,8 @@ self.addEventListener('install', (event) => {
         await Promise.all(CORE_ASSETS.slice(i, i + 6).map((u) => putOne(cache, u)));
       }
       await cacheCdn(cache); // best-effort
+      // LATER ගොනු: වෙනස් නොවූ ඒවා පමණක් පැරණි cache එකෙන් පිටපත් කරයි (network නැත; activate විට පැරණි cache මැකේ)
+      for (const u of LATER_ASSETS) { try { await copyFromOld(cache, u); } catch (e) {} }
       // skipWaiting() මෙතැන කැඳවන්නේ නැත — පරිශීලකයා "යාවත්කාලීන කරන්න" එබූ විට
       // sw-update.js මගින් එවන SKIP_WAITING පණිවිඩයෙන් පමණක් සක්‍රිය වේ.
       console.log('[SW] Installation complete (waiting for user to apply update).');
@@ -136,6 +177,7 @@ self.addEventListener('activate', (event) => {
         })
       );
       
+      oldCachesP = null;   // පැරණි cache මැකූ නිසා
       await self.clients.claim();
       console.log('[SW] Activation complete.');
     })()
