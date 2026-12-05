@@ -136,7 +136,7 @@
     return getJson(ROOT + 'app-build.json', 4000)
       .then(function (local) {
         return remoteJson().then(function (remote) {
-          var info = remote && remote.windows;
+          var info = remote && remote[local.platform || 'windows'];
           if (info && (info.url || info.page) && cmp(info.version, local.version) > 0) { show(info, local.version); return; }
           if (manual) note(L('අලුත්ම අනුවාදයයි', 'Up to date'),
             L('ඔබ භාවිත කරන්නේ අලුත්ම අනුවාදයයි (' + local.version + ').',
@@ -168,8 +168,13 @@
   }
 
   function start() {
-    addMenuItem();
-    setTimeout(function () { check(false); }, 1500);
+    // Microsoft Store අනුවාදය: යාවත්කාලීන Store එකෙන්ම ලැබෙන නිසා දැනුම්දීම / මෙනු අයිතමය නැත
+    getJson(ROOT + 'app-build.json', 4000).then(function (b) { return b && b.platform; }, function () { return ''; })
+      .then(function (platform) {
+        if (platform === 'store') return;
+        addMenuItem();
+        setTimeout(function () { check(false); }, 1500);
+      });
   }
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') start();

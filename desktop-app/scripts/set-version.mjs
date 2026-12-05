@@ -19,5 +19,7 @@ console.log('version set:', v);
 // prepare-www ට පසුව ධාවනය විය යුතුය.
 const www = resolve(here, '..', 'www');
 if (!existsSync(www)) { console.error('www not found — run `npm run prepare-www` first'); process.exit(1); }
-writeFileSync(resolve(www, 'app-build.json'), JSON.stringify({ platform: 'windows', version: v }) + '\n');
-console.log('app-build.json written');
+// APP_PLATFORM: windows (පෙරනිමි) | macos | linux | store (Microsoft Store — ඇප් එක තුළ යාවත්කාලීන දැනුම්දීම නැත)
+const platform = (process.env.APP_PLATFORM || 'windows').trim();
+writeFileSync(resolve(www, 'app-build.json'), JSON.stringify({ platform, version: v }) + '\n');
+console.log('app-build.json written:', platform);

@@ -67,7 +67,7 @@ jobs:
         working-directory: desktop-app
         run: |
           npm run prepare-www
-          npm run set-version
+          APP_PLATFORM=macos npm run set-version
 
       - name: Build universal .dmg
         working-directory: desktop-app

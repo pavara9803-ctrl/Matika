@@ -4,6 +4,7 @@
 #  • version හිස්ව තැබුවොත් app-version.json හි අවසාන අගයට 1ක් එක් කරයි (උදා: 1.0.1 → 1.0.2)
 #  ප්‍රතිඵලය: එම run එකේ "Artifacts" සහ GitHub Releases (windows-vX.Y.Z):
 #    • Abhidhamma-Matika-Setup.exe — install කිරීමේදී "මට පමණක්" හෝ "සියලු පරිශීලකයින්ට" තෝරාගත හැක
+#    • Abhidhamma-Matika-Store.msix — Microsoft Store සඳහා (Partner Center → Packages වෙත upload කරන්න)
 #  release එකෙන් පසු app-version.json යාවත්කාලීන වේ.
 #  සටහන: පෙර Electron ක්‍රමය (desktop/ ෆෝල්ඩරය) repo එකේ ඉතිරිව ඇත; ගැටලුවක් ආවොත්
 #  මෙම commit එක revert කර එයට ආපසු යා හැක.
@@ -86,6 +87,48 @@ jobs:
           cp desktop-app/src-tauri/target/release/bundle/nsis/*.exe rel/Abhidhamma-Matika-Setup.exe
           ls -la rel
 
+      # Microsoft Store පැකේජය (.msix): එම වෙබ් ගොනුම, නමුත් ඇප් එක තුළ යාවත්කාලීන දැනුම්දීම නැතිව
+      # (Store එකම යාවත්කාලීන කරයි). .exe එක rel/ වෙත පිටපත් කළ පසුව ඇප් එක නැවත compile කරයි.
+      # අත්සන් නොකළ .msix — Partner Center වෙත upload කළ විට Microsoft අත්සන් කරයි.
+      - name: Rebuild app for Microsoft Store
+        working-directory: desktop-app
+        run: |
+          APP_PLATFORM=store npm run set-version
+          touch src-tauri/src/main.rs
+          npx tauri build --no-bundle
+
+      - name: Package .msix (Microsoft Store)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\makeappx.exe" |
+            Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1
+          if (-not $tool) { throw 'Windows SDK makeappx.exe not found' }
+          $bin = $tool.DirectoryName
+          Write-Host "Windows SDK: $bin"
+          $pkg = "$env:RUNNER_TEMP\msix"
+          New-Item -ItemType Directory -Force "$pkg\Assets" | Out-Null
+          Copy-Item desktop-app\src-tauri\target\release\abhidhamma-matika.exe $pkg\
+          foreach ($n in 'Square150x150Logo','Square44x44Logo','Wide310x150Logo','SmallTile','LargeTile','SplashScreen','StoreLogo') {
+            Copy-Item "assets\icons\$n.*.png" "$pkg\Assets\"
+          }
+          (Get-Content desktop-app\store\AppxManifest.xml -Raw).Replace('__VERSION__', "$env:APP_VERSION.0") |
+            Set-Content "$pkg\AppxManifest.xml" -Encoding utf8
+          $cfg = "$env:RUNNER_TEMP\priconfig.xml"
+          & "$bin\makepri.exe" createconfig /cf $cfg /dq en-US_si-LK /pv 10.0.0 /o
+          if ($LASTEXITCODE) { throw 'makepri createconfig failed' }
+          & "$bin\makepri.exe" new /pr $pkg /cf $cfg /mn "$pkg\AppxManifest.xml" /of "$pkg\resources.pri" /o
+          if ($LASTEXITCODE) { throw 'makepri new failed' }
+          & "$bin\makeappx.exe" pack /d $pkg /p rel\Abhidhamma-Matika-Store.msix /o
+          if ($LASTEXITCODE) { throw 'makeappx pack failed' }
+          Get-Item rel\*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Abhidhamma-Matika-Store-v${{ env.APP_VERSION }}
+          path: rel/Abhidhamma-Matika-Store.msix
+          if-no-files-found: error
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -96,9 +139,12 @@ jobs:
             අභිධම්ම මාතිකා — Windows ${{ env.APP_VERSION }} (offline)
             • Abhidhamma-Matika-Setup.exe — install කිරීමේදී "මට පමණක්" (Administrator අවශ්‍ය නැත) හෝ "සියලු පරිශීලකයින්ට" තෝරන්න.
             "Windows protected your PC" පෙන්වුවහොත්: More info → Run anyway.
+            • Abhidhamma-Matika-Store.msix — Microsoft Store සඳහා පමණි (Partner Center → Packages වෙත upload කරන්න; සෘජුව ස්ථාපනය කළ නොහැක).
 
             ${{ inputs.notes }}
-          files: rel/Abhidhamma-Matika-Setup.exe
+          files: |
+            rel/Abhidhamma-Matika-Setup.exe
+            rel/Abhidhamma-Matika-Store.msix
           make_latest: true
 
       - name: Record version in app-version.json
