@@ -393,3 +393,16 @@ MX_I18N.add({
  "Play Store හි තරු යොදන්න": "Rate on the Play Store"
 });
 /* ==== /RATE-PROMPT ==== */
+/* ==== ABOUT-SOURCES (auto) ==== */
+/* About පිටුව — "පෙළ, අට්ඨකථා සහ ටීකා" කොටස */
+MX_I18N.add({
+ "පෙළ, අට්ඨකථා සහ ටීකා": "Pāli Text, Commentary and Sub-commentaries",
+ "තික, දුක සහ සුත්තන්ත මාතිකාවල සෑම පදයකටම අදාළ මූලාශ්‍ර පාඨ, ස්කන්ධ, ආයතන, ධාතු, සත්‍ය බෙදීමට පසුව:": "For every term of the Tika, Duka and Suttanta Mātikā, the related source texts, after the aggregates, sense bases, elements and truths breakdown:",
+ "මූල පාළිය": "Root Pāli",
+ "— ධම්මසඞ්ගණීපාළි (නික්ඛෙපකණ්ඩය සහ අට්ඨකථාකණ්ඩය)": "— Dhammasaṅgaṇī Pāḷi (Nikkhepakaṇḍa and Aṭṭhakathākaṇḍa)",
+ "අට්ඨකථාව": "Commentary",
+ "— අට්ඨසාලිනී": "— Aṭṭhasālinī",
+ "— ධම්මසඞ්ගණී මූලටීකා සහ අනුටීකා": "— Dhammasaṅgaṇī Mūlaṭīkā and Anuṭīkā",
+ "චිත්ත පරමාර්ථයේ චිත්තවීථි කොටසේ “අභිධර්ම චිත්තවීථි විනිශ්චය” ග්‍රන්ථයේ සම්පූර්ණ පාඨය ද ඇතුළත්ව ඇත.": "The Cittavīthi section of Citta Paramattha also contains the full text of the book “Abhidharma Cittavīthi Viniścaya”."
+});
+/* ==== /ABOUT-SOURCES ==== */
