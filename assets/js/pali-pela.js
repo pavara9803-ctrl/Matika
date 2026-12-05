@@ -1,7 +1,8 @@
 /* ============================================================
  * pali-pela.js — මාතිකා පදයට අදාළ ධම්මසඞ්ගණීපාළි, අට්ඨසාලිනී, මූලටීකා, අනුටීකා පාඨ
  *   නික්ඛෙපකණ්ඩය (§985–1383) සහ අට්ඨකථාකණ්ඩය (§1384–1616)
- *   තික / දුක / සුත්තන්ත පිටුවල පද විස්තරයට "මූල පාළිය" කාඩ්පතක් එක් කරයි.
+ *   තික / දුක / සුත්තන්ත පිටුවල පද විස්තරයට "මූල පාළිය" කාඩ්පතක් එක් කරයි
+ *   (ස්කන්ධ / ආයතන / ධාතු / සත්‍ය බෙදීමට පසුව).
  *   දත්ත: data/matika/pali/dhammasangani-pali.js (මුලින්ම අවශ්‍ය වූ විට පමණක් load වේ)
  * ============================================================ */
 (function () {
@@ -248,15 +249,22 @@
     });
   }
 
+  /* කාඩ්පත ස්කන්ධ / ආයතන / ධාතු / සත්‍ය බෙදීමට පසුව තබයි (එම කොටස නොමැති නම් පද අර්ථයට පෙර) */
+  function place(host, ref, panelId) {
+    var par = ref.parentNode, panel = panelId && document.getElementById(panelId), blk = null;
+    if (panel) for (var c = par.firstElementChild; c; c = c.nextElementSibling) { if (c !== host && c.contains(panel)) { blk = c; break; } }
+    if (blk) { if (blk.nextElementSibling !== host) par.insertBefore(host, blk.nextSibling); }
+    else if (host.parentNode !== par) par.insertBefore(host, ref);
+  }
   function mount(beforeId, hostId, key) {
     var host = document.getElementById(hostId);
+    var ref = document.getElementById(beforeId);
     if (!host) {
-      var ref = document.getElementById(beforeId);
       if (!ref || !ref.parentNode) return;
       host = document.createElement('section');
       host.id = hostId; host.className = 'pp-card'; host.setAttribute('aria-label', T('මූල පාළිය'));
-      ref.parentNode.insertBefore(host, ref);
     }
+    if (ref && ref.parentNode) place(host, ref, beforeId.replace(/-pada-artha-section$/, '-panel-skandha'));
     if (!key) { host.hidden = true; return; }
     if (host.dataset.key !== key) host.dataset.open = '0';   // නව පදයකදී වසා ඇත
     host.dataset.key = key;
