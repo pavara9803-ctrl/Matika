@@ -110,4 +110,16 @@ for (const [rel, url] of faFiles) {
   fetched++;
 }
 
+// ඇප් එකට ආවේණික scripts (නව අනුවාද දැනුම්දීම, Play Store තරු ඉල්ලීම) සෑම build එකකම තිබිය යුතුයි —
+// නැත්නම් build එක නවත්වයි (අහම්බෙන් ඉවත් වූ අනුවාදයක් Play Store වෙත නොයාමට)
+for (const f of ['assets/js/native-update.js', 'assets/js/native-review.js']) {
+  const fp = join(assets, f);
+  if (!existsSync(fp) || statSync(fp).size === 0) throw new Error(`${f} නැත — Android build එකට අත්‍යවශ්‍යයි`);
+}
+const idx = readFileSync(join(assets, 'index.html'), 'utf8');
+if (!idx.includes('native-review.js')) throw new Error('index.html හි native-review.js script එක නැත');
+if (!readFileSync(join(assets, 'assets/js/native-review.js'), 'utf8').includes('mxa-card')) {
+  throw new Error('native-review.js හි තරු ඉල්ලීමේ කාඩ්පත (mxa-card) නැත');
+}
+
 console.log(`assets ready: ${count} ගොනු | Font Awesome බාගත කළා: ${fetched}`);
