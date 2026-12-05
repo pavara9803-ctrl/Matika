@@ -589,3 +589,24 @@ body { height: auto !important; min-height: 100vh; }
   contain-intrinsic-size: auto 520px;
 }
 /* ==== /PERF-VITHI ==== */
+
+/* ==== VITHI-FULL (auto) ==== */
+#sec-vithi .vt-sh { margin: 16px 0 0; }
+#sec-vithi .vt-gatha { text-align: center; font-weight: 600; }
+#sec-vithi .vt-vac { padding: 10px 12px; border: 1px solid var(--m-rule); border-radius: 12px; background: var(--m-leaf); }
+#sec-vithi .vt-end { text-align: center; }
+#sec-vithi .vt-fr { font-size: .68em; line-height: 0; font-weight: 700; color: var(--m-saffron); margin-left: 1px; }
+#sec-vithi .vt-fns { margin-top: 16px; padding-top: 8px; border-top: 1px dashed var(--m-rule); }
+#sec-vithi .vt-fn { margin: 6px 0 0; font-size: 13.5px; line-height: 1.8; text-align: justify; color: var(--m-ink-soft); }
+#sec-vithi .vt-fn sup { font-weight: 700; margin-right: 2px; color: var(--m-saffron); }
+#sec-vithi .vt-ul2 { margin-top: 6px; list-style: circle; }
+#sec-vithi .vt-tree { list-style: none; padding-left: 4px; }
+#sec-vithi .vt-rv { margin-top: 12px; border: 1px solid var(--m-rule); border-radius: 12px; background: var(--m-leaf); }
+#sec-vithi .vt-rv > summary { cursor: pointer; padding: 10px 12px; font-weight: 700; font-size: 15px; line-height: 1.7; color: var(--m-lacquer); }
+:root.dark #sec-vithi .vt-rv > summary { color: #fcd34d; }
+#sec-vithi .vt-rv[open] > summary { border-bottom: 1px solid var(--m-rule); }
+#sec-vithi .vt-rv .vt-tw { margin: 0; max-height: 70vh; overflow: auto; }
+#sec-vithi .vt-rvt th, #sec-vithi .vt-rvt td { padding: 4px 8px; text-align: center; font-size: 14px; line-height: 1.6; }
+#sec-vithi .vt-rvt thead th { position: sticky; top: 0; background: var(--ca-panel); }
+#sec-vithi .vt-rv .vg-note { margin: 8px 12px 10px; }
+/* ==== /VITHI-FULL ==== */
