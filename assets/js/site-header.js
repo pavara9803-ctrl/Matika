@@ -99,9 +99,9 @@
     var prepIcon = function () {
       try {
         if (!navigator.canShare || !window.fetch || typeof File !== 'function') return;
-        fetch(ROOT + 'assets/icons/512.png').then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+        fetch(ROOT + 'assets/icons/share-icon.jpg').then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
           if (!b) return;
-          var f = new File([b], 'matika.png', { type: 'image/png' });
+          var f = new File([b], 'matika.jpg', { type: 'image/jpeg' });
           if (navigator.canShare({ files: [f] })) shareIcon = f;
         }).catch(function () {});
       } catch (e) {}
@@ -139,12 +139,12 @@
           ? location.href : 'https://matika-snowy.vercel.app/';
         var d = { title: 'අභිධර්ම මාතිකා අධ්‍යයනය', text:
           '🪷 අභිධර්ම මාතිකා අධ්‍යයනය 🪷\n\n' +
-          'අභිධර්ම පිටකයේ මූලය වූ අභිධර්මාතිකාව පහසුවෙන් අධ්‍යනය කරන්න.\n' +
+          'අභිධර්ම පිටකයේ මූලය වූ අභිධර්මාතිකාව පහසුවෙන් අධ්‍යයනය කරන්න.\n' +
           ' *සබ්බත්තික,\n' +
           ' *තික මාතිකා 22,\n' +
           ' *දුක මාතිකා 100 සහ\n' +
-          ' *සුත්තන්ත මාතිකා 42 යන මාතිකා ධර්මයන් හි සෑම පදයක්ම — ස්වරූපාර්ථ, ස්කන්ධ, ආයතන, ධාතු සහ සත්‍ය විභාගය සමග — පියවරෙන් පියවර අධ්‍යනය කල හැක. ' +
-          'සිත්, චෛතසික, රූප සහ නිර්වාණය හා ඒවයේ වර්ගීකරණය සමග පරමාර්ථ ධර්මයන් පිළිබද මූලික විස්තර ද ඇතුළත් වේ.\n\n' +
+          ' *සුත්තන්ත මාතිකා 42 යන මාතිකා ධර්මයන් හි සෑම පදයක්ම — ස්වරූපාර්ථ, ස්කන්ධ, ආයතන, ධාතු සහ සත්‍ය විභාගය සමග — පියවරෙන් පියවර අධ්‍යයනය කළ හැක. ' +
+          'සිත්, චෛතසික, රූප සහ නිර්වාණය හා ඒවායේ වර්ගීකරණය සමග පරමාර්ථ ධර්මයන් පිළිබඳ මූලික විස්තර ද ඇතුළත් වේ.\n\n' +
           '📲 Android (Play Store):\nhttps://play.google.com/store/apps/details?id=' + PKG + '\n\n' +
           '🌐 වෙබ් අඩවිය:\n' + pub + '\n\n🪷 "සබ්බදානං ධම්මදානං ජිනාති" 🙏🙏🙏' };
         if (nat && typeof nat.shareApp === 'function') { try { nat.shareApp(d.text); return; } catch (e) {} }

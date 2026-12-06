@@ -12,7 +12,7 @@ const appDir = resolve(here, '..');                       // android-native
 const root = resolve(appDir, '..');                       // repo මුල
 const assets = resolve(appDir, 'app/src/main/assets');
 
-const KEEP_ICONS = new Set(['180.png', '192.png', '512.png', '50.png', 'favicon.svg', 'icon-maskable.svg', 'icon.svg']);
+const KEEP_ICONS = new Set(['180.png', '192.png', 'share-icon.jpg', '50.png', 'favicon.svg', 'icon-maskable.svg', 'icon.svg']);
 const SKIP_JS = new Set();
 const ROOT_FILES = ['index.html', 'about.html', 'help.html', 'privacy.html', 'updates.html', 'manifest.json'];
 const FA_VERSION = '6.4.0';
