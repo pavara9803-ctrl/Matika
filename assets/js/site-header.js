@@ -94,6 +94,20 @@
   }
   if (typeof window.menuAction !== 'function') {
     var PKG = 'app.vercel.matika_snowy.twa';
+    /* ඇප් අයිකනය බෙදාගැනීමට කලින්ම සූදානම් කරයි (click එකේදී fetch කළහොත් share අවසරය නැති විය හැක) */
+    var shareIcon = null;
+    var prepIcon = function () {
+      try {
+        if (!navigator.canShare || !window.fetch || typeof File !== 'function') return;
+        fetch(ROOT + 'assets/icons/512.png').then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+          if (!b) return;
+          var f = new File([b], 'matika.png', { type: 'image/png' });
+          if (navigator.canShare({ files: [f] })) shareIcon = f;
+        }).catch(function () {});
+      } catch (e) {}
+    };
+    if (document.readyState === 'complete') setTimeout(prepIcon, 1500);
+    else window.addEventListener('load', function () { setTimeout(prepIcon, 1500); });
     window.menuAction = function (a) {
       var m = document.getElementById('custom-menu'); if (m) m.classList.add('hidden');
       if (a === 'about' || a === 'help' || a === 'updates') { location.href = ROOT + a + '.html'; return; }
@@ -123,10 +137,24 @@
         var pub = (/^https?:$/i.test(location.protocol) && h && h.indexOf('androidplatform') < 0 &&
                    h.indexOf('tauri') < 0 && h !== 'localhost' && h !== '127.0.0.1')
           ? location.href : 'https://matika-snowy.vercel.app/';
-        var d = { title: 'අභිධර්ම මාතිකා අධ්‍යයනය', text: 'අභිධර්ම මාතිකා අධ්‍යයනය සඳහා වූ මෙම යෙදුම භාවිතා කර බලන්න.\n\nAndroid (Play Store): https://play.google.com/store/apps/details?id=' + PKG + '\n\nවෙබ් අඩවිය:', url: pub };
-        if (nat && typeof nat.shareApp === 'function') { try { nat.shareApp(d.title + '\n\n' + d.text + '\n' + d.url); return; } catch (e) {} }
-        if (navigator.share) navigator.share(d).catch(function () {});
-        else if (navigator.clipboard) navigator.clipboard.writeText(d.title + '\n\n' + d.text + '\n' + d.url).catch(function () {});
+        var d = { title: 'අභිධර්ම මාතිකා අධ්‍යයනය', text:
+          '🪷 අභිධර්ම මාතිකා අධ්‍යයනය\n\n' +
+          'අභිධර්ම පිටකයේ මූලය වූ මාතිකාව දැන් ඔබේ අතේ!\n' +
+          'සබ්බත්තික, සුත්තන්ත, තික මාතිකා 22 සහ දුක මාතිකා 100 හි සෑම පදයක්ම — ' +
+          'ස්වරූපාර්ථ, ස්කන්ධ, ආයතන, ධාතු සහ සත්‍ය විභාගය සමග — පියවරෙන් පියවර ඉගෙන ගන්න. ' +
+          'සිත්, චෛතසික, රූප සහ නිර්වාණය ද එකම තැනක.\n\n' +
+          '📲 Android (Play Store):\nhttps://play.google.com/store/apps/details?id=' + PKG + '\n\n' +
+          '🌐 වෙබ් අඩවිය:\n' + pub };
+        if (nat && typeof nat.shareApp === 'function') { try { nat.shareApp(d.text); return; } catch (e) {} }
+        var copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(d.text).catch(function () {}); };
+        if (navigator.share) {
+          var wi = shareIcon ? { title: d.title, text: d.text, files: [shareIcon] } : d;
+          navigator.share(wi).catch(function (err) {
+            if (err.name === 'AbortError') return;
+            if (wi !== d) navigator.share(d).catch(function (e2) { if (e2.name !== 'AbortError') copy(); });
+            else copy();
+          });
+        } else copy();
       }
     };
   }

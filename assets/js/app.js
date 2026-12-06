@@ -112,25 +112,46 @@
   // ============================================================
   // SHARE APP
   // ============================================================
+  // බෙදාගන්නා පණිවිඩය: කෙටි හැඳින්වීම + Play Store ලින්ක් + වෙබ් ලින්ක්
+  function shareMessage(webUrl) {
+    return '🪷 අභිධර්ම මාතිකා අධ්‍යයනය\n\n' +
+      'අභිධර්ම පිටකයේ මූලය වූ මාතිකාව දැන් ඔබේ අතේ!\n' +
+      'සබ්බත්තික, සුත්තන්ත, තික මාතිකා 22 සහ දුක මාතිකා 100 හි සෑම පදයක්ම — ' +
+      'ස්වරූපාර්ථ, ස්කන්ධ, ආයතන, ධාතු සහ සත්‍ය විභාගය සමග — පියවරෙන් පියවර ඉගෙන ගන්න. ' +
+      'සිත්, චෛතසික, රූප සහ නිර්වාණය ද එකම තැනක.\n\n' +
+      '📲 Android (Play Store):\nhttps://play.google.com/store/apps/details?id=' + APP_PACKAGE_NAME + '\n\n' +
+      '🌐 වෙබ් අඩවිය:\n' + webUrl;
+  }
+
+  // ඇප් අයිකනය බෙදාගැනීමට කලින්ම සූදානම් කරයි (click එකේදී fetch කළහොත් share අවසරය නැති විය හැක)
+  var shareIconFile = null;
+  function prepareShareIcon() {
+    try {
+      if (shareIconFile || !navigator.canShare || !window.fetch || typeof File !== 'function') return;
+      fetch('assets/icons/512.png').then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+        if (!b) return;
+        var f = new File([b], 'matika.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [f] })) shareIconFile = f;
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  if (document.readyState === 'complete') setTimeout(prepareShareIcon, 1500);
+  else window.addEventListener('load', function () { setTimeout(prepareShareIcon, 1500); });
+
   function shareThisApp() {
-    var shareData = {
-      title: 'අභිධර්ම මාතිකා අධ්‍යයනය',
-      text: 'අභිධර්ම මාතිකා අධ්‍යයනය සඳහා වූ මෙම යෙදුම භාවිතා කර බලන්න.\n\n' +
-            'Android (Play Store): https://play.google.com/store/apps/details?id=' + APP_PACKAGE_NAME + '\n\n' +
-            'වෙබ් අඩවිය:',
-      url: publicUrl()
-    };
-    // Android ඇප් එක තුළ navigator.share නැත — native share sheet එක භාවිත කරයි
+    var url = publicUrl();
+    var shareData = { title: 'අභිධර්ම මාතිකා අධ්‍යයනය', text: shareMessage(url) };
+    // Android ඇප් එක තුළ navigator.share නැත — native share sheet එක (අයිකනය සමග) භාවිත කරයි
     var n = nativeBridge();
     if (n && typeof n.shareApp === 'function') {
-      try {
-        n.shareApp(shareData.title + '\n\n' + shareData.text + '\n' + shareData.url);
-        return;
-      } catch (e) {}
+      try { n.shareApp(shareData.text); return; } catch (e) {}
     }
     if (navigator.share) {
-      navigator.share(shareData).catch(function (err) {
-        if (err.name !== 'AbortError') fallbackShare(shareData);
+      var withIcon = shareIconFile ? { title: shareData.title, text: shareData.text, files: [shareIconFile] } : shareData;
+      navigator.share(withIcon).catch(function (err) {
+        if (err.name === 'AbortError') return;
+        if (withIcon !== shareData) navigator.share(shareData).catch(function (e2) { if (e2.name !== 'AbortError') fallbackShare(shareData); });
+        else fallbackShare(shareData);
       });
     } else {
       fallbackShare(shareData);
@@ -138,7 +159,7 @@
   }
 
   function fallbackShare(shareData) {
-    var text = shareData.title + '\n\n' + shareData.text + '\n' + shareData.url;
+    var text = shareData.text;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
         showShareToast('✅ Link එක copy කරන ලදී!', 'success');

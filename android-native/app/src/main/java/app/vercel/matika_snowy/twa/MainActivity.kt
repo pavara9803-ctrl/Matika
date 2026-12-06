@@ -447,10 +447,24 @@ class MainActivity : ComponentActivity() {
     /** Android share sheet */
     private fun shareText(text: String) {
         if (text.isBlank()) return
+        // ඇප් අයිකනය (assets/icons/512.png) පණිවිඩය සමග රූපයක් ලෙස යවයි; අසාර්ථක නම් පාඨය පමණක්
+        val iconUri: Uri? = try {
+            val dir = java.io.File(cacheDir, "share").apply { mkdirs() }
+            val out = java.io.File(dir, "matika.png")
+            assets.open("icons/512.png").use { inp -> out.outputStream().use { inp.copyTo(it) } }
+            androidx.core.content.FileProvider.getUriForFile(this, "$packageName.fileprovider", out)
+        } catch (e: Exception) { null }
         try {
             val send = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, text)
+                if (iconUri != null) {
+                    type = "image/png"
+                    putExtra(Intent.EXTRA_STREAM, iconUri)
+                    clipData = android.content.ClipData.newRawUri(null, iconUri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                } else {
+                    type = "text/plain"
+                }
             }
             startActivity(Intent.createChooser(send, null))
         } catch (e: Exception) { /* නිශ්ශබ්දව නවතී */ }
