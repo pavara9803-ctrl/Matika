@@ -123,10 +123,10 @@
         var pub = (/^https?:$/i.test(location.protocol) && h && h.indexOf('androidplatform') < 0 &&
                    h.indexOf('tauri') < 0 && h !== 'localhost' && h !== '127.0.0.1')
           ? location.href : 'https://matika-snowy.vercel.app/';
-        var d = { title: 'අභිධර්ම මාතිකා අධ්‍යයනය', text: 'අභිධර්ම මාතිකා අධ්‍යයනය සඳහා වූ මෙම යෙදුම භාවිතා කර බලන්න.', url: pub };
-        if (nat && typeof nat.shareApp === 'function') { try { nat.shareApp(d.title + '\n\n' + d.text + '\n\n' + d.url); return; } catch (e) {} }
+        var d = { title: 'අභිධර්ම මාතිකා අධ්‍යයනය', text: 'අභිධර්ම මාතිකා අධ්‍යයනය සඳහා වූ මෙම යෙදුම භාවිතා කර බලන්න.\n\nAndroid (Play Store): https://play.google.com/store/apps/details?id=' + PKG + '\n\nවෙබ් අඩවිය:', url: pub };
+        if (nat && typeof nat.shareApp === 'function') { try { nat.shareApp(d.title + '\n\n' + d.text + '\n' + d.url); return; } catch (e) {} }
         if (navigator.share) navigator.share(d).catch(function () {});
-        else if (navigator.clipboard) navigator.clipboard.writeText(d.url).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(d.title + '\n\n' + d.text + '\n' + d.url).catch(function () {});
       }
     };
   }

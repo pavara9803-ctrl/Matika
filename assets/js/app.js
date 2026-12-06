@@ -115,14 +115,16 @@
   function shareThisApp() {
     var shareData = {
       title: 'අභිධර්ම මාතිකා අධ්‍යයනය',
-      text: 'අභිධර්ම මාතිකා අධ්‍යයනය සඳහා වූ මෙම යෙදුම භාවිතා කර බලන්න.',
+      text: 'අභිධර්ම මාතිකා අධ්‍යයනය සඳහා වූ මෙම යෙදුම භාවිතා කර බලන්න.\n\n' +
+            'Android (Play Store): https://play.google.com/store/apps/details?id=' + APP_PACKAGE_NAME + '\n\n' +
+            'වෙබ් අඩවිය:',
       url: publicUrl()
     };
     // Android ඇප් එක තුළ navigator.share නැත — native share sheet එක භාවිත කරයි
     var n = nativeBridge();
     if (n && typeof n.shareApp === 'function') {
       try {
-        n.shareApp(shareData.title + '\n\n' + shareData.text + '\n\n' + shareData.url);
+        n.shareApp(shareData.title + '\n\n' + shareData.text + '\n' + shareData.url);
         return;
       } catch (e) {}
     }
@@ -136,7 +138,7 @@
   }
 
   function fallbackShare(shareData) {
-    var text = shareData.title + '\n\n' + shareData.text + '\n\n' + shareData.url;
+    var text = shareData.title + '\n\n' + shareData.text + '\n' + shareData.url;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
         showShareToast('✅ Link එක copy කරන ලදී!', 'success');
