@@ -146,6 +146,7 @@
           ' *සුත්තන්ත මාතිකා 42 යන මාතිකා ධර්මයන් හි සෑම පදයක්ම — ස්වරූපාර්ථ, ස්කන්ධ, ආයතන, ධාතු සහ සත්‍ය විභාගය සමග — පියවරෙන් පියවර අධ්‍යයනය කළ හැක. ' +
           'සිත්, චෛතසික, රූප සහ නිර්වාණය හා ඒවායේ වර්ගීකරණය සමග පරමාර්ථ ධර්මයන් පිළිබඳ මූලික විස්තර ද ඇතුළත් වේ.\n\n' +
           '📲 Android (Play Store):\nhttps://play.google.com/store/apps/details?id=' + PKG + '\n\n' +
+          '💻 Windows (Microsoft Store):\nhttps://apps.microsoft.com/detail/9NK4S2316VW2\n\n' +
           '🌐 වෙබ් අඩවිය:\n' + pub + '\n\n🪷 "සබ්බදානං ධම්මදානං ජිනාති" 🙏🙏🙏' };
         if (nat && typeof nat.shareApp === 'function') { try { nat.shareApp(d.text); return; } catch (e) {} }
         var copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(d.text).catch(function () {}); };
