@@ -724,7 +724,9 @@
 @media (min-width: 1024px) {
   body:has(#view-home) > main { max-width: 72rem !important; }
   .home { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 36px; align-items: start; }
-  .home-leaf { grid-row: span 2; position: sticky; top: calc(var(--m-header-h) + 24px); padding: 34px 30px 32px; }
+  /* වම් තීරුවේ හැඳින්වීම පමණි; වීඩියෝ, මාතිකා, සතර පරමාර්ථ තුනම දකුණු තීරුවේ එකට යටින් */
+  .home > .home-group { grid-column: 2; }
+  .home-leaf { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: calc(var(--m-header-h) + 24px); padding: 34px 30px 32px; }
   :root .home-leaf__title { font-size: 2.2rem; }
 }
 
