@@ -6,11 +6,11 @@
     "date": "2026-12-08"
   },
   "windows": {
-    "version": "1.0.32",
-    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/windows-v1.0.32/Abhidhamma-Matika-Setup.exe",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/windows-v1.0.32",
-    "size": 8974450,
-    "date": "2026-12-07"
+    "version": "1.0.33",
+    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/windows-v1.0.33/Abhidhamma-Matika-Setup.exe",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/windows-v1.0.33",
+    "size": 8975030,
+    "date": "2026-12-08"
   },
   "macos": {
     "version": "1.0.23",
