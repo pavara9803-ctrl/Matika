@@ -15,7 +15,7 @@
     tika: { si: 'තික මාතිකා', en: 'Tika Matika', my: 'တိကမာတိကာ', zh: '三法母论', 'zh-Hant': '三法母論' },
     duka: { si: 'දුක මාතිකා', en: 'Duka Matika', my: 'ဒုကမာတိကာ', zh: '二法母论', 'zh-Hant': '二法母論' },
     suttanta: { si: 'සුත්තන්ත මාතිකා', en: 'Suttanta Matika', my: 'သုတ္တန်မာတိကာ', zh: '经藏母论', 'zh-Hant': '經藏母論' },
-    sabbattika: { si: 'සබ්බත්තික', en: 'Sabbattika', my: 'သဗ္ဗတ္တိက', zh: 'Sabbattika', 'zh-Hant': 'Sabbattika' },
+    sabbattika: { si: 'සබ්බත්ථික', en: 'Sabbatthika', my: 'သဗ္ဗတ္ထိက', zh: 'Sabbatthika', 'zh-Hant': 'Sabbatthika' },
     paramattha: { si: 'පරමාර්ථ', en: 'Paramattha', my: 'ပရမတ္ထ', zh: '胜义法', 'zh-Hant': '勝義法' },
     before: { si: 'පෙර', en: 'Before', my: 'ယခင်', zh: '更正前', 'zh-Hant': '更正前' },
     after: { si: 'දැන්', en: 'Now', my: 'ယခု', zh: '更正后', 'zh-Hant': '更正後' },

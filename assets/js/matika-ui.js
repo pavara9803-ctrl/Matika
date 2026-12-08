@@ -18,7 +18,7 @@
 
   var NAV = [
     { href: 'index.html',                  label: 'මුල් පිටුව',        match: /^(index\.html)?$/ },
-    { href: 'matika/sabbattika.html',      label: 'සබ්බත්තික මාතිකා', match: /^matika\/sabbattika\.html$/ },
+    { href: 'matika/sabbattika.html',      label: 'සබ්බත්ථික මාතිකා', match: /^matika\/sabbattika\.html$/ },
     { href: 'matika/tika-matika.html',     label: 'තික මාතිකා',       match: /^matika\/tika-matika\.html$/ },
     { href: 'matika/duka-matika.html',     label: 'දුක මාතිකා',       match: /^matika\/duka-matika\.html$/ },
     { href: 'matika/suttanta-matika.html', label: 'සුත්තන්ත මාතිකා',  match: /^matika\/suttanta-matika\.html$/ },

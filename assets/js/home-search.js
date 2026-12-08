@@ -10,7 +10,7 @@
     tika: { si: 'තික', en: 'Tika', my: 'တိက', zh: '三法', 'zh-Hant': '三法' },
     duka: { si: 'දුක', en: 'Duka', my: 'ဒုက', zh: '二法', 'zh-Hant': '二法' },
     suttanta: { si: 'සුත්තන්ත', en: 'Suttanta', my: 'သုတ္တန်', zh: '经藏', 'zh-Hant': '經藏' },
-    sabbattika: { si: 'සබ්බත්තික', en: 'Sabbattika', my: 'သဗ္ဗတ္တိက', zh: '总摄', 'zh-Hant': '總攝' },
+    sabbattika: { si: 'සබ්බත්ථික', en: 'Sabbatthika', my: 'သဗ္ဗတ္ထိက', zh: '总摄', 'zh-Hant': '總攝' },
     citta: { si: 'සිත්', en: 'Citta', my: 'စိတ်', zh: '心', 'zh-Hant': '心' },
     cetasika: { si: 'චෛතසික', en: 'Cetasika', my: 'စေတသိက်', zh: '心所', 'zh-Hant': '心所' },
     rupa: { si: 'රූප', en: 'Rūpa', my: 'ရူပ', zh: '色', 'zh-Hant': '色' },

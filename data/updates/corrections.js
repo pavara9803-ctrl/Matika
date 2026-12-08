@@ -26,6 +26,89 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-08-8',
+    date: '2026-12-08',
+    title: {
+      si: 'සබ්බත්ථික මාතිකා — නාමය, සප්පදේස දුක, මාර්ගාඞ්ග වාක්‍යය, ත්‍රික නාම සහ අක්ෂර වින්‍යාසය නිවැරදි කිරීම',
+      en: 'Sabbatthika mātikā — corrections to the name, the sappadesa duka, the path-factor sentence, triplet names and spelling',
+      my: 'သဗ္ဗတ္ထိက မာတိကာ — အမည်၊ သပ္ပဒေသ ဒုက၊ မဂ္ဂင် ဝါကျ၊ တိက အမည်များ နှင့် စာလုံးပေါင်း ပြင်ဆင်ချက်',
+      zh: '总摄论母 — 名称、有余双法、道支句、三法名称及拼写的订正',
+      'zh-Hant': '總攝論母 — 名稱、有餘雙法、道支句、三法名稱及拼寫的訂正'
+    },
+    items: [
+      {
+        areas: ['sabbattika'],
+        where: ['සබ්බත්ථික මාතිකා'],
+        what: {
+          si: 'මාතිකාවේ නාමය “සබ්බත්තික” → “සබ්බත්ථික” ලෙස මුළු ඇප් එකේම නිවැරදි කළා.',
+          en: 'The name of the mātikā was corrected from “Sabbattika” to “Sabbatthika” throughout the app.',
+          my: 'မာတိကာ၏ အမည်ကို “သဗ္ဗတ္တိက” မှ “သဗ္ဗတ္ထိက” ဟု အက်ပ်တစ်ခုလုံးတွင် ပြင်ဆင်ထားသည်။',
+          zh: '论母名称已在整个应用中由“Sabbattika”更正为“Sabbatthika”。',
+          'zh-Hant': '論母名稱已在整個應用中由「Sabbattika」更正為「Sabbatthika」。'
+        },
+        before: 'සබ්බත්තික මාතිකා',
+        after: 'සබ්බත්ථික මාතිකා',
+        link: 'matika/sabbattika.html'
+      },
+      {
+        areas: ['sabbattika'],
+        where: ['සබ්බත්ථික මාතිකා', 'සප්පදේස දුක'],
+        what: {
+          si: 'මහන්තර ගොච්ඡකයේ දුකයක නාමය “චිත්තසම්පයුත්ත, චිත්තවිසංසට්ඨ” → “චිත්තසම්පයුත්ත, චිත්තසංසට්ඨ” ලෙස නිවැරදි කළා.',
+          en: 'The name of the Mahantara duka was corrected from “cittasampayutta, cittavisaṃsaṭṭha” to “cittasampayutta, cittasaṃsaṭṭha”.',
+          my: 'မဟန္တရ ဒုက၏ အမည်ကို “စိတ္တသမ္ပယုတ္တ၊ စိတ္တဝိသံသဋ္ဌ” မှ “စိတ္တသမ္ပယုတ္တ၊ စိတ္တသံသဋ္ဌ” ဟု ပြင်ဆင်ထားသည်။',
+          zh: '大间隔双法的名称由“心相应、心不相应”更正为“心相应、心相杂”。',
+          'zh-Hant': '大間隔雙法的名稱由「心相應、心不相應」更正為「心相應、心相雜」。'
+        },
+        before: "'චිත්තසම්පයුත්ත, චිත්තවිසංසට්ඨ' දුක",
+        after: "'චිත්තසම්පයුත්ත, චිත්තසංසට්ඨ' දුක",
+        link: 'matika/sabbattika.html'
+      },
+      {
+        areas: ['sabbattika'],
+        where: ['සබ්බත්ථික මාතිකා', 'මාර්ග සත්‍යය'],
+        what: {
+          si: 'මාර්ගාඞ්ග පිළිබඳ වාක්‍යය පැහැදිලි වන සේ නැවත සකස් කළා: සම්මාසඞ්කප්පය (විතර්කය) හැර අඞ්ග 07 බැගින් සතර වරක් යෙදේ.',
+          en: 'The sentence on the path factors was rephrased for clarity: excluding sammāsaṅkappa (vitakka), 7 factors each occur four times.',
+          my: 'မဂ္ဂင်ဆိုင်ရာ ဝါကျကို ရှင်းလင်းစေရန် ပြန်လည်ရေးသားထားသည်။ သမ္မာသင်္ကပ္ပ (ဝိတက်) မှလွဲ၍ အင်္ဂါ ၇ ပါးစီ လေးကြိမ် ယှဉ်သည်။',
+          zh: '关于道支的句子已重写以便清楚：除正思惟（寻）外，各 7 支出现四次。',
+          'zh-Hant': '關於道支的句子已重寫以便清楚：除正思惟（尋）外，各 7 支出現四次。'
+        },
+        before: 'මාර්ග සතරෙහි අඞග 07 බැගින් සතර වරක් ද යෙදේ. (සම්මාසඞකප්පය = විතර්කය) හැර.',
+        after: 'මාර්ග සතරෙහි සම්මාසඞ්කප්පය (විතර්කය) හැර අඞ්ග 07 බැගින් සතර වරක් ද යෙදේ.',
+        link: 'matika/sabbattika.html'
+      },
+      {
+        areas: ['sabbattika'],
+        where: ['සබ්බත්ථික මාතිකා', 'තික / දුක වර්ගීකරණය'],
+        what: {
+          si: 'පාළි නාම නිවැරදි කළා: සෙඛත්තිකො → සෙක්ඛත්තිකො, මිච්ඡත්තිකො → මිච්ඡත්තත්තිකො, ආචයගාමීත්තිකො → ආචයගාමිත්තිකො, චුළන්තර → චුල්ලන්තර, සර්ව ලබ්ධික → සර්වලබ්ධනාම, සම්මාසංකල්ප → සම්මාසඞ්කප්ප.',
+          en: 'Pāli names were corrected: Sekhattika → Sekkhattika, Micchattika → Micchattattika, Ācayagāmīttika → Ācayagāmittika, Cūḷantara → Cullantara, sabbalabdhika → sabbaladdhanāma, sammāsaṃkalpa → sammāsaṅkappa.',
+          my: 'ပါဠိ အမည်များကို ပြင်ဆင်ထားသည်- သေခတ္တိက → သေက္ခတ္တိက၊ မိစ္ဆတ္တိက → မိစ္ဆတ္တတ္တိက၊ အာစယဂါမီတ္တိက → အာစယဂါမိတ္တိက၊ စူဠန္တရ → စုလ္လန္တရ၊ သဗ္ဗလဗ္ဓိက → သဗ္ဗလဒ္ဓနာမ၊ သမ္မာသင်္ကပ္ပ။',
+          zh: '巴利名称已更正：Sekhattika → Sekkhattika、Micchattika → Micchattattika、Ācayagāmīttika → Ācayagāmittika、Cūḷantara → Cullantara、sabbalabdhika → sabbaladdhanāma、sammāsaṅkappa。',
+          'zh-Hant': '巴利名稱已更正：Sekhattika → Sekkhattika、Micchattika → Micchattattika、Ācayagāmīttika → Ācayagāmittika、Cūḷantara → Cullantara、sabbalabdhika → sabbaladdhanāma、sammāsaṅkappa。'
+        },
+        before: 'සෙඛත්තිකො, මිච්ඡත්තිකො, ආචයගාමීත්තිකො, චුළන්තර, සර්ව ලබ්ධික',
+        after: 'සෙක්ඛත්තිකො, මිච්ඡත්තත්තිකො, ආචයගාමිත්තිකො, චුල්ලන්තර, සර්වලබ්ධනාම',
+        link: 'matika/sabbattika.html'
+      },
+      {
+        areas: ['sabbattika'],
+        where: ['සබ්බත්ථික මාතිකා'],
+        what: {
+          si: 'අක්ෂර වින්‍යාස දෝෂ නිවැරදි කළා: චෛතසීක → චෛතසික, අඞග → අඞ්ග, සද්ධ රූපය → සද්ද රූපය, සෝත විඤ්ඤාන → සෝත විඤ්ඤාණ, ඝාණ → ඝාන, කායාතනයෝ → කායායතනයෝ, රූපෝපාදාන / සංඥෝපාදාන / සංස්කාරෝපාදාන ස්කන්ධ, සංස්කාරස්කන්ධය, සංඥාවන්ගෙන්, හසුවන හසු නො වන, චෛතසිකයෝ, ආකාරයකින්, මිනිස් ලොව, අධ්‍යයන, ඇතුළත් / ඇතුළුව / කළ.',
+          en: 'Spelling errors were corrected (cetasika, aṅga, sadda rūpa, sota-viññāṇa, ghāna, kāyāyatana, the upādāna-khandha names, saṅkhāra-khandha and several Sinhala words).',
+          my: 'စာလုံးပေါင်း အမှားများ (စေတသိက၊ အင်္ဂ၊ သဒ္ဒရုပ်၊ သောတဝိညာဏ၊ ဃာန၊ ကာယာယတန၊ ဥပါဒါနက္ခန္ဓာ အမည်များ၊ သင်္ခါရက္ခန္ဓာ နှင့် သီဟိုဠ်စကားလုံး အချို့) ကို ပြင်ဆင်ထားသည်။',
+          zh: '已更正拼写错误（心所、支、声色、耳识、鼻、身处、诸取蕴名称、行蕴及若干僧伽罗语词）。',
+          'zh-Hant': '已更正拼寫錯誤（心所、支、聲色、耳識、鼻、身處、諸取蘊名稱、行蘊及若干僧伽羅語詞）。'
+        },
+        before: 'චෛතසීක, අඞග, සද්ධ රූපය, කායාතනයෝ, රූපේපාදානස්කන්ධය',
+        after: 'චෛතසික, අඞ්ග, සද්ද රූපය, කායායතනයෝ, රූපෝපාදානස්කන්ධය',
+        link: 'matika/sabbattika.html'
+      }
+    ]
+  },
+  {
     id: '2026-12-08-7',
     date: '2026-12-08',
     title: {

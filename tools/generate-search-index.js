@@ -1,5 +1,5 @@
 // භාවිතය:  node tools/generate-search-index.js
-// තික / දුක / සුත්තන්ත / සබ්බත්තික දත්ත ගොනු කියවා සෙවුම් දර්ශකය (data/search/search-index.js) සාදයි.
+// තික / දුක / සුත්තන්ත / සබ්බත්ථික දත්ත ගොනු කියවා සෙවුම් දර්ශකය (data/search/search-index.js) සාදයි.
 // දත්ත ගොනු (data/matika/**) වෙනස් කළ සෑම විටම මෙය නැවත ධාවනය කර, ඉන්පසු tools/generate-precache.js ධාවනය කරන්න.
 const vm = require('vm'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -65,12 +65,12 @@ sb.suttantaFullData.forEach((d, i) => (d.padas || []).forEach((p, j) => {
   const { name, ...rest } = p;
   push('suttanta', name, (d.title || '') + ' › ' + (d.name || ''), 'matika/suttanta-matika.html?d=' + i + '&p=' + j, d.pali, sections(rest).concat(sections({ mukta: d.mukta })));
 }));
-// සබ්බත්තික
+// සබ්බත්ථික
 const sab = sb.sabbattikaMatika;
 Object.keys(sab).forEach(k => {
   const v = sab[k]; const title = (v && v.title) || k;
   const s = sections(Object.assign({}, v, { title: undefined }));
-  push('sabbattika', title, 'සබ්බත්තික මාතිකා', 'matika/sabbattika.html', '', s);
+  push('sabbattika', title, 'සබ්බත්ථික මාතිකා', 'matika/sabbattika.html', '', s);
 });
 
 

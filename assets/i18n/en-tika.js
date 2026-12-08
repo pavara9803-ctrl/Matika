@@ -2149,7 +2149,7 @@ MX_I18N.add({
  "නිප්පදෙස — ප්‍රදේශ රහිත ත්‍රිකය යි. එහි පද තුනට සියලු පරමාර්ථ ධර්ම ඇතුළත් වන බැවින් ත්‍රිකමුක්ත ධර්ම නැත.": "Nippadesa — a triplet without a region (complete). All ultimate dhammas are included in its three terms, so there are no dhammas outside the triplet.",
  "සප්පදේශ ත්‍රික 9": "The 9 sappadesa triplets",
  "නිප්පදේශ ත්‍රික 13": "The 13 nippadesa triplets",
- "තික සහ දුක වර්ගීකරණය සබ්බත්තික මාතිකා පිටුවේ විස්තරාත්මකව බලන්න": "See the classification of triplets and couplets in detail on the Sabbattika Mātikā page",
+ "තික සහ දුක වර්ගීකරණය සබ්බත්ථික මාතිකා පිටුවේ විස්තරාත්මකව බලන්න": "See the classification of triplets and couplets in detail on the Sabbatthika Mātikā page",
  "සප්පදෙසනිප්පදෙසවසෙන ද්වෙ කොට්ඨාසා හොන්ති. තෙසු හි නව තිකා එකසත්තති ච දුකා සප්පදෙසානං රූපාරූපධම්මානං පරිග්ගහිතත්තා සප්පදෙසා නාම. අවසෙසා තෙරස තිකා එකසත්තති ච දුකා නිප්පදෙසා නාම. (ධම්.සඞ්.අ)": "Sappadesanippadesavasena dve koṭṭhāsā honti. tesu hi nava tikā ekasattati ca dukā sappadesānaṃ rūpārūpadhammānaṃ pariggahitattā sappadesā nāma. avasesā terasa tikā ekasattati ca dukā nippadesā nāma. (Dhs-a.)"
 });
 /* ==== SKANDHA-SI (auto) ==== */
