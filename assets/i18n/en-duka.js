@@ -3634,3 +3634,8 @@ MX_I18N.add({
 MX_I18N.add({
   "ආරම්මණකරණවසෙන තණ්හාදිට්ඨීහි උපෙතෙන කම්මුනා ආදින්නා, ඵලභාවෙන ගහිතාති = උපාදින්නා": "ārammaṇakaraṇavasena taṇhādiṭṭhīhi upetena kammunā ādinnā, phalabhāvena gahitāti = upādinnā"
 });
+/* ==== MAHANTARA 10 UPADINNA (auto) ==== */
+MX_I18N.add({
+  "**පද බෙදීම:** උපාදින්න + ආ + ධම්මා = උපාදින්නා ධම්මා\n\n**නිරුක්ති අර්ථය:** \"ආරම්මණකරණවසෙන තණ්හාදිට්ඨීහි උපෙතෙන කම්මුනා ආදින්නා, ඵලභාවෙන ගහිතාති = උපාදින්නා\" — තෘෂ්ණා දෘෂ්ටීන් විසින් ගන්නා ලද අරමුණක් අනුව, කර්ම ක්ලේශයන් විසින් ස්වකීය ඵලය වශයෙන් ළඟා කොට ගන්නා ලද්දා වූ ධර්මයෝ \"උපාදින්න\" නම් වේ.\n\n**අභිධෙය්‍යාර්ථය:** ලෞකික විපාක සිත් 32, චෛතසික 35, කර්මජ රූප 20.\n\n**විශේෂ සටහන:** තෘෂ්ණා දෘෂ්ටීන් විසින් ගන්නා ලද අරමුණක් අනුව, කර්ම ක්ලේශයන් විසින් ස්වකීය ඵලය වශයෙන් ළඟා කොට ගන්නා ලද්දා වූ නිස්සත්ව නිර්ජීව පරමාර්ථ ස්වභාව ධර්මයෝ ඇත්තාහ.": "**Word division:** upādinna + ā + dhammā = upādinnā dhammā\n\n**Etymological meaning:** \"ārammaṇakaraṇavasena taṇhādiṭṭhīhi upetena kammunā ādinnā, phalabhāvena gahitāti = upādinnā\" — Dhammas acquired by kamma and defilements as their own result, on the basis of an object taken up by craving and wrong view, are called \"upādinna\" (clung to).\n\n**Denotation (essential meaning):** 32 mundane resultant cittas, 35 cetasikas, 20 kamma-born rūpas.\n\n**Special note:** There are ultimate-reality phenomena, devoid of a being and of a soul acquired by kamma and defilements as their own result, on the basis of an object taken up by craving and wrong view."
+});
+/* ==== /MAHANTARA 10 UPADINNA ==== */
