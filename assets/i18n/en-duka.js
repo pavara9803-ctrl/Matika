@@ -3630,3 +3630,7 @@ MX_I18N.add({
   "සුඛුම රූප 12 (ආපෝ, ඕජා, ඉත්ථිභාව, පුරිසභාව, හදය, ජීවිත, ආකාස, ලහුතා, මුදුතා, කම්මඤ්ඤතා, උපචය, සන්තති) + නිර්වාණය": "12 subtle rūpas (āpo, ojā, itthibhāva, purisabhāva, hadaya, jīvita, ākāsa, lahutā, mudutā, kammaññatā, upacaya, santati) + Nibbāna"
 });
 /* ==== /MAHANTARA 10 ==== */
+/* ==== UPADINNA 14.1 NIRUKTI ==== */
+MX_I18N.add({
+  "ආරම්මණකරණවසෙන තණ්හාදිට්ඨීහි උපෙතෙන කම්මුනා ආදින්නා, ඵලභාවෙන ගහිතාති = උපාදින්නා": "ārammaṇakaraṇavasena taṇhādiṭṭhīhi upetena kammunā ādinnā, phalabhāvena gahitāti = upādinnā"
+});
