@@ -2309,7 +2309,7 @@ MX_I18N.add({
  "උපාදානා චෙව ධම්මා උපාදානසම්පයුත්තා ච": "upādānā ceva dhammā upādānasampayuttā ca",
  "උපාදානසම්පයුත්තා චෙව ධම්මා නො ච උපාදානා": "upādānasampayuttā ceva dhammā no ca upādānā",
  "උපාදානසම්පයුත්තා චෙව ධම්මා න ච උපාදානා": "upādānasampayuttā ceva dhammā na ca upādānā",
- "දිට්ඨි විප්පයුත්ත සිත්වල ලෝභය": "diṭṭhi vippayutta sitvala lobhaya",
+ "දිට්ඨි විප්පයුත්ත සිත්වල ලෝභය": "Lobha in the cittas dissociated from wrong view",
  "\"කිලෙස\" යන පදයේ නිරුක්තිය පහත පරිදි විවරණය කළ හැක.": "The etymology of the term \"kilesa\" can be explained as follows.",
  "කිලෙසා": "kilesā",
  "කිලෙසෙන්ති උපතාපෙන්තී'ති = කිලෙසා": "kilesenti upatāpentī'ti = kilesā",
