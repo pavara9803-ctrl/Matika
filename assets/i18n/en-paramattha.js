@@ -34,6 +34,7 @@ MX_I18N.add({
  "සම්ප්‍රයෝග නය 16": "16 Methods of Association",
  "සංග්‍රහ නය 33": "33 Methods of Combination",
  "සිත් අනුව": "By citta",
+ "චෛතසික විස්තරාත්මක විග්‍රහය": "Detailed analysis of the cetasikas",
  "පාඩම් 1-13": "Lessons 1–13",
  "සිත සමඟ": "With the citta",
  "එකට ඉපදීම ය, එකට නැති වීම ය, සිතින් ගන්නා අරමුණ ගැනීම ය, සිතට නිඃශ්‍රය වූ වස්තුව ම නිඃශ්‍රය කර ගැනීම ය": "arising together, ceasing together, taking the same object as the citta, and depending on the very same physical base (vatthu) as the citta,",
