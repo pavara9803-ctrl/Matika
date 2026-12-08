@@ -1228,6 +1228,29 @@ a, button, summary, label, select, [role="button"], [onclick],
 .vg-home.is-playing .vg-home__media { width: 100%; border-radius: 0; }
 .vg-home.is-playing .vg-home__body { padding: 12px 14px 14px; }
 
+/* වීඩියෝ දෙකට යටින් — "තවත් වීඩියෝ" සබැඳිය */
+.vg-more {
+  display: flex; align-items: center; gap: 12px; margin-top: 12px;
+  padding: 10px 14px; border-radius: 999px; text-decoration: none;
+  color: #7c2d12; font-weight: 600; font-size: 14px;
+  background: linear-gradient(90deg, #fff7ed, #fef3c7);
+  border: 1px dashed #f59e0b;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.vg-more__icon {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px;
+  border-radius: 50%; color: #fff; font-size: 13px;
+  background: linear-gradient(135deg, #b91c1c, #d97706);
+  box-shadow: 0 2px 6px rgba(185,28,28,.25);
+}
+.vg-more__text { flex: 1; min-width: 0; }
+.vg-more__arrow { flex: none; font-size: 13px; color: #b45309; transition: transform .15s ease; }
+.vg-more:hover, .vg-more:focus-visible { border-style: solid; background: linear-gradient(90deg, #ffedd5, #fde68a); }
+.vg-more:hover .vg-more__arrow, .vg-more:focus-visible .vg-more__arrow { transform: translateX(4px); }
+:root.dark .vg-more { color: #fde68a; background: linear-gradient(90deg, rgba(245,158,11,.10), rgba(239,68,68,.08)); border-color: rgba(245,158,11,.45); }
+:root.dark .vg-more:hover, :root.dark .vg-more:focus-visible { background: linear-gradient(90deg, rgba(245,158,11,.18), rgba(239,68,68,.14)); }
+:root.dark .vg-more__arrow { color: #fcd34d; }
+
 /* ත්‍රික පිළිබඳව — තික ලැයිස්තුවේ අවසාන සාරාංශය */
 .ta-card { margin-top: 20px; background: #fff; border: 1px solid var(--m-rule, #e8d9b8); border-radius: 16px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(63,10,12,.06); font-size: 15.5px; line-height: 1.75; }
 :root.dark .ta-card { background: #1e293b; border-color: #334155; }
