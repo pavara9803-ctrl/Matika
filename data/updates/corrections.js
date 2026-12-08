@@ -26,6 +26,33 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-08',
+    date: '2026-12-08',
+    title: {
+      si: 'චිත්ත පරමාර්ථය — රූපවීථියේ කලාප නාමයක් නිවැරදි කිරීම',
+      en: 'Citta paramattha — correction of a kalāpa name in the rūpa-vīthi section',
+      my: 'စိတ်ပရမတ် — ရူပဝီထိအပိုင်းရှိ ကလာပ်အမည်တစ်ခု ပြင်ဆင်ချက်',
+      zh: '心胜义法 — 色路部分一处色聚名称的订正',
+      'zh-Hant': '心勝義法 — 色路部分一處色聚名稱的訂正'
+    },
+    items: [
+      {
+        areas: ['paramattha'],
+        where: ['චිත්තවීථි', 'රූපවීථි', 'හැඳින්වීම'],
+        what: {
+          si: '“ශුද්ධනවක” නමින් කලාපයක් නැත (ශුද්ධාෂ්ටකය අට රූපයකි). අදහස් කළේ ශබ්දයද සහිත රූප නවය වූ “ශබ්දනවක” කලාපයයි. ඉංග්‍රීසි පරිවර්තනයද “sound nonad” ලෙස නිවැරදි කළා.',
+          en: 'There is no kalāpa called “suddhanavaka” (the pure octad has eight rūpas). What is meant is the sound nonad (saddanavaka). The English translation was corrected from “pure nonad” to “sound nonad”.',
+          my: '“သုဒ္ဓနဝက” ဟူသော ကလာပ် မရှိပါ (သုဒ္ဓဋ္ဌကတွင် ရုပ် ၈ ပါးသာ ရှိသည်)။ ရည်ညွှန်းသည်မှာ သဒ္ဒနဝက ကလာပ်ဖြစ်သည်။ အင်္ဂလိပ်ဘာသာပြန်ကိုလည်း “sound nonad” ဟု ပြင်ဆင်ခဲ့သည်။',
+          zh: '并无名为“纯九法聚”的色聚（纯八法聚只有八色）。所指的是声九法聚（saddanavaka）。英文译文也已由“pure nonad”改为“sound nonad”。',
+          'zh-Hant': '並無名為「純九法聚」的色聚（純八法聚只有八色）。所指的是聲九法聚（saddanavaka）。英文譯文也已由「pure nonad」改為「sound nonad」。'
+        },
+        before: 'ශුද්ධනවක, ලහුතාදෙකාදසක කලාප ආදිය',
+        after: 'ශබ්දනවක, ලහුතාදෙකාදසක කලාප ආදිය',
+        link: 'paramattha/citta.html#sec-vithi'
+      }
+    ]
+  },
+  {
     id: '2026-12-05-2',
     date: '2026-12-05',
     title: {
