@@ -26,6 +26,33 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-08-16',
+    date: '2026-12-08',
+    title: {
+      si: 'රූප පිටුව — නිබ්බාන ගාථාවේ පාළිය නිවැරදි කිරීම',
+      en: 'Rūpa page — correction to the Pāli of the nibbāna verse',
+      my: 'ရုပ် စာမျက်နှာ — နိဗ္ဗာန ဂါထာ ပါဠိ ပြင်ဆင်ချက်',
+      zh: '色页面 — 涅槃偈颂巴利文的订正',
+      'zh-Hant': '色頁面 — 涅槃偈頌巴利文的訂正'
+    },
+    items: [
+      {
+        areas: ['paramattha'],
+        where: ['රූප', 'පාඩම 12', 'නිබ්බාන ගාථාව'],
+        what: {
+          si: 'අභිධම්මත්ථසඞ්ගහයේ නිබ්බාන ගාථාවේ පාළිය නිවැරදි කළා: “නිබ්බාණමිති” → “නිබ්බානමිති”, “වාණමුත්තා” → “වානමුත්තා” (තෘෂ්ණාවෙන් මිදුණු), “ම හසයො” → “මහෙසයො”.',
+          en: 'The Pāli of the nibbāna verse from the Abhidhammatthasaṅgaha was corrected: “nibbāṇamiti” → “nibbānamiti”, “vāṇamuttā” → “vānamuttā” (freed from craving), “ma hasayo” → “mahesayo”.',
+          my: 'အဘိဓမ္မတ္ထသင်္ဂဟ၏ နိဗ္ဗာန ဂါထာ ပါဠိကို ပြင်ဆင်ထားသည်- “နိဗ္ဗာဏမိတိ” → “နိဗ္ဗာနမိတိ”၊ “ဝါဏမုတ္တာ” → “ဝါနမုတ္တာ” (တဏှာမှ လွတ်သော)၊ “မ ဟသယော” → “မဟေသယော”။',
+          zh: '《摄阿毗达摩义论》涅槃偈颂的巴利文已更正：“nibbāṇamiti” → “nibbānamiti”，“vāṇamuttā” → “vānamuttā”（离爱者），“ma hasayo” → “mahesayo”。',
+          'zh-Hant': '《攝阿毗達摩義論》涅槃偈頌的巴利文已更正：「nibbāṇamiti」 → 「nibbānamiti」，「vāṇamuttā」 → 「vānamuttā」（離愛者），「ma hasayo」 → 「mahesayo」。'
+        },
+        before: 'නිබ්බාණමිති භාසන්ති වාණමුත්තා ම හසයො',
+        after: 'නිබ්බානමිති භාසන්ති වානමුත්තා මහෙසයො',
+        link: 'paramattha/rupa.html'
+      }
+    ]
+  },
+  {
     id: '2026-12-08-15',
     date: '2026-12-08',
     title: {
