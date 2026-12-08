@@ -375,6 +375,8 @@ MX_I18N.add({
 
 /* මුල් පිටුවේ වීඩියෝ card එක */
 MX_I18N.add({
+ "අභිධම්ම මාතිකා ඇප් එක — වැඩිදුර මඟපෙන්වීම": "Abhidhamma Matika app — further guide",
+ "ඇප් එකේ පහසුකම් තවදුරටත් පැහැදිලි කරන වීඩියෝව නරඹන්න.": "Watch a video that explains the app's features in more detail.",
  "ඇප් එක භාවිත කරන ආකාරය කෙටි වීඩියෝවකින් බලන්න.": "Watch a short video on how to use the app.",
  "තවත් වීඩියෝ සහ මඟපෙන්වීම": "More videos and guide"
 }, 'en');
