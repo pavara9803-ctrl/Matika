@@ -219,3 +219,20 @@ MX_I18N.add({
   "මෝහ මූල දෙවන සිතෙහි, ඡන්ද - පීති හැර අන්‍ය සමාන එකොළොස ය, අකුසල සාධාරණ සතරය යන චෛතසික පසළොස යෙදේ.": "In the second delusion-rooted citta fifteen cetasikas occur: the eleven aññasamāna excluding chanda and pīti, and the four universal to the unwholesome."
 });
 /* ==== /CAITASIKA FIX 7-13 ==== */
+/* ==== CAITASIKA PAGE FIX (auto) ==== */
+MX_I18N.add({
+  "යෙදිය හැකි චෛතසික 36": "36 cetasikas can occur",
+  "යෙදිය හැකි චෛතසික 35": "35 cetasikas can occur",
+  "යෙදිය හැකි චෛතසික 38": "38 cetasikas can occur",
+  "කාමසෝභන සිත්වල සංග්‍රහනය": "Combinations of the sense-sphere beautiful cittas",
+  "යෙදිය හැකි චෛතසික 27": "27 cetasikas can occur",
+  "යෙදිය හැකි චෛතසික 12": "12 cetasikas can occur",
+  "කාමසෝභන සිත් 24 - චෛතසික ගණන්": "24 sense-sphere beautiful cittas — number of cetasikas",
+  "කාමසෝභන සිත් 24 ට අදාළ චෛතසික ගණන් පහත පරිදි වේ.": "The numbers of cetasikas for the 24 sense-sphere beautiful cittas are as follows.",
+  "සැම සිතක් ම ඇති වීමට මේ චෛතසික 7 වුවමනා ය. කුසලාකුසලාදී වශයෙන් විශේෂයක් නොමැති ව සියලු ම සිත්වල යෙදෙන බැවින් මේ චෛතසික 7ට": "Every citta needs these 7 cetasikas in order to arise. Because they occur in all cittas without any distinction such as wholesome and unwholesome, these 7 cetasikas are called",
+  "සර්වචිත්ත සාධාරණ චෛතසිකයන් මෙන් සැම සිතක යෙදෙන්නේ නැති ව, කුසලාකුසල ලෞකික ලෝකෝත්තරාදී සැම පක්ෂවලට ම අයත් සිත්වල සුදුසු පරිදි විසිරී යෙදෙන බැවින් මේ චෛතසික 6": "Unlike the universal cetasikas, these do not occur in every citta; they occur scattered, as suitable, among cittas belonging to every class — wholesome, unwholesome, mundane, supramundane and so on. Hence these 6 cetasikas are called",
+  "ලෝභ, දිට්ඨි, මාන (ලෝභ මූල); දෝස, ඊර්ෂ්‍යා, මච්ඡරිය, කුක්කුච්ච (දෝස මූල); ථීන, මිද්ධ (සසංඛාරික); විචිකිච්ඡා (මෝහ මූල)": "Lobha, diṭṭhi, māna (greed-rooted); dosa, issā, macchariya, kukkucca (hatred-rooted); thīna, middha (prompted); vicikicchā (delusion-rooted)",
+  "සම්මා වාචා, සම්මා කම්මන්ත, සම්මා ආජීව (මේ එක එකක් සම්පත්ත, සමාදාන, සමුච්ඡේද වශයෙන් තුන් ආකාර වේ)": "Right speech, right action, right livelihood (each of these is of three kinds: sampatta-, samādāna- and samuccheda-virati)",
+  "යෙදිය හැකි චෛතසික": "Cetasikas that can occur"
+});
+/* ==== /CAITASIKA PAGE FIX ==== */
