@@ -26,6 +26,47 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-09-3',
+    date: '2026-12-09',
+    title: {
+      si: 'රූප පිටුව — “විත්ත” → “චිත්ත”, “විත්තර රූප” → “චිත්තජ රූප”',
+      en: 'Rūpa page — “vitta” → “citta”, “vittara rūpa” → “cittaja rūpa”',
+      my: 'ရုပ် စာမျက်နှာ — “ဝိတ္တ” → “စိတ္တ”၊ “ဝိတ္တရ ရုပ်” → “စိတ္တဇ ရုပ်”',
+      zh: '色页面 — “vitta” → “citta”，“vittara rūpa” → “cittaja rūpa”',
+      'zh-Hant': '色頁面 — 「vitta」 → 「citta」，「vittara rūpa」 → 「cittaja rūpa」'
+    },
+    items: [
+      {
+        areas: ['paramattha'],
+        where: ['රූප', 'ජීවිත නවකය'],
+        what: {
+          si: 'ජීවිත නවකය ලැබෙන තැන් පිළිබඳ සටහනේ “විත්ත සමුට්ඨාන” → “චිත්ත සමුට්ඨාන” ලෙස අක්ෂර වින්‍යාසය නිවැරදි කළා.',
+          en: 'In the note on where the vital nonad occurs, the spelling “vitta-samuṭṭhāna” was corrected to “citta-samuṭṭhāna”.',
+          my: 'ဇီဝိတ နဝက ရရှိရာ မှတ်ချက်တွင် “ဝိတ္တ သမုဋ္ဌာန” ကို “စိတ္တ သမုဋ္ဌာန” ဟု စာလုံးပေါင်း ပြင်ဆင်ထားသည်။',
+          zh: '关于命九法聚出现之处的说明中，“vitta 等起” 的拼写已更正为 “citta（心）等起”。',
+          'zh-Hant': '關於命九法聚出現之處的說明中，「vitta 等起」 的拼寫已更正為 「citta（心）等起」。'
+        },
+        before: 'ප්‍රවෘත්ති කාලයෙහි විත්ත සමුට්ඨාන කලාපයේ ද ලැබේ.',
+        after: 'ප්‍රවෘත්ති කාලයෙහි චිත්ත සමුට්ඨාන කලාපයේ ද ලැබේ.',
+        link: 'paramattha/rupa.html'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['රූප', 'අසඤ්ඤසත්තයන්'],
+        what: {
+          si: 'අසඤ්ඤසත්තයන්ට නොලැබෙන රූප අතර “සියලු විත්තර රූප” → “සියලු චිත්තජ රූප” (සිතින් හටගන්නා රූප) ලෙස නිවැරදි කළා.',
+          en: 'Among the rūpas not obtained by non-percipient beings, “all vittara rūpas” was corrected to “all cittaja rūpas” (mind-born matter).',
+          my: 'အသညသတ်တို့ မရသော ရုပ်များအနက် “ဝိတ္တရ ရုပ်အားလုံး” ကို “စိတ္တဇ ရုပ်အားလုံး” (စိတ်ကြောင့်ဖြစ်သော ရုပ်) ဟု ပြင်ဆင်ထားသည်။',
+          zh: '在无想有情所不得的色法中，“一切 vittara 色” 已更正为 “一切心生色（cittaja）”。',
+          'zh-Hant': '在無想有情所不得的色法中，「一切 vittara 色」 已更正為 「一切心生色（cittaja）」。'
+        },
+        before: '• සියලු විත්තර රූප',
+        after: '• සියලු චිත්තජ රූප',
+        link: 'paramattha/rupa.html'
+      }
+    ]
+  },
+  {
     id: '2026-12-09-2',
     date: '2026-12-09',
     title: {

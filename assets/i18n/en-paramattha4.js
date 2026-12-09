@@ -84,7 +84,6 @@ MX_I18N.add({
  "27 රූපස්ස ජරතා": "27 Decay of rūpa",
  "28 රූපස්ස අනිච්චතා": "28 Impermanence of rūpa"
 });
-/* ==== CITTA FIX (auto) ==== */
 MX_I18N.add({
   "1. චාතුර්භූමක සිත් 89": "1. The 89 Cittas of the Four Planes",
   "⟦1⟧ චාතුර්භූමක චිත්ත යනු කුමක්ද?": "⟦1⟧ What are the cittas of the four planes (catubhūmaka)?",
@@ -170,9 +169,8 @@ MX_I18N.add({
   "\"ආලම්බනප්පභෙදෙන - චතුධාරූප්පමානසං,⟦1⟧ පුඤ්ඤපාක ක්‍රියා භෙදා - පුන ද්වාදසධා ඨිතං\"": "\"ālambanappabhedena - catudhārūppamānasaṃ,⟦1⟧ puññapāka kriyā bhedā - puna dvādasadhā ṭhitaṃ\"",
   "සද්දහන්ති ඒතාය, සයං වා සද්දහතිති සද්ධා; හත්ථචිත්තබීජානි විය දට්ඨබ්බා.": "saddahanti etāya, sayaṃ vā saddahatiti saddhā; hatthavittabījāni viya daṭṭhabbā.",
   "ප්‍රවෘත්ති කාලයෙහි චිත්ත සමුට්ඨාන කලාපයේ ද ලැබේ.": "During the course of life, mind-originated kalāpas are also obtained.",
-  "• සියලු චිත්තර රූප": "• All mind-born rūpas",
+  "• සියලු චිත්තජ රූප": "• All mind-born rūpas",
   "මේ කුසල් සිත් 8 ට ආකාරයෙන් සමාන වූ සහේතුක විපාක සිත් 8 ක් හා සහේතුක ක්‍රියා සිත් 8 ක් ද ඇත. කාමාවචර කුසලයන්ගේ විපාක සිත් 16 කි: සහේතුක 8 ක්, අහේතුක 8 කි. සහේතුක විපාක සිත් ප්‍රතිසන්ධි, භවාංග, තදාලම්බන, චුති වශයෙන් පවතිති.": "Corresponding in form to these 8 wholesome cittas there are also 8 rooted resultant cittas and 8 rooted functional cittas. The results of the sense-sphere wholesome cittas are 16 cittas: 8 rooted and 8 rootless. The rooted resultant cittas occur as rebirth-linking, life-continuum (bhavaṅga), registration (tadārammaṇa) and death (cuti).",
   "මේ පංචාංගයෙන් යුක්ත වූ ධ්‍යාන කුශල චිත්තය පඨමජ්ඣාන කුසල චිත්තය යි කියනු ලැබේ.": "The wholesome jhāna citta endowed with these five factors is called the paṭhamajjhāna kusala citta (first-jhāna wholesome citta).",
   "දෙවන චිත්තයෙහි ද උපේක්ෂා ලක්ෂණය පෙර කී සේ ම ය. යමෙක් උපේක්ෂාවෙන් හා උද්ධච්චයෙන් යුක්ත වූයේ ද ඔහුට උපේක්ෂා සහගත උද්ධච්ච සම්පයුත්ත යන දෙවන මෝහමූලික අකුශල චිත්තය ලැබෙන්නේ ය.": "In the second citta too, the characteristic of equanimity is as stated before. When someone is accompanied by equanimity and restlessness, the second delusion-rooted unwholesome citta — accompanied by equanimity and associated with restlessness — arises in him."
 });
-/* ==== /CITTA FIX ==== */
