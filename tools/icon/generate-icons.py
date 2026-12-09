@@ -1,5 +1,5 @@
 # භාවිතය:  python3 tools/icon/generate-icons.py
-# tools/icon/emblem.png (නෙලුම් මල + ධර්ම චක්‍රය + පොත, වටේ සලකුණු සහිත — extract-emblem.py මගින් සාදන ලද)
+# tools/icon/emblem-v2.jpg (ධර්ම චක්‍රය + නෙලුම් මල + පොත, සුදු පසුබිම)
 # වෙතින් සුදු පසුබිම, රන් රාමුව සහිත ඇප් එකේ සියලු icon ප්‍රමාණ ජනනය කරයි.
 import base64, glob, io, os
 import numpy as np
@@ -10,20 +10,17 @@ ICONS = os.path.join(ROOT, 'assets', 'icons')
 WHITE = (255, 255, 255)
 FRAME_R = 0.2                       # රාමුවේ කොන් අරය (පළලේ අනුපාතයක් ලෙස)
 GOLD = (0xCC, 0x8E, 0x22)           # රාමුවේ රන් වර්ණය
-DEEPEN = 1.3                        # emblem වර්ණ ගැඹුරු කිරීම (1 = වෙනසක් නැත)
+DEEPEN = 1.15                       # emblem වර්ණ ගැඹුරු කිරීම (1 = වෙනසක් නැත)
 M = 2048                            # master ප්‍රමාණය
 
-def load_emblem(name):
-    e = Image.open(os.path.join(os.path.dirname(__file__), name)).convert('RGBA')
-    out = Image.new('RGBA', e.size, WHITE + (255,))
-    out.alpha_composite(e)
+# tools/icon/emblem-v2.jpg: සුදු පසුබිමේ ධර්ම චක්‍රය + නෙලුම් මල + පොත (පිටුපස මෘදු ආලෝකය සහිත)
+EMBLEM = Image.open(os.path.join(os.path.dirname(__file__), 'emblem-v2.jpg')).convert('RGB')
+if DEEPEN != 1:
     # සුදු පසුබිමේ වඩා පැහැදිලිව පෙනීමට වර්ණ ගැඹුරු කරයි (සුදු එලෙසම; අනෙක් වර්ණ සුද්දෙන් ඈත් කරයි)
-    a = np.asarray(out.convert('RGB')).astype(float)
-    return Image.fromarray(np.clip(255 - (255 - a) * DEEPEN, 0, 255).astype('uint8'))
-
-EMBLEM = load_emblem('emblem.png')
-# ප්‍රධාන රූපය (නෙලුම + ධර්ම චක්‍රය + පොත) emblem.png තුළ පිහිටන කොටුව; ප්‍රමාණය මනින්නේ මෙයින්
-CORE = Image.open(os.path.join(os.path.dirname(__file__), 'emblem-plain.png')).getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox()
+    _a = np.asarray(EMBLEM).astype(float)
+    EMBLEM = Image.fromarray(np.clip(255 - (255 - _a) * DEEPEN, 0, 255).astype('uint8'))
+# ප්‍රධාන රූපයේ කොටුව (ආලෝකය නොසලකා); ප්‍රමාණය මනින්නේ මෙයින්
+CORE = (568, 524, 1431, 1406)
 
 def place(core_w, frame=False, frame_t=0.032):
     # ප්‍රධාන රූපයේ පළල canvas එකෙන් core_w වන ලෙස විශාල කර මැදට තබයි;
@@ -32,17 +29,17 @@ def place(core_w, frame=False, frame_t=0.032):
     k = core_w * M / (CORE[2] - CORE[0])
     c = EMBLEM.resize((round(EMBLEM.width * k), round(EMBLEM.height * k)), Image.LANCZOS)
     cx, cy = (CORE[0] + CORE[2]) / 2 * k, (CORE[1] + CORE[3]) / 2 * k
-    canvas.paste(c, (round(M / 2 - cx), round(M / 2 - cy)))
+    canvas.paste(c, (round(M / 2 - cx), round(M / 2 - cy)))  # මූලාශ්‍රයේ පසුබිම සුදු නිසා දාර නොපෙනේ
     if frame:
         d = ImageDraw.Draw(canvas)
         # outline එක box එක ඇතුළට අඳින නිසා රාමුව icon එකේ දාරයටම පිහිටයි
         d.rounded_rectangle((0, 0, M - 1, M - 1), radius=int(M * FRAME_R), outline=GOLD, width=int(M * frame_t))
     return canvas
 
-FULL = place(0.89, frame=True)    # රාමු සහිත icon (රාමුව ඇතුළත ඉඩ 0.936)
-TINY = place(0.98)                # ≤48px: රාමුව නොමැතිව, උපරිම ප්‍රමාණයෙන්
-MASK = place(0.61)                # maskable: ප්‍රධාන රූපය මධ්‍ය 80% රවුම තුළ
-ROUND = place(0.76)               # Android රවුම් icon
+FULL = place(0.82, frame=True)    # රාමු සහිත icon (රාමුව ඇතුළත ඉඩ 0.936)
+TINY = place(0.94)                # ≤48px: රාමුව නොමැතිව, උපරිම ප්‍රමාණයෙන්
+MASK = place(0.56)                # maskable: ප්‍රධාන රූපය මධ්‍ය 80% රවුම තුළ
+ROUND = place(0.70)               # Android රවුම් icon
 
 def shrink(master, size):
     im = master.resize((size, size), Image.LANCZOS)
