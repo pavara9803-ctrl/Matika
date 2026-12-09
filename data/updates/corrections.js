@@ -26,6 +26,75 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-09-9',
+    date: '2026-12-09',
+    title: {
+      si: 'නිබ්බාන පරමාර්ථ පිටුව — සෝපාදිශේෂ / අනුපාදිශේෂ, සුඛ ලේබල්, නිරුක්ති පාළිය සහ අක්ෂර වින්‍යාසය නිවැරදි කිරීම',
+      en: 'Nibbāna paramattha page — corrections to sopādisesa / anupādisesa, the happiness labels, the etymology Pāli and spelling',
+      my: 'နိဗ္ဗာန ပရမတ် စာမျက်နှာ — သဥပါဒိသေသ / အနုပါဒိသေသ၊ သုခ အညွှန်းများ၊ နိရုတ္တိ ပါဠိနှင့် စာလုံးပေါင်း ပြင်ဆင်ချက်များ',
+      zh: '涅槃究竟法页面 — 有余依 / 无余依、乐的标签、词源巴利文与拼写的订正',
+      'zh-Hant': '涅槃究竟法頁面 — 有餘依 / 無餘依、樂的標籤、詞源巴利文與拼寫的訂正'
+    },
+    items: [
+      {
+        areas: ['paramattha'],
+        where: ['නිබ්බාන', 'නිර්වාණ ධාතු දෙක'],
+        what: {
+          si: '“සෝපදිශේෂ / අනුපදිශේෂ / උපදි” → “සෝපාදිශේෂ / අනුපාදිශේෂ / උපාදි” ලෙස නිවැරදි කළා (උපාදි = තෘෂ්ණාදීන් විසින් ගන්නා ලද ස්කන්ධ පඤ්චකය).',
+          en: 'The spellings “sopadiśeṣa / anupadiśeṣa / upadi” were corrected to “sopādiśeṣa / anupādiśeṣa / upādi” (upādi = the five aggregates grasped by craving etc.).',
+          my: '“သောပဒိသေသ / အနုပဒိသေသ / ဥပဒိ” ကို “သောပါဒိသေသ / အနုပါဒိသေသ / ဥပါဒိ” ဟု ပြင်ဆင်ထားသည် (ဥပါဒိ = တဏှာ စသည်တို့ စွဲယူအပ်သော ခန္ဓာငါးပါး)။',
+          zh: '“sopadiśeṣa / anupadiśeṣa / upadi”的拼写已更正为“sopādiśeṣa / anupādiśeṣa / upādi”（有余依 / 无余依；依 = 被爱等所执取的五蕴）。',
+          'zh-Hant': '「sopadiśeṣa / anupadiśeṣa / upadi」的拼寫已更正為「sopādiśeṣa / anupādiśeṣa / upādi」（有餘依 / 無餘依；依 = 被愛等所執取的五蘊）。'
+        },
+        before: 'සෝපදිශේෂ නිර්වාණ ධාතු … අනුපදිශේෂ නිර්වාණ ධාතු … උපදි යනු තෘෂ්ණා',
+        after: 'සෝපාදිශේෂ නිර්වාණ ධාතු … අනුපාදිශේෂ නිර්වාණ ධාතු … උපාදි යනු තෘෂ්ණා',
+        link: 'paramattha/nibbana.html'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['නිබ්බාන', 'සැපය සහ දුක'],
+        what: {
+          si: '“ලෞකික සුඛ / ලෝකෝත්තර සුඛ” ලේබල් “කාම සුඛ / අවේදයිත සුඛ” ලෙස නිවැරදි කළා. විමුක්ති සුඛය ලෝකෝත්තර පමණක් නොවේ — හිසරදයෙන් මිදීම ද විමුක්ති සුඛයකි.',
+          en: 'The labels “mundane happiness / supramundane happiness” were corrected to “sensual happiness (kāma-sukha) / unfelt happiness (avedayita-sukha)”. The happiness of release is not only supramundane — release from a headache is also a happiness of release.',
+          my: '“လောကီ သုခ / လောကုတ္တရာ သုခ” အညွှန်းများကို “ကာမသုခ / အဝေဒယိတသုခ” ဟု ပြင်ဆင်ထားသည်။ ဝိမုတ္တိသုခသည် လောကုတ္တရာသာ မဟုတ်ပါ — ခေါင်းကိုက်ခြင်းမှ လွတ်ခြင်းသည်လည်း ဝိမုတ္တိသုခ ဖြစ်သည်။',
+          zh: '“世间乐 / 出世间乐”的标签已更正为“欲乐（kāma-sukha）/ 非受之乐（avedayita-sukha）”。解脱乐不仅是出世间的——从头痛中解脱也是一种解脱乐。',
+          'zh-Hant': '「世間樂 / 出世間樂」的標籤已更正為「欲樂（kāma-sukha）/ 非受之樂（avedayita-sukha）」。解脫樂不僅是出世間的——從頭痛中解脫也是一種解脫樂。'
+        },
+        before: 'ලෞකික සුඛ … ලෝකෝත්තර සුඛ',
+        after: 'කාම සුඛ … අවේදයිත සුඛ',
+        link: 'paramattha/nibbana.html'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['නිබ්බාන', 'නිරුක්ති / උද්ධෘත'],
+        what: {
+          si: 'නිරුක්ති පාළිය “එකස්මින්ති විසයෙ එව” → “එතස්මින්ති විසයෙ එව” ලෙස නිවැරදි කළා; “…කොති නිබ්බානං” පාඨයේ මූලාශ්‍රය “(අභි.සං)” → “(විභාවිනී ටීකා)”.',
+          en: 'The etymology Pāli “ekasminti visaye eva” was corrected to “etasminti visaye eva”, and the source of the passage “…koti nibbānaṃ” was corrected from “(Abhidhammatthasaṅgaha)” to “(Vibhāvinī-ṭīkā)”.',
+          my: 'နိရုတ္တိ ပါဠိ “ဧကသ္မိန္တိ ဝိသယေ ဧဝ” ကို “ဧတသ္မိန္တိ ဝိသယေ ဧဝ” ဟု ပြင်ဆင်ပြီး “…ကောတိ နိဗ္ဗာနံ” စာပိုဒ်၏ မူရင်းကို “(အဘိ.သံ)” မှ “(ဝိဘာဝိနီ ဋီကာ)” သို့ ပြင်ဆင်ထားသည်။',
+          zh: '词源巴利文“ekasminti visaye eva”已更正为“etasminti visaye eva”；“…koti nibbānaṃ”一段的出处由“（摄阿毗达摩义论）”更正为“（Vibhāvinī 复注）”。',
+          'zh-Hant': '詞源巴利文「ekasminti visaye eva」已更正為「etasminti visaye eva」；「…koti nibbānaṃ」一段的出處由「（攝阿毗達摩義論）」更正為「（Vibhāvinī 複註）」。'
+        },
+        before: 'එකස්මින්ති විසයෙ එව … (අභි.සං)',
+        after: 'එතස්මින්ති විසයෙ එව … (විභාවිනී ටීකා)',
+        link: 'paramattha/nibbana.html'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['නිබ්බාන'],
+        what: {
+          si: 'අක්ෂර වින්‍යාසය නිවැරදි කළා: ගුෂ්කතර්ක → ශුෂ්කතර්ක, අනෙක → අනේක, ප්‍රත්‍ය සමවාය → ප්‍රත්‍යය සමවාය, යොද → යොදා, ගැහෙයි → හැඟෙයි, මහතුවණැසින් → මඟනුවණැසින්.',
+          en: 'Sinhala spellings were corrected: “dry reasoning” (śuṣkatarka), “many” (aneka), “concurrence of conditions”, “having applied”, “is felt”, and “with the eye of path-knowledge”.',
+          my: 'သီဟိုဠ် စာလုံးပေါင်းများကို ပြင်ဆင်ထားသည်- “ခြောက်သွေ့သော တွေးခေါ်မှု”၊ “များစွာသော”၊ “အကြောင်းတရားများ စုဝေးခြင်း”၊ “ခံစားရသည်”၊ “မဂ်ဉာဏ်မျက်စိဖြင့်”။',
+          zh: '僧伽罗文拼写已更正：“干枯的推理”、“众多”、“缘的和合”、“使用”、“感到”、“以道智之眼”。',
+          'zh-Hant': '僧伽羅文拼寫已更正：「乾枯的推理」、「眾多」、「緣的和合」、「使用」、「感到」、「以道智之眼」。'
+        },
+        before: 'ගුෂ්කතර්ක … වෙන ත් අනෙක … ප්‍රත්‍ය සමවායයෙකින් … යොද ගත් … ගැහෙයි … මහතුවණැසින්',
+        after: 'ශුෂ්කතර්ක … වෙනත් අනේක … ප්‍රත්‍යය සමවායයෙකින් … යොදා ගත් … හැඟෙයි … මඟනුවණැසින්',
+        link: 'paramattha/nibbana.html'
+      }
+    ]
+  },
+  {
     id: '2026-12-09-8',
     date: '2026-12-09',
     title: {
