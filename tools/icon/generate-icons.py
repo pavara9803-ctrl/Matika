@@ -9,44 +9,72 @@ ICONS = os.path.join(ROOT, 'assets', 'icons')
 SRC = Image.open(os.path.join(os.path.dirname(__file__), 'source.jpg')).convert('RGB')
 WHITE = (255, 255, 255)
 
-# මූලාශ්‍රයේ ස්ථාන (source px)
-FRAME = (154, 135, 1446, 1465)      # රන් රාමුවේ පිටත දාරය
+import numpy as np
+
 FRAME_R = 0.2                       # රාමුවේ කොන් අරය (පළලේ අනුපාතයක් ලෙස)
-CONTENT_C = (802, 822)              # ධර්ම චක්‍රය + අකුරු මධ්‍යය
-EMBLEM_C = (802, 672)               # ධර්ම චක්‍රයේ මධ්‍යය
+GOLD = (0xCC, 0x8E, 0x22)           # තද කළ රන් වර්ණය (සුදු පසුබිමේ වඩා පැහැදිලි)
 
-# රාමුව ඉවත් කළ (සුදු පසුබිමේ අන්තර්ගතය පමණක් ඇති) පිටපත
-_m = Image.new('L', SRC.size, 0)
-_i = 48  # රාමුවේ ඝනකම + ආරක්ෂිත ඉඩ
-ImageDraw.Draw(_m).rounded_rectangle((FRAME[0] + _i, FRAME[1] + _i, FRAME[2] - _i, FRAME[3] - _i),
-                                     radius=int((FRAME[2] - FRAME[0]) * FRAME_R) - _i, fill=255)
-CLEAN = Image.composite(SRC, Image.new('RGB', SRC.size, WHITE), _m)
+# මූලාශ්‍රයේ කොටස් (source px)
+EMBLEM = (409, 297, 1192, 1049)     # ධර්ම චක්‍රය + පුස්කොළ පොත
+SINHALA = (472, 1096, 1125, 1252)   # "මාතිකා"
+LATIN = (573, 1283, 1026, 1347)     # "MATIKA"
 
-def region(cx, cy, side, src=None):
-    # මූලාශ්‍රයෙන් පිටත කොටස් සුදු පසුබිමෙන් පුරවයි
-    src = src or CLEAN
-    h = side // 2
-    out = Image.new('RGB', (side, side), WHITE)
-    x0, y0 = cx - h, cy - h
-    bx = (max(x0, 0), max(y0, 0), min(x0 + side, src.width), min(y0 + side, src.height))
-    out.paste(src.crop(bx), (bx[0] - x0, bx[1] - y0))
+def enhance(im):
+    # රන් වර්ණය තද කර, කොළ වර්ණය ගැඹුරු කරයි (contrast වැඩි කිරීමට)
+    a = np.asarray(im).astype(float) / 255
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    mx, mn = a.max(2), a.min(2)
+    sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    gold = (r >= g) & (g >= b) & (sat > 0.05)
+    t = np.clip((1 - b) / (1 - 93 / 255), 0, 1)[..., None]
+    gold_px = (1 - t) + t * (np.array(GOLD) / 255)
+    out = np.where(gold[..., None], gold_px, a)
+    green = (g > r) & (sat > 0.1)
+    out = np.where(green[..., None], out * 0.85, out)
+    return Image.fromarray((np.clip(out, 0, 1) * 255).astype('uint8'))
+
+SRC = enhance(SRC)
+M = 2048                            # master ප්‍රමාණය
+
+def parts(boxes, gap=0.03):
+    # කොටස් සිරස්ව එක් කර, සුදු පසුබිමේ එක් රූපයක් සාදයි
+    crops = [SRC.crop(b) for b in boxes]
+    g = int(gap * SRC.height)
+    w = max(c.width for c in crops); h = sum(c.height for c in crops) + g * (len(crops) - 1)
+    out = Image.new('RGB', (w, h), WHITE); y = 0
+    for c in crops:
+        out.paste(c, ((w - c.width) // 2, y)); y += c.height + g
     return out
 
-def framed(size):
-    # රන් රාමුව icon එකේ දාරයටම (full-bleed)
-    return SRC.crop(FRAME).resize((size, size), Image.LANCZOS)
+def place(content, frac_h, frac_w=0.9, frame=False):
+    # content එක M×M සුදු canvas එක මැදට, උසින් frac_h / පළලින් frac_w ට නොවැඩි ලෙස
+    canvas = Image.new('RGB', (M, M), WHITE)
+    k = min(frac_h * M / content.height, frac_w * M / content.width)
+    c = content.resize((int(content.width * k), int(content.height * k)), Image.LANCZOS)
+    canvas.paste(c, ((M - c.width) // 2, (M - c.height) // 2))
+    if frame:
+        t = int(M * 0.045)
+        d = ImageDraw.Draw(canvas)
+        # outline එක box එක ඇතුළට අඳින නිසා රාමුව icon එකේ දාරයටම පිහිටයි
+        d.rounded_rectangle((0, 0, M - 1, M - 1), radius=int(M * FRAME_R), outline=GOLD, width=t)
+    return canvas
 
-def emblem(size):
-    # කුඩා icon (≤48px): අකුරු කියවිය නොහැකි නිසා ධර්ම චක්‍රය පමණි
-    im = region(*EMBLEM_C, 820).resize((size, size), Image.LANCZOS)
-    return im.filter(ImageFilter.UnsharpMask(radius=0.6, percent=60, threshold=2))
+FULL = place(parts([EMBLEM, SINHALA, LATIN]), 0.76, 0.8, frame=True)    # විශාල icon
+MID = place(parts([EMBLEM, SINHALA]), 0.78, 0.8, frame=True)            # 49–128px: "MATIKA" නොමැතිව
+TINY = place(SRC.crop(EMBLEM), 0.94, 0.94)                              # ≤48px: ධර්ම චක්‍රය පමණි
+MASK = place(parts([EMBLEM, SINHALA]), 0.6, 0.6)                        # maskable: මධ්‍ය 80% රවුම තුළ
+
+def shrink(master, size):
+    im = master.resize((size, size), Image.LANCZOS)
+    if size <= 256:
+        im = im.filter(ImageFilter.UnsharpMask(radius=0.8 if size > 48 else 0.5, percent=70, threshold=2))
+    return im
 
 def square(size):
-    return emblem(size) if size <= 48 else framed(size)
+    return shrink(TINY if size <= 48 else MID if size <= 128 else FULL, size)
 
 def maskable(size):
-    # රාමුව නැතිව, අන්තර්ගතය මධ්‍ය 80% රවුම තුළ
-    return region(*CONTENT_C, 1720).resize((size, size), Image.LANCZOS)
+    return shrink(MASK, size)
 
 def rounded(im, r_frac=FRAME_R, circle=False):
     n = im.size[0]; k = 4
@@ -88,7 +116,7 @@ for path in glob.glob(os.path.join(ICONS, '*.png')):
 
 square(1080).save(os.path.join(ICONS, 'share-icon.jpg'), quality=90)
 svg(icon_rounded(512), os.path.join(ICONS, 'icon.svg'))
-svg(rounded(emblem(192), 0.22), os.path.join(ICONS, 'favicon.svg'))
+svg(rounded(shrink(TINY, 192), 0.22), os.path.join(ICONS, 'favicon.svg'))
 svg(maskable(512), os.path.join(ICONS, 'icon-maskable.svg'))
 
 # Android native ඇප් එක
@@ -96,7 +124,7 @@ RES = os.path.join(ROOT, 'android-native', 'app', 'src', 'main', 'res')
 for path in glob.glob(os.path.join(RES, 'mipmap-*', 'ic_launcher*.png')):
     n = Image.open(path).size[0]
     if path.endswith('_round.png'):
-        save_png(rounded(region(*CONTENT_C, 1520).resize((n, n), Image.LANCZOS), circle=True), path)
+        save_png(rounded(shrink(place(parts([EMBLEM, SINHALA]), 0.66, 0.66), n), circle=True), path)
     else:
         save_png(icon_rounded(n), path)
 
