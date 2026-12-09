@@ -29,7 +29,7 @@ var rupaDetaData = {
             ශීත උෂ්ණාදි විරුද්ධ ප්‍රත්‍යය ඇති කල්හි විකාරයට පැමිණෙන දේ රූප නම් වේ.
           </p>
           <div class="bg-white dark:bg-slate-800 border border-amber-200 dark:border-slate-700 rounded-lg p-3 text-xs italic text-amber-800 dark:text-amber-300">
-            "රුප්පතිති හෙව රූපං විකාර පවත්තෙය සති - රූපරූපං තථා රූප පරියාපන්නෙතා පරං"
+            "රුප්පතීති භවෙ රූපං විකාර පච්චයෙ සති, රූපරූපං තථා රූප පරියාපන්නතො පරං"
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-400 mt-3">
             <strong>රූපරූප</strong> නම් නිෂ්පන්න රූප ය. <strong>අරූපරූප</strong> නම් අනිෂ්පන්න රූප යි.
@@ -122,7 +122,7 @@ var rupaDetaData = {
             </div>
             <div class="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 rounded-lg p-3">
               <strong class="text-yellow-800 dark:text-yellow-300">7. ආහාර රූප 1:</strong>
-              <span class="text-slate-700 dark:text-slate-300">කබලිකාර ආහාරය</span>
+              <span class="text-slate-700 dark:text-slate-300">කබලීකාර ආහාරය</span>
             </div>
             <div class="bg-cyan-50 dark:bg-cyan-900/20 border-l-4 border-cyan-500 rounded-lg p-3">
               <strong class="text-cyan-800 dark:text-cyan-300">8. පරිච්ඡේද රූප 1:</strong>
@@ -167,7 +167,7 @@ var rupaDetaData = {
           </p>
           <ul class="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-400">
             <li>• <strong>මහන්ත පාතුභාව</strong> - මහත් වැ පහළ වන බැවින්</li>
-            <li>• <strong>මහාභූත සාමානය</strong> - මහා භූත බඳු වූ බැවින්</li>
+            <li>• <strong>මහාභූත සාමාන්‍ය</strong> - මහා භූත බඳු වූ බැවින්</li>
             <li>• <strong>මහාපරිහාර</strong> - මහත් ප්‍රත්‍යයෙන් පරිහරණය කරන බැවින්</li>
             <li>• <strong>මහා විකාර</strong> - මහත් විකාර ඇති බැවින්</li>
             <li>• <strong>මහන්ත භූත</strong> - මහත් වූ ව්‍යායාමයෙන් පරිග්‍රහණය කරන බැවින්</li>
@@ -183,7 +183,7 @@ var rupaDetaData = {
           </div>
           <div class="p-4 space-y-3">
             <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              <strong class="text-orange-700 dark:text-orange-300">පඨවි නම්:</strong> කවර දෙයක හෝ පවත්නා කැකැලු බව හෙවත් තද ගතියයි.
+              <strong class="text-orange-700 dark:text-orange-300">පඨවි නම්:</strong> කවර දෙයක හෝ පවත්නා කැකුළු බව හෙවත් තද ගතියයි.
             </p>
             <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               <strong class="text-orange-700 dark:text-orange-300">ධාතු නම්:</strong> සත්ත්ව ජීව නොවූ මූල ස්වභාවයයි.
@@ -272,7 +272,7 @@ var rupaDetaData = {
           </div>
           <div class="p-4 space-y-3">
             <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              <strong class="text-red-700 dark:text-red-300">තේජෝ නම්:</strong> කවර දෙයක හෝ පවත්නා උණුසුම් ස්වභාවය හෙවත් දිලීසෙන ස්වභාවයයි.
+              <strong class="text-red-700 dark:text-red-300">තේජෝ නම්:</strong> කවර දෙයක හෝ පවත්නා උණුසුම් ස්වභාවය හෙවත් දිලිසෙන ස්වභාවයයි.
             </p>
             
             <div class="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 rounded-lg p-3">
@@ -315,7 +315,7 @@ var rupaDetaData = {
           </div>
           <div class="p-4 space-y-3">
             <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              <strong class="text-green-700 dark:text-green-300">වායෝ නම්:</strong> කවර දෙයක හෝ පවත්නා සැලෙන ස්වභාවය හෙවත් විස්ථම්භන ගතියයි.
+              <strong class="text-green-700 dark:text-green-300">වායෝ නම්:</strong> කවර දෙයක හෝ පවත්නා සැලෙන ස්වභාවය හෙවත් විත්ථම්භන ගතියයි.
             </p>
             
             <div class="bg-green-50 dark:bg-green-900/20 border-l-4 border-green-500 rounded-lg p-3">
@@ -339,7 +339,7 @@ var rupaDetaData = {
             <div class="grid grid-cols-2 gap-2 mt-3">
               <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-2 text-center">
                 <div class="text-[10px] text-green-700 dark:text-green-400 font-bold">ලක්ෂණය</div>
-                <div class="text-xs text-slate-700 dark:text-slate-300 mt-1">විධම්බන බව (සැලෙන ගතිය)</div>
+                <div class="text-xs text-slate-700 dark:text-slate-300 mt-1">විත්ථම්භන බව (සැලෙන ගතිය)</div>
               </div>
               <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-2 text-center">
                 <div class="text-[10px] text-green-700 dark:text-green-400 font-bold">කෘත්‍යය</div>
@@ -395,14 +395,14 @@ var rupaDetaData = {
           </div>
           <div class="p-4 space-y-3">
             <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              <strong class="text-indigo-700 dark:text-indigo-300">සම්භාර චක්ඛු:</strong> ඇස්ලොහි රිහිටියට යට ඇස්ලො ඇටින් ද මතු බොම ඇටින් ද දොරෙන්නේ අක්ෂිතුටයන් ද ඇතුළු මහා භූතයන් ද පිටත අක්ෂි රූපයන් ද පරිච්ඡින්න වූ මංශ පිණ්ඩයයි.
+              <strong class="text-indigo-700 dark:text-indigo-300">සම්භාර චක්ඛු:</strong> ඇස්වළෙහි පිහිටි, යට ඇස්වළ ඇටින් ද මතු බැම ඇටින් ද දැලයේ අක්ෂිකූටයෙන් ද ඇතුළ මත්ථලුඞ්ගයෙන් ද පිටත අක්ෂිලෝමයෙන් ද පරිච්ඡින්න වූ මාංශ පිණ්ඩය යි.
             </p>
             
             <div class="bg-indigo-50 dark:bg-indigo-900/20 border-l-4 border-indigo-500 rounded-lg p-3">
               <h5 class="font-bold text-xs text-indigo-800 dark:text-indigo-300 mb-2">චක්ඛු ප්‍රසාදයේ විශේෂ ලක්ෂණ:</h5>
               <ul class="text-xs space-y-1 text-slate-700 dark:text-slate-300">
                 <li>• ඇතැම් තැනක ලක්ඛණ චක්ඛු යන නමින් හඳුන්වයි</li>
-                <li>• සම්භාර සුසාලියෙන් (සතර මහා භූතයන්ගෙන්) බැලූ කල්හි සතර මහා භූත වර්ණ ගන්ධ රස ඕජා සමඟ සඤ්ඤාණ ජීවිත භාව කාය ප්‍රසාද චක්ඛු ප්‍රසාද යන තුදුස් සම්භාරයෙක් ඇත්තේ ය</li>
+                <li>• සැකෙවින් බලත්හොත් සතර මහා භූත වර්ණ ගන්ධ රස ඕජා සම්භව සණ්ඨාන ජීවිත භාව කාය ප්‍රසාද චක්ඛු ප්‍රසාද යන තුදුස් සම්භාරයෙක් ඇත්තේ ය; විස්තර වශයෙන් බලත්හොත් සසම්භාර සුසාළිසෙක් ඇත්තේ ය</li>
               </ul>
             </div>
 
@@ -428,7 +428,7 @@ var rupaDetaData = {
           </div>
           <div class="p-4 space-y-3">
             <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              <strong class="text-teal-700 dark:text-teal-300">සම්භාර සෝත:</strong> කන් වළලු ඇතුළෙහි ඇඟිලි මුදුවක් බඳු තුනී තඹවන් රෝමයෙකි. එය ඇසුරු කොට පඨවි ආදි ධාතුන් විසින් උපදවන ලද සෘතු ආදීන් විසින් උපස්තම්භන කරන ලද ආයුෂයෙන් පාලනය කරනු ලබන වර්ණාදීන් පරිවෘත ශ්‍රෝත්‍ර ප්‍රසාද රූපය පිහිටියේ ය.
+              <strong class="text-teal-700 dark:text-teal-300">සම්භාර සෝත:</strong> කන් බිල ඇතුළෙහි ඇඟිලි මුදුවක් බඳු තුනී තඹවන් රෝමයෙකි. එය ඇසුරු කොට පඨවි ආදි ධාතුන් විසින් උපදවන ලද සෘතු ආදීන් විසින් උපස්තම්භන කරන ලද ආයුෂයෙන් පාලනය කරනු ලබන වර්ණාදීන් පරිවෘත ශ්‍රෝත්‍ර ප්‍රසාද රූපය පිහිටියේ ය.
             </p>
             
             <div class="bg-teal-50 dark:bg-teal-900/20 border-l-4 border-teal-500 rounded-lg p-3">
@@ -461,7 +461,7 @@ var rupaDetaData = {
           </div>
           <div class="p-4 space-y-3">
             <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              <strong class="text-pink-700 dark:text-pink-300">සම්භාර ඝාන:</strong> නාසිකා විලය ඇතුළෙහි එක්කුරෙයක් සටහන් ඇති තැනෙකි. එය ඇසුරු කොට පඨවි ආදීන් විසින් උපදවන ලද ආයුෂයෙන් පාලිත වර්ණාදීන් පරිවෘත ඝාන ප්‍රසාද රූපය පිහිටියේ ය.
+              <strong class="text-pink-700 dark:text-pink-300">සම්භාර ඝාන:</strong> නාසිකා බිලය ඇතුළෙහි එළු කුරයක සටහන් ඇති තැනෙකි. එය ඇසුරු කොට පඨවි ආදීන් විසින් උපදවන ලද ආයුෂයෙන් පාලිත වර්ණාදීන් පරිවෘත ඝාන ප්‍රසාද රූපය පිහිටියේ ය.
             </p>
 
             <div class="grid grid-cols-2 gap-2 mt-3">
@@ -511,7 +511,7 @@ var rupaDetaData = {
           </div>
           <div class="p-4 space-y-3">
             <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              <strong class="text-green-700 dark:text-green-300">සම්භාර කාය:</strong> ශරීරය පුරා පැතිරී පවත්නා අවිනිබ්භෝග රූප අටෙහි ප්‍රතිබද්ධ වැ තුබූ විසිරී සියලු සම්භාර කායෙහි පැතිරී ඇත්තේ ය. එහි පඨවි ආදීන් විසින් උපදවන ලද ආයුෂයෙන් පාලිත වර්ණාදීන් පරිවෘත ජීවිත ප්‍රසාද රූපය පිහිටියේ ය.
+              <strong class="text-green-700 dark:text-green-300">සම්භාර කාය:</strong> ශරීරය පුරා පැතිරී පවත්නා අවිනිබ්භෝග රූප අටෙහි ප්‍රතිබද්ධ වැ තුබූ විසිරී සියලු සම්භාර කායෙහි පැතිරී ඇත්තේ ය. එහි පඨවි ආදීන් විසින් උපදවන ලද ආයුෂයෙන් පාලිත වර්ණාදීන් පරිවෘත කාය ප්‍රසාද රූපය පිහිටියේ ය.
             </p>
 
             <div class="grid grid-cols-2 gap-2 mt-3">
@@ -602,7 +602,7 @@ var rupaDetaData = {
             <div class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 rounded-lg p-3">
               <h5 class="font-bold text-xs text-blue-800 dark:text-blue-300 mb-2">ශබ්ද වර්ග 3:</h5>
               <ul class="text-xs space-y-1 text-slate-700 dark:text-slate-300">
-                <li>• <strong>සංඝොසජ:</strong> කවිප්පු, දවුල් වැනි හස්ත තල ආදියෙන් නැගෙන ශබ්ද</li>
+                <li>• <strong>සංයොගජ:</strong> කඩිප්පු, දවුල් වැනි හස්ත තල ආදියෙන් නැගෙන ශබ්ද</li>
                 <li>• <strong>විභාගජ:</strong> උණ බට ආදිය පැළීමෙන් නැගෙන ශබ්ද</li>
                 <li>• <strong>ශබ්දජ:</strong> පූර්ව ශබ්දය නිසා උපදින උත්තර ශබ්ද</li>
               </ul>
@@ -611,7 +611,7 @@ var rupaDetaData = {
             <div class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 rounded-lg p-3">
               <h5 class="font-bold text-xs text-blue-800 dark:text-blue-300 mb-2">ශබ්ද ආත්මක වර්ග 2:</h5>
               <ul class="text-xs space-y-1 text-slate-700 dark:text-slate-300">
-                <li>• <strong>ධිවනාත්මක:</strong> අහස් හිගුරුම් ආදිය</li>
+                <li>• <strong>ධ්වන්‍යාත්මක:</strong> අහස් හිගුරුම් ආදිය</li>
                 <li>• <strong>වර්ණාත්මක:</strong> භාෂා ශබ්ද (කථා කිරීම)</li>
               </ul>
             </div>
@@ -638,7 +638,7 @@ var rupaDetaData = {
                 <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">තච ගන්ධ</span>
                 <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">පත්ත ගන්ධ</span>
                 <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">පුප්ඵ ගන්ධ</span>
-                <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">එල ගන්ධ</span>
+                <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">ඵල ගන්ධ</span>
                 <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">සුගන්ධ (සුවඳ)</span>
                 <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">දුග්ගන්ධ (දුගඳ)</span>
               </div>
@@ -664,8 +664,8 @@ var rupaDetaData = {
                 <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">මධුර (මිහිරි)</span>
                 <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">අම්ල (ඇඹුල්)</span>
                 <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">ලවණ (ලුණු)</span>
-                <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">කටුක (කහට)</span>
-                <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">කසාය (හොදි)</span>
+                <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">කටුක (සැර)</span>
+                <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">කසාය (කහට)</span>
                 <span class="bg-white dark:bg-slate-900 px-2 py-1 rounded">තික්ත (තිත්ත)</span>
               </div>
             </div>
@@ -740,7 +740,7 @@ var rupaDetaData = {
               <h5 class="font-bold text-xs text-red-800 dark:text-red-300 mb-2">විශේෂ කරුණු:</h5>
               <ul class="text-xs space-y-1 text-slate-700 dark:text-slate-300">
                 <li>• මනෝධාතු මනෝවිඥානධාතූන්ට නිශ්‍රය වූ ස්ථානය යි</li>
-                <li>• හදය කොෂාන්තරයෙහි අඩ පතක් පමණ සෙල ඇසුරු කොට පවත්නේ ය යි ආචාර්යවරයෝ දැක්වූහ</li>
+                <li>• හදය කොෂාභ්‍යන්තරයෙහි අඩ පතක් පමණ ලෙය ඇසුරු කොට පවත්නේ ය යි ආචාර්යවරයෝ දැක්වූහ</li>
                 <li>• මනෝධාතු මනෝවිඥානධාතූන්ට නිශ්‍රයස්ථානය හදය - පපුව නොවැ මොළය යි ඇතැම්හු කියති</li>
                 <li>• එසේ හදය (පපුව) ම බව අටුවාහි ස්ථීර සේ දක්වත්</li>
               </ul>
@@ -780,7 +780,7 @@ var rupaDetaData = {
           </div>
           <div class="p-4 space-y-3">
             <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              කබලිකාරාහාර, ඵස්සාහාර, මනොසඤ්චෙතනාහාර, විඥානාහාර යි ආහාර වර්ග 4කි. එයින් කබලිකාරාහාරය ආහාර රූප ය. සෙසු තුන නාම ධර්මයෝ ය.
+              කබලීකාරාහාර, ඵස්සාහාර, මනොසඤ්චෙතනාහාර, විඥානාහාර යි ආහාර වර්ග 4කි. එයින් කබලීකාරාහාරය ආහාර රූප ය. සෙසු තුන නාම ධර්මයෝ ය.
             </p>
 
             <div class="bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500 rounded-lg p-3">
@@ -1060,12 +1060,12 @@ var rupaDetaData = {
           </div>
         </div>
 
-        <!-- කර්මජ රූප 20 -->
+        <!-- කර්මජ රූප 18 -->
         <div class="bg-white dark:bg-slate-800 border border-red-300 dark:border-red-800 rounded-xl p-4">
           <h5 class="font-bold text-sm text-red-800 dark:text-red-300 mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-fire text-red-600"></i> කර්මජ රූප 20
+            <i class="fa-solid fa-fire text-red-600"></i> කර්මජ රූප 18
           </h5>
-          <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">අතීත කුසලාකුසල කර්මයන් හේතුවෙන් උපදින රූප 20 කි.</p>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">අතීත කුසලාකුසල කර්මයන් හේතුවෙන් උපදින රූප 18 කි.</p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 text-xs">
             <span class="bg-red-50 dark:bg-red-900/20 rounded px-2 py-1">ප්‍රසාද 5</span>
             <span class="bg-red-50 dark:bg-red-900/20 rounded px-2 py-1">භාව 2</span>
@@ -1076,12 +1076,12 @@ var rupaDetaData = {
           </div>
         </div>
 
-        <!-- චිත්තජ රූප 17 -->
+        <!-- චිත්තජ රූප 15 -->
         <div class="bg-white dark:bg-slate-800 border border-blue-300 dark:border-blue-800 rounded-xl p-4">
           <h5 class="font-bold text-sm text-blue-800 dark:text-blue-300 mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-brain text-blue-600"></i> චිත්තජ රූප 17
+            <i class="fa-solid fa-brain text-blue-600"></i> චිත්තජ රූප 15
           </h5>
-          <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">සිත මුල් කරගෙන උපදින රූප 17 කි.</p>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">සිත මුල් කරගෙන උපදින රූප 15 කි.</p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 text-xs">
             <span class="bg-blue-50 dark:bg-blue-900/20 rounded px-2 py-1 col-span-2">අවිනිබ්භෝග 8</span>
             <span class="bg-blue-50 dark:bg-blue-900/20 rounded px-2 py-1">ආකාශ 1</span>
@@ -1091,12 +1091,12 @@ var rupaDetaData = {
           </div>
         </div>
 
-        <!-- උතුජ රූප 15 -->
+        <!-- උතුජ රූප 13 -->
         <div class="bg-white dark:bg-slate-800 border border-green-300 dark:border-green-800 rounded-xl p-4">
           <h5 class="font-bold text-sm text-green-800 dark:text-green-300 mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-thermometer-half text-green-600"></i> උතුජ රූප 15
+            <i class="fa-solid fa-thermometer-half text-green-600"></i> උතුජ රූප 13
           </h5>
-          <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">තේජෝ ධාතුව (උෂ්ණ/ශීත සෘතුව) හේතුවෙන් උපදින රූප 15 කි.</p>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">තේජෝ ධාතුව (උෂ්ණ/ශීත සෘතුව) හේතුවෙන් උපදින රූප 13 කි.</p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 text-xs">
             <span class="bg-green-50 dark:bg-green-900/20 rounded px-2 py-1 col-span-2">අවිනිබ්භෝග 8</span>
             <span class="bg-green-50 dark:bg-green-900/20 rounded px-2 py-1">ආකාශ 1</span>
@@ -1105,12 +1105,12 @@ var rupaDetaData = {
           </div>
         </div>
 
-        <!-- ආහාරජ රූප 14 -->
+        <!-- ආහාරජ රූප 12 -->
         <div class="bg-white dark:bg-slate-800 border border-purple-300 dark:border-purple-800 rounded-xl p-4">
           <h5 class="font-bold text-sm text-purple-800 dark:text-purple-300 mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-utensils text-purple-600"></i> ආහාරජ රූප 14
+            <i class="fa-solid fa-utensils text-purple-600"></i> ආහාරජ රූප 12
           </h5>
-          <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">අනුභව කරන ආහාරයේ ඕජාව හේතුවෙන් උපදින රූප 14 කි.</p>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">අනුභව කරන ආහාරයේ ඕජාව හේතුවෙන් උපදින රූප 12 කි.</p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 text-xs">
             <span class="bg-purple-50 dark:bg-purple-900/20 rounded px-2 py-1 col-span-2">අවිනිබ්භෝග 8</span>
             <span class="bg-purple-50 dark:bg-purple-900/20 rounded px-2 py-1">ආකාශ 1</span>
@@ -1176,9 +1176,9 @@ var rupaDetaData = {
               <li>4. ජිව්හා දසක</li>
               <li>5. කාය දසක</li>
               <li>6. වත්ථු දසක</li>
-              <li>7. භාව දසක (ස්ත්‍රී හෝ පුරුෂ)</li>
-              <li>8. ජීවිත නවක</li>
-              <li>9. ජීවිත දසකය</li>
+              <li>7. ඉත්ථිභාව දසක</li>
+              <li>8. පුම්භාව දසක</li>
+              <li>9. ජීවිත නවක</li>
             </ul>
           </div>
 
@@ -1189,7 +1189,7 @@ var rupaDetaData = {
               <li>1. සුද්ධට්ඨක (අවිනිබ්භෝග 8)</li>
               <li>2. කාය විඤ්ඤත්ති නවක</li>
               <li>3. වචී විඤ්ඤත්ති දසක</li>
-              <li>4. ලහුතාදි ද්වාදසක</li>
+              <li>4. ලහුතාදෙකාදසක</li>
               <li>5. කාය විඤ්ඤත්ති ලහුතාදි ද්වාදසක</li>
               <li>6. වචී විඤ්ඤත්ති සද්ද ලහුතාදි තෙරසක</li>
             </ul>
@@ -1201,7 +1201,7 @@ var rupaDetaData = {
             <ul class="text-xs space-y-1 text-slate-700 dark:text-slate-300">
               <li>1. සුද්ධට්ඨක</li>
               <li>2. සද්ද නවක</li>
-              <li>3. ලහුතාදි ද්වාදසක</li>
+              <li>3. ලහුතාදෙකාදසක</li>
               <li>4. සද්ද ලහුතාදි ද්වාදසක</li>
             </ul>
           </div>
@@ -1211,7 +1211,7 @@ var rupaDetaData = {
             <h5 class="font-bold text-sm text-purple-800 dark:text-purple-300 mb-2">ආහාරජ කලාප 2</h5>
             <ul class="text-xs space-y-1 text-slate-700 dark:text-slate-300">
               <li>1. සුද්ධට්ඨක</li>
-              <li>2. ලහුතාදි ද්වාදසක</li>
+              <li>2. ලහුතාදෙකාදසක</li>
             </ul>
           </div>
         </div>
@@ -1220,8 +1220,8 @@ var rupaDetaData = {
         <div class="bg-amber-50 dark:bg-slate-900 border-l-4 border-amber-500 rounded-lg p-3">
           <h5 class="font-bold text-xs text-amber-800 dark:text-amber-300 mb-2">විශේෂ කරුණු:</h5>
           <ul class="text-xs space-y-1 text-slate-700 dark:text-slate-300">
-            <li>• ආකාශ ධාතුව කලාපයන්ගේ පරිච්ඡේද මාත්‍ර බැවින් කිසි රූප කලාපයක අභිගතවයට නොපැමිණේ</li>
-            <li>• උපචයාදී ලක්ෂණ රූප ද රූපයන්ගේ උත්පාදාදී ලක්ෂණ මාත්‍ර බැවින් විඤ්ඤත්ති මෙන් රූප කලාප පිළිබඳ අභිග නොවේ</li>
+            <li>• ආකාශ ධාතුව කලාපයන්ගේ පරිච්ඡේද මාත්‍ර බැවින් කිසි රූප කලාපයක අඞ්ගත්වයට නොපැමිණේ</li>
+            <li>• උපචයාදී ලක්ෂණ රූප ද රූපයන්ගේ උත්පාදාදී ලක්ෂණ මාත්‍ර බැවින් විඤ්ඤත්ති මෙන් රූප කලාප පිළිබඳ අඞ්ග නොවේ</li>
             <li>• සුද්ධට්ඨක සද්ද නවක යන උතුසමුට්ඨාන කලාප දෙක බාහිරයෙහි ද ලැබේ</li>
             <li>• සෙසු සියල්ල අධ්‍යාත්මයෙහි ය</li>
           </ul>
@@ -1278,7 +1278,7 @@ var rupaDetaData = {
             </div>
             <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-2">
               <strong class="text-purple-800 dark:text-purple-300">3. සංසේදජ යෝනිය:</strong>
-              <span class="text-slate-700 dark:text-slate-300"> කුණු මස්, කුණු මී, ගම්දාර ගවරවල උපදින්නෝ - මැසි, මදුරු ආදීහු</span>
+              <span class="text-slate-700 dark:text-slate-300"> කුණු මස්, කුණු මිනී, කුණු බොජුන්, ගම්දොර ගවරවල උපදින්නෝ - මැසි, මදුරු ආදීහු</span>
             </div>
             <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-2">
               <strong class="text-purple-800 dark:text-purple-300">4. ඕපපාතික යෝනිය:</strong>
@@ -1304,7 +1304,7 @@ var rupaDetaData = {
               <li>• වත්ථු දසක</li>
             </ul>
             <p class="mt-2 text-xs italic text-slate-500 dark:text-slate-400">
-              මමක වශයෙන් චක්ඛු, සෝත, ඝාන, භාව දසක ඇතැම් විට නොලැබේ.
+              ඔමක වශයෙන් චක්ඛු, සෝත, ඝාන, භාව දසක ඇතැම් විට නොලැබේ.
             </p>
           </div>
         </div>
@@ -1321,7 +1321,7 @@ var rupaDetaData = {
               <li>• භාව දසක</li>
               <li>• වත්ථු දසක</li>
             </ul>
-            <p class="mt-2">ප්‍රවෘත්ති කාලයෙහි මවුන්ට ක්‍රමයෙන් චක්ඛු දසකාදිය ලැබේ.</p>
+            <p class="mt-2">ප්‍රවෘත්ති කාලයෙහි ඔවුන්ට ක්‍රමයෙන් චක්ඛු දසකාදිය ලැබේ.</p>
           </div>
         </div>
       </div>
@@ -1345,7 +1345,7 @@ var rupaDetaData = {
             <i class="fa-solid fa-star text-purple-600"></i> රූප ලෝකයේ විශේෂත්වය
           </h4>
           <ul class="text-xs space-y-1 text-slate-700 dark:text-slate-300">
-            <li>• සාණ දසක, ජිව්හා දසක, කාය දසක, භාව දසක නොලැබේ</li>
+            <li>• ඝාණ දසක, ජිව්හා දසක, කාය දසක, භාව දසක නොලැබේ</li>
             <li>• ආහාරජ කලාප නොලැබේ (වළඳන ආහාර නැති බැවින්)</li>
             <li>• ගන්ධ රස ඕජා කැලම නැතැයි ඇතැම් ආචාර්යවරයෙක් කියති</li>
             <li>• එවිට ලැබෙන්නේ දසක නොවැ සප්තක ය</li>
@@ -1372,7 +1372,7 @@ var rupaDetaData = {
             </div>
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-400 mt-3">
-            ප්‍රවෘත්ති කාලයෙහි චිත්ත සමුට්ඨාන කලාපයේ ද ලැබේ.
+            ප්‍රවෘත්ති කාලයෙහි චිත්ත සමුට්ඨාන කලාපයෝ ද ලැබේ.
           </p>
         </div>
 
