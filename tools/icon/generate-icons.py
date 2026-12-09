@@ -10,13 +10,13 @@ ICONS = os.path.join(ROOT, 'assets', 'icons')
 SRC = Image.open(os.path.join(os.path.dirname(__file__), 'icon-maroon.jpg')).convert('RGB')
 
 # මූලාශ්‍රයේ ස්ථාන (source px)
-FRAME = (165, 165, 857, 866)        # රන් රාමුවේ පිටත දාරය
-FRAME_R = 0.22                      # රාමුවේ කොන් අරය (පළලේ අනුපාතයක් ලෙස)
-CORE_C = (512, 500)                 # ධර්ම චක්‍රය + නෙලුම + පොත මධ්‍යය
+FRAME = (195, 238, 1806, 1872)      # රන් රාමුවේ පිටත දාරය
+FRAME_R = 0.20                      # රාමුවේ කොන් අරය (පළලේ අනුපාතයක් ලෙස)
+CORE_C = (1015, 962)                # ධර්ම චක්‍රය + නෙලුම + පොත මධ්‍යය
 M = 2048                            # master ප්‍රමාණය
 
 # රාමුවෙන් පිටත මෙරූන් පසුබිමේ සාමාන්‍ය වර්ණය (පිරවීමට)
-_edge = np.asarray(SRC.crop((0, 0, SRC.width, 60))).reshape(-1, 3)
+_edge = np.asarray(SRC.crop((0, 0, SRC.width, 100))).reshape(-1, 3)
 BG = tuple(int(v) for v in _edge.mean(0))
 
 def region(cx, cy, side):
@@ -32,11 +32,10 @@ def master(im):
     return im.resize((M, M), Image.LANCZOS)
 
 FULL = master(SRC.crop(FRAME))                       # රාමු සහිත icon (රාමුව දාරයටම)
-TINY = master(region(*CORE_C, 560))                  # ≤48px: රාමුව නොමැතිව, රූපය විශාලව
-_framed = SRC.crop((140, 140, 882, 882))             # රාමුව + ඒ වටා ටිකක් පසුබිම
-_c = Image.new('RGB', (1000, 1000), BG); _c.paste(_framed, ((1000 - 742) // 2, (1000 - 742) // 2))
+TINY = master(region(*CORE_C, 1420))                 # ≤48px: රාමුව නොමැතිව, රූපය විශාලව
+_c = Image.new('RGB', (2300, 2300), BG); _c.paste(SRC, (150, 150))
 MASK = master(_c)                                    # maskable: රූපය මධ්‍ය 80% රවුම තුළ
-ROUND = MASK                                         # Android රවුම් icon: රවුම තුළ රාමු සහිත icon එක
+ROUND = MASK                                         # Android රවුම් icon
 
 def shrink(m, size):
     im = m.resize((size, size), Image.LANCZOS)
