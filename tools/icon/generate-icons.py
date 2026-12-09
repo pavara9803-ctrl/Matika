@@ -1,5 +1,5 @@
 # භාවිතය:  python3 tools/icon/generate-icons.py
-# tools/icon/icon-maroon.jpg ("Deep Maroon" icon: තද මෙරූන් පසුබිම, රන් රාමුව, ධර්ම චක්‍රය + නෙලුම් මල + පොත)
+# tools/icon/icon-source.jpg (රටාව සහිත තද දුඹුරු පසුබිම, ධර්ම චක්‍රය + නෙලුම් මල + පොත)
 # වෙතින් ඇප් එකේ සියලු icon ප්‍රමාණ ජනනය කරයි.
 import base64, glob, io, os
 import numpy as np
@@ -7,15 +7,14 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 ICONS = os.path.join(ROOT, 'assets', 'icons')
-SRC = Image.open(os.path.join(os.path.dirname(__file__), 'icon-maroon.jpg')).convert('RGB')
+SRC = Image.open(os.path.join(os.path.dirname(__file__), 'icon-source.jpg')).convert('RGB')
 
 # මූලාශ්‍රයේ ස්ථාන (source px)
-FRAME = (195, 238, 1806, 1872)      # රන් රාමුවේ පිටත දාරය
-FRAME_R = 0.20                      # රාමුවේ කොන් අරය (පළලේ අනුපාතයක් ලෙස)
-CORE_C = (1015, 962)                # ධර්ම චක්‍රය + නෙලුම + පොත මධ්‍යය
+FRAME_R = 0.20                      # රවුම් කොන් සහිත icon වල කොන් අරය (පළලේ අනුපාතයක් ලෙස)
+CORE_C = (1014, 1015)               # ධර්ම චක්‍රය + නෙලුම + පොත මධ්‍යය
 M = 2048                            # master ප්‍රමාණය
 
-# රාමුවෙන් පිටත මෙරූන් පසුබිමේ සාමාන්‍ය වර්ණය (පිරවීමට)
+# පසුබිමේ සාමාන්‍ය වර්ණය (Wide tile පිරවීමට)
 _edge = np.asarray(SRC.crop((0, 0, SRC.width, 100))).reshape(-1, 3)
 BG = tuple(int(v) for v in _edge.mean(0))
 
@@ -31,11 +30,11 @@ def region(cx, cy, side):
 def master(im):
     return im.resize((M, M), Image.LANCZOS)
 
-FULL = master(SRC.crop(FRAME))                       # රාමු සහිත icon (රාමුව දාරයටම)
-TINY = master(region(*CORE_C, 1420))                 # ≤48px: රාමුව නොමැතිව, රූපය විශාලව
-_c = Image.new('RGB', (2300, 2300), BG); _c.paste(SRC, (150, 150))
-MASK = master(_c)                                    # maskable: රූපය මධ්‍ය 80% රවුම තුළ
-ROUND = MASK                                         # Android රවුම් icon
+# පසුබිම රටාව icon එක පුරා ඇති නිසා, රූපය විශාලව පෙනීමට මැදින් crop කරයි
+FULL = master(region(*CORE_C, 1450))                 # සාමාන්‍ය icon (රූපය ~80%)
+TINY = master(region(*CORE_C, 1250))                 # ≤48px: රූපය උපරිම ප්‍රමාණයෙන්
+MASK = master(region(*CORE_C, 2000))                 # maskable: රූපය මධ්‍ය 80% රවුම තුළ
+ROUND = master(region(*CORE_C, 1700))                # Android රවුම් icon
 
 def shrink(m, size):
     im = m.resize((size, size), Image.LANCZOS)
@@ -59,11 +58,11 @@ def rounded(im, r_frac=FRAME_R, circle=False):
     return out
 
 def icon_rounded(size):
-    # විනිවිද කොන් සහිත icon: රාමුවේ හැඩයටම කපයි
+    # විනිවිද රවුම් කොන් සහිත icon
     return rounded(square(size), FRAME_R)
 
 def wide(w, h):
-    # මෙරූන් පසුබිම මැද, රාමු සහිත icon එක උසෙන් 80%
+    # පසුබිම් වර්ණය මැද, රවුම් කොන් සහිත icon එක උසෙන් 80%
     out = Image.new('RGBA', (w, h), BG + (255,))
     s = int(h * 0.8)
     out.alpha_composite(icon_rounded(s), ((w - s) // 2, (h - s) // 2))
