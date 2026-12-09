@@ -10,7 +10,7 @@
   "navigationColorDark": "#3f0a0c",
   "navigationDividerColor": "#3f0a0c",
   "navigationDividerColorDark": "#3f0a0c",
-  "backgroundColor": "#e2cbaa",
+  "backgroundColor": "#3f0a0c",
   "enableNotifications": false,
   "startUrl": "./index.html",
   "iconUrl": "https://matika-snowy.vercel.app/assets/icons/512.png",
