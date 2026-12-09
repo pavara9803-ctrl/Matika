@@ -12,15 +12,15 @@
 
 const cittaDetailData = [
   // ============================================================
-  // 1. වාතුර්භූමක සිත් 89/121
+  // 1. චාතුර්භූමක සිත් 89/121
   // ============================================================
   {
-    title: "1. වාතුර්භූමක සිත් 89",
+    title: "1. චාතුර්භූමක සිත් 89",
     desc: `
       <div class="space-y-4">
         <div class="bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-slate-800 dark:to-slate-900 p-4 rounded-xl border border-emerald-200 dark:border-slate-700">
           <h4 class="font-bold text-lg text-emerald-900 dark:text-emerald-200 mb-2 flex items-center gap-2">
-            <i class="fa-solid fa-circle-info"></i> වාතුර්භූමක චිත්ත යනු කුමක්ද?
+            <i class="fa-solid fa-circle-info"></i> චාතුර්භූමක චිත්ත යනු කුමක්ද?
           </h4>
           <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
             කාමාවචර, රූපාවචර, අරූපාවචර, ලෝකෝත්තර යන සිත් සතර කොටස එක් වූ කල 
@@ -155,13 +155,13 @@ const cittaDetailData = [
               <strong>සෝමනස්ස සහගත</strong> නම් සන්තෝෂයෙන් යුක්ත බව ය. 
               <strong>දිට්ඨිගත සම්පයුත්ත</strong> නම් කර්ම-ඵල නොඇදහීම් සම්බන්ධ මිථ්‍යාදෘෂ්ටියෙන් යුක්ත බව ය. 
               <strong>අසංඛාරික</strong> නම් තමා විසින් හෝ අනුන් විසින් කරනු ලබන පූර්ව ප්‍රයෝගයක් අනුබල දීමක් නැති වැ 
-              ස්වභාවයෙන්ම යුහුසුලු වූ සිතින් කරනු ලබන බව ය.
+              ස්වභාවයෙන් ම තියුණු වූ සිතින් කරනු ලබන බව ය.
             </p>
             <div class="bg-white/50 dark:bg-slate-800/50 p-2.5 rounded-lg mt-2">
               <p class="text-sm text-red-700 dark:text-red-300">
                 <strong>උදාහරණය:</strong> යමෙකු කාම මිථ්‍යාචාරාදී පාපයක් කරන්නේ සන්තෝෂයෙන් යුක්ත වැ 
-                "මෙයින් මට විපාක නොලැබේ" යන මිථ්‍යාදෘෂ්ටියෙන් යුක්ත වැ අනුන් විසින් නොමෙහෙයන ලදු වැ 
-                ස්වභාවික ශීඝ්‍ර වූ සිතින් ඒ පාපය කෙරේ ද, ඔහුට මෙම පළමු අකුසල විත්තය ලැබෙන්නේ ය.
+                "මෙයින් මතු විපාක නොලැබේ" යන මිථ්‍යාදෘෂ්ටියෙන් යුක්ත වැ අනුන් විසින් නොමෙහෙයන ලදු වැ 
+                ස්වභාව තීක්ෂණ වූ ම සිතින් ඒ පාපය කෙරේ ද, ඔහුට මෙම පළමු අකුසල චිත්තය ලැබෙන්නේ ය.
               </p>
             </div>
           </div>
@@ -177,8 +177,8 @@ const cittaDetailData = [
             <div class="bg-white/50 dark:bg-slate-800/50 p-2.5 rounded-lg mt-2">
               <p class="text-sm text-red-700 dark:text-red-300">
                 <strong>උදාහරණය:</strong> යමෙකු කාම මිථ්‍යාචාරාදී පාපයක් කරන්නේ සන්තෝෂයෙන් හා 
-                "මෙයින් මට විපාක නොලැබේ" යන මිථ්‍යාදෘෂ්ටියෙන් යුක්ත වැ අනුන් විසින් මෙහෙයන ලදු වැ හෝ 
-                තමා ම පසුබැස ඒ පාපය කෙරේ ද, ඔහුට මෙම දෙවන අකුසල විත්තය ලැබෙන්නේ ය.
+                "මෙයින් මතු විපාක නොලැබේ" යන මිථ්‍යාදෘෂ්ටියෙන් යුක්ත වැ අනුන් විසින් මෙහෙයන ලදු වැ හෝ 
+                තමා ම පසුබැස ඒ පාපය කෙරේ ද, ඔහුට මෙම දෙවන අකුසල චිත්තය ලැබෙන්නේ ය.
               </p>
             </div>
           </div>
@@ -188,14 +188,14 @@ const cittaDetailData = [
               <i class="fa-solid fa-3"></i> තුන්වන සිත - සෝමනස්ස සහගත දිට්ඨිගත විප්පයුත්ත අසංඛාරික
             </h4>
             <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-              <strong>දිට්ඨිගත විප්පයුත්ත</strong> නම් "මෙයින් මට විපාක නොලැබේ" යනාදී මිථ්‍යාදෘෂ්ටියක් නැති බව ය. 
+              <strong>දිට්ඨිගත විප්පයුත්ත</strong> නම් "මෙයින් මතු විපාක නොලැබේ" යනාදී මිථ්‍යාදෘෂ්ටියක් නැති බව ය. 
               එනම්, කර්ම-ඵල විශ්වාස කරන බව ය.
             </p>
             <div class="bg-white/50 dark:bg-slate-800/50 p-2.5 rounded-lg mt-2">
               <p class="text-sm text-red-700 dark:text-red-300">
                 <strong>උදාහරණය:</strong> යමෙකු කාම මිථ්‍යාචාරාදී පාපයක් කරන්නේ සන්තෝෂයෙන් යුක්ත වැ 
                 මිථ්‍යාදෘෂ්ටික නො වැ පූර්ව ප්‍රයෝගයක් නැති වැ ඒ පාපය කෙරේ ද, 
-                ඔහුට මෙම තුන්වන අකුසල විත්තය ලැබෙන්නේ ය.
+                ඔහුට මෙම තුන්වන අකුසල චිත්තය ලැබෙන්නේ ය.
               </p>
             </div>
           </div>
@@ -207,7 +207,7 @@ const cittaDetailData = [
             <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               යමෙකු කාම මිථ්‍යාචාරාදී පාපයක් කරන්නේ සන්තෝෂයෙන් යුක්ත වැ මිථ්‍යාදෘෂ්ටි නැති වැ 
               අනුන්ගේ නියෝගයෙන් හෝ තමාගේ ම පසුබැසීමෙන් හෝ ඒ පාපය කෙරේ නම් 
-              ඔහුට මෙම සතරවන අකුසල විත්තය ලැබෙන්නේ ය.
+              ඔහුට මෙම සතරවන අකුසල චිත්තය ලැබෙන්නේ ය.
             </p>
           </div>
 
@@ -222,7 +222,7 @@ const cittaDetailData = [
             <div class="bg-white/50 dark:bg-slate-800/50 p-2.5 rounded-lg mt-2">
               <p class="text-sm text-blue-700 dark:text-blue-300">
                 <strong>උදාහරණය:</strong> යමෙකු කාම මිථ්‍යාචාරාදී පාපයක් කරන්නේ උපේක්ෂාවෙන් යුක්ත වැ 
-                මිථ්‍යාදෘෂ්ටික වැ ලාමක වැ ඒ පාපය කෙරේ ද, ඔහුට මෙම පස්වන අකුසල විත්තය ලැබෙන්නේ ය.
+                මිථ්‍යාදෘෂ්ටික වැ ලා හෙළා ඒ පාපය කෙරේ ද, ඔහුට මෙම පස්වන අකුසල චිත්තය ලැබෙන්නේ ය.
               </p>
             </div>
           </div>
@@ -233,7 +233,7 @@ const cittaDetailData = [
             </h4>
             <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               යමෙකු උපේක්ෂාවෙන් යුක්ත වැ මිථ්‍යාදෘෂ්ටික වැ තමා විසින් හෝ අනුන් විසින් මෙහෙයන ලදු වැ 
-              කාම මිථ්‍යාචාරාදී පාපයක් කෙරේ ද, ඔහුට මෙම සවන අකුසල විත්තය ලැබෙන්නේ ය.
+              කාම මිථ්‍යාචාරාදී පාපයක් කෙරේ ද, ඔහුට මෙම සවන අකුසල චිත්තය ලැබෙන්නේ ය.
             </p>
           </div>
 
@@ -243,7 +243,7 @@ const cittaDetailData = [
             </h4>
             <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               යමෙකු උපේක්ෂාවෙන් යුක්ත වැ මිථ්‍යාදෘෂ්ටික නො වැ උත්සාහවත් වැ පාප කර්මයන් කෙරේ ද, 
-              ඔහුට මෙම සත්වන අකුසල විත්තය ලැබෙන්නේ ය.
+              ඔහුට මෙම සත්වන අකුසල චිත්තය ලැබෙන්නේ ය.
             </p>
           </div>
 
@@ -254,7 +254,7 @@ const cittaDetailData = [
             <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               යමෙකු කාම මිථ්‍යාචාරාදී පාපයක් කරන්නේ උපේක්ෂාවෙන් යුක්ත වැ මිථ්‍යාදෘෂ්ටික නො වැ 
               අනුන් විසින් මෙහෙයන ලදු වැ හෝ තෙමේ ම පසුබැස ඒ පාපය කෙරේ ද, 
-              ඔහුට මෙම අටවන අකුසල විත්තය ලැබෙන්නේ ය.
+              ඔහුට මෙම අටවන අකුසල චිත්තය ලැබෙන්නේ ය.
             </p>
           </div>
         </div>
@@ -292,11 +292,11 @@ const cittaDetailData = [
           <div class="p-3 space-y-2">
             <div class="bg-amber-50 dark:bg-amber-900/20 p-3 rounded-lg border border-amber-100 dark:border-amber-900/50">
               <span class="bg-amber-200 dark:bg-amber-800 text-amber-800 dark:text-amber-200 text-sm font-bold px-2.5 py-0.5 rounded-full">9</span>
-              <span class="text-base ml-2">දෝමනස්ස සහගත පටිඝ සම්පයුත්ත අසංඛාරික විත්තය</span>
+              <span class="text-base ml-2">දෝමනස්ස සහගත පටිඝ සම්පයුත්ත අසංඛාරික චිත්තය</span>
             </div>
             <div class="bg-amber-50 dark:bg-amber-900/20 p-3 rounded-lg border border-amber-100 dark:border-amber-900/50">
               <span class="bg-amber-200 dark:bg-amber-800 text-amber-800 dark:text-amber-200 text-sm font-bold px-2.5 py-0.5 rounded-full">10</span>
-              <span class="text-base ml-2">දෝමනස්ස සහගත පටිඝ සම්පයුත්ත සසංඛාරික විත්තය</span>
+              <span class="text-base ml-2">දෝමනස්ස සහගත පටිඝ සම්පයුත්ත සසංඛාරික චිත්තය</span>
             </div>
           </div>
         </div>
@@ -310,7 +310,7 @@ const cittaDetailData = [
             <li><strong>පටිඝ සම්පයුත්ත:</strong> ද්වේෂයෙන් හෙවත් කෝපයෙන් යුක්ත බව ය. 
               අරමුණෙහි නොඇලී හැපෙන බැවින් ද්වේෂය පටිඝය යි කියනු ලැබේ. 
               දෝමනස්ස අනිෂ්ට අරමුණු අනුභව කිරීම ලක්ෂණ කොට ඇති වේදනාස්කන්ධයට අයත් ධර්මයෙකි. 
-              පටිඝය වෛරීභාව ස්වභාව කොට ඇති සංස්කාරස්කන්ධයට අයත් ධර්මයෙකි.</li>
+              පටිඝය චණ්ඩිකම ස්වභාව කොට ඇති සංස්කාරස්කන්ධයට අයත් ධර්මයෙකි.</li>
             <li><strong>අසංඛාරික / සසංඛාරික:</strong> පෙර කී සේ ම ය.</li>
           </ul>
         </div>
@@ -321,7 +321,7 @@ const cittaDetailData = [
           </h4>
           <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
             යමෙකු පාණඝාතාදී පාපයක් කරන්නේ දොම්නසින් හා පටිඝයෙන් යුක්ත වැ අනුන්ගේ මෙහෙයීමක් නැති වැ 
-            සහජයෙන් ම කෙරේ ද ඔහුට දෝමනස්ස සහගත සම්පයුත්ත අසංඛාරික යන ද්වේෂමූලික පළමුවන සිත ලැබෙන බව දතයුතු ය.
+            සැහැසි වැ ම කෙරේ ද ඔහුට දෝමනස්ස සහගත පටිඝ සම්පයුත්ත අසංඛාරික යන ද්වේෂමූලික පළමුවන සිත ලැබෙන බව දතයුතු ය.
           </p>
           <div class="bg-white/50 dark:bg-slate-800/50 p-2.5 rounded-lg mt-2">
             <p class="text-sm text-amber-700 dark:text-amber-300">
@@ -338,7 +338,7 @@ const cittaDetailData = [
           <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
             යමෙකු දොම්නසින් හා පටිඝයෙන් යුක්ත වැ අනුන්ගේ මෙහෙයීමෙන් හෝ තමාගේ ම පසුබැසීමෙන් හෝ 
             පාණඝාතාදී පාපයක් කෙරේ ද ඔහුට දෝමනස්ස සහගත පටිඝ සම්පයුත්ත සසංඛාරික යන 
-            ද්වේෂමූලික දෙවන විත්තය ලැබෙන්නේ ය.
+            ද්වේෂමූලික දෙවන චිත්තය ලැබෙන්නේ ය.
           </p>
           <div class="bg-white/50 dark:bg-slate-800/50 p-2.5 rounded-lg mt-2">
             <p class="text-sm text-amber-700 dark:text-amber-300">
@@ -381,11 +381,11 @@ const cittaDetailData = [
           <div class="p-3 space-y-2">
             <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg border border-blue-100 dark:border-blue-900/50">
               <span class="bg-blue-200 dark:bg-blue-800 text-blue-800 dark:text-blue-200 text-sm font-bold px-2.5 py-0.5 rounded-full">11</span>
-              <span class="text-base ml-2">උපේක්ෂා සහගත විචිකිච්ඡා සම්පයුත්ත විත්තය</span>
+              <span class="text-base ml-2">උපේක්ෂා සහගත විචිකිච්ඡා සම්පයුත්ත චිත්තය</span>
             </div>
             <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg border border-blue-100 dark:border-blue-900/50">
               <span class="bg-blue-200 dark:bg-blue-800 text-blue-800 dark:text-blue-200 text-sm font-bold px-2.5 py-0.5 rounded-full">12</span>
-              <span class="text-base ml-2">උපේක්ෂා සහගත උද්ධච්ච සම්පයුත්ත විත්තය</span>
+              <span class="text-base ml-2">උපේක්ෂා සහගත උද්ධච්ච සම්පයුත්ත චිත්තය</span>
             </div>
           </div>
         </div>
@@ -397,10 +397,10 @@ const cittaDetailData = [
           <ul class="text-base text-slate-700 dark:text-slate-300 space-y-2">
             <li><strong>උපේක්ෂා සහගත:</strong> පෙර කී පරිදි ම ය.</li>
             <li><strong>විචිකිච්ඡා සම්පයුත්ත:</strong> බුද්ධාදී අටතැන උපදනා සැකයෙන් යුත්ත බව ය. 
-              එනම්, බුද්ධ, ධර්ම, සංඝ, ශික්ෂා, පූර්වාපර, කර්ම-කර්මඵල, පටිසන්ධි යන අටතැන සැක කිරීම ය.</li>
+              එනම්, බුද්ධ, ධර්ම, සංඝ, ශික්ෂා, පූර්වාන්ත, අපරාන්ත, පූර්වාන්තාපරාන්ත, පටිච්චසමුප්පාද යන අටතැන සැක කිරීම ය.</li>
             <li><strong>උද්ධච්ච සම්පයුත්ත:</strong> චිත්ත වික්ෂේපය හෙවත් චිත්තයාගේ නොසන්සුන්කම ය. 
               එයින් යුත්ත වූයේ උද්ධච්ච සම්පයුත්ත ය. උද්ධච්චය සර්වාකුශල සාධාරණ චෛතසිකයක් වුවද 
-              එය මේ විත්තයෙහි ම බලවත් වැ යොදන බැවින් ඒ නමින් මැ ව්‍යවහාර කරන ලදී.</li>
+              එය මේ චිත්තයෙහි ම බලවත් වැ යෙදෙන බැවින් ඒ නමින් මැ ව්‍යවහාර කරන ලදී.</li>
           </ul>
         </div>
 
@@ -410,7 +410,7 @@ const cittaDetailData = [
           </h4>
           <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
             යමෙකු වනාහි උපේක්ෂාවෙන් හා විචිකිච්ඡාවෙන් යුත්ත වූයේ නම් ඔහුට 
-            උපේක්ෂා සහගත විචිකිච්ඡා සම්පයුත්ත යන මෝහමූලික අකුශල විත්තය ලැබෙන්නේ ය.
+            උපේක්ෂා සහගත විචිකිච්ඡා සම්පයුත්ත යන මෝහමූලික අකුශල චිත්තය ලැබෙන්නේ ය.
           </p>
         </div>
 
@@ -419,8 +419,7 @@ const cittaDetailData = [
             <i class="fa-solid fa-2"></i> උද්ධච්ච සිත
           </h4>
           <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            මේ සිත් දෙක එකම මෝහ හේතුක බැවින් ද, ස්වභාව චංචල බැවින් ද සොම්නස් දොම්නස් වේදනා භේද නොලබයි, 
-            එසේ ම විශේෂ තීක්‍ෂණ බවක් හෝ අතීක්‍ෂණ බවක් හෝ නැති හෙයින් සංඛාර භේදය ද නො ලබයි.
+            දෙවන චිත්තයෙහි ද උපේක්ෂා ලක්ෂණය පෙර කී සේ ම ය. යමෙක් උපේක්ෂාවෙන් හා උද්ධච්චයෙන් යුක්ත වූයේ ද ඔහුට උපේක්ෂා සහගත උද්ධච්ච සම්පයුත්ත යන දෙවන මෝහමූලික අකුශල චිත්තය ලැබෙන්නේ ය.
           </p>
         </div>
 
@@ -448,10 +447,10 @@ const cittaDetailData = [
             <i class="fa-solid fa-circle-exclamation"></i> අහේතුක සිත් 18 හැඳින්වීම
           </h4>
           <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            වෘක්ෂයක ස්ථීර පැවැත්මට මුල් ආධාර වන්නා සේ කුශලාකුශලාදී විත්තයක ස්ථීර පැවැත්මට 
+            වෘක්ෂයක ස්ථීර පැවැත්මට මුල් ආධාර වන්නා සේ කුශලාකුශලාදී චිත්තයක ස්ථීර පැවැත්මට 
             හේතු ආධාර වෙති. හේතු නම් අකුශල පක්ෂයෙහි ලෝභ, ද්වේෂ, මෝහ යන අකුශල චෛතසික තුන්දෙන හා 
             කුශල පක්ෂයෙහි අලෝභ, අද්වේෂ, අමෝහ යන කුශල චෛතසික තුන් දෙන ය. 
-            මේ සවැදෑරුම් හේතු අතුරෙන් එක හේතුවකුදු යම් සිතක නො යෙදුණේ නම් ඒ සිත අහේතුක විත්තය නම්.
+            මේ සවැදෑරුම් හේතු අතුරෙන් එක හේතුවකුදු යම් සිතක නො යෙදුණේ නම් ඒ සිත අහේතුක චිත්තය නම්.
           </p>
         </div>
 
@@ -466,7 +465,7 @@ const cittaDetailData = [
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 <strong>චක්ඛු</strong> නම් චක්ඛු ප්‍රසාදය හෙවත් පූර්වජාතියෙහි රූප දකිනු කැමැත්ත නිදාන කොට ඇති 
                 කර්මයෙන් හටගත් ඇස ය කියනු ලබන මාංශ පිණ්ඩය නිසා පවත්නා පෙනීමේ ශක්තිය යි. 
-                ඒ චක්ෂුඃ ප්‍රසාදය රූපය හා ගැටුණු විට ඒ ඇසුරු කොට උපදනා විත්තය චක්ඛු විඤ්ඤාණය යි කියනු ලැබේ.
+                ඒ චක්ෂුඃ ප්‍රසාදය රූපය හා ගැටුණු විට ඒ ඇසුරු කොට උපදනා චිත්තය චක්ඛු විඤ්ඤාණය යි කියනු ලැබේ.
                 ඒ ගැටුණු රූපය ඉදින් අනිෂ්ට වී නම් එවිට එය අකුසල විපාක චක්ඛු විඤ්ඤාණය වෙයි. 
                 මෙහි රූපය යි කියනු ලබන වර්ණ මාත්‍රයේ හා චක්ෂුඃ ප්‍රසාදයේ ගැටීම පුලුන් පිඩක් හා 
                 පුළුන් පිඩක ගැටීම මෙන් ඉතා දුර්වල ය. එ හෙයින් එහි සොම්නස් හෝ දොම්නස් වේදනා 
@@ -478,7 +477,7 @@ const cittaDetailData = [
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 <strong>සෝත</strong> නම් ශ්‍රෝත ප්‍රසාදය හෙවත් පූර්ව ජාතියෙහි ශබ්ද අසනු කැමැත්ත නිදාන කොට ඇති 
                 කර්මයෙන් හටගත් කන නිසා පවත්නා ඇසීමේ ශක්තිය යි. එය අනිෂ්ට ශබ්දයක් හා ගැටුණු විට 
-                ඒ ඇසුරු කොට උපදනා විත්තය අකුසල විපාක උපේක්ෂා සහගත සෝත විඤ්ඤාණය යි කියනු ලැබේ.
+                ඒ ඇසුරු කොට උපදනා චිත්තය අකුසල විපාක උපේක්ෂා සහගත සෝත විඤ්ඤාණය යි කියනු ලැබේ.
               </p>
             </div>
             <div class="bg-orange-50 dark:bg-orange-900/20 p-3 rounded-lg border border-orange-100 dark:border-orange-900/50">
@@ -486,7 +485,7 @@ const cittaDetailData = [
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 <strong>ඝාන</strong> නම් ඝාන ප්‍රසාදය හෙවත් පූර්ව ජාතියෙහි ආඝ්‍රාණය කරනු කැමැත්ත නිදාන කොට ඇති 
                 කර්මයෙන් හටගත් නැහැය නිසා පවත්නා ආඝ්‍රාණය කිරීමේ ශක්තිය යි. ඒ ඝාන ප්‍රසාදය අනිෂ්ට 
-                ගන්ධයක් හා ගැටුණු විට ඒ ඇසුරු කොට පවත්නා විත්තය අකුසල විපාක උපේක්ෂා සහගත 
+                ගන්ධයක් හා ගැටුණු විට ඒ ඇසුරු කොට පවත්නා චිත්තය අකුසල විපාක උපේක්ෂා සහගත 
                 ඝාන විඤ්ඤාණය යි.
               </p>
             </div>
@@ -495,7 +494,7 @@ const cittaDetailData = [
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 <strong>ජිව්හා</strong> නම් ජිව්හා ප්‍රසාදය හෙවත් පූර්ව ජාතියෙහි රස විඳගැනීමට කැමැත්ත නිදාන කොට 
                 ඇති කර්මයෙන් හටගත් දිව නිසා පවත්නා රස විඳගැනීමේ ශක්තිය යි. ඒ ජිව්හා ප්‍රසාදය අනිෂ්ට 
-                රසයක් හා ගැටුණු විට එය ඇසුරු කොට උපදනා විත්තය අකුසල විපාක උපේක්ෂා සහගත 
+                රසයක් හා ගැටුණු විට එය ඇසුරු කොට උපදනා චිත්තය අකුසල විපාක උපේක්ෂා සහගත 
                 ජිව්හා විඤ්ඤාණය යි කියනු ලැබේ.
               </p>
             </div>
@@ -510,17 +509,17 @@ const cittaDetailData = [
               </p>
             </div>
             <div class="bg-orange-50 dark:bg-orange-900/20 p-3 rounded-lg border border-orange-100 dark:border-orange-900/50">
-              <h5 class="font-bold text-orange-900 dark:text-orange-200 text-base mb-1">18. උපේක්ෂා සහගත සම්පටිච්ඡන විත්තය</h5>
+              <h5 class="font-bold text-orange-900 dark:text-orange-200 text-base mb-1">18. උපේක්ෂා සහගත සම්පටිච්ඡන චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                චක්ඛු විඤ්ඤාණාදී පඤ්චවිඤ්ඤාණයන් විසින් ගන්නා ලද අනිෂ්ට අරමුණ පිළිගන්නාක් මෙන්න 
-                උපදනා සිත අකුසල විපාක උපේක්ෂා සහගත සම්පටිච්ඡන විත්තය යි.
+                චක්ඛු විඤ්ඤාණාදී පඤ්චවිඤ්ඤාණයන් විසින් ගන්නා ලද අනිෂ්ට අරමුණ පිළිගන්නාක් මෙන් 
+                උපදනා සිත අකුසල විපාක උපේක්ෂා සහගත සම්පටිච්ඡන චිත්තය යි.
               </p>
             </div>
             <div class="bg-orange-50 dark:bg-orange-900/20 p-3 rounded-lg border border-orange-100 dark:border-orange-900/50">
-              <h5 class="font-bold text-orange-900 dark:text-orange-200 text-base mb-1">19. උපේක්ෂා සහගත සන්තීරණ විත්තය</h5>
+              <h5 class="font-bold text-orange-900 dark:text-orange-200 text-base mb-1">19. උපේක්ෂා සහගත සන්තීරණ චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 ඒ අනිෂ්ට අරමුණ ම තීරණය කරන්නාක් මෙන් උපදනා සිත අකුසල විපාක උපේක්ෂා සහගත 
-                සන්තීරණ විත්තය යි.
+                සන්තීරණ චිත්තය යි.
               </p>
             </div>
           </div>
@@ -535,7 +534,7 @@ const cittaDetailData = [
             <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed mb-2">
               කාමාවචර කුසලයන්ගේ විපාක සොළොසක් (16) වෙති. එයින් අටක් සහේතුක ය. අටක් අහේතුක ය. 
               අහේතුක සිත් කාණ්ඩය දක්වා නිම කරන සඳහා කුසල සිත් දක්වන්නටත් පළමු ඒ කුසලයන්ගේ 
-              දෙවැදෑරුම් විභාගයන් අතුරෙන් අහේතුක විභාග සිත් කොටස මෙහි දැක්වූ බව දතයුතු.
+              දෙවැදෑරුම් විපාකයන් අතුරෙන් අහේතුක විපාක සිත් කොටස මෙහි දැක්වූ බව දතයුතු.
             </p>
             <div class="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg border border-green-100 dark:border-green-900/50">
               <h5 class="font-bold text-green-900 dark:text-green-200 text-base mb-1">20. උපේක්ෂා සහගත චක්ඛු විඤ්ඤාණය</h5>
@@ -572,24 +571,24 @@ const cittaDetailData = [
               </p>
             </div>
             <div class="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg border border-green-100 dark:border-green-900/50">
-              <h5 class="font-bold text-green-900 dark:text-green-200 text-base mb-1">25. උපේක්ෂා සහගත සම්පටිච්ඡන විත්තය</h5>
+              <h5 class="font-bold text-green-900 dark:text-green-200 text-base mb-1">25. උපේක්ෂා සහගත සම්පටිච්ඡන චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 පඤ්ච විඤ්ඤාණයන් විසින් ගන්නා ලද ඉෂ්ටාරම්මණය පිළිගන්නාක් මෙන් උපදින සිත 
-                කුසල විපාක උපේක්ෂා සහගත සම්පටිච්ඡන විත්තය යි.
+                කුසල විපාක උපේක්ෂා සහගත සම්පටිච්ඡන චිත්තය යි.
               </p>
             </div>
             <div class="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg border border-green-100 dark:border-green-900/50">
-              <h5 class="font-bold text-green-900 dark:text-green-200 text-base mb-1">26. සෝමනස්ස සහගත සන්තීරණ විත්තය</h5>
+              <h5 class="font-bold text-green-900 dark:text-green-200 text-base mb-1">26. සෝමනස්ස සහගත සන්තීරණ චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 එම අති ඉෂ්ටාරම්මණයක් තීරණය කරන්නාක් මෙන් උපදින සිත 
-                කුසල විපාක සෝමනස්ස සහගත සන්තීරණ විත්තය යි.
+                කුසල විපාක සෝමනස්ස සහගත සන්තීරණ චිත්තය යි.
               </p>
             </div>
             <div class="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg border border-green-100 dark:border-green-900/50">
-              <h5 class="font-bold text-green-900 dark:text-green-200 text-base mb-1">27. උපේක්ෂා සහගත සන්තීරණ විත්තය</h5>
+              <h5 class="font-bold text-green-900 dark:text-green-200 text-base mb-1">27. උපේක්ෂා සහගත සන්තීරණ චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 එම ඉෂ්ට මධ්‍යස්ථාරම්මණයක් තීරණය කරන්නාක් මෙන් උපදින සිත 
-                කුසල විපාක උපේක්ෂා සහගත සන්තීරණ විත්තය යි කියනු ලැබේ.
+                කුසල විපාක උපේක්ෂා සහගත සන්තීරණ චිත්තය යි කියනු ලැබේ.
               </p>
             </div>
           </div>
@@ -602,15 +601,15 @@ const cittaDetailData = [
           </div>
           <div class="p-4 space-y-3">
             <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed mb-2">
-              ක්‍රියා සිත් නම් කුසලාකුසලුත් නොවන විපාකත් නොවන විත්තය ය. මොවුහු ද සහේතුක ය, අහේතුක ය යි 
-              දෙවැදෑරුම් වෙති. අහේතුක ක්‍රියා සිත් නම් යට කී හේතු වලින් එක හේතුවකුදු නොයෙදෙන විත්තය ය. 
+              ක්‍රියා සිත් නම් කුසලාකුසලුත් නොවන විපාකත් නොවන චිත්තය ය. මොවුහු ද සහේතුක ය, අහේතුක ය යි 
+              දෙවැදෑරුම් වෙති. අහේතුක ක්‍රියා සිත් නම් යට කී හේතු වලින් එක හේතුවකුදු නොයෙදෙන චිත්තය ය. 
               මොවුහු තුන් දෙනෙකි.
             </p>
             <div class="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-lg border border-purple-100 dark:border-purple-900/50">
-              <h5 class="font-bold text-purple-900 dark:text-purple-200 text-base mb-1">28. උපේක්ෂා සහගත පංචද්වාරාවජ්ජන විත්තය</h5>
+              <h5 class="font-bold text-purple-900 dark:text-purple-200 text-base mb-1">28. උපේක්ෂා සහගත පංචද්වාරාවජ්ජන චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 චක්ෂුරාදී ද්වාරවලින් අරමුණු නොලැබැ නිදාගන්නා කලක් මෙන් නිශ්චල වැ පවත්නා සිත 
-                භවාංග විත්තය යි කියනු ලැබේ. නොයෙක් දිගට නූල් ඇදගෙන ඒ මැදට වී නිසල වැ 
+                භවාංග චිත්තය යි කියනු ලැබේ. නොයෙක් දිගට නූල් ඇදගෙන ඒ මැදට වී නිසල වැ 
                 සිටිනා මකුළුවකු මෙනි.
                 <br><br>
                 පංචද්වාරයන් අතුරෙන් යම් ද්වාරයෙක අරමුණක් හැපුණු විට ඒ භවාඞ්ග සන්තතිය සෙලවී සිඳී පස්දොරන අතුරෙන් කවර දොරකින් මේ අරමුණ ආයේ දැ යි බලන්නාක් මෙන් උපදින සිත පඤ්චද්වාරාවජ්ජන චිත්තය යි. මකුළු නූලේ සතකු රැඳුණු කල තමා සෙලවුම් කෑයෙන් කවර නූලකින් ඒ සතා රැඳුණේ දැයි පරීක්‍ෂා කොට බලන මකුළුවා මෙනි. එ ද සොම්නස් හෝ දොම්නස් වන්නට ශක්ති මඳ හෙයින් උපේක්‍ෂා සහගත ම වේ. 
@@ -619,13 +618,13 @@ const cittaDetailData = [
               </p>
             </div>
             <div class="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-lg border border-purple-100 dark:border-purple-900/50">
-              <h5 class="font-bold text-purple-900 dark:text-purple-200 text-base mb-1">29. උපේක්ෂා සහගත මනෝද්වාරාවජ්ජන විත්තය</h5>
+              <h5 class="font-bold text-purple-900 dark:text-purple-200 text-base mb-1">29. උපේක්ෂා සහගත මනෝද්වාරාවජ්ජන චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 මනොද්වාරයෙහි වැටුණු අරමුණ ආවර්ජනය කරන චිත්තය මනොද්වාරාවජ්ජන චිත්තය යි. එ ද උපෙක්ඛා සහගත ම හෙයින් උපෙක්ඛා සහගත මනොද්වාරාවජ්ජන චිත්තය යි කියනු ලැබේ. මනොද්වාරය නම් ආවර්ජනයට නැමුණු භවාඞ්ග චිත්තය යි. මෙය ම පංචද්වාරික චිත්ත වීථින්හි දී “වොත්‍ථපන චිත්තය”යි කියනු ලැබේ. මෙ ද කර්මයක් හෝ විපාකයක් නො වන ක්‍රියා මාත්‍රයෙකි.
               </p>
             </div>
             <div class="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-lg border border-purple-100 dark:border-purple-900/50">
-              <h5 class="font-bold text-purple-900 dark:text-purple-200 text-base mb-1">30. සෝමනස්ස සහගත හසිතුප්පාද විත්තය</h5>
+              <h5 class="font-bold text-purple-900 dark:text-purple-200 text-base mb-1">30. සෝමනස්ස සහගත හසිතුප්පාද චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 හසිතුප්පාද නම් සිනා ඉපැදවීම ය. රහතන් වහන්සේට අනෞදාරීකාරම්මණයෙහි (-සුළු අරමුණුවලදී) සිනා උපදවන සිත “සොමනස්ස සහගත හසිතුප්පාද චිත්තය” යි. මේ ද, ක්‍රියාවෙක, කර්ම හෝ විපාක නොවේ. මේ අටළොස් චිත්තයන්ගේ විශේෂ විභාග මතු පැහැදිලි වන බව දතයුතු යි.
               </p>
@@ -639,8 +638,8 @@ const cittaDetailData = [
             <strong>සාරාංශය:</strong>
           </p>
           <p class="text-base italic text-slate-700 dark:text-slate-300 leading-relaxed">
-            “පාපාහෙතූක මුත්තානි සොභනානීති වුච්චරෙ,<br>
-            එකූනසට්ඨිචිත්තානි අථෙකනවුතිපි වා."
+            “පාපාහෙතුකමුත්තානි සොභනානීති වුච්චරෙ,<br>
+            එකූනසට්ඨිචිත්තානි අථෙකනවුතීපි වා."
           </p>
           <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed mt-2">
             අකුසල සිත් 12 හා මේ අහේතුක සිත් 18 හැර මතු කියනු ලබන සිත් 59 හෝ 
@@ -723,9 +722,7 @@ const cittaDetailData = [
         <div class="bg-green-50 dark:bg-slate-900/50 p-4 rounded-lg border border-green-200 dark:border-slate-700">
           <p class="text-base text-green-800 dark:text-green-300">
             <i class="fa-solid fa-lightbulb mr-1"></i>
-            <strong>සාරාංශය:</strong> මේ සිත් 8 කුසල් සිත් වන අතර ඒවා විපාක හා ක්‍රියා සිත් ලෙසට 
-            ද පවතී. කාමාවචර කුසල සිත්වලට ප්‍රතිසන්ධි විපාක, ප්‍රවෘත්ති විපාක ලෙස ද 
-            විපාක සිත් 8 ක් ලැබේ.
+            <strong>සාරාංශය:</strong> මේ කුසල් සිත් 8 ට ආකාරයෙන් සමාන වූ සහේතුක විපාක සිත් 8 ක් හා සහේතුක ක්‍රියා සිත් 8 ක් ද ඇත. කාමාවචර කුසලයන්ගේ විපාක සිත් 16 කි: සහේතුක 8 ක්, අහේතුක 8 කි. සහේතුක විපාක සිත් ප්‍රතිසන්ධි, භවාංග, තදාලම්බන, චුති වශයෙන් පවතිති.
           </p>
         </div>
       </div>
@@ -755,23 +752,23 @@ const cittaDetailData = [
           <div class="p-3 space-y-2">
             <div class="bg-green-50 dark:bg-green-900/20 p-2.5 rounded-lg border border-green-100 dark:border-green-900/50 flex items-start gap-2">
               <span class="bg-green-200 dark:bg-green-800 text-green-800 dark:text-green-200 text-sm font-bold px-2.5 py-0.5 rounded-full">1</span>
-              <span class="text-base"><strong>විතක්ක, විචාර, පීති, සුඛ, ඒකග්ගතා</strong> සහිත ප්‍රථම ධ්‍යාන කුසල විත්තය</span>
+              <span class="text-base"><strong>විතක්ක, විචාර, පීති, සුඛ, ඒකග්ගතා</strong> සහිත ප්‍රථම ධ්‍යාන කුසල චිත්තය</span>
             </div>
             <div class="bg-green-50 dark:bg-green-900/20 p-2.5 rounded-lg border border-green-100 dark:border-green-900/50 flex items-start gap-2">
               <span class="bg-green-200 dark:bg-green-800 text-green-800 dark:text-green-200 text-sm font-bold px-2.5 py-0.5 rounded-full">2</span>
-              <span class="text-base"><strong>විචාර, පීති, සුඛ, ඒකග්ගතා</strong> සහිත දුතිය ධ්‍යාන කුසල විත්තය</span>
+              <span class="text-base"><strong>විචාර, පීති, සුඛ, ඒකග්ගතා</strong> සහිත දුතිය ධ්‍යාන කුසල චිත්තය</span>
             </div>
             <div class="bg-green-50 dark:bg-green-900/20 p-2.5 rounded-lg border border-green-100 dark:border-green-900/50 flex items-start gap-2">
               <span class="bg-green-200 dark:bg-green-800 text-green-800 dark:text-green-200 text-sm font-bold px-2.5 py-0.5 rounded-full">3</span>
-              <span class="text-base"><strong>පීති, සුඛ, ඒකග්ගතා</strong> සහිත තෘතීය ධ්‍යාන කුසල විත්තය</span>
+              <span class="text-base"><strong>පීති, සුඛ, ඒකග්ගතා</strong> සහිත තෘතීය ධ්‍යාන කුසල චිත්තය</span>
             </div>
             <div class="bg-green-50 dark:bg-green-900/20 p-2.5 rounded-lg border border-green-100 dark:border-green-900/50 flex items-start gap-2">
               <span class="bg-green-200 dark:bg-green-800 text-green-800 dark:text-green-200 text-sm font-bold px-2.5 py-0.5 rounded-full">4</span>
-              <span class="text-base"><strong>සුඛ, ඒකග්ගතා</strong> සහිත චතුර්ථ ධ්‍යාන කුසල විත්තය</span>
+              <span class="text-base"><strong>සුඛ, ඒකග්ගතා</strong> සහිත චතුර්ථ ධ්‍යාන කුසල චිත්තය</span>
             </div>
             <div class="bg-green-50 dark:bg-green-900/20 p-2.5 rounded-lg border border-green-100 dark:border-green-900/50 flex items-start gap-2">
               <span class="bg-green-200 dark:bg-green-800 text-green-800 dark:text-green-200 text-sm font-bold px-2.5 py-0.5 rounded-full">5</span>
-              <span class="text-base"><strong>උපේක්ෂා, ඒකග්ගතා</strong> සහිත පඤ්චම ධ්‍යාන කුසල විත්තය</span>
+              <span class="text-base"><strong>උපේක්ෂා, ඒකග්ගතා</strong> සහිත පඤ්චම ධ්‍යාන කුසල චිත්තය</span>
             </div>
           </div>
         </div>
@@ -782,7 +779,7 @@ const cittaDetailData = [
           </h4>
           <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
             චෛතසිකයින්ගෙන් වෙන් වැ සිතක් නො පවත්නා බව යට කියන ලදී. 
-            රූපාවචර විත්තයන්හි යෙදෙන එස්ස වේදනා ආදී පංතිස් (35) චෛතසිකයන් අතුරෙහි 
+            රූපාවචර චිත්තයන්හි යෙදෙන එස්ස වේදනා ආදී පංතිස් (35) චෛතසිකයන් අතුරෙහි 
             පසක් පමණක් මෙහි විශේෂ කොට දක්වන ලද්දේ ය. ඔවුන් ම ධ්‍යාන නම් වන බැවිනි.
             <br><br>
             ආරම්මණ උපනිජ්ඣානය කරන්නේ (අරමුණ බලන්නේ) හෝ විරුද්ධ ක්ලේශයන් 
@@ -816,8 +813,8 @@ const cittaDetailData = [
         <div class="bg-amber-50 dark:bg-slate-900/50 p-4 rounded-lg border border-amber-200 dark:border-slate-700">
           <p class="text-base text-amber-800 dark:text-saffron-300">
             <i class="fa-solid fa-lightbulb mr-1"></i>
-            <strong>සාරාංශය:</strong> මේ පංචාංගයෙන් යුක්ත වූ ධ්‍යාන කුශල විත්තය 
-            පඨමජ්ඣාන කුසල විත්තය යි කියනු ලැබේ.
+            <strong>සාරාංශය:</strong> මේ පංචාංගයෙන් යුක්ත වූ ධ්‍යාන කුශල චිත්තය 
+            පඨමජ්ඣාන කුසල චිත්තය යි කියනු ලැබේ.
           </p>
         </div>
       </div>
@@ -855,7 +852,7 @@ const cittaDetailData = [
             </div>
             <div class="bg-purple-50 dark:bg-purple-900/20 p-2.5 rounded-lg border border-purple-100 dark:border-purple-900/50 flex items-start gap-2">
               <span class="bg-purple-200 dark:bg-purple-800 text-purple-800 dark:text-purple-200 text-sm font-bold px-2.5 py-0.5 rounded-full">3</span>
-              <span class="text-base">පළමු විඤ්ඤාණයේ කිසිවක් නැති බව (නත්ථිභාවය) අරමුණු කොට උපදනා <strong>ආකිඤ්චඤ්ඤායතන කුසල සිත</strong></span>
+              <span class="text-base">ප්‍රථම අරූප විඤ්ඤාණයේ නැති බව (නත්ථිභාවය) අරමුණු කොට උපදනා <strong>ආකිඤ්චඤ්ඤායතන කුසල සිත</strong></span>
             </div>
             <div class="bg-purple-50 dark:bg-purple-900/20 p-2.5 rounded-lg border border-purple-100 dark:border-purple-900/50 flex items-start gap-2">
               <span class="bg-purple-200 dark:bg-purple-800 text-purple-800 dark:text-purple-200 text-sm font-bold px-2.5 py-0.5 rounded-full">4</span>
@@ -882,8 +879,8 @@ const cittaDetailData = [
           <ul class="text-base text-slate-700 dark:text-slate-300 space-y-2 mt-2">
             <li>• <strong>ආකාසානඤ්චායතනය:</strong> කසිණ රූපය ඉවත් කොට අනන්ත වූ හිස් ආකාශය අරමුණු කරයි.</li>
             <li>• <strong>විඤ්ඤාණඤ්චායතනය:</strong> පෙර ආකාශය අරමුණු කළ ප්‍රථම අරූප විඤ්ඤාණය අනන්තය යි සලකා අරමුණු කරයි.</li>
-            <li>• <strong>ආකිඤ්චඤ්ඤායතනය:</strong> ප්‍රථම අරූප විඤ්ඤාණයේ කිසිවක් නැති බව (අභාවය/හිස් බව) අරමුණු කරයි.</li>
-            <li>• <strong>නෙවසඤ්ඤානාසඤ්ඤායතනය:</strong> ආකිඤ්චඤ්ඤායතන සිත අරමුණු කරමින්, සංඥාව නොපවත්නා තරම් අතිශය සියුම් වූ තත්ත්වයකට පත්වේ.</li>
+            <li>• <strong>ආකිඤ්චඤ්ඤායතනය:</strong> ප්‍රථම අරූප විඤ්ඤාණයේ අභාව මාත්‍රය (නැති බව) අරමුණු කරයි.</li>
+            <li>• <strong>නෙවසඤ්ඤානාසඤ්ඤායතනය:</strong> ආකිඤ්චඤ්ඤායතන සිත අරමුණු කරමින්, ඕලාරික සංඥාව නැති, සූක්ෂ්ම සංඥා මාත්‍රයක් පමණක් ඇති තත්ත්වයකට පත්වේ.</li>
           </ul>
         </div>
 
@@ -909,7 +906,7 @@ const cittaDetailData = [
             <i class="fa-solid fa-road"></i> ලෝකෝත්තර මාර්ග සිත් 4 හැඳින්වීම
           </h4>
           <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            ලෝකෝත්තර කුසල සිත් 4 කි. මේවා මාර්ග විත්ත නම් වේ. මාර්ග විත්ත නම් කෙලෙස් මරණ සිත් ය.
+            ලෝකෝත්තර කුසල සිත් 4 කි. මේවා මාර්ග චිත්ත නම් වේ. මාර්ග චිත්ත නම් කෙලෙස් මරණ සිත් ය.
           </p>
         </div>
 
@@ -919,16 +916,16 @@ const cittaDetailData = [
           </div>
           <div class="p-3 space-y-2">
             <div class="bg-amber-50 dark:bg-amber-900/20 p-3 rounded-lg border border-amber-100 dark:border-amber-900/50">
-              <h5 class="font-bold text-amber-900 dark:text-amber-200 text-base mb-1">1. සෝතාපත්ති මග්ග විත්තය</h5>
+              <h5 class="font-bold text-amber-900 dark:text-amber-200 text-base mb-1">1. සෝතාපත්ති මග්ග චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 <strong>සෝත</strong> නම් දිය වතුර හෙවත් ජල ප්‍රවාහය යි. නිර්වාණ නමැති මහා සාගරය කරා 
                 පමුණුවන හෙයින් ආර්ය අෂ්ටාංගික මාර්ගය මෙහි සෝත ය යි කියනු ලැබේ. 
                 ඒ සෝත සංඛ්‍යාත ආර්ය අෂ්ටාංගික මාර්ගයට පළමු වර පැමිණීම සෝතාපත්ති නමි. 
-                ඒ සෝතාපත්ති වශයෙන් ලබන ලද මාර්ග විත්තය සෝතාපත්ති මාර්ග විත්තය යි.
+                ඒ සෝතාපත්ති වශයෙන් ලබන ලද මාර්ග චිත්තය සෝතාපත්ති මාර්ග චිත්තය යි.
                 <br><br>
-                මේ මාර්ග විත්තය ලබන්නේ අඳකාර ගෘහයෙක තුබූ දීප්තිමත් ස්වර්ණ භාජනයක් 
+                මේ මාර්ග චිත්තය ලබන්නේ අඳකාර ගෘහයෙක තුබූ දීප්තිමත් ස්වර්ණ භාජනයක් 
                 විදුලි එළියෙන් දක්නා සේ නිර්වාණය දකින්නේ ය. ඒ දැක්ම හා සමග ම ඔහුගේ 
-                විත්ත සන්තානයෙහි පැවැති සක්කායදිට්ඨි, විචිකිච්ඡා, සීලබ්බත පරාමාස යන 
+                චිත්ත සන්තානයෙහි පැවැති සක්කායදිට්ඨි, විචිකිච්ඡා, සීලබ්බත පරාමාස යන 
                 සංයෝජන තුන සම්පූර්ණයෙන් විනාශ වන්නේ ය. එසේ ම සෙසු සියලු අකුශලයන්ගේ 
                 අපායාගමි ශක්තියද විනාශ වන්නේ ය.
                 <br><br>
@@ -939,45 +936,45 @@ const cittaDetailData = [
               </p>
             </div>
             <div class="bg-amber-50 dark:bg-amber-900/20 p-3 rounded-lg border border-amber-100 dark:border-amber-900/50">
-              <h5 class="font-bold text-amber-900 dark:text-amber-200 text-base mb-1">2. සකදාගාමි මග්ග විත්තය</h5>
+              <h5 class="font-bold text-amber-900 dark:text-amber-200 text-base mb-1">2. සකදාගාමි මග්ග චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 <strong>'සකිං ආගාමි - සකදාගාමි'</strong> වරක් හැරී එන්නේ සකදාගාමි නම් වේ. 
-                ඔහුගේ මාර්ග විත්තය සකදාගාමි මාර්ග විත්තය යි. මේ මාර්ග විත්තය ලැබූ පුද්ගලයා 
+                ඔහුගේ මාර්ග චිත්තය සකදාගාමි මාර්ග චිත්තය යි. මේ මාර්ග චිත්තය ලැබූ පුද්ගලයා 
                 අඳකාරයෙහි තුබූ ස්වර්ණ භාජනය පහන් එළියෙන් දුටුවා සේ නිර්වාණය දකින්නේ ය. 
-                ඒ හා සමගම ඔහුගේ විත්ත සන්තානයෙහි පැවැති කාමරාග, ව්‍යාපාද යන සංයෝජන දෙක 
+                ඒ හා සමගම ඔහුගේ චිත්ත සන්තානයෙහි පැවැති කාමරාග, ව්‍යාපාද යන සංයෝජන දෙක 
                 තුනී වන්නේ ය.
                 <br><br>
                 <strong>සකෘදාගාමි පුද්ගලයා පස් ආකාරයකට බෙදේ:</strong>
                 <ol class="list-decimal list-inside space-y-1 mt-2">
-                  <li>මෙබඳි සකෘදාගාමි මාර්ගය ලබා මෙබඳි ම රහත්වැ පිරිනිවන්නා ය.</li>
-                  <li>මෙබඳි සකෘදාගාමි මාර්ගය ලබා මිය අන්‍ය භවයක ඉපිද එබඳි රහත් වැ පිරිනිවන්නා ය.</li>
-                  <li>අන්‍ය භවයක දී සකෘදාගාමි මාර්ගය ලබා එබඳි ම රහත්වැ පිරිනිවන්නා ය.</li>
-                  <li>අන්‍ය භවයක දී සකෘදාගාමි මාර්ගය ලබා එයින් මිය මෙබඳි ඉපිද රහත් වැ පිරිනිවන්නා ය.</li>
-                  <li>මෙබඳි දී සකෘදාගාමි මාර්ගය ලබා අන්‍ය භවයක ඉපිද එයින් මිය නැවත මෙබඳි ඉපිද 
-                    රහත්වැ පිරිනිවන්නා ය යි සකෘදාගාමි පුද්ගලයා පස් ආකාරයකට බෙදේ.</li>
+                  <li>මෙහි දී සකෘදාගාමි මාර්ගය ලබා මෙහිදී ම රහත්වැ පිරිනිවෙන්නා ය.</li>
+                  <li>මෙහි දී සකෘදාගාමි මාර්ගය ලබා මිය අන්‍ය භවයක ඉපිද එහි දී රහත් වැ පිරිනිවෙන්නා ය.</li>
+                  <li>අන්‍ය භවයක දී සකෘදාගාමි මාර්ගය ලබා එහිදී ම රහත්වැ පිරිනිවෙන්නා ය.</li>
+                  <li>අන්‍ය භවයක දී සකෘදාගාමි මාර්ගය ලබා එයින් මිය මෙහි ඉපිද රහත් වැ පිරිනිවෙන්නා ය.</li>
+                  <li>මෙහි දී සකෘදාගාමි මාර්ගය ලබා අන්‍ය භවයක ඉපිද එයින් මිය නැවත මෙහි ඉපිද 
+                    රහත්වැ පිරිනිවෙන්නා ය යි සකෘදාගාමි පුද්ගලයා පස් ආකාරයකට බෙදේ.</li>
                 </ol>
               </p>
             </div>
             <div class="bg-amber-50 dark:bg-amber-900/20 p-3 rounded-lg border border-amber-100 dark:border-amber-900/50">
-              <h5 class="font-bold text-amber-900 dark:text-amber-200 text-base mb-1">3. අනාගාමි මග්ග විත්තය</h5>
+              <h5 class="font-bold text-amber-900 dark:text-amber-200 text-base mb-1">3. අනාගාමි මග්ග චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 <strong>'න ආගාමි - අනාගාමි'</strong> ප්‍රතිසන්ධි වශයෙන් නැවත මේ කාමලෝකයට 
-                නො එන්නේ අනාගාමි නම් වේ. ඔහුගේ මාර්ග විත්තය අනාගාමි මාර්ග විත්තය යි. 
+                නො එන්නේ අනාගාමි නම් වේ. ඔහුගේ මාර්ග චිත්තය අනාගාමි මාර්ග චිත්තය යි. 
                 චන්ද්‍රාලෝකයෙන් පෙර කී ස්වර්ණ භාජනය දුටුවා සේ හෙතෙම නිර්වාණය දකින්නේ ය. 
-                ඒ හා සමගම ඔහුගේ විත්ත සන්තානයෙහි පැවැති කාමරාග, ව්‍යාපාද යන තුනීවූ 
+                ඒ හා සමගම ඔහුගේ චිත්ත සන්තානයෙහි පැවැති කාමරාග, ව්‍යාපාද යන තුනීවූ 
                 සංයෝජන දෙක මූලෝච්ඡින්න වන්නේ ය. හෙතෙම ඉදින් මේ ජන්මයෙහිදී ම රහත් නුවූයේ නම් 
                 ශුද්ධාවාස බ්‍රහ්මලෝකයෙක ඉපිද එහිදී රහත්වන්නේ ය. නැවත කිසිලෙසක 
                 උත්පත්ති වශයෙන් මේ ලෝකයට නො එන්නේ ය.
               </p>
             </div>
             <div class="bg-amber-50 dark:bg-amber-900/20 p-3 rounded-lg border border-amber-100 dark:border-amber-900/50">
-              <h5 class="font-bold text-amber-900 dark:text-amber-200 text-base mb-1">4. අරහත් මග්ග විත්තය</h5>
+              <h5 class="font-bold text-amber-900 dark:text-amber-200 text-base mb-1">4. අරහත් මග්ග චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                 අග්‍රදක්ෂිණාර්හ හෙයින් පූජාවන් ලබන්නට අර්හ (සුදුසු වූයේ හෝ සංසාර චක්‍රයෙහි 
                 කෙලෙස් අර කැපූ හෙයින් හෝ රහසින් වත් පව් නොකරන හෙයින් හෝ) අර්හත් නම් වේ. 
-                ඔහුගේ මාර්ග විත්තය අර්හත් මාර්ග විත්තය යි. මේ විත්තය ලැබූයේ මධ්‍යාහ්න 
+                ඔහුගේ මාර්ග චිත්තය අර්හත් මාර්ග චිත්තය යි. මේ චිත්තය ලැබූයේ මධ්‍යාහ්න 
                 සූර්යාලෝකයෙන් පෙර කී ස්වර්ණ භාජනය දුටුවා සේ නිර්වාණය දකින්නේ ය. 
-                ඒ හා සමග ම උන්වහන්සේගේ විත්ත සන්තානයෙහි පැවැති සෙසු සියලු ක්ලේශයෝ 
+                ඒ හා සමග ම උන්වහන්සේගේ චිත්ත සන්තානයෙහි පැවැති සෙසු සියලු ක්ලේශයෝ 
                 විනාශයට යන්නාහ. උන්වහන්සේ මරණයෙන් පසු පුනර්භවයෙක නො ඉපිද 
                 නිරුපධිශේෂ නිර්වාණධාතු බවට පැමිණෙන සේක.
               </p>
@@ -1008,8 +1005,8 @@ const cittaDetailData = [
           </h4>
           <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
             සෝතාපත්ති ආදි නාමයන්ගේ අර්ථ යට කී පරිදි ම ය. ඵල නම් විපාක ය. 
-            සෝතාපත්ති මාර්ග විත්තය ලැබූ පුද්ගලයාට එයට අනතුරුවැ ම උපදින විත්තය 
-            සෝතාපත්ති ඵල විත්තය යි.
+            සෝතාපත්ති මාර්ග චිත්තය ලැබූ පුද්ගලයාට එයට අනතුරුවැ ම උපදින චිත්තය 
+            සෝතාපත්ති ඵල චිත්තය යි.
           </p>
         </div>
 
@@ -1019,33 +1016,33 @@ const cittaDetailData = [
           </div>
           <div class="p-3 space-y-2">
             <div class="bg-rose-50 dark:bg-rose-900/20 p-3 rounded-lg border border-rose-100 dark:border-rose-900/50">
-              <h5 class="font-bold text-rose-900 dark:text-rose-200 text-base mb-1">1. සෝතාපත්ති ඵල විත්තය</h5>
+              <h5 class="font-bold text-rose-900 dark:text-rose-200 text-base mb-1">1. සෝතාපත්ති ඵල චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                සෝතාපත්ති මාර්ග විත්තය ලැබූ පුද්ගලයාට එයට අනතුරුවැ ම උපදින විත්තය 
-                සෝතාපත්ති ඵල විත්තය යි. මාර්ග විත්ත කුසල් ය. ඵල විත්ත එහි විපාක ය යි දතයුතු. 
-                කාමාවචරාදි කුශලයන්ගේ විපාක ඒ ජන්මයෙහි හෝ ජන්මාන්තරයෙක හෝ පමාද වැ 
+                සෝතාපත්ති මාර්ග චිත්තය ලැබූ පුද්ගලයාට එයට අනතුරුවැ ම උපදින චිත්තය 
+                සෝතාපත්ති ඵල චිත්තය යි. මාර්ග චිත්ත කුසල් ය. ඵල චිත්ත එහි විපාක ය යි දතයුතු. 
+                කාමාවචරාදි කුශලයන්ගේ විපාක ඒ ජන්මයෙහි හෝ ජන්මාන්තරයෙක හෝ ප්‍රමාද වැ 
                 ලැබෙන්නේ ය. මේ ලෝකෝත්තර කුශලයන්ගේ විපාක වනාහි එවිට ම ලැබෙන්නේ ය. 
                 <strong>"අකාලිකෝ"</strong> යි එහෙයින් වදාළේ ය.
               </p>
             </div>
             <div class="bg-rose-50 dark:bg-rose-900/20 p-3 rounded-lg border border-rose-100 dark:border-rose-900/50">
-              <h5 class="font-bold text-rose-900 dark:text-rose-200 text-base mb-1">2. සකදාගාමි ඵල විත්තය</h5>
+              <h5 class="font-bold text-rose-900 dark:text-rose-200 text-base mb-1">2. සකදාගාමි ඵල චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                සකෘදාගාමි මාර්ග විත්තයට අනතුරු වැ ලැබෙන විත්තය සකදාගාමි ඵල විත්තය යි. 
-                මෙහිදු මාර්ග විත්තය කුසල් ය. ඵල විත්තය විපාක ය.
+                සකෘදාගාමි මාර්ග චිත්තයට අනතුරු වැ ලැබෙන චිත්තය සකදාගාමි ඵල චිත්තය යි. 
+                මෙහිදු මාර්ග චිත්තය කුසල් ය. ඵල චිත්තය විපාක ය.
               </p>
             </div>
             <div class="bg-rose-50 dark:bg-rose-900/20 p-3 rounded-lg border border-rose-100 dark:border-rose-900/50">
-              <h5 class="font-bold text-rose-900 dark:text-rose-200 text-base mb-1">3. අනාගාමි ඵල විත්තය</h5>
+              <h5 class="font-bold text-rose-900 dark:text-rose-200 text-base mb-1">3. අනාගාමි ඵල චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                අනාගාමි මාර්ග විත්තයට අනතුරු වැ ලැබෙන විත්තය අනාගාමි ඵල විත්තය යි. 
-                මෙහිදු මාර්ග විත්තය කුසල් ය. ඵල විත්තය විපාක ය.
+                අනාගාමි මාර්ග චිත්තයට අනතුරු වැ ලැබෙන චිත්තය අනාගාමි ඵල චිත්තය යි. 
+                මෙහිදු මාර්ග චිත්තය කුසල් ය. ඵල චිත්තය විපාක ය.
               </p>
             </div>
             <div class="bg-rose-50 dark:bg-rose-900/20 p-3 rounded-lg border border-rose-100 dark:border-rose-900/50">
-              <h5 class="font-bold text-rose-900 dark:text-rose-200 text-base mb-1">4. අරහත් ඵල විත්තය</h5>
+              <h5 class="font-bold text-rose-900 dark:text-rose-200 text-base mb-1">4. අරහත් ඵල චිත්තය</h5>
               <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                අර්හත් මාර්ගයට අනතුරු වැ ලැබෙන විත්තය අර්හත් ඵල විත්තය යි. 
+                අර්හත් මාර්ගයට අනතුරු වැ ලැබෙන චිත්තය අර්හත් ඵල චිත්තය යි. 
                 මෙහිදු මාර්ග සිත් කුසල් ය. ඵල සිත් විපාකය යි දතයුතු. 
                 මේ ලෝකෝත්තර කුසල් සිත් එක් වරක විනා දෙවරක කිසිවිටෙක නූපදනා බැවින් 
                 ලෝකෝත්තර ක්‍රියා නම් සිත් වර්ගයක් නැත්තේ ය.
@@ -1104,12 +1101,12 @@ const cittaDetailData = [
           </h4>
           <p class="text-base italic text-slate-700 dark:text-slate-300 leading-relaxed">
             "වෙදනාඤාණසඞ්ඛාරභෙදෙන චතුවීසති,<br>
-            සහෙතුකාමාවචරපුඤ්ඤපාකක්රියා මතා"
+            සහෙතුකාමාවචරපුඤ්ඤපාකක්‍රියා මතා"
           </p>
             
           <p class="text-base italic text-slate-700 dark:text-slate-300 leading-relaxed mt-2">
             "කාමෙ තෙවීස පාකානි, පුඤ්ඤාපුඤ්ඤානි වීසති,<br>
-            එකාදස ක්රියා චෙති, චතුපඤ්ඤාස සබ්බථා"
+            එකාදස ක්‍රියා චෙති, චතුපඤ්ඤාස සබ්බථා"
           </p>
 
           <p class="text-sm text-green-700 dark:text-green-300 mt-2">
@@ -1123,8 +1120,8 @@ const cittaDetailData = [
             <i class="fa-solid fa-book"></i> ගාථා 4: රූපාවචර සිත්
           </h4>
           <p class="text-base italic text-slate-700 dark:text-slate-300 leading-relaxed">
-            "පඤ්චධා ඣාන භේදේන - රූපාවචර මානසං,<br>
-            පුඤ්ඤපාක ක්‍රියා භේදා - පඤ්චදස විධං භවේ"
+            "පඤ්චධා ඣාන භෙදෙන - රූපාවචර මානසං,<br>
+            පුඤ්ඤපාක ක්‍රියා භෙදා - තං පඤ්චදසධා භවෙ"
           </p>
           <p class="text-sm text-purple-700 dark:text-purple-300 mt-2">
             රූපාවචර සිත් ධ්‍යාන 5 වශයෙන් ද, කුසල්-විපාක-ක්‍රියා වශයෙන් ද බෙදා 15 කි.
@@ -1136,8 +1133,8 @@ const cittaDetailData = [
             <i class="fa-solid fa-book"></i> ගාථා 5: අරූපාවචර සිත්
           </h4>
           <p class="text-base italic text-slate-700 dark:text-slate-300 leading-relaxed">
-            "ආලම්බනප්පභේදේන - චතුධාරූප්පමානසං,<br>
-            පුඤ්ඤපාක ක්‍රියා භේදා - පුනද්වාදසධා ඨිතං"
+            "ආලම්බනප්පභෙදෙන - චතුධාරූප්පමානසං,<br>
+            පුඤ්ඤපාක ක්‍රියා භෙදා - පුන ද්වාදසධා ඨිතං"
           </p>
           <p class="text-sm text-rose-700 dark:text-rose-300 mt-2">
             අරූපාවචර සිත් අරමුණු 4 වශයෙන් ද, කුසල්-විපාක-ක්‍රියා වශයෙන් ද බෙදා 12 කි.
