@@ -362,3 +362,25 @@ MX_I18N.add({
   "අවේදයිත සුඛ": "Unfelt happiness (avedayita-sukha)"
 });
 /* ==== /NIBBANA PAGE FIX ==== */
+/* ==== NIBBANA EXTRA (auto) ==== */
+MX_I18N.add({
+  "ඉතිවුත්තක ගාථාව — නිර්වාණ ධාතු දෙක": "Itivuttaka verse — the two Nibbāna elements",
+  "⟦1⟧ ඉතිවුත්තක (නිබ්බානධාතු සූත්‍රය)": "⟦1⟧ Itivuttaka (Nibbānadhātu Sutta)",
+  "දුවෙ ඉමා චක්ඛුමතා පකාසිතා,": "Duve imā cakkhumatā pakāsitā,",
+  "නිබ්බානධාතූ අනිස්සිතෙන තාදිනා;": "Nibbānadhātū anissitena tādinā;",
+  "එකා හි ධාතු ඉධ දිට්ඨධම්මිකා,": "Ekā hi dhātu idha diṭṭhadhammikā,",
+  "සඋපාදිසෙසා භවනෙත්තිසඞ්ඛයා;": "Saupādisesā bhavanettisaṅkhayā;",
+  "අනුපාදිසෙසා පන සම්පරායිකා,": "Anupādisesā pana samparāyikā,",
+  "යම්හි නිරුජ්ඣන්ති භවානි සබ්බසො.": "Yamhi nirujjhanti bhavāni sabbaso.",
+  "“ප්‍රඥා චක්ෂුස් ඇත්තා වූ, තෘෂ්ණා දෘෂ්ටීන් කරණකොට ස්කන්ධයන් ඇසුරු නො කරන්නා වූ, තාදී ගුණයෙන් යුක්ත වූ භාග්‍යවතුන් වහන්සේ විසින් මේ නිර්වාණ ධාතු දෙක ප්‍රකාශ කරන ලදී. සත්ත්වයා භවයෙන් භවයට ගෙන යන තෘෂ්ණාවේ ක්ෂය වීම වූ සඋපාදිශේෂ නම් එක් නිර්වාණ ධාතුවක් මේ ප්‍රත්‍යක්ෂ ආත්මභාවයෙහි ම වේ. යම් නිර්වාණ ධාතුවෙක්හි සර්වාකාරයෙන් භවයෝ නිරුද්ධ වෙත් ද, අනුපාදිශේෂ නම් වූ ඒ නිර්වාණ ධාතුව ස්කන්ධ භේදයෙන් හෙවත් මරණයෙන් පසුව වේ.”": "“The Blessed One — possessed of the eye of wisdom, not leaning on the aggregates through craving and views, endowed with steadfastness (tādī) — has made known these two Nibbāna elements. One Nibbāna element, called sa-upādisesa — the destruction of the craving that leads beings from existence to existence — is in this very present life. The Nibbāna element in which all existences cease in every way, called anupādisesa, comes after the breaking up of the aggregates, that is, after death.”",
+  "නිවනට පැමිණෙන අවස්ථා පහ": "The five occasions of attaining Nibbāna",
+  "එක් එක් පුද්ගලයකුට දුඃඛස්කන්ධය නිරුද්ධ වනුයේ - නිරෝධය වූ නිවනට පැමිණිය හැකි වනුයේ - එක් වරක දී නො ව පස් වරක දී ය.": "For each individual, the mass of suffering ceases — Nibbāna, which is cessation, is reached — not all at once but on five occasions.",
+  "<1>1. සෝවාන් වන කල්හි:</1> සතර අපායෙහි උපදින්නට තිබූ ස්කන්ධයෝ ද, සත් වරකින් මතු සුගතියෙහි උපදින්නට තිබූ ස්කන්ධයෝ ද නිරුද්ධ වෙති. මෙය පළමු වරට නිවනට පැමිණීම ය.": "<1>1. On becoming a stream-enterer (sotāpanna):</1> the aggregates that would have arisen in the four woeful states, and those that would have arisen in the happy destinations beyond seven more births, cease. This is the first attainment of Nibbāna.",
+  "<1>2. සකෘදාගාමී වන කල්හි:</1> ඉතිරි ව තිබූ ජාති සතෙන් ජාති සයකට අයත් ස්කන්ධයෝ නිරුද්ධ වෙති; ඉන් පසු උපදින්නේ එක් වරක් පමණි. මෙය දෙවන වර නිවනට පැමිණීම ය.": "<1>2. On becoming a once-returner (sakadāgāmī):</1> of the seven remaining births, the aggregates belonging to six cease; thereafter one is reborn only once. This is the second attainment of Nibbāna.",
+  "<1>3. අනාගාමී වන කල්හි:</1> කාම භවයෙහි එක් වරක් ලබන්නට තිබූ ස්කන්ධ දුඃඛය ද නිරුද්ධ වේ; ඉන් පසු කාම භවයෙහි නූපදී. මෙය තුන්වන වර නිවනට පැමිණීම ය.": "<1>3. On becoming a non-returner (anāgāmī):</1> the suffering of the aggregates still to be had once in sense-sphere existence also ceases; thereafter one is not reborn in the sense-sphere. This is the third attainment of Nibbāna.",
+  "<1>4. රහත් වන කල්හි:</1> රූප අරූප භවයන්හි උපදින්නට තිබූ ස්කන්ධයෝ ද නිරුද්ධ වෙති; ඉන් පසු කිසි කලෙක කොතැනක වත් නූපදී. මෙය සතරවන වර නිවනට පැමිණීම ය.": "<1>4. On becoming an arahant:</1> the aggregates that would have arisen in the fine-material and immaterial existences also cease; thereafter one is never reborn anywhere. This is the fourth attainment of Nibbāna.",
+  "<1>5. පිරිනිවන් පාන කල්හි:</1> අතීත හේතුවෙන් හට ගත් වර්තමාන ස්කන්ධ දුඃඛය ද කෙළවර වේ. මෙය පස්වන වර නිවනට පැමිණීම ය.": "<1>5. At the final passing away (parinibbāna):</1> the present suffering of the aggregates, which arose from past causes, also comes to an end. This is the fifth attainment of Nibbāna.",
+  "නිවන නිරෝධ ස්වභාවයෙන් එකක් ම වුව ද, සෝවාන් සිට රහත් වන තෙක් අවස්ථා සතරේ දී පිරිනිවීම තෙක් ස්කන්ධ ඉතිරි ව පවත්නා බැවින් ඒ නිවනට <1>සෝපාදිශේෂ නිර්වාණය</1> යි ද, පිරිනිවීමෙන් පසු ඉතිරි ස්කන්ධ කිසිවක් නැති බැවින් <2>අනුපාදිශේෂ නිර්වාණය</2> යි ද කියනු ලැබේ.": "Although Nibbāna is one in its nature of cessation, in the four stages from stream-entry to arahantship the aggregates still remain until the final passing away, so it is called <1>sopādisesa Nibbāna</1> (with residue); after the final passing away no aggregates remain, so it is called <2>anupādisesa Nibbāna</2> (without residue).",
+  "(චතුරාර්‍ය්‍ය සත්‍යය — රේරුකානේ චන්දවිමල හිමි)": "(Caturārya Satya — Ven. Rerukāne Chandavimala Thera)"
+});
+/* ==== /NIBBANA EXTRA ==== */
