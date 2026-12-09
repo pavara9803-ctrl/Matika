@@ -1,8 +1,8 @@
 {
   "packageId": "app.vercel.matika_snowy.twa",
   "host": "matika-snowy.vercel.app",
-  "name": "Abhidhamma Matika",
-  "launcherName": "Matika",
+  "name": "මාතිකා",
+  "launcherName": "මාතිකා",
   "display": "standalone",
   "themeColor": "#3f0a0c",
   "themeColorDark": "#3f0a0c",
