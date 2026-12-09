@@ -19,13 +19,13 @@
     "date": "2026-12-08"
   },
   "linux": {
-    "version": "1.0.23",
-    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.23/Abhidhamma-Matika.deb",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/linux-v1.0.23",
-    "size": 7999286,
-    "url2": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.23/Abhidhamma-Matika.AppImage",
-    "size2": 86497784,
+    "version": "1.0.24",
+    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.24/Abhidhamma-Matika.deb",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/linux-v1.0.24",
+    "size": 8452420,
+    "url2": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.24/Abhidhamma-Matika.AppImage",
+    "size2": 86952440,
     "label2": ".AppImage (ඕනෑම distro)",
-    "date": "2026-12-08"
+    "date": "2026-12-09"
   }
 }
