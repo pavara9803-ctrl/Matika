@@ -343,3 +343,10 @@ MX_I18N.add({
   "9. ජීවිත නවක": "9. Life nonad (jīvita-navaka)"
 });
 /* ==== /RUPA PAGE FIX ==== */
+/* ==== MAXLABEL CITE FIX (auto) ==== */
+MX_I18N.add({
+  "යෙදිය හැකි චෛතසික (38 - විරති 3) = 35": "Cetasikas that can occur (38 − 3 abstinences) = 35",
+  "යෙදිය හැකි චෛතසික (38 - විරති 3 - අප්පමඤ්ඤා 2) = 33": "Cetasikas that can occur (38 − 3 abstinences − 2 immeasurables) = 33",
+  "(විභාවිනී ටීකා)": "(Vibhāvinī-ṭīkā)"
+});
+/* ==== /MAXLABEL CITE FIX ==== */
