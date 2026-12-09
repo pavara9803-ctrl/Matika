@@ -37,7 +37,7 @@ def place(content, frac_h, frac_w=0.9, frame=False):
     return canvas
 
 # අකුරු නොමැතිව, emblem එක පමණි
-FULL = place(EMBLEM, 0.76, 0.76, frame=True)    # රාමු සහිත icon
+FULL = place(EMBLEM, 0.85, 0.85, frame=True)    # රාමු සහිත icon
 TINY = place(EMBLEM, 0.96, 0.96)                # ≤48px: රාමුව නොමැතිව, උපරිම ප්‍රමාණයෙන්
 MASK = place(EMBLEM, 0.6, 0.6)                  # maskable: මධ්‍ය 80% රවුම තුළ
 
@@ -101,7 +101,7 @@ RES = os.path.join(ROOT, 'android-native', 'app', 'src', 'main', 'res')
 for path in glob.glob(os.path.join(RES, 'mipmap-*', 'ic_launcher*.png')):
     n = Image.open(path).size[0]
     if path.endswith('_round.png'):
-        save_png(rounded(shrink(place(EMBLEM, 0.72, 0.72), n), circle=True), path)
+        save_png(rounded(shrink(place(EMBLEM, 0.74, 0.74), n), circle=True), path)
     else:
         save_png(icon_rounded(n), path)
 
