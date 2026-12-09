@@ -42,8 +42,7 @@ def _load(name):
     out.alpha_composite(e)
     return out.convert('RGB')
 
-EMBLEM = _load('emblem.png')              # වටේ තිත් / රවුම් රේඛා සහිත
-EMBLEM_PLAIN = _load('emblem-plain.png')  # කුඩා icon සඳහා: සලකුණු නොමැතිව
+EMBLEM = _load('emblem.png')              # වටේ තිත් / රවුම් රේඛා සහිත (සියලු ප්‍රමාණවලට)
 M = 2048                            # master ප්‍රමාණය
 
 def parts(boxes, gap=0.03):
@@ -70,8 +69,8 @@ def place(content, frac_h, frac_w=0.9, frame=False):
     return canvas
 
 FULL = place(parts([EMBLEM, SINHALA, LATIN]), 0.76, 0.8, frame=True)    # විශාල icon
-MID = place(parts([EMBLEM_PLAIN, SINHALA]), 0.78, 0.8, frame=True)            # 49–128px: "MATIKA" නොමැතිව
-TINY = place(EMBLEM_PLAIN, 0.94, 0.94)                                        # ≤48px: emblem එක පමණි
+MID = place(parts([EMBLEM, SINHALA]), 0.78, 0.8, frame=True)            # 49–128px: "MATIKA" නොමැතිව
+TINY = place(EMBLEM, 0.94, 0.94)                                        # ≤48px: emblem එක පමණි
 MASK = place(parts([EMBLEM, SINHALA]), 0.6, 0.6)                        # maskable: මධ්‍ය 80% රවුම තුළ
 
 def shrink(master, size):
