@@ -20,24 +20,25 @@ B = np.stack([ndi.gaussian_filter(img[..., c] * bgm, 60) / np.maximum(w, 1e-6) f
 # 2. alpha: පසුබිමට වඩා කොළ (G) නාලිකාව කොතරම් වැඩිද යන්න මත
 alpha = np.clip((G - B[..., 1] - 6) / 38, 0, 1)
 
-def save(alpha, name):
+def save(alpha, name, box=None):
     # වර්ණ unmix: P = a*F + (1-a)*B  =>  F = B + (P-B)/a
     a3 = np.maximum(alpha, 1e-3)[..., None]
     F = np.clip(B + (img - B) / a3, 0, 255)
     im = Image.fromarray(np.dstack([F, alpha * 255]).astype('uint8'), 'RGBA')
-    im = im.crop(im.getbbox())
-    im.save(os.path.join(HERE, name), optimize=True)
-    print(name, im.size)
+    box = box or im.getbbox()
+    im.crop(box).save(os.path.join(HERE, name), optimize=True)
+    print(name, box)
+    return box
 
 # 3a. emblem.png: වටේ ඇති තිත් සහ රවුම් රේඛා ද සමඟ; JPEG ශබ්දයෙන් ඇතිවන ඉතා කුඩා ලප පමණක් ඉවත් කරයි
 lab, n = ndi.label(alpha > 0.15)
 sizes = ndi.sum(alpha > 0.15, lab, range(1, n + 1))
 keep = np.isin(lab, [i + 1 for i, s in enumerate(sizes) if s >= 8])
-save(alpha * ndi.binary_dilation(keep, iterations=2), 'emblem.png')
+BOX = save(alpha * ndi.binary_dilation(keep, iterations=2), 'emblem.png')
 
 # 3b. emblem-plain.png: නෙලුම + චක්‍රය + පොත පමණි (කුඩා icon සඳහා; තිත් / රේඛා ඉවත් කර)
 solid = ndi.binary_opening(alpha > 0.5, structure=np.ones((3, 3)), iterations=5)
 lab, n = ndi.label(solid)
 sizes = ndi.sum(solid, lab, range(1, n + 1))
 keep = np.isin(lab, [i + 1 for i, s in enumerate(sizes) if s > 4000])
-save(alpha * ndi.binary_dilation(ndi.binary_fill_holes(keep), iterations=5), 'emblem-plain.png')
+save(alpha * ndi.binary_dilation(ndi.binary_fill_holes(keep), iterations=5), 'emblem-plain.png', BOX)  # emblem.png හා එකම ප්‍රමාණයෙන් (ස්ථාන ගැළපීමට)

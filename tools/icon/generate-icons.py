@@ -22,24 +22,27 @@ def load_emblem(name):
     return Image.fromarray(np.clip(255 - (255 - a) * DEEPEN, 0, 255).astype('uint8'))
 
 EMBLEM = load_emblem('emblem.png')
+# ප්‍රධාන රූපය (නෙලුම + ධර්ම චක්‍රය + පොත) emblem.png තුළ පිහිටන කොටුව; ප්‍රමාණය මනින්නේ මෙයින්
+CORE = Image.open(os.path.join(os.path.dirname(__file__), 'emblem-plain.png')).getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox()
 
-def place(content, frac_h, frac_w=0.9, frame=False):
-    # content එක M×M සුදු canvas එක මැදට, උසින් frac_h / පළලින් frac_w ට නොවැඩි ලෙස
+def place(core_w, frame=False, frame_t=0.032):
+    # ප්‍රධාන රූපයේ පළල canvas එකෙන් core_w වන ලෙස විශාල කර මැදට තබයි;
+    # වටේ තිත් / රවුම් රේඛා canvas / රාමුවෙන් පිටතට යයි නම් කැපී යයි
     canvas = Image.new('RGB', (M, M), WHITE)
-    k = min(frac_h * M / content.height, frac_w * M / content.width)
-    c = content.resize((int(content.width * k), int(content.height * k)), Image.LANCZOS)
-    canvas.paste(c, ((M - c.width) // 2, (M - c.height) // 2))
+    k = core_w * M / (CORE[2] - CORE[0])
+    c = EMBLEM.resize((round(EMBLEM.width * k), round(EMBLEM.height * k)), Image.LANCZOS)
+    cx, cy = (CORE[0] + CORE[2]) / 2 * k, (CORE[1] + CORE[3]) / 2 * k
+    canvas.paste(c, (round(M / 2 - cx), round(M / 2 - cy)))
     if frame:
-        t = int(M * 0.045)
         d = ImageDraw.Draw(canvas)
         # outline එක box එක ඇතුළට අඳින නිසා රාමුව icon එකේ දාරයටම පිහිටයි
-        d.rounded_rectangle((0, 0, M - 1, M - 1), radius=int(M * FRAME_R), outline=GOLD, width=t)
+        d.rounded_rectangle((0, 0, M - 1, M - 1), radius=int(M * FRAME_R), outline=GOLD, width=int(M * frame_t))
     return canvas
 
-# අකුරු නොමැතිව, emblem එක පමණි
-FULL = place(EMBLEM, 0.85, 0.85, frame=True)    # රාමු සහිත icon
-TINY = place(EMBLEM, 0.96, 0.96)                # ≤48px: රාමුව නොමැතිව, උපරිම ප්‍රමාණයෙන්
-MASK = place(EMBLEM, 0.6, 0.6)                  # maskable: මධ්‍ය 80% රවුම තුළ
+FULL = place(0.89, frame=True)    # රාමු සහිත icon (රාමුව ඇතුළත ඉඩ 0.936)
+TINY = place(0.98)                # ≤48px: රාමුව නොමැතිව, උපරිම ප්‍රමාණයෙන්
+MASK = place(0.61)                # maskable: ප්‍රධාන රූපය මධ්‍ය 80% රවුම තුළ
+ROUND = place(0.76)               # Android රවුම් icon
 
 def shrink(master, size):
     im = master.resize((size, size), Image.LANCZOS)
@@ -101,7 +104,7 @@ RES = os.path.join(ROOT, 'android-native', 'app', 'src', 'main', 'res')
 for path in glob.glob(os.path.join(RES, 'mipmap-*', 'ic_launcher*.png')):
     n = Image.open(path).size[0]
     if path.endswith('_round.png'):
-        save_png(rounded(shrink(place(EMBLEM, 0.74, 0.74), n), circle=True), path)
+        save_png(rounded(shrink(ROUND, n), circle=True), path)
     else:
         save_png(icon_rounded(n), path)
 
