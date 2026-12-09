@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "අභිධම්ම මාතිකා",
+  "productName": "Abhidhamma Matika",
   "version": "1.0.2",
   "identifier": "app.matika.desktop",
   "build": {
@@ -11,7 +11,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "අභිධම්ම මාතිකා",
+        "title": "Abhidhamma Matika",
         "width": 1200,
         "height": 850,
         "minWidth": 420,

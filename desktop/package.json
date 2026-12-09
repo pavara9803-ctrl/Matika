@@ -1,6 +1,6 @@
 {
   "name": "tika-matika-app",
-  "productName": "Tika Matika App",
+  "productName": "Abhidhamma Matika",
   "version": "1.0.0",
   "description": "අභිධර්ම මාතිකා අධ්‍යයනය — Abhidhamma Matika Study (Windows)",
   "author": "Dhamma Study Apps",
@@ -15,7 +15,7 @@
   },
   "build": {
     "appId": "app.matika.desktop",
-    "productName": "Tika Matika App",
+    "productName": "Abhidhamma Matika",
     "directories": {
       "output": "dist",
       "buildResources": "build"
