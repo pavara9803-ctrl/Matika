@@ -1,6 +1,6 @@
 # භාවිතය:  python3 tools/icon/generate-icons.py
-# tools/icon/source.jpg (1600x1600: සුදු පසුබිම, රන් රාමුව, ධර්ම චක්‍රය + පුස්කොළ පොත, "මාතිකා / MATIKA")
-# මූලාශ්‍රයෙන් ඇප් එකේ සියලු icon ප්‍රමාණ ජනනය කරයි.
+# tools/icon/source.jpg ("මාතිකා / MATIKA" අකුරු) සහ tools/icon/emblem.png (නෙලුම් මල + ධර්ම චක්‍රය + පොත)
+# මූලාශ්‍රයන්ගෙන් ඇප් එකේ සියලු icon ප්‍රමාණ ජනනය කරයි.
 import base64, glob, io, os
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -15,7 +15,6 @@ FRAME_R = 0.2                       # රාමුවේ කොන් අරය 
 GOLD = (0xCC, 0x8E, 0x22)           # තද කළ රන් වර්ණය (සුදු පසුබිමේ වඩා පැහැදිලි)
 
 # මූලාශ්‍රයේ කොටස් (source px)
-EMBLEM = (409, 297, 1192, 1049)     # ධර්ම චක්‍රය + පුස්කොළ පොත
 SINHALA = (472, 1096, 1125, 1252)   # "මාතිකා"
 LATIN = (573, 1283, 1026, 1347)     # "MATIKA"
 
@@ -34,11 +33,18 @@ def enhance(im):
     return Image.fromarray((np.clip(out, 0, 1) * 255).astype('uint8'))
 
 SRC = enhance(SRC)
+
+# නෙලුම් මල + ධර්ම චක්‍රය + පොත (tools/icon/emblem.png — extract-emblem.py මගින් සාදන ලද)
+_e = Image.open(os.path.join(os.path.dirname(__file__), 'emblem.png')).convert('RGBA')
+_e = _e.resize((800, round(_e.height * 800 / _e.width)), Image.LANCZOS)   # අකුරු වලට සාපේක්ෂ ප්‍රමාණය
+EMBLEM = Image.new('RGBA', _e.size, WHITE + (255,))
+EMBLEM.alpha_composite(_e)
+EMBLEM = EMBLEM.convert('RGB')
 M = 2048                            # master ප්‍රමාණය
 
 def parts(boxes, gap=0.03):
-    # කොටස් සිරස්ව එක් කර, සුදු පසුබිමේ එක් රූපයක් සාදයි
-    crops = [SRC.crop(b) for b in boxes]
+    # කොටස් (source box හෝ රූප) සිරස්ව එක් කර, සුදු පසුබිමේ එක් රූපයක් සාදයි
+    crops = [b if isinstance(b, Image.Image) else SRC.crop(b) for b in boxes]
     g = int(gap * SRC.height)
     w = max(c.width for c in crops); h = sum(c.height for c in crops) + g * (len(crops) - 1)
     out = Image.new('RGB', (w, h), WHITE); y = 0
@@ -61,7 +67,7 @@ def place(content, frac_h, frac_w=0.9, frame=False):
 
 FULL = place(parts([EMBLEM, SINHALA, LATIN]), 0.76, 0.8, frame=True)    # විශාල icon
 MID = place(parts([EMBLEM, SINHALA]), 0.78, 0.8, frame=True)            # 49–128px: "MATIKA" නොමැතිව
-TINY = place(SRC.crop(EMBLEM), 0.94, 0.94)                              # ≤48px: ධර්ම චක්‍රය පමණි
+TINY = place(EMBLEM, 0.94, 0.94)                                        # ≤48px: emblem එක පමණි
 MASK = place(parts([EMBLEM, SINHALA]), 0.6, 0.6)                        # maskable: මධ්‍ය 80% රවුම තුළ
 
 def shrink(master, size):
