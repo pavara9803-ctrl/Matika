@@ -35,11 +35,15 @@ def enhance(im):
 SRC = enhance(SRC)
 
 # නෙලුම් මල + ධර්ම චක්‍රය + පොත (tools/icon/emblem.png — extract-emblem.py මගින් සාදන ලද)
-_e = Image.open(os.path.join(os.path.dirname(__file__), 'emblem.png')).convert('RGBA')
-_e = _e.resize((800, round(_e.height * 800 / _e.width)), Image.LANCZOS)   # අකුරු වලට සාපේක්ෂ ප්‍රමාණය
-EMBLEM = Image.new('RGBA', _e.size, WHITE + (255,))
-EMBLEM.alpha_composite(_e)
-EMBLEM = EMBLEM.convert('RGB')
+def _load(name):
+    e = Image.open(os.path.join(os.path.dirname(__file__), name)).convert('RGBA')
+    e = e.resize((800, round(e.height * 800 / e.width)), Image.LANCZOS)   # අකුරු වලට සාපේක්ෂ ප්‍රමාණය
+    out = Image.new('RGBA', e.size, WHITE + (255,))
+    out.alpha_composite(e)
+    return out.convert('RGB')
+
+EMBLEM = _load('emblem.png')              # වටේ තිත් / රවුම් රේඛා සහිත
+EMBLEM_PLAIN = _load('emblem-plain.png')  # කුඩා icon සඳහා: සලකුණු නොමැතිව
 M = 2048                            # master ප්‍රමාණය
 
 def parts(boxes, gap=0.03):
@@ -66,8 +70,8 @@ def place(content, frac_h, frac_w=0.9, frame=False):
     return canvas
 
 FULL = place(parts([EMBLEM, SINHALA, LATIN]), 0.76, 0.8, frame=True)    # විශාල icon
-MID = place(parts([EMBLEM, SINHALA]), 0.78, 0.8, frame=True)            # 49–128px: "MATIKA" නොමැතිව
-TINY = place(EMBLEM, 0.94, 0.94)                                        # ≤48px: emblem එක පමණි
+MID = place(parts([EMBLEM_PLAIN, SINHALA]), 0.78, 0.8, frame=True)            # 49–128px: "MATIKA" නොමැතිව
+TINY = place(EMBLEM_PLAIN, 0.94, 0.94)                                        # ≤48px: emblem එක පමණි
 MASK = place(parts([EMBLEM, SINHALA]), 0.6, 0.6)                        # maskable: මධ්‍ය 80% රවුම තුළ
 
 def shrink(master, size):
