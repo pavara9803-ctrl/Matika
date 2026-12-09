@@ -350,3 +350,15 @@ MX_I18N.add({
   "(විභාවිනී ටීකා)": "（Vibhāvinī 复注）"
 }, 'zh');
 /* ==== /MAXLABEL CITE FIX ==== */
+/* ==== NIBBANA PAGE FIX (auto) ==== */
+MX_I18N.add({
+  "\"නිබ්‌බානන්‌ති එත්‌ථ නිබ්‌බායන්‌ති සබ්‌බෙ වට්‌ටදුක්‌ඛසන්‌තාපා එතස්‌මින්‌ති නිබ්‌බානං. නිබ්‌බායන්‌තීති යෙ කිලෙසා වා ඛන්‌ධා වා අභාවිතමග්‌ගස්‌ස ආයතිං උප්‌පජ්‌ජනාරහපක්‌ඛෙ ඨිතා හොන්‌ති. තෙ යෙව භාවිතමග්‌ගස්‌ස අනුප්‌පජ්‌ජනාරහපක්‌ඛං පාපුණන්‌තීති අත්‌ථො. න හි ඛණත්‌තයං පත්‌වා නිරුද්‌ධා අතීතධම්‌මා නිබ්‌බායන්‌ති නාම. පච්‌චුප්‌පන්‌නෙසු ආයතිං අවස්‌සං උප්‌පජ්‌ජමානෙසු ච ධම්‌මෙසු වත්‌තබ්‌බමෙව නත්‌ථීති. වට්‌ටදුක්‌ඛසන්‌තාපාති කිලෙසවට්‌ටකම්‌මවට්‌ටවිපාකවට්‌ටදුක්‌ඛසන්‌තාපා. න හි තිවිධවට්‌ටදුක්‌ඛසන්‌තාපරහිතානං රුක්‌ඛාදීනං අනුප්‌පාදනිරොධො නිබ්‌බානං නාම හොතීති. එතස්‌මින්‌ති විසයෙ භුම්‌මං. යථා ආකාසෙ සකුණා පක්‌ඛන්‌තීති. යෙහි තෙ නිබ්‌බායන්‌ති. තෙසං තබ්‌බිනිමුත්‌තං අඤ්‌ඤං නිබ්‌බුතිට්‌ඨානං නාම කිඤ්‌චි නත්‌ථීති. නිබ්‌බායන්‌ති වා අරියජනා එතස්‌මින්‌ති නිබ්‌බානං. නිබ්‌බන්‌ති ධීරා යථායං පදීපොති හි වුත්‌තං. නිබ්‌බායන්‌තීති තං තං කිලෙසානං වා ඛන්‌ධානං වා පුන අප්‌පටිසන්‌ධිකභාවං පාපුණන්‌තීති අත්‌ථො. එතස්‌මින්‌ති විසයෙ එව භුම්‌මං, එතස්‌මිං අධිගතෙතිපි යොජෙන්‌ති. ටීකාසු පන භවාභවං විනනතො සංසිබ්‌බනතො වානං වුච්‌චති තණ්‌හා. තතො නික්‌ඛන්‌තන්‌ති නිබ්‌බානන්‌ති වුත්‌තං.\"": "“nibbānanti ettha nibbāyanti sabbe vaṭṭadukkhasantāpā etasminti nibbānaṃ. nibbāyantīti ye kilesā vā khandhā vā abhāvitamaggassa āyatiṃ uppajjanārahapakkhe ṭhitā honti. te yeva bhāvitamaggassa anuppajjanārahapakkhaṃ pāpuṇantīti attho. na hi khaṇattayaṃ patvā niruddhā atītadhammā nibbāyanti nāma. paccuppannesu āyatiṃ avassaṃ uppajjamānesu ca dhammesu vattabbameva natthīti. vaṭṭadukkhasantāpāti kilesavaṭṭakammavaṭṭavipākavaṭṭadukkhasantāpā. na hi tividhavaṭṭadukkhasantāparahitānaṃ rukkhādīnaṃ anuppādanirodho nibbānaṃ nāma hotīti. etasminti visaye bhummaṃ. yathā ākāse sakuṇā pakkhantīti. yehi te nibbāyanti. tesaṃ tabbinimuttaṃ aññaṃ nibbutiṭṭhānaṃ nāma kiñci natthīti. nibbāyanti vā ariyajanā etasminti nibbānaṃ. nibbanti dhīrā yathāyaṃ padīpoti hi vuttaṃ. nibbāyantīti taṃ taṃ kilesānaṃ vā khandhānaṃ vā puna appaṭisandhikabhāvaṃ pāpuṇantīti attho. etasminti visaye eva bhummaṃ, etasmiṃ adhigatetipi yojenti. ṭīkāsu pana bhavābhavaṃ vinanato saṃsibbanato vānaṃ vuccati taṇhā. tato nikkhantanti nibbānanti vuttaṃ.”",
+  "යනු තෘෂ්ණා දෘෂ්ටීන් විසින් මම ය මාගේ යයි අල්ලා ගන්නා ස්කන්ධයන්ට නමෙකි. ලෝකෝත්තර මාර්ග ඥානයෙන් නිවන ප්‍රත්‍යක්ෂ වශයෙන් දැකීමෙන් කෙලෙස් හා අනාගත ස්කන්ධ නිවී ගියා වූ, වර්තමාන පඤ්චස්කන්ධය පමණක් ඉතිරි ව ඇති තැනැත්තාගේ නිවන, උපාදි නම් වූ ස්කන්ධ ශේෂ ව ඇති බැවින්": "是对因爱与见而被执取为‘我’和‘我所’的诸蕴的名称。对于通过出世间道智亲见涅槃、烦恼与未来诸蕴已熄灭而仅余现在五蕴的人而言，因为名为取的诸蕴仍然留存，所以他的涅槃称为",
+  "සෝපාදිශේෂ නිර්වාණ ධාතු": "有余依涅槃界（sopādisesa Nibbāna element，仍有余依的涅槃）",
+  "සකල ක්ලේශයන් ප්‍රහාණය කොට වර්තමාන පඤ්චස්කන්ධය පමණක් ඇති ව සිටි පුද්ගලයා විසින් පිරිනිවීමෙන් පසු ලබන නිර්වාණ ධාතුව ඔහුට උපාදි සඞ්ඛ්‍යාත ස්කන්ධ ශේෂ ව නැති බැවින්": "断尽一切烦恼、仅余现在五蕴的人，在般涅槃（parinibbāna）之后所证的涅槃界：因为对他而言名为取的诸蕴已不再残留，所以称为",
+  "අනුපාදිශේෂ නිර්වාණ ධාතු": "无余依涅槃界（anupādisesa Nibbāna element，无余的涅槃）",
+  "උපාදි": "Upādi（依）",
+  "කාම සුඛ": "欲乐（kāma-sukha）",
+  "අවේදයිත සුඛ": "非受之乐（avedayita-sukha）"
+}, 'zh');
+/* ==== /NIBBANA PAGE FIX ==== */
