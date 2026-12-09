@@ -60,6 +60,9 @@ for path in glob.glob(os.path.join(ICONS, '*.png')):
     w, h = Image.open(path).size
     if name.startswith('maskable-'): save_png(maskable(w), path)
     elif w != h: save_png(wide(w, h), path)
+    elif name.startswith(('Square44x44Logo', 'StoreLogo')):
+        # Windows taskbar / Start / Store: රවුම් කොන් සහිත, විනිවිද පෙනෙන කොන්
+        save_png(rounded(square(w), 0.2), path)
     else: save_png(square(w), path)
 
 square(1080, 1500).save(os.path.join(ICONS, 'share-icon.jpg'), quality=88)
@@ -71,4 +74,11 @@ RES = os.path.join(ROOT, 'android-native', 'app', 'src', 'main', 'res')
 for path in glob.glob(os.path.join(RES, 'mipmap-*', 'ic_launcher*.png')):
     n = Image.open(path).size[0]
     save_png(rounded(square(n), circle=path.endswith('_round.png')), path)
+# Windows / macOS / Linux desktop ඇප් එක (Tauri)
+TAURI = os.path.join(ROOT, 'desktop-app', 'src-tauri', 'icons')
+for name, n in [('32x32.png', 32), ('128x128.png', 128), ('128x128@2x.png', 256), ('icon.png', 512)]:
+    save_png(rounded(square(n), 0.2), os.path.join(TAURI, name))
+ico_sizes = [16, 24, 32, 48, 64, 128, 256]
+ico = [rounded(square(n), 0.2) for n in ico_sizes]
+ico[-1].save(os.path.join(TAURI, 'icon.ico'), sizes=[(n, n) for n in ico_sizes], append_images=ico[:-1])
 print('icons generated')
