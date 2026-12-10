@@ -44,18 +44,18 @@ jobs:
       KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
       KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
 
       - name: Android SDK components
         run: |
@@ -106,14 +106,14 @@ jobs:
           rm -f "$RUNNER_TEMP/release.keystore"
           ls -la rel
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: abhidhamma-matika-aab-v${{ env.VERSION_NAME }}-code${{ env.VERSION_CODE }}
           path: rel/*.aab
           if-no-files-found: error
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: android-v${{ env.VERSION_NAME }}-code${{ env.VERSION_CODE }}
           target_commitish: ${{ github.sha }}
