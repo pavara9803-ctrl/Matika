@@ -20,11 +20,11 @@
     "date": "2026-12-10"
   },
   "linux": {
-    "version": "1.0.27",
-    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.27/Abhidhamma-Matika.deb",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/linux-v1.0.27",
-    "size": 8507744,
-    "url2": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.27/Abhidhamma-Matika.AppImage",
+    "version": "1.0.28",
+    "url": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.28/Abhidhamma-Matika.deb",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/linux-v1.0.28",
+    "size": 8507756,
+    "url2": "https://github.com/pavara9803-ctrl/Matika/releases/download/linux-v1.0.28/Abhidhamma-Matika.AppImage",
     "size2": 87005688,
     "label2": ".AppImage (ඕනෑම distro)",
     "date": "2026-12-10"
