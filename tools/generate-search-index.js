@@ -115,16 +115,90 @@ const VC = g2('vibhagaCategories') || {}; Object.keys(VC).forEach(k => push('rup
   }
 }
 
+// ───────── පිටුවල ස්ථිතික පාඨ (HTML) — දත්ත ගොනුවල නැති හැඳින්වීම්, විග්‍රහ, උපදෙස් ආදිය ─────────
+//   දැනටමත් දර්ශකයේ ඇති පාඨය නැවත නොයොදයි (ඡේදයෙන් 70% කට වඩා දැනටමත් ඇත්නම් මඟහරියි).
+{
+  const nz = s => String(s).replace(/[‌‍­]/g, '').replace(/\s+/g, ' ').trim();
+  const corpus = nz(E.map(e => e.n + ' ' + e.s.map(x => x[1]).join(' ')).join(' \n '));
+  const known = t => { const ch = nz(t).split(/\s*(?:·|\.|\?|!|;|।)\s*/).filter(x => x.length >= 18); if (!ch.length) return corpus.indexOf(nz(t)) >= 0; return ch.filter(x => corpus.indexOf(x) >= 0).length / ch.length >= 0.7; };
+  const PAGES = [
+    ['index.html', 'මුල් පිටුව'], ['about.html', 'මෙම යෙදුම ගැන'], ['help.html', 'භාවිත කරන ආකාරය'], ['privacy.html', 'Privacy Policy'],
+    ['matika/tika-matika.html', 'තික මාතිකා'], ['matika/duka-matika.html', 'දුක මාතිකා'], ['matika/suttanta-matika.html', 'සුත්තන්ත මාතිකා'], ['matika/sabbattika.html', 'සබ්බත්ථික මාතිකා'],
+    ['paramattha/index.html', 'සතර පරමාර්ථ'], ['paramattha/citta.html', 'සිත්'], ['paramattha/caitasika.html', 'චෛතසික'], ['paramattha/rupa.html', 'රූප']
+  ];
+  const TYPE = f => /citta/.test(f) ? 'citta' : /caitasika/.test(f) ? 'cetasika' : /rupa/.test(f) ? 'rupa' : /tika-matika/.test(f) ? 'tika' : /duka/.test(f) ? 'duka' : /suttanta/.test(f) ? 'suttanta' : /sabbattika/.test(f) ? 'sabbattika' : 'page';
+  let added = 0; const seenT = new Set();
+  const NOISE = /^(සුරැකි මාතිකා|මාතිකා පද තෝරන්න:?|මුල් පිටුව)$/;   // UI බොත්තම් / ලැයිස්තු පමණක් ඇති කොටස්
+  PAGES.forEach(([file, ptitle]) => {
+    let html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const b = /<body[^>]*>([\s\S]*)<\/body>/i.exec(html); html = b ? b[1] : html;
+    html = html.replace(/<(script|style|svg|template|noscript)[\s\S]*?<\/\1>/gi, ' ')
+      .replace(/<(header|footer|nav)\b[\s\S]*?<\/\1>/gi, ' ');
+    // කොටස් (#sec-*) අනුව බෙදීම — pm-atlas / caitasika පිටුවල #sec-<k> සබැඳිය එම කොටස විවෘත කරයි
+    const secs = []; const re = /<section id="sec-([\w-]+)"[^>]*?(?:aria-label="([^"]*)")?[^>]*>/g; let m, last = 0, lastSec = null;
+    while ((m = re.exec(html))) { secs.push([lastSec, html.slice(last, m.index)]); lastSec = { id: m[1], label: m[2] || '' }; last = m.index; }
+    secs.push([lastSec, html.slice(last)]);
+    secs.forEach(([sec, chunk]) => {
+      const parts = chunk.split(/(?=<h[1-4][\s>])/i);
+      let head = sec ? sec.label : '';
+      parts.forEach(pt => {
+        const hm = /^<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/i.exec(pt);
+        if (hm) { const h = plain(hm[1]); if (h) head = h; }
+        const txt = plain(hm ? pt.slice(hm[0].length) : pt);
+        if (txt.replace(/[\s·\d]/g, '').length < 40 || NOISE.test(head) || seenT.has(txt) || known(txt)) return;
+        seenT.add(txt);
+        const ctx = [ptitle, sec && sec.label && sec.label !== head ? sec.label : ''].filter(Boolean).join(' › ');
+        push(TYPE(file), head || ptitle, ctx, file + (sec ? '#sec-' + sec.id : ''), '', [['විස්තරය', txt]]);
+        added++;
+      });
+    });
+  });
+  console.log('   ස්ථිතික පිටු කොටස්: ' + added);
+}
+
+// ───────── පාළිය · අට්ඨකථාව · ටීකාව (data/matika/pali) — වෙනම දර්ශකයක (search-index-pali.js) ─────────
+//   සබැඳිය: පදයේ පිටුව + &pp=<ග්‍රන්ථය>.<කොටස>.<ඡේදය> → pali-pela.js එම ඡේදය විවෘත කර ඉස්මතු කරයි
+const EP = [];
+{
+  const W = {}; ['dhammasangani-pali', 'atthasalini', 'mulatika', 'anutika'].forEach(f => new Function('window', fs.readFileSync(path.join(ROOT, 'data/matika/pali/' + f + '.js'), 'utf8'))(W));
+  const BK = [['pali', 'MX_PALI_PELA', 'ධම්මසඞ්ගණීපාළි'], ['attha', 'MX_ATTHASALINI', 'අට්ඨසාලිනී'], ['mula', 'MX_MULATIKA', 'ධම්මසඞ්ගණී මූලටීකා'], ['anu', 'MX_ANUTIKA', 'ධම්මසඞ්ගණී අනුටීකා']];
+  const PART = { pali: { nk: 'නික්ඛෙපකණ්ඩය', ak: 'අට්ඨකථාකණ්ඩය' }, cm: { mv: 'මාතිකාපදවණ්ණනා', nk: 'නික්ඛෙපකණ්ඩවණ්ණනා', ak: 'අට්ඨකථාකණ්ඩවණ්ණනා' } };
+  const padaOf = key => {
+    const [k, v] = key.split(':'), a = v.split(',').map(Number);
+    if (k === 't') { const t = sb.tikaFullData[a[0]], p = t && t.padas[a[1]]; return p && { n: p.name, c: t.title, l: 'matika/tika-matika.html?t=' + a[0] + '&p=' + a[1] }; }
+    if (k === 'd') { const g = goch.find(x => x.id === a[0]), d = g && (g.dukas || []).find(x => x.number === a[1]), p = d && d.padas[a[2]]; return p && { n: p.name, c: g.title + ' › ' + d.number + '. ' + d.name, l: 'matika/duka-matika.html?g=' + a[0] + '&d=' + a[1] + '&k=' + a[2] }; }
+    if (k === 's') { const d = sb.suttantaFullData[a[0]], p = d && d.padas[a[1]]; return p && { n: p.name, c: (d.title || '') + ' › ' + (d.name || ''), l: 'matika/suttanta-matika.html?d=' + a[0] + '&p=' + a[1] }; }
+  };
+  BK.forEach(([book, v, bname]) => {
+    const D = W[v], seen = new Set();
+    Object.keys(D.map).forEach(key => Object.keys(D.map[key]).forEach(part => D.map[key][part].forEach(n => {
+      n = String(n); if (seen.has(n)) return; seen.add(n);
+      const raw = D.text[n]; if (!raw) return;
+      const pd = padaOf(key); if (!pd) return;
+      const txt = raw.replace(/[\u0001\u0002]/g, '').replace(/\s+/g, ' ').trim();
+      const bm = /\u0001([^\u0002]{2,60})\u0002/.exec(raw);
+      const head = (book === 'pali' ? '§' + n + ' ' : '') + (bm ? bm[1].replace(/[‘’'"]/g, '').trim() : txt.replace(/^\d+(?:\s*[-–]\s*\d+)?\.\s*/, '').slice(0, 48).trim() + '…');
+      const ctx = [bname, (book === 'pali' ? PART.pali : PART.cm)[part], pd.c, pd.n].join(' › ');
+      E2push(EP, 'pali', head, ctx, pd.l + '&pp=' + book + '.' + part + '.' + encodeURIComponent(n), '', [[bname, txt]]);
+    })));
+  });
+  function E2push(arr, y, n, c, l, p, s) { arr.push({ y, n: clean(n), c: clean(c), l, p, s: s.filter(x => x[1]) }); }
+  console.log('   පාළි / අට්ඨකථා / ටීකා ඡේද: ' + EP.length);
+}
+
 // භාෂා 4 ක නාම/සන්දර්භ පරිවර්තන (assets/i18n) — ඉංග්‍රීසි/බුරුම/චීන අකුරින් ද සෙවීමට
 const LANGS = { e: /^en-/, m: /^my-/, z: /^zh-(?!Hant)/, h: /^zh-Hant-/ };
 Object.keys(LANGS).forEach(code => {
   const D = {}; const mx = { add(o) { Object.assign(D, o); }, addPatterns() {}, addRegex() {}, addPattern() {} };
   dir('assets/i18n').filter(f => LANGS[code].test(f)).forEach(f => { try { new Function('MX_I18N', 'window', fs.readFileSync(path.join(ROOT, 'assets/i18n/' + f), 'utf8'))(mx, {}); } catch (e) {} });
   const tr = s => s.split(' › ').map(x => D[x] || D[x.replace(/^\d+\.\s*/, '')] || x).join(' › ');
-  E.forEach(e => { const n = D[e.n]; const c = tr(e.c); if (n || c !== e.c) e[code] = [n || '', c !== e.c ? c : '']; });
+  E.concat(EP).forEach(e => { const n = D[e.n]; const c = tr(e.c); if (n || c !== e.c) e[code] = [n || '', c !== e.c ? c : '']; });
 });
 const out = 'window.MATIKA_SEARCH = ' + JSON.stringify(E) + ';\n';
 fs.mkdirSync(path.join(ROOT, 'data/search'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'data/search/search-index.js'), out);
+const outP = 'window.MATIKA_SEARCH_PALI = ' + JSON.stringify(EP) + ';\n';
+fs.writeFileSync(path.join(ROOT, 'data/search/search-index-pali.js'), outP);
+console.log('✅ පාළි දර්ශකය: ' + EP.length + ' ඡේද · ' + (outP.length / 1024).toFixed(0) + ' KB');
 const by = {}; E.forEach(e => by[e.y] = (by[e.y] || 0) + 1);
 console.log('✅ සෙවුම් දර්ශකය: ' + E.length + ' සටහන් ' + JSON.stringify(by) + ' · ' + (out.length / 1024).toFixed(0) + ' KB');

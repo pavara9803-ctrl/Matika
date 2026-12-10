@@ -185,7 +185,8 @@
     var B = BOOKS[book], isPali = book === 'pali', K = isPali ? KANDA : CKANDA;
     var entry = data.map[key] || {};
     var open = host.dataset.open === '1';
-    var tab = lsGet(TAB_KEY + '-' + book, B.parts[0]);
+    var tab = host.dataset.jtab || lsGet(TAB_KEY + '-' + book, B.parts[0]);
+    delete host.dataset.jtab;
     if (!entry[tab]) tab = B.parts.filter(function (w) { return entry[w]; })[0] || B.parts[0];
     var books = BOOK_ORDER.map(function (b) {
       return '<button type="button" role="tab" class="pp-book' + (b === book ? ' is-on' : '') + '" data-b="' + b + '" aria-selected="' + (b === book) + '">' +
@@ -227,6 +228,7 @@
       '<div class="pp-leaves' + (isPali ? '' : ' pp-leaves--cm') + '" data-no-i18n>' + body + '</div>' + more +
       '<p class="pp-src">' + T('මූලාශ්‍රය: {b} — {k} ({l}).', { b: T(B.s), k: T(K[tab].full || K[tab].t), l: srcList }) + '</p></div>';
     var lv = host.querySelector('.pp-leaves'); if (lv) translitLeaves(lv);
+    applyHit(host);
     host.classList.toggle('is-open', open);
     host.querySelector('.pp-head').addEventListener('click', function () { host.dataset.open = open ? '0' : '1'; render(host, key, data, book); });
     host.querySelectorAll('.pp-book').forEach(function (b) {
@@ -256,6 +258,32 @@
     if (blk) { if (blk.nextElementSibling !== host) par.insertBefore(host, blk.nextSibling); }
     else if (host.parentNode !== par) par.insertBefore(host, ref);
   }
+  /* සෙවුමෙන් පැමිණි සබැඳිය: ?…&pp=<ග්‍රන්ථය>.<කොටස>.<ඡේදය> → කාඩ්පත විවෘත කර එම ඡේදයට ගොස් ඉස්මතු කරයි (එක් වරක් පමණි) */
+  var JUMP = null;
+  try {
+    var jm = /^(pali|attha|mula|anu)\.(mv|nk|ak)\.(.+)$/.exec(new URLSearchParams(location.search).get('pp') || '');
+    if (jm) JUMP = { b: jm[1], w: jm[2], n: jm[3] };
+  } catch (e) {}
+  /* ඉස්මතු කළ ඡේදය නැවත ඇඳීමෙන් පසුවද පෙන්වීම */
+  function applyHit(host) {
+    var n = host.dataset.hitn, art = null;
+    if (!n) return null;
+    host.querySelectorAll('.pp-leaf').forEach(function (a) { if (a.getAttribute('data-n') === n) art = a; });
+    if (!art) return null;
+    host.querySelectorAll('.pp-more').forEach(function (e) { e.hidden = false; });
+    var sa = host.querySelector('.pp-showall'); if (sa) sa.remove();
+    art.classList.add('pp-hit');
+    return art;
+  }
+  function jumpTo(host) {
+    var j = JUMP; JUMP = null;
+    host.dataset.hitn = j.n;
+    var art = applyHit(host);
+    if (!art) return;
+    // පිටුව පදයට scroll කිරීම අවසන් වූ පසු (නැවත ඇඳීම් සඳහාද) ඡේදයට යන්න
+    [300, 900].forEach(function (t) { setTimeout(function () { var x = applyHit(host) || art; try { x.scrollIntoView({ behavior: t < 500 ? 'auto' : 'smooth', block: 'center' }); } catch (e) { x.scrollIntoView(); } }, t); });
+    try { var u = new URL(location.href); u.searchParams.delete('pp'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {}
+  }
   function mount(beforeId, hostId, key) {
     var host = document.getElementById(hostId);
     var ref = document.getElementById(beforeId);
@@ -266,11 +294,13 @@
     }
     if (ref && ref.parentNode) place(host, ref, beforeId.replace(/-pada-artha-section$/, '-panel-skandha'));
     if (!key) { host.hidden = true; return; }
-    if (host.dataset.key !== key) host.dataset.open = '0';   // නව පදයකදී වසා ඇත
+    if (host.dataset.key !== key) { host.dataset.open = '0'; delete host.dataset.hitn; }   // නව පදයකදී වසා ඇත
     host.dataset.key = key;
     var bk = lsGet(BOOK_KEY, 'pali'); if (!BOOKS[bk]) bk = 'pali';
+    var jump = JUMP;
+    if (jump) { bk = jump.b; host.dataset.open = '1'; host.dataset.jtab = jump.w; }
     host.hidden = false;
-    load(bk).then(function (d) { if (host.dataset.key === key) render(host, key, d, bk); }, function () {
+    load(bk).then(function (d) { if (host.dataset.key === key) { render(host, key, d, bk); if (jump && JUMP === jump) jumpTo(host); } }, function () {
       load('pali').then(function (d) { if (host.dataset.key === key) render(host, key, d, 'pali'); }, function () { host.hidden = true; });
     });
   }

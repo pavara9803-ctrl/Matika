@@ -339,7 +339,8 @@
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.sec, true); }); });
     var saved = store('ca-sec');
-    go(saved && $('#sec-' + saved) ? saved : 'intro', false);
+    var hm = /^#sec-([\w-]+)$/.exec(location.hash || '');   // සෙවුමෙන් ආ සබැඳිය: #sec-<k>
+    go(hm && $('#sec-' + hm[1]) ? hm[1] : (saved && $('#sec-' + saved) ? saved : 'intro'), false);
     window.caShowSection = go;
   }
 

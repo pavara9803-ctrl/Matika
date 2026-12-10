@@ -1,7 +1,8 @@
 // home-search.js — මුල් පිටුවේ (index.html) ශීර්ෂයේ ඇති සෙවුම් තීරුව: මාතිකා ඇප් එකේ සියලු කරුණු ඕනෑම පදයකින් සෙවීම
 //   • data/search/search-index.js (tools/generate-search-index.js මගින් සාදන) දර්ශකය පූරණය කරයි.
 //   • සිංහල / පාලි (රෝම අකුරු) / English / မြန်မာ / 中文 — ඕනෑම අකුරකින් සෙවිය හැක.
-//   • වචන කිහිපයක් ලිව්වොත් සියල්ලම අඩංගු සටහන් පමණක් පෙන්වයි.
+//   • වචන කිහිපයක් ලිව්වොත් සියල්ලම අඩංගු සටහන් පෙන්වයි (එවැනි සටහනක් නැත්නම් වචනයක් හෝ අඩංගු සටහන්).
+//   • ධම්මසඞ්ගණීපාළි, අට්ඨසාලිනී, මූලටීකා, අනුටීකා පාඨ data/search/search-index-pali.js වෙතින් (පසුව) පූරණය වේ.
 (function () {
   'use strict';
   var UI = {
@@ -15,6 +16,10 @@
     cetasika: { si: 'චෛතසික', en: 'Cetasika', my: 'စေတသိက်', zh: '心所', 'zh-Hant': '心所' },
     rupa: { si: 'රූප', en: 'Rūpa', my: 'ရူပ', zh: '色', 'zh-Hant': '色' },
     nibbana: { si: 'නිබ්බාන', en: 'Nibbāna', my: 'နိဗ္ဗာန်', zh: '涅槃', 'zh-Hant': '涅槃' },
+    pali: { si: 'පාළි · අට්ඨකථා · ටීකා', en: 'Pāḷi · Commentaries', my: 'ပါဠိ · အဋ္ဌကထာ · ဋီကာ', zh: '巴利 · 注释', 'zh-Hant': '巴利 · 註釋' },
+    page: { si: 'පිටු', en: 'Pages', my: 'စာမျက်နှာ', zh: '页面', 'zh-Hant': '頁面' },
+    partial: { si: 'සියලු වචන එකට අඩංගු කරුණක් නැත — එක් වචනයක් හෝ අඩංගු කරුණු පෙන්වයි.', en: 'No entry has every word — showing entries that contain some of them.', my: 'စကားလုံးအားလုံးပါသော အချက် မရှိပါ — အချို့ပါသော အချက်များကို ပြသည်။', zh: '没有同时包含所有词的条目——显示包含部分词的条目。', 'zh-Hant': '沒有同時包含所有詞的條目——顯示包含部分詞的條目。' },
+    paliLoading: { si: 'පාළි / අට්ඨකථා පාඨ පූරණය වෙමින්…', en: 'Loading Pāḷi texts…', my: 'ပါဠိ စာများ ဖွင့်နေသည်…', zh: '正在加载巴利文本…', 'zh-Hant': '正在載入巴利文本…' },
     found: { si: 'ප්‍රතිඵල', en: 'results', my: 'ရလဒ်', zh: '条结果', 'zh-Hant': '條結果' },
     shown: { si: 'පෙන්වන්නේ', en: 'showing', my: 'ပြသနေသည်', zh: '显示', 'zh-Hant': '顯示' },
     more: { si: 'තවත් පෙන්වන්න', en: 'Show more', my: 'ထပ်ပြရန်', zh: '显示更多', 'zh-Hant': '顯示更多' },
@@ -108,13 +113,21 @@
     }
     return ts * mult;
   }
+  var partial = false;
   function run(q) {
     var toks = norm(q).split(' ').filter(Boolean);
+    partial = false;
     if (!toks.length) return [];
+    var out = match(toks, true);
+    if (!out.length && toks.length > 1) { out = match(toks, false); partial = out.length > 0; }
+    return out;
+  }
+  // all = true: සියලු වචන අඩංගු විය යුතුයි; false: අඩංගු වචන ගණන අනුව ඉහළට
+  function match(toks, all) {
     var lt = toks.map(function (x) { return isLatinTok(x) ? latinToLoose(x) : ''; });
     var out = [];
     for (var r = 0; r < rows.length; r++) {
-      var R = rows[r], score = 0, ok = true, hitSecs = {};
+      var R = rows[r], score = 0, ok = true, hitSecs = {}, got = 0;
       for (var t = 0; t < toks.length && ok; t++) {
         var h1 = {}, ts = scoreTok(R.n0, R.name, R.ctx, R.secs, 'nt', toks[t], h1, 1);
         if (lt[t]) {
@@ -122,10 +135,14 @@
           var h2 = {}, tl = scoreTok(R.ln0, R.ln, R.lctx, R.secs, 'lt', lt[t], h2, 0.9);
           if (tl > ts) { ts = tl; h1 = h2; }
         }
-        if (!ts) ok = false;
-        else { score += ts; Object.keys(h1).forEach(function (k) { hitSecs[k] = (hitSecs[k] || 0) + h1[k]; }); }
+        if (!ts) { if (all) ok = false; }
+        else { got++; score += ts; Object.keys(h1).forEach(function (k) { hitSecs[k] = (hitSecs[k] || 0) + h1[k]; }); }
       }
-      if (ok) out.push({ R: R, score: score, hs: hitSecs });
+      if (ok && got) {
+        if (R.e.y === 'pali') score *= 0.7;            // මූලාශ්‍ර ඡේද — මාතිකා/පරමාර්ථ කරුණුවලට පසුව
+        if (!all) score += got * 1000;
+        out.push({ R: R, score: score, hs: hitSecs });
+      }
     }
     out.sort(function (a, b) { return b.score - a.score; });
     return out;
@@ -184,7 +201,7 @@
     var by = { all: results.length };
     results.forEach(function (h) { by[h.R.e.y] = (by[h.R.e.y] || 0) + 1; });
     var html = '';
-    ['all', 'tika', 'duka', 'suttanta', 'sabbattika', 'citta', 'cetasika', 'rupa', 'nibbana'].forEach(function (k) {
+    ['all', 'tika', 'duka', 'suttanta', 'sabbattika', 'citta', 'cetasika', 'rupa', 'nibbana', 'pali', 'page'].forEach(function (k) {
       if (k !== 'all' && !by[k]) return;
       html += '<button type="button" class="ca-chip" data-f="' + k + '" aria-pressed="' + (filter === k) + '">' + esc(L(UI[k])) + (lastQ ? ' · ' + (by[k] || 0) : '') + '</button>';
     });
@@ -211,7 +228,8 @@
     var list = filter === 'all' ? results : results.filter(function (h) { return h.R.e.y === filter; });
     var toks = norm(lastQ).split(' ').filter(Boolean);
     var vis = list.slice(0, shown);
-    $('hs-count').textContent = list.length + ' ' + L(UI.found) + (list.length > vis.length ? ' · ' + L(UI.shown) + ' ' + vis.length : '');
+    $('hs-count').textContent = list.length + ' ' + L(UI.found) + (list.length > vis.length ? ' · ' + L(UI.shown) + ' ' + vis.length : '') +
+      (partial ? ' — ' + L(UI.partial) : '') + (paliState === 1 ? ' · ' + L(UI.paliLoading) : '');
     $('hs-list').innerHTML = list.length
       ? vis.map(function (h) { return card(h, toks); }).join('') + (list.length > vis.length ? '<button type="button" class="sr-more" id="hs-more">' + esc(L(UI.more)) + '</button>' : '')
       : '<div class="sr-empty">' + esc(L(UI.none)) + '</div>';
@@ -231,8 +249,18 @@
     if (rows || loading) return; loading = true;
     var sc = document.createElement('script');
     sc.src = root() + 'data/search/search-index.js';
-    sc.onload = function () { rows = prepare(window.MATIKA_SEARCH || []); render(); };
+    sc.onload = function () { rows = prepare(window.MATIKA_SEARCH || []); render(); loadPali(); };
     sc.onerror = function () { loading = false; $('hs-count').textContent = L(UI.err); };
+    document.head.appendChild(sc);
+  }
+  // පාළි / අට්ඨකථා / ටීකා දර්ශකය (විශාල නිසා ප්‍රධාන දර්ශකයට පසුව)
+  var paliState = 0;   // 0 නැත · 1 පූරණය වෙමින් · 2 සූදානම් · 3 දෝෂ
+  function loadPali() {
+    if (paliState) return; paliState = 1;
+    var sc = document.createElement('script');
+    sc.src = root() + 'data/search/search-index-pali.js';
+    sc.onload = function () { rows = rows.concat(prepare(window.MATIKA_SEARCH_PALI || [])); paliState = 2; if (lastQ) render(); };
+    sc.onerror = function () { paliState = 3; if (lastQ) render(); };
     document.head.appendChild(sc);
   }
   var loading = false;
