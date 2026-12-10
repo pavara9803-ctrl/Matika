@@ -1,5 +1,5 @@
 # භාවිතය:  python3 tools/icon/generate-icons.py
-# tools/icon/icon-source.jpg (රටාව සහිත තද දුඹුරු පසුබිම, ධර්ම චක්‍රය + නෙලුම් මල + පොත)
+# tools/icon/icon-source.jpg (ලා ක්‍රීම් පසුබිම, කොන්වල මල් සැරසිලි, වර්ණවත් ධර්ම චක්‍රය + රෝස නෙලුම් මල + පොත)
 # වෙතින් ඇප් එකේ සියලු icon ප්‍රමාණ ජනනය කරයි.
 import base64, glob, io, os
 import numpy as np
@@ -11,11 +11,11 @@ SRC = Image.open(os.path.join(os.path.dirname(__file__), 'icon-source.jpg')).con
 
 # මූලාශ්‍රයේ ස්ථාන (source px)
 FRAME_R = 0.20                      # රවුම් කොන් සහිත icon වල කොන් අරය (පළලේ අනුපාතයක් ලෙස)
-CORE_C = (1014, 1015)               # ධර්ම චක්‍රය + නෙලුම + පොත මධ්‍යය
+CORE_C = (1003, 1012)               # ධර්ම චක්‍රය + නෙලුම + පොත මධ්‍යය
 M = 2048                            # master ප්‍රමාණය
 
 # පසුබිමේ සාමාන්‍ය වර්ණය (Wide tile පිරවීමට)
-_edge = np.asarray(SRC.crop((0, 0, SRC.width, 100))).reshape(-1, 3)
+_edge = np.asarray(SRC.crop((900, 100, 1100, 300))).reshape(-1, 3)  # සැරසිලි නැති පසුබිම් කොටසක්
 BG = tuple(int(v) for v in _edge.mean(0))
 
 def region(cx, cy, side):
@@ -33,7 +33,7 @@ def master(im):
 # පසුබිම රටාව icon එක පුරා ඇති නිසා, රූපය විශාලව පෙනීමට මැදින් crop කරයි
 FULL = master(region(*CORE_C, 1450))                 # සාමාන්‍ය icon (රූපය ~80%)
 TINY = master(region(*CORE_C, 1250))                 # ≤48px: රූපය උපරිම ප්‍රමාණයෙන්
-MASK = master(region(*CORE_C, 2000))                 # maskable: රූපය මධ්‍ය 80% රවුම තුළ
+MASK = master(region(*CORE_C, 2060))                 # maskable: රූපය මධ්‍ය 80% රවුම තුළ
 ROUND = master(region(*CORE_C, 1700))                # Android රවුම් icon
 
 def shrink(m, size):
