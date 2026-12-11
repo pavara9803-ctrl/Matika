@@ -26,6 +26,65 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-11-8',
+    date: '2026-12-11',
+    title: {"si": "අනෙකුත් භාෂා පරිවර්තන — නැවත පරීක්ෂාවේ ඉතිරි වූ දෝෂ නිවැරදි කිරීම", "en": "Other-language translations — errors left after the re-check corrected", "my": "အခြားဘာသာ ဘာသာပြန်များ — ပြန်လည်စစ်ဆေးချက်မှ ကျန်ရှိသော အမှားများ ပြင်ဆင်ခြင်း", "zh": "其他语言译文 — 更正复查后剩余的错误", "zh-Hant": "其他語言譯文 — 更正複查後剩餘的錯誤"},
+    items: [
+      {
+        areas: ["paramattha"],
+        where: ["චෛතසික", "විරති 3"],
+        what: {"si": "කාමාවචර කුසලයේ විරති ඡේදය පරිවර්තනවල කැපී තිබුණි. අවසන් වාක්‍ය තුන (කේලාම් කීමෙන් වැළකෙන විට බොරු කීමෙන් වැළකීමක් නොවීම, එක වරකට එක් විරතියක් පමණක් යෙදීම, රූපාවචර අරූපාවචර සිත්වල විරති නොයෙදීම) එක් කළා.", "en": "The paragraph on the abstinences in sense-sphere wholesome citta was cut short in the translations. The last three sentences (abstaining from malicious speech is not abstaining from lying; only one abstinence occurs at a time; the abstinences do not occur in fine-material and immaterial cittas) were added.", "my": "ကာမာဝစရကုသိုလ်ရှိ ဝိရတိ စာပိုဒ်သည် ဘာသာပြန်များတွင် ပြတ်တောက်နေခဲ့သည်။ နောက်ဆုံး ဝါကျသုံးကြောင်းကို ထည့်သွင်းခဲ့သည်။", "zh": "欲界善心中关于离心所的段落在译文中被截断，现已补上最后三句（远离两舌时并非远离妄语；一次只有一个离心所；色界、无色界心中没有离心所）。", "zh-Hant": "欲界善心中關於離心所的段落在譯文中被截斷，現已補上最後三句（遠離兩舌時並非遠離妄語；一次只有一個離心所；色界、無色界心中沒有離心所）。"},
+        before: "…one abstains from lying only, not from malicious speech and the rest.",
+        after: "… For this reason, in sense-sphere wholesome citta only one abstinence cetasika occurs at a time, never two or three. …"
+      },
+      {
+        areas: ["paramattha"],
+        where: ["රූප"],
+        what: {"si": "සම්භාර චක්ඛු පාඨයේ “සම්භව, සණ්ඨාන” වෙනුවට “saññāṇa” ලෙස තිබූ අතර සම්භාර 13ක් පමණක් පෙනුණි. සම්භාර 14 සහ සසම්භාර 44 නිවැරදිව දැක්වූවා.", "en": "The sasambhāra-cakkhu sentence had “saññāṇa” in place of “sambhava, saṇṭhāna” and listed only 13 constituents. It now gives the 14 constituents and the 44 with their constituents.", "my": "သသမ္ဘာရ စက္ခု စာသားတွင် “သမ္ဘဝ၊ သဏ္ဌာန” အစား “သညာဏ” ဟု ရှိခဲ့ပြီး သမ္ဘာရ ၁၃ ပါးသာ ပါခဲ့သည်။ ယခု သမ္ဘာရ ၁၄ ပါးနှင့် သသမ္ဘာရ ၄၄ ပါးကို ဖော်ပြထားသည်။", "zh": "有资具眼一句曾以“saññāṇa”代替“sambhava、saṇṭhāna”，只列出 13 种构成要素；现已列出 14 种构成要素及连同构成要素的 44 种。", "zh-Hant": "有資具眼一句曾以「saññāṇa」代替「sambhava、saṇṭhāna」，只列出 13 種構成要素；現已列出 14 種構成要素及連同構成要素的 44 種。"},
+        before: "… colour, odour, taste and ojā, saññāṇa, life, sex …",
+        after: "… colour, odour, taste, ojā, sambhava, saṇṭhāna (shape), life, sex …; in detail … forty-four (44)."
+      },
+      {
+        areas: ["tika"],
+        where: ["තික මාතිකා", "භාවනාය පහාතබ්බහෙතුකා"],
+        what: {"si": "උද්ධච්ච සහගත සිතෙහි මෝහය ඉංග්‍රීසි, චීන සහ බුරුම පරිවර්තනවල ඇතුළත් දෙයක් ලෙස ගණන් කර තිබුණි. සිංහලයේ මෙන් එය හැරිය යුතු දේ අතරට ගත්තා.", "en": "The translations counted the moha in the restlessness citta as included. As in the Sinhala, it is now among the excluded items.", "my": "ဥဒ္ဓစ္စစိတ်ရှိ မောဟကို ဘာသာပြန်များတွင် ပါဝင်သည်ဟု ရေတွက်ခဲ့သည်။ စင်္ဟလစာအတိုင်း ယခု ချန်လှပ်ရမည့်အရာများထဲသို့ ထည့်ထားသည်။", "zh": "译文曾把掉举心中的痴算作包含在内；现已依僧伽罗文把它列入应除去的部分。", "zh-Hant": "譯文曾把掉舉心中的癡算作包含在內；現已依僧伽羅文把它列入應除去的部分。"},
+        before: "together with the restlessness citta, the moha in the restlessness citta, and the 21 cetasikas excluding diṭṭhi",
+        after: "together with the restlessness citta and the 21 cetasikas excluding the moha in the restlessness citta, diṭṭhi",
+        link: "matika/tika-matika.html?t=8&p=1"
+      },
+      {
+        areas: ["tika"],
+        where: ["තික මාතිකා", "අප්පමාණාරම්මණා"],
+        what: {"si": "“අප්‍රමාණ ධර්ම” (ලෝකෝත්තර) සහ අප්පමඤ්ඤා චෛතසික යන දෙකටම එකම වචනය යොදා තිබුණි. ඉංග්‍රීසි සහ චීන පාඨවල දෙක වෙන් කර දැක්වූවා.", "en": "The same word was used both for the immeasurable (appamāṇa) dhammas and for the illimitable (appamaññā) cetasikas. The English and Chinese now tell the two apart.", "my": "အပ္ပမာဏ ဓမ္မများနှင့် အပ္ပမညာ စေတသိက်များအတွက် အင်္ဂလိပ်နှင့် တရုတ်တွင် စကားလုံးတစ်ခုတည်း သုံးခဲ့သည်။ ယခု ခွဲခြားထားသည်။", "zh": "无量法（appamāṇa）与无量心所（appamaññā）曾用同一个词；现已在英文与中文中加以区分。", "zh-Hant": "無量法（appamāṇa）與無量心所（appamaññā）曾用同一個詞；現已在英文與中文中加以區分。"},
+        before: "Cittas that take the illimitable as object … (excluding the illimitables)",
+        after: "Cittas that take the immeasurable (appamāṇa) dhammas as object … (excluding the illimitables, appamaññā)",
+        link: "matika/tika-matika.html?t=12&p=2"
+      },
+      {
+        areas: ["tika"],
+        where: ["තික මාතිකා"],
+        what: {"si": "ත්‍රික කිහිපයක ඉංග්‍රීසි/චීන දෝෂ: ද්විපඤ්ච විඤ්ඤාණ සිත් 10 “යුගල 10” ලෙස තිබීම (06), ත්‍රික පද තුනෙන්ම අත්හැරීම “එක් පදයකින්” ලෙස තිබීම (19), සිංහලයේ නැති “විස්තාර ක්‍රමය සලකා” යන කොටස (07).", "en": "Errors in a few triplets (English/Chinese): the 10 cittas of the two sets of five-sense consciousness read as “10 pairs” (06); excluded from all three terms read as excluded from “the term” (19); “the detailed method is considered” was added though the Sinhala does not say it (07).", "my": "တိက အချို့ရှိ အင်္ဂလိပ်/တရုတ် အမှားများကို ပြင်ဆင်ခဲ့သည် (၀၆၊ ၁၉၊ ၀၇)။", "zh": "几个三法中的英文/中文错误：（06）双五识 10 心误作“10 对”；（19）从三个术语中都被除去误作从“此术语”除去；（07）多出僧伽罗文没有的“取详细的方式”。", "zh-Hant": "幾個三法中的英文／中文錯誤：（06）雙五識 10 心誤作「10 對」；（19）從三個術語中都被除去誤作從「此術語」除去；（07）多出僧伽羅文沒有的「取詳細的方式」。"},
+        before: "excluding the 10 pairs of five-sense consciousness",
+        after: "excluding the 10 cittas of the two sets of five-sense consciousness",
+        link: "matika/tika-matika.html?t=5&p=0"
+      },
+      {
+        areas: ["suttanta"],
+        where: ["සුත්තන්ත මාතිකා"],
+        what: {"si": "පාපමිත්‍ර යනු පවිටු මිතුරන් ඇති තැනැත්තා බව (“නරක මිතුරා” ලෙස තිබුණි), සහ “ම සති චෛතසිකය” (එයම) “ද” ලෙස තිබූ තැන් නිවැරදි කළා.", "en": "pāpamitta now reads “one who has bad friends” (it said “a bad friend”), and “the mindfulness cetasika itself” replaces “too”.", "my": "pāpamitta နှင့် “သတိစေတသိက်ပင်” ဟူသော အင်္ဂလိပ်/တရုတ် စာသားများကို ပြင်ဆင်ခဲ့သည်။", "zh": "pāpamitta 改为“有恶友者”（原作“恶友”），“念心所也是”改为“即念心所本身”。", "zh-Hant": "pāpamitta 改為「有惡友者」（原作「惡友」），「念心所也是」改為「即念心所本身」。"},
+        before: "is a bad friend (pāpamitta)",
+        after: "is called pāpamitta (one who has bad friends)"
+      },
+      {
+        areas: ["paramattha"],
+        where: ["රූප", "චිත්තවීථි", "නිබ්බාන"],
+        what: {"si": "පරමාර්ථ පිටුවල ඉංග්‍රීසි/චීන දෝෂ: ඇසේ සීමාවේ “ඇතුළ මත්ථලුඞ්ගයෙන්” නැතිවීම සහ සිංහලයේ නැති කොටසක්; “එතෙක් ද?” “ඇයි?” ලෙස තිබීම සහ සිත් 46 ගණන නැතිවීම; වීථි (1+3) සහ ජීවිත කාලය චිත්තක්ෂණ 17 ඇති රූප 22; රුප්පන අර්ථයේ “ශීතාදි වචන ගැනීමේ බලයෙන්”; අනුප්පාද නිරෝධ; කෙසඟක පමණවත් දුර.", "en": "English/Chinese errors on the Paramattha pages: the inner boundary of the eye (the brain) was missing and an extra phrase added; “Is that all?” read as “Why so?” and the count of 46 cittas was missing; the (1+3) vīthis and the 22 rūpas that last seventeen mind-moments; ruppana “by force of the mention of cold and heat”; anuppāda-nirodha; “even a hair-tip’s breadth away”.", "my": "ပရမတ္ထ စာမျက်နှာများရှိ အင်္ဂလိပ်/တရုတ် အမှားများကို ပြင်ဆင်ခဲ့သည်။", "zh": "胜义各页中的英文/中文错误：眼的内界（脑）缺失并多出一句；“仅此而已吗？”误作“为何如此？”且缺少 46 心之数；（1+3）心路及寿命为十七心刹那的 22 色；ruppana 的“由于提及寒热等”；不生之灭；“哪怕只有一根发梢那么远”。", "zh-Hant": "勝義各頁中的英文／中文錯誤：眼的內界（腦）缺失並多出一句；「僅此而已嗎？」誤作「為何如此？」且缺少 46 心之數；（1+3）心路及壽命為十七心剎那的 22 色；ruppana 的「由於提及寒熱等」；不生之滅；「哪怕只有一根髮梢那麼遠」。"},
+        before: "Why so? All the cittas that arise in those planes do not produce rūpa.",
+        after: "Is that all? None of the forty-six cittas that arise in those planes produce rūpa."
+      }
+    ]
+  },
+  {
     id: '2026-12-11-7',
     date: '2026-12-11',
     title: {
