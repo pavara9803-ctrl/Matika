@@ -23,7 +23,9 @@ sb2.window = sb2; sb2.globalThis = sb2; vm.createContext(sb2);
 const load2 = f => { try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), sb2, { filename: f }); } catch (e) { console.error('⚠', f, e.message.slice(0, 80)); } };
 ['data/paramattha/citta-data.js', 'data/paramattha/citta121-table.js', 'data/paramattha/caitasika-data.js', 'data/paramattha/rupa-data.js', 'data/paramattha/rupa-deta-full.js', 'data/paramattha/rupa-deta.js', 'assets/js/pages/rupa-atlas.js'].forEach(load2);
 const g2 = n => { try { return vm.runInContext(n, sb2); } catch (e) { return undefined; } };
-const plain = h => String(h || '').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<br\s*\/?>|<\/(p|div|li|tr|h\d)>/gi, ' · ').replace(/<[^>]+>/g, ' ')
+const PLAIN = new Map();   // plain() ප්‍රතිඵලය → මුල් HTML (පරිවර්තන දර්ශක සඳහා)
+const plain = h => { const t = plain0(h); if (t && h && /</.test(String(h))) PLAIN.set(t, String(h)); return t; };
+const plain0 = h => String(h || '').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<br\s*\/?>|<\/(p|div|li|tr|h\d)>/gi, ' · ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s*·\s*(·\s*)+/g, ' · ').replace(/\s+/g, ' ').trim();
 
 const LBL = {
@@ -32,15 +34,16 @@ const LBL = {
 };
 const SKIP = new Set(['id', 'num', 'number', 'count', 'dukaCount', 'mishrakaCount']);
 const clean = s => String(s).replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+const JOIN = new Map();    // එකතු කළ කොටස් පාඨය → මුල් (raw) කොටස් ලැයිස්තුව (පරිවර්තන දර්ශක සඳහා)
 function collect(o, label, out) {
   if (o == null) return;
-  if (typeof o === 'string') { const t = clean(o); if (t) (out[label] = out[label] || []).push(t); return; }
+  if (typeof o === 'string') { const t = clean(o); if (t) (out[label] = out[label] || new Map()).has(t) || out[label].set(t, o); return; }
   if (Array.isArray(o)) { o.forEach(x => collect(x, label, out)); return; }
   if (typeof o === 'object') Object.keys(o).forEach(k => { if (!SKIP.has(k)) collect(o[k], LBL[k] || label, out); });
 }
 function sections(o, firstLabel) {
   const out = {}; collect(o, firstLabel || 'විස්තරය', out);
-  return Object.keys(out).map(k => [k, Array.from(new Set(out[k])).join(' · ')]);
+  return Object.keys(out).map(k => { const j = Array.from(out[k].keys()).join(' · '); if (!JOIN.has(j)) JOIN.set(j, Array.from(out[k].values())); return [k, j]; });
 }
 const E = [];
 const push = (y, n, c, l, p, s) => { const sec = s.filter(x => x[1]); E.push({ y, n: clean(n), c: clean(c), l, p: p ? clean(p) : '', s: sec }); };
@@ -187,12 +190,90 @@ const EP = [];
 }
 
 // භාෂා 4 ක නාම/සන්දර්භ පරිවර්තන (assets/i18n) — ඉංග්‍රීසි/බුරුම/චීන අකුරින් ද සෙවීමට
+const TRD = {};
 const LANGS = { e: /^en-/, m: /^my-/, z: /^zh-(?!Hant)/, h: /^zh-Hant-/ };
 Object.keys(LANGS).forEach(code => {
   const D = {}; const mx = { add(o) { Object.assign(D, o); }, addPatterns() {}, addRegex() {}, addPattern() {} };
   dir('assets/i18n').filter(f => LANGS[code].test(f)).forEach(f => { try { new Function('MX_I18N', 'window', fs.readFileSync(path.join(ROOT, 'assets/i18n/' + f), 'utf8'))(mx, {}); } catch (e) {} });
   const tr = s => s.split(' › ').map(x => D[x] || D[x.replace(/^\d+\.\s*/, '')] || x).join(' › ');
   E.concat(EP).forEach(e => { const n = D[e.n]; const c = tr(e.c); if (n || c !== e.c) e[code] = [n || '', c !== e.c ? c : '']; });
+  TRD[code] = D;
+});
+
+// ───────── විස්තර පාඨයේ පරිවර්තන (භාෂාවකට එක් ගොනුවක්: data/search/search-index-<භාෂාව>.js) ─────────
+//   E හි අනුපිළිවෙලටම: [ [ලේබලය, පරිවර්තිත පාඨය], ... ] හෝ 0. සෙවුම ඒ ඒ භාෂාවේ අකුරින් ලියූ විට (හෝ එම භාෂාව තෝරා ඇති විට) පූරණය වේ.
+//   ඇප් එකේ තිරයේ පෙනෙන පරිවර්තනය (assets/i18n) ම භාවිත කරයි: පාඨයක් සම්පූර්ණයෙන්ම, නැත්නම් HTML පාඨ කොටස් (text node) අනුව.
+const SIN = /[\u0D80-\u0DFF]/;
+const nk = s => String(s).replace(/\s+/g, ' ').trim();
+const deTag = s => plain0(String(s)).replace(/\*\*/g, '');
+// assets/js/i18n.js හි ක්‍රමයම: inline අංග ඇති block අංගයක් එක් යතුරක් (<n>…</n>, ⟦n⟧) ලෙස, නැත්නම් text node අනුව
+const VOID = new Set(['br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'col', 'area', 'base', 'embed', 'param', 'track']);
+const BLK = new Set('div,p,ul,ol,li,table,thead,tbody,tr,td,th,h1,h2,h3,h4,h5,h6,section,article,blockquote,details,summary,pre,dl,dt,dd,header,footer,nav,main,figure,form,select,textarea'.split(','));
+const ent = s => s.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&');
+function parseHtml(html) {
+  const root = { t: '#root', k: [] }, st = [root]; const re = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w-]*)([^>]*)>|([^<]+)|</g; let m;
+  html = String(html).replace(/<(script|style|svg|template|noscript)\b[\s\S]*?<\/\1>/gi, ' ');
+  while ((m = re.exec(html))) {
+    const top = st[st.length - 1];
+    if (m[4] != null || m[0] === '<') { top.k.push({ x: ent(m[4] != null ? m[4] : '<') }); continue; }
+    if (!m[2]) continue;
+    const tag = m[2].toLowerCase();
+    if (m[1]) { for (let i = st.length - 1; i > 0; i--) if (st[i].t === tag) { st.length = i; break; } continue; }
+    const el = { t: tag, k: [] }; top.k.push(el);
+    if (!VOID.has(tag) && !/\/\s*$/.test(m[3])) st.push(el);
+  }
+  return root;
+}
+const txtOf = n => n.x != null ? n.x : n.k.map(txtOf).join('');
+const hasBlk = n => n.k && n.k.some(c => c.t && (BLK.has(c.t) || hasBlk(c)));
+const escK = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function trHtml(html, D) {
+  let hit = 0; const out = [];
+  const sig = el => { const holes = []; let n = 0; const rec = node => node.k.map(c => { if (c.x != null) return escK(c.x); if (!SIN.test(txtOf(c))) { holes.push(txtOf(c)); return '⟦' + holes.length + '⟧'; } const i = ++n; return '<' + i + '>' + rec(c) + '</' + i + '>'; }).join(''); return { key: nk(rec(el)), holes }; };
+  (function walk(node) {
+    node.k.forEach(c => {
+      if (c.x != null) { const k = nk(c.x); if (!SIN.test(k)) { if (k) out.push(k); return; } const v = D[k]; if (v != null) { hit++; out.push(String(v)); } return; }
+      if (c.k.some(x => x.t) && !hasBlk(c) && SIN.test(txtOf(c))) {
+        const sg = sig(c), v = D[sg.key];
+        if (v != null) { hit++; out.push(String(v).replace(/⟦(\d+)⟧/g, (m, i) => ' ' + (sg.holes[i - 1] || '') + ' ').replace(/<\/?\d+>/g, ' ')); if (BLK.has(c.t)) out.push(' · '); return; }
+      }
+      walk(c);
+      if (BLK.has(c.t) || c.t === 'br') out.push(' · ');
+    });
+  })(parseHtml(html));
+  return hit ? clean(out.join(' ').replace(/\s*·\s*(·\s*)+/g, ' · ').replace(/^\s*·\s*|\s*·\s*$/g, '')) : '';
+}
+function trPiece(raw, D) {
+  const v = D[nk(raw)] ?? D[nk(clean(raw))];
+  if (v != null) return clean(deTag(v));
+  if (PLAIN.has(raw)) return trHtml(PLAIN.get(raw), D);
+  if (/<[a-z]/i.test(raw)) return trHtml(raw, D);
+  return '';
+}
+function trText(text, D) {
+  const pieces = JOIN.get(text) || (PLAIN.has(text) ? [text] : null);
+  if (pieces) return Array.from(new Set(pieces.map(p => trPiece(p, D)).filter(Boolean))).join(' · ');
+  return trPiece(text, D);
+}
+const LCODE = { e: 'en', m: 'my', z: 'zh', h: 'zh-Hant' };
+// i18n ශබ්දකෝෂවල නැති කොටස් ලේබල
+const LBLTR = {
+  'පදාර්ථ': ['Word meaning', 'ပုဒ်အနက်', '词义', '詞義'], 'නිරුක්ති': ['Etymology', 'နိရုတ္တိအနက်', '词源', '詞源'],
+  'පාළි': ['Pāḷi', 'ပါဠိ', '巴利', '巴利'], 'පාලි': ['Pāḷi', 'ပါဠိ', '巴利', '巴利'], 'අභිධෙය්‍යාර්ථ': ['Denotation', 'အဘိဓေယျအနက်', '所指义', '所指義'],
+  'සංග්‍රහ': ['Classification', 'သင်္ဂြိုဟ်', '摄类', '攝類'], 'මුක්ත ධර්ම': ['Excluded dhammas', 'ကင်းလွတ်သော ဓမ္မများ', '不摄之法', '不攝之法'], 'පාඩම': ['Lesson', 'သင်ခန်းစာ', '课', '課']
+};
+const lblTr = (l, D, code) => D[l] || (LBLTR[l] && LBLTR[l]['emzh'.indexOf(code)]) || l;
+Object.keys(LCODE).forEach(code => {
+  const D = TRD[code]; let n = 0;
+  const T = E.map(e => {
+    const out = [];
+    e.s.forEach(([l, t]) => { if (!SIN.test(t)) return; const x = trText(t, D); if (x && x.replace(/[\u0D80-\u0DFF]/g, '').length > x.length * 0.6) out.push([lblTr(l, D, code), x]); });
+    if (out.length) n++;
+    return out.length ? out : 0;
+  });
+  const txt = '(window.MATIKA_SEARCH_TR = window.MATIKA_SEARCH_TR || {})[' + JSON.stringify(LCODE[code]) + '] = { n: ' + E.length + ', d: ' + JSON.stringify(T) + ' };\n';
+  fs.writeFileSync(path.join(ROOT, 'data/search/search-index-' + LCODE[code] + '.js'), txt);
+  console.log('✅ ' + LCODE[code] + ' පරිවර්තන: ' + n + ' / ' + E.length + ' සටහන් · ' + (txt.length / 1024).toFixed(0) + ' KB');
 });
 const out = 'window.MATIKA_SEARCH = ' + JSON.stringify(E) + ';\n';
 fs.mkdirSync(path.join(ROOT, 'data/search'), { recursive: true });

@@ -2,6 +2,8 @@
 //   • data/search/search-index.js (tools/generate-search-index.js මගින් සාදන) දර්ශකය පූරණය කරයි.
 //   • සිංහල / පාලි (රෝම අකුරු) / English / မြန်မာ / 中文 — ඕනෑම අකුරකින් සෙවිය හැක.
 //   • වචන කිහිපයක් ලිව්වොත් සියල්ලම අඩංගු සටහන් පෙන්වයි (එවැනි සටහනක් නැත්නම් වචනයක් හෝ අඩංගු සටහන්).
+//   • විස්තර පාඨයේ English / မြန်မာ / 中文 පරිවර්තන data/search/search-index-<භාෂාව>.js වෙතින් — තෝරාගත් භාෂාවේ ගොනුව
+//     දර්ශකය සමඟ, අනෙක් භාෂාවක අකුරින් ලිව්වොත් එම භාෂාවේ ගොනුව එවිටම පූරණය වේ.
 //   • ධම්මසඞ්ගණීපාළි, අට්ඨසාලිනී, මූලටීකා, අනුටීකා පාඨ data/search/search-index-pali.js වෙතින් (පසුව) පූරණය වේ.
 (function () {
   'use strict';
@@ -19,6 +21,7 @@
     pali: { si: 'පාළි · අට්ඨකථා · ටීකා', en: 'Pāḷi · Commentaries', my: 'ပါဠိ · အဋ္ဌကထာ · ဋီကာ', zh: '巴利 · 注释', 'zh-Hant': '巴利 · 註釋' },
     page: { si: 'පිටු', en: 'Pages', my: 'စာမျက်နှာ', zh: '页面', 'zh-Hant': '頁面' },
     partial: { si: 'සියලු වචන එකට අඩංගු කරුණක් නැත — එක් වචනයක් හෝ අඩංගු කරුණු පෙන්වයි.', en: 'No entry has every word — showing entries that contain some of them.', my: 'စကားလုံးအားလုံးပါသော အချက် မရှိပါ — အချို့ပါသော အချက်များကို ပြသည်။', zh: '没有同时包含所有词的条目——显示包含部分词的条目。', 'zh-Hant': '沒有同時包含所有詞的條目——顯示包含部分詞的條目。' },
+    trLoading: { si: 'පරිවර්තන පාඨ පූරණය වෙමින්…', en: 'Loading translated texts…', my: 'ဘာသာပြန်စာများ ဖွင့်နေသည်…', zh: '正在加载译文…', 'zh-Hant': '正在載入譯文…' },
     paliLoading: { si: 'පාළි / අට්ඨකථා පාඨ පූරණය වෙමින්…', en: 'Loading Pāḷi texts…', my: 'ပါဠိ စာများ ဖွင့်နေသည်…', zh: '正在加载巴利文本…', 'zh-Hant': '正在載入巴利文本…' },
     found: { si: 'ප්‍රතිඵල', en: 'results', my: 'ရလဒ်', zh: '条结果', 'zh-Hant': '條結果' },
     shown: { si: 'පෙන්වන්නේ', en: 'showing', my: 'ပြသနေသည်', zh: '显示', 'zh-Hant': '顯示' },
@@ -108,6 +111,7 @@
     else if (name.indexOf(tok) >= 0) ts += 45;
     if (ctx.indexOf(tok) >= 0) ts += 20;
     for (var s = 0; s < secs.length; s++) {
+      if (!secs[s][key]) continue;
       var c = count(secs[s][key], tok);
       if (c) { ts += 4 + c * 2; hitSecs[s] = (hitSecs[s] || 0) + (1 + c / 10) * mult; }
     }
@@ -190,7 +194,15 @@
   function card(h, toks) {
     var e = h.R.e, l = lang(), code = CODE[l], tr = code && e[code];
     var name = (tr && tr[0]) || e.n, ctx = (tr && tr[1]) || e.c;
-    var secIdx = Object.keys(h.hs).map(Number).sort(function (a, b) { return h.hs[b] - h.hs[a] || a - b; }).slice(0, 2);
+    var secIdx = Object.keys(h.hs).map(Number).sort(function (a, b) { return h.hs[b] - h.hs[a] || a - b; });
+    // 简体 / 繁體 දෙකම ගැළපුණු විට එකක් පමණක් (තෝරාගත් භාෂාව, නැත්නම් වැඩිම ගැළපුම ඇති එක)
+    var zl = function (i) { var g = h.R.secs[i].lg; return g === 'zh' || g === 'zh-Hant' ? g : ''; };
+    var zs = secIdx.map(zl).filter(Boolean);
+    if (zs.indexOf('zh') >= 0 && zs.indexOf('zh-Hant') >= 0) {
+      var keep = (l === 'zh' || l === 'zh-Hant') ? l : zs[0];
+      secIdx = secIdx.filter(function (i) { var g = zl(i); return !g || g === keep; });
+    }
+    secIdx = secIdx.slice(0, 2);
     var sn = secIdx.map(function (i) { var s = h.R.secs[i]; return '<p class="sr-snip"><b>' + esc(s.l) + '</b>' + snippet(s, toks) + '</p>'; }).join('');
     var href = esc(root() + e.l);
     return '<a class="sr-item" href="' + href + '"><p class="sr-ctx"><span class="sr-tag">' + esc(L(UI[e.y])) + '</span><span>' + esc(ctx) + '</span></p>' +
@@ -223,13 +235,14 @@
     if (!lastQ) { results = []; showPanel(false); return; }
     showPanel(true);
     if (!rows) { $('hs-chips').innerHTML = ''; $('hs-list').innerHTML = ''; $('hs-count').textContent = L(UI.loading); return; }
+    wantTr(lastQ);
     results = run(lastQ);
     chips(results);
     var list = filter === 'all' ? results : results.filter(function (h) { return h.R.e.y === filter; });
     var toks = norm(lastQ).split(' ').filter(Boolean);
     var vis = list.slice(0, shown);
     $('hs-count').textContent = list.length + ' ' + L(UI.found) + (list.length > vis.length ? ' · ' + L(UI.shown) + ' ' + vis.length : '') +
-      (partial ? ' — ' + L(UI.partial) : '') + (paliState === 1 ? ' · ' + L(UI.paliLoading) : '');
+      (partial ? ' — ' + L(UI.partial) : '') + (paliState === 1 ? ' · ' + L(UI.paliLoading) : '') + (trBusy() ? ' · ' + L(UI.trLoading) : '');
     $('hs-list').innerHTML = list.length
       ? vis.map(function (h) { return card(h, toks); }).join('') + (list.length > vis.length ? '<button type="button" class="sr-more" id="hs-more">' + esc(L(UI.more)) + '</button>' : '')
       : '<div class="sr-empty">' + esc(L(UI.none)) + '</div>';
@@ -249,7 +262,7 @@
     if (rows || loading) return; loading = true;
     var sc = document.createElement('script');
     sc.src = root() + 'data/search/search-index.js';
-    sc.onload = function () { rows = prepare(window.MATIKA_SEARCH || []); render(); loadPali(); };
+    sc.onload = function () { rows = prepare(window.MATIKA_SEARCH || []); mainN = rows.length; loadTr(lang()); render(); loadPali(); };
     sc.onerror = function () { loading = false; $('hs-count').textContent = L(UI.err); };
     document.head.appendChild(sc);
   }
@@ -264,6 +277,42 @@
     document.head.appendChild(sc);
   }
   var loading = false;
+
+  // ── විස්තර පාඨයේ පරිවර්තන (භාෂාවකට එක් ගොනුවක්) ──
+  //    0 නැත · 1 පූරණය වෙමින් · 2 සූදානම් · 3 දෝෂ. ප්‍රධාන දර්ශකයේ සටහන් අනුපිළිවෙලටම: d[i] = [[ලේබලය, පාඨය], ...] හෝ 0
+  var mainN = 0, trState = {};
+  function trBusy() { for (var k in trState) if (trState[k] === 1) return true; return false; }
+  function loadTr(lg) {
+    if (!rows || !lg || lg === 'si' || !CODE[lg] || trState[lg]) return;
+    trState[lg] = 1;
+    var sc = document.createElement('script');
+    sc.src = root() + 'data/search/search-index-' + lg + '.js';
+    sc.onload = function () {
+      var X = window.MATIKA_SEARCH_TR && window.MATIKA_SEARCH_TR[lg];
+      if (X && X.n === mainN) {
+        for (var i = 0; i < mainN; i++) {
+          var d = X.d[i], R = rows[i]; if (!d) continue;
+          for (var j = 0; j < d.length; j++) {
+            var nt = norm(d[j][1]);
+            R.secs.push({ l: d[j][0], t: d[j][1], nt: nt, lt: R.ln === null ? null : loose(nt), lg: lg });
+          }
+        }
+        trState[lg] = 2;
+      } else trState[lg] = 3;              // දර්ශක අනුවාද නොගැළපේ — පරිවර්තන නොයොදයි
+      if (X) delete window.MATIKA_SEARCH_TR[lg];
+      if (lastQ) render();
+    };
+    sc.onerror = function () { trState[lg] = 3; if (lastQ) render(); };
+    document.head.appendChild(sc);
+  }
+  // විමසුමේ අකුරු අනුව අවශ්‍ය භාෂා ගොනු: රෝම → English, မြန်မာ → my, 漢字 → 中文 (简 + 繁)
+  function wantTr(q) {
+    if (!rows) return;
+    loadTr(lang());
+    if (/[a-zA-Z]/.test(q)) loadTr('en');
+    if (/[\u1000-\u109f]/.test(q)) loadTr('my');
+    if (/[\u3400-\u9fff\uf900-\ufaff]/.test(q)) { loadTr('zh'); loadTr('zh-Hant'); }
+  }
   function reset() { $('hs-q').value = ''; shown = PAGE; filter = 'all'; render(); syncUrl(); }
   function init() {
     if (!$('hs-q')) return;
