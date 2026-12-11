@@ -1054,7 +1054,7 @@ MX_I18N.addPatterns([[/^දුක (\d+)$/, function (m, n) { return n + ' dukas'
 /* Keys with corrected Sinhala spellings (ලෞකික, සුඛුම, ...). */
 MX_I18N.add({
  "අකුසල් සිත් 12, ලෞකික කුසල් සිත් 17, ක්‍රියා සිත් 20, චෛතසික 52, චිත්තජ, උතුජ හා ආහාරජ රූප.": "12 unwholesome cittas, 17 mundane wholesome cittas, 20 functional cittas, 52 cetasikas, and the mind-born, temperature-born and nutriment-born rūpas.",
- "අහේතුක සිත් 18, ඡන්දය හැර චෛතසික 12, මෝහ මූල දෙසිත්හි මෝහය, රූප 28, නිර්වාණය.": "18 rootless cittas; 12 cetasikas (excluding chanda); the moha in the two delusion-rooted cittas; 28 rūpas; Nibbāna.",
+ "අහේතුක සිත් 18, ඡන්දය හැර චෛතසික 12, මෝහ මූල දෙසිත්හි මෝහය, රූප 28, නිර්වාණය.": "18 rootless cittas, 12 cetasikas excluding chanda, moha in the two moha-rooted cittas, 28 rūpas, Nibbāna.",
  "ද්වේෂ මූල සිත් 2, මෝහ මූල සිත් 2, ලෞකික කුසල් විපාක ක්‍රියා සිත් 69, ලෝභ දිට්ඨි මාන වර්ජිත චෛතසික 49, දිට්ඨි විප්පයුත්ත සිත්වල ලෝභය, රූප 28.": "2 hatred-rooted cittas, 2 delusion-rooted cittas, 69 mundane wholesome, resultant and functional cittas, 49 cetasikas (excluding lobha, diṭṭhi and māna), the lobha in the cittas dissociated from wrong view, 28 rūpas.",
  "දොළොස් අකුසල් සිත් වර්ජිත ඉතිරි ලෞකික සිත් එක් සැත්තැව, තත්සම්ප්‍රයුක්ත අටතිස් චෛතසිකය, දෝස විචිකිච්ඡා, රූප 28.": "71 mundane cittas remaining after excluding the 12 unwholesome cittas; the 38 associated cetasikas; dosa and vicikicchā; 28 rūpas.",
  "දොළොස් අකුසල් සිත් වර්ජිත ඉතිරි සත්සැත්තෑ චිත්තය, තත්සම්ප්‍රයුක්ත අටතිස් චෛතසිකය, දෝස මූල මෝහ මූල සිත් සතරෙහි මෝහය, රූප 28, නිර්වාණය.": "77 cittas remaining after excluding the 12 unwholesome cittas; the 38 associated cetasikas; the moha in the four hatred-rooted and delusion-rooted cittas; 28 rūpas; Nibbāna.",
