@@ -26,6 +26,73 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-11-5',
+    date: '2026-12-11',
+    title: {
+      si: 'අනෙකුත් භාෂා පරිවර්තන — අර්ථ දෝෂ නිවැරදි කිරීම (ඉංග්‍රීසි, බුරුම, චීන)',
+      en: 'Other-language translations — errors of meaning corrected (English, Burmese, Chinese)',
+      my: 'အခြားဘာသာ ဘာသာပြန်များ — အဓိပ္ပာယ် အမှားများကို ပြင်ဆင်ခြင်း (အင်္ဂလိပ်၊ မြန်မာ၊ တရုတ်)',
+      zh: '其他语言译文 — 更正意义错误（英文、缅文、中文）',
+      'zh-Hant': '其他語言譯文 — 更正意義錯誤（英文、緬文、中文）'
+    },
+    items: [
+      {
+        areas: ['duka', 'paramattha'],
+        where: ['දුක මාතිකා', 'සතර පරමාර්ථ'],
+        what: {
+          si: 'පරිවර්තනවල අර්ථ දෝෂ නිවැරදි කළා: “සුඛ වේදනා තෙසැට” යනු සුඛ වේදනා 63 යි (සිත් 63 නොවේ); “සප්තදශකය” යනු දශක සත යි (රූප 17 ක කලාපයක් නොවේ); “වස්තු පරිශ්‍රය දුරු කරයි” (කය වෙහෙසීම නොවේ); සංසේදජ යෝනිය — කුණු මස්, කුණු මී, ගම්දොර ගවරවල.',
+          en: 'Errors of meaning in the translations were corrected: “the sixty-three sukha vedanā” are 63 pleasant feelings (not 63 cittas); “sattadasaka” is seven decads (not a seventeen-rūpa group); “the base removes the danger (parissaya)” (not bodily exhaustion); saṃsedaja birth — in rotten meat, rotten fish and the drains and pits at village gates.',
+          my: 'ဘာသာပြန်များရှိ အဓိပ္ပာယ် အမှားများကို ပြင်ဆင်ခဲ့သည် — “သုခဝေဒနာ ၆၃” သည် သုခဝေဒနာ ၆၃ ဖြစ်သည် (စိတ် ၆၃ မဟုတ်)၊ “သတ္တဒသက” သည် ဒသက ၇ ခု ဖြစ်သည် (ရုပ် ၁၇ ပါး အုပ်စု မဟုတ်)၊ “ဝတ္ထုသည် ဘေးရန် (ပရိဿယ) ကို ပယ်သည်” (ကိုယ်ပင်ပန်းခြင်း မဟုတ်)၊ သံသေဒဇ ယောနိ — ပုပ်သောအသား၊ ပုပ်သောငါးနှင့် ရွာတံခါးဝရှိ မြောင်းကျင်းများ၌။',
+          zh: '已更正译文中的意义错误：“六十三乐受”是 63 种乐受（非 63 心）；“七十法聚”应为七个十法聚（非十七色聚）；“依处除去危难（parissaya）”（非身体疲劳）；湿生 — 生于腐肉、腐鱼以及村门的沟渠坑洼中。',
+          'zh-Hant': '已更正譯文中的意義錯誤：「六十三樂受」是 63 種樂受（非 63 心）；「七十法聚」應為七個十法聚（非十七色聚）；「依處除去危難（parissaya）」（非身體疲勞）；濕生 — 生於腐肉、腐魚以及村門的溝渠坑窪中。'
+        },
+        before: 'the 63 pleasant-feeling cittas / the septendecad (seventeen-rūpa group) / exhaustion of the body',
+        after: 'the 63 pleasant feelings (sukha vedanā) / the seven decads (sattadasaka) / danger (parissaya)'
+      },
+      {
+        areas: ['duka', 'tika'],
+        where: ['දුක මාතිකා', 'තික මාතිකා'],
+        what: {
+          si: 'දුක සහ තික පරිවර්තනවල අර්ථ දෝෂ නිවැරදි කළා: ආසව / සංයෝජන / ගන්ථ ගොච්ඡකවල “බහා” යනු ඇතුළු කොට යන්නයි (ඉවත් කොට නොවේ); “ඒකාන්තයෙන් ප්‍රහාණය නොවන” අර්ථය; “ධර්ම ඡන්දය” (කුසල ඡන්දය නොවේ); “සෙක්ඛා” — ශික්ෂාත්‍රයෙහි ඇත්තා වූ ධර්ම (පුද්ගලයන් නොවේ).',
+          en: 'Errors of meaning in the Duka and Tika translations were corrected: in the āsava / saṃyojana / gantha gocchakas “bahā” means inserting (not dropping); the sense of “not invariably abandoned”; “dhamma-chanda” (will, desire — not wholesome desire); “sekkhā” — states that are in the three trainings (not persons).',
+          my: 'ဒုကနှင့် တိက ဘာသာပြန်များရှိ အဓိပ္ပာယ် အမှားများကို ပြင်ဆင်ခဲ့သည် — အာသဝ / သံယောဇဉ် / ဂန္ထ ဂေါစ္ဆကများရှိ “ဗဟာ” သည် ထည့်သွင်း၍ ဟု အဓိပ္ပာယ်ရသည် (ဖယ်ရှား၍ မဟုတ်)၊ “ဧကန်ပယ်အပ်သည် မဟုတ်သော” အဓိပ္ပာယ်၊ “ဓမ္မစ္ဆန္ဒ” (ကုသလစ္ဆန္ဒ မဟုတ်)၊ “သေက္ခ” — သိက္ခာသုံးပါး၌ ရှိသော တရားများ (ပုဂ္ဂိုလ်များ မဟုတ်)။',
+          zh: '已更正二法与三法译文中的意义错误：漏 / 结 / 系组中的“bahā”意为插入（非删去）；“非必然被断除”之义；“法欲”（非善欲）；“有学” — 处于三学之法（非人）。',
+          'zh-Hant': '已更正二法與三法譯文中的意義錯誤：漏 / 結 / 繫組中的「bahā」意為插入（非刪去）；「非必然被斷除」之義；「法欲」（非善欲）；「有學」 — 處於三學之法（非人）。'
+        },
+        before: 'dropping the second term / those who are in the three trainings',
+        after: 'inserting the second term / that which is in the three trainings'
+      },
+      {
+        areas: ['suttanta'],
+        where: ['සුත්තන්ත මාතිකා'],
+        what: {
+          si: 'සුත්තන්ත පරිවර්තනවල අර්ථ දෝෂ නිවැරදි කළා: අඹ ඇටයෙන් හට නොගන්නේ “දඹ ගස” යි (තල් ගස නොවේ); “සාර්ථක” යනු අර්ථවත් බව යි (සුදුසු බව නොවේ).',
+          en: 'Errors of meaning in the Suttanta translations were corrected: what does not arise from a mango seed is a “rose-apple (jambu) tree” (not a palm tree); “sātthaka” means purposefulness (not suitability).',
+          my: 'သုတ္တန္တ ဘာသာပြန်များရှိ အဓိပ္ပာယ် အမှားများကို ပြင်ဆင်ခဲ့သည် — သရက်စေ့မှ မပေါ်နိုင်သည်မှာ “သပြေပင် (ဇမ္ဗူ)” ဖြစ်သည် (ထန်းပင် မဟုတ်)၊ “သာတ္ထက” သည် အကျိုးရှိခြင်း ဖြစ်သည် (သင့်လျော်ခြင်း မဟုတ်)။',
+          zh: '已更正经教译文中的意义错误：不从芒果核生出的是“阎浮树”（非棕榈树）；“sātthaka”意为有益（非适宜）。',
+          'zh-Hant': '已更正經教譯文中的意義錯誤：不從芒果核生出的是「閻浮樹」（非棕櫚樹）；「sātthaka」意為有益（非適宜）。'
+        },
+        before: 'a palm tree does not arise from a mango seed / suitability (sātthaka)',
+        after: 'a rose-apple (jambu) tree does not arise from a mango seed / purposefulness (sātthaka)',
+        link: 'matika/suttanta-matika.html?d=22&p=1'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['සතර පරමාර්ථ'],
+        what: {
+          si: 'වීථි කොටසේ “නානාබද්ධ” යනු නොයෙක් තැන බැඳුණු යන්නයි (අන් අය සමඟ නොවේ); සෝතාපන්න විස්තරයේ “හෙනපහර” (කුණාටුව නොවේ). මුල් පිටුවේ සබ්බත්තික විස්තරයට අමතරව එක් වී තිබූ “පද අර්ථ” කොටසද ඉවත් කළා.',
+          en: 'In the vīthi section “nānābaddha” means bound in various places (not with others), and in the stream-enterer passage it is a “lightning strike” (not a storm). The extra “word meanings” added to the Sabbattika description on the home page was also removed.',
+          my: 'ဝီထိ အပိုင်းတွင် “နာနာဗဒ္ဓ” သည် နေရာအမျိုးမျိုး၌ ချည်နှောင်ထားသော ဟု အဓိပ္ပာယ်ရသည် (အခြားသူများနှင့် မဟုတ်)၊ သောတာပန် ဖော်ပြချက်တွင် “မိုးကြိုးပစ်ခြင်း” (မုန်တိုင်း မဟုတ်)။ ပင်မစာမျက်နှာရှိ သဗ္ဗတ္ထိက ဖော်ပြချက်တွင် ပိုလျှံနေသော “ပုဒ်အဓိပ္ပာယ်” ကိုလည်း ဖယ်ရှားခဲ့သည်။',
+          zh: '路心部分中的“nānābaddha”意为系于各处（非与他人）；预流者一段中为“雷击”（非暴风）。首页一切三法说明中多出的“词义”亦已删除。',
+          'zh-Hant': '路心部分中的「nānābaddha」意為繫於各處（非與他人）；預流者一段中為「雷擊」（非暴風）。首頁一切三法說明中多出的「詞義」亦已刪除。'
+        },
+        before: 'nānābaddha: with others / storm',
+        after: 'nānābaddha: in various places / lightning strike',
+        link: 'paramattha/citta.html#sec-vithi'
+      }
+    ]
+  },
+  {
     id: '2026-12-11-4',
     date: '2026-12-11',
     title: {

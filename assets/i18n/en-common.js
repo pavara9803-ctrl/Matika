@@ -25,7 +25,7 @@ MX_I18N.add({
  "අදහස් එවන්න": "Send feedback",
  "අභිධර්ම පිටකය": "Abhidhamma Piṭaka",
  "අභිධර්ම මාතිකා අධ්‍යයනය": "Abhidhamma Matika Study",
- "සර්වසංග්‍රාහී සබ්බත්ථික මාතිකා, සුත්තන්ත මාතිකා, තික මාතිකා 22 සහ ගොච්ඡක 13 ට අයත් දුක මාතිකා 100 හි මාතිකා පදවල ස්වරූපාර්ථ, ස්කන්ධ, ආයතන, ධාතු සහ සත්‍ය බෙදීම් විස්තරාත්මකව අධ්‍යයනය කරන්න.": "Study in detail the word meanings, essential meanings (svarūpattha), aggregates, sense bases, elements and truth classifications of the terms in the Comprehensive (Sabbatthika) Matika, the Suttanta Matika, the 22 Tika (triplet) Matikas, and the 100 Duka (dyad) Matikas belonging to the 13 Gocchakas.",
+ "සර්වසංග්‍රාහී සබ්බත්ථික මාතිකා, සුත්තන්ත මාතිකා, තික මාතිකා 22 සහ ගොච්ඡක 13 ට අයත් දුක මාතිකා 100 හි මාතිකා පදවල ස්වරූපාර්ථ, ස්කන්ධ, ආයතන, ධාතු සහ සත්‍ය බෙදීම් විස්තරාත්මකව අධ්‍යයනය කරන්න.": "Study in detail the essential meanings (svarūpattha), aggregates, sense bases, elements and truth classifications of the terms in the Comprehensive (Sabbatthika) Matika, the Suttanta Matika, the 22 Tika (triplet) Matikas, and the 100 Duka (dyad) Matikas belonging to the 13 Gocchakas.",
  "මාතිකා": "Matikas",
  "සබ්බත්ථික මාතිකා සහ ස්වරූපාර්ථ": "Sabbatthika Matika and Essential Meanings",
  "සියලු තිකදුකයන්හි සමස්ත පද සහ පරමාර්ථ ධර්ම විශ්ලේෂණය": "Analysis of all terms and ultimate realities (paramattha dhammas) across all triplets and dyads",
