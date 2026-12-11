@@ -26,6 +26,86 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-11-4',
+    date: '2026-12-11',
+    title: {
+      si: 'අනෙකුත් භාෂා පරිවර්තන — බුරුම සංඛ්‍යා, ඉංග්‍රීසියෙන් තිබූ චීන නිරුක්ති හැඳින්වීම්, චීන අකුරු ක්‍රමය සහ අඩකින් කැපුණු ඡේද නිවැරදි කිරීම',
+      en: 'Other-language translations — Burmese numbers, Chinese etymology introductions left in English, Chinese script form and truncated paragraphs corrected',
+      my: 'အခြားဘာသာ ဘာသာပြန်များ — မြန်မာ ကိန်းဂဏန်းများ၊ အင်္ဂလိပ်ဖြင့် ကျန်နေသော တရုတ် နိရုတ္တိ နိဒါန်းများ၊ တရုတ်အက္ခရာပုံစံနှင့် တစ်ဝက်တစ်ပျက် ဖြတ်တောက်ခံရသော စာပိုဒ်များကို ပြင်ဆင်ခြင်း',
+      zh: '其他语言译文 — 更正缅文数字、仍为英文的中文词源导言、中文字体以及被截断的段落',
+      'zh-Hant': '其他語言譯文 — 更正緬文數字、仍為英文的中文詞源導言、中文字體以及被截斷的段落'
+    },
+    items: [
+      {
+        areas: ['suttanta'],
+        where: ['සුත්තන්ත මාතිකා', 'සත්‍ය වශයෙන්'],
+        what: {
+          si: 'බුරුම පරිවර්තනයේ සොරච්ච සහ සීලවිසුද්ධි පදවල “චෛතසික සතිස” (36) 37 ලෙස තිබුණි; 36 ලෙස නිවැරදි කළා.',
+          en: 'In the Burmese translation of soracca and sīlavisuddhi, “the thirty-six cetasikas” (36) had been given as 37; corrected to 36.',
+          my: 'သောရစ္စနှင့် သီလဝိသုဒ္ဓိ ပုဒ်များ၏ မြန်မာဘာသာပြန်တွင် “စေတသိက် သုံးဆယ့်ခြောက်” (၃၆) ကို ၃၇ ဟု ဖော်ပြထားခဲ့သည်။ ၃၆ ဟု ပြင်ဆင်ခဲ့သည်။',
+          zh: '缅文译文中柔和与戒清净两词的“三十六心所”（36）曾译为 37，现已更正为 36。',
+          'zh-Hant': '緬文譯文中柔和與戒清淨兩詞的「三十六心所」（36）曾譯為 37，現已更正為 36。'
+        },
+        before: 'စေတသိက် ၃၇',
+        after: 'စေတသိက် ၃၆',
+        link: 'matika/suttanta-matika.html?d=24&p=1'
+      },
+      {
+        areas: ['suttanta'],
+        where: ['සුත්තන්ත මාතිකා'],
+        what: {
+          si: 'චීන (සරල සහ සාම්ප්‍රදායික) දසුනේ ඉංග්‍රීසියෙන්ම පෙනුණු සුත්තන්ත නිරුක්ති හැඳින්වීම් 118 ක් චීන භාෂාවට පරිවර්තනය කළා.',
+          en: 'In the Chinese (Simplified and Traditional) view, 118 Suttanta etymology introductions that were still shown in English are now translated into Chinese.',
+          my: 'တရုတ် (ရိုးရှင်းနှင့် ရိုးရာ) မြင်ကွင်းတွင် အင်္ဂလိပ်ဖြင့်သာ ပေါ်နေခဲ့သော သုတ္တန္တ နိရုတ္တိ နိဒါန်း ၁၁၈ ခုကို တရုတ်ဘာသာသို့ ပြန်ဆိုခဲ့သည်။',
+          zh: '中文（简体与繁体）界面中仍以英文显示的 118 条经教词源导言现已译成中文。',
+          'zh-Hant': '中文（簡體與繁體）介面中仍以英文顯示的 118 條經教詞源導言現已譯成中文。'
+        },
+        link: 'matika/suttanta-matika.html?d=0&p=0'
+      },
+      {
+        areas: ['tika', 'duka'],
+        where: ['තික මාතිකා', 'දුක මාතිකා'],
+        what: {
+          si: 'සරල චීන දසුනේ සාම්ප්‍රදායික චීන අකුරින් තිබූ තික සහ ගොච්ඡක මාතෘකා 28 ක් සරල අකුරු බවට පත් කළා.',
+          en: 'In the Simplified Chinese view, 28 Tika and Gocchaka titles that were written in Traditional characters are now in Simplified characters.',
+          my: 'ရိုးရှင်းသော တရုတ် မြင်ကွင်းတွင် ရိုးရာ တရုတ်အက္ခရာဖြင့် ရေးထားခဲ့သော တိက နှင့် ဂေါစ္ဆက ခေါင်းစဉ် ၂၈ ခုကို ရိုးရှင်းသော အက္ခရာသို့ ပြောင်းခဲ့သည်။',
+          zh: '简体中文界面中以繁体字书写的 28 个三法与组标题现已改为简体字。',
+          'zh-Hant': '簡體中文介面中以繁體字書寫的 28 個三法與組標題現已改為簡體字。'
+        },
+        before: '03. 異熟三法（Vipāka Tika）',
+        after: '03. 异熟三法（Vipāka Tika）',
+        link: 'matika/tika-matika.html?t=2&p=0'
+      },
+      {
+        areas: ['paramattha', 'suttanta'],
+        where: ['සතර පරමාර්ථ', 'සුත්තන්ත මාතිකා'],
+        what: {
+          si: 'චීන පරිවර්තනයේ අඩකින් කැපී තිබූ ඡේද සම්පූර්ණ කළා: කබලීකාරාහාරය (ස්ථාන 2), “චිත්තය යනු දැනීම ය”, මහාභූත උපමාව සහ “පණ්ඩිත” පදයේ දෙවන / තෙවන ක්‍රම. මහාභූත උපමාවේ “(b)” “(a)” ලෙසද (ඉංග්‍රීසියේද) නිවැරදි කළා.',
+          en: 'Paragraphs cut off halfway in the Chinese translation were completed: kabaḷīkārāhāra (2 places), “citta is knowing”, the simile of the great elements and the second / third methods of the word “paṇḍita”. In the great-elements simile “(b)” was corrected to “(a)” (also in English).',
+          my: 'တရုတ်ဘာသာပြန်တွင် တစ်ဝက်တွင် ဖြတ်တောက်ခံရသော စာပိုဒ်များကို ပြည့်စုံစေခဲ့သည် — ကဗဠီကာရာဟာရ (နေရာ ၂ ခု)၊ “စိတ်ဟူသည် သိခြင်း”၊ မဟာဘူတ ဥပမာနှင့် “ပဏ္ဍိတ” ပုဒ်၏ ဒုတိယ / တတိယ နည်း။ မဟာဘူတ ဥပမာတွင် “(b)” ကို “(a)” ဟု (အင်္ဂလိပ်တွင်လည်း) ပြင်ဆင်ခဲ့သည်။',
+          zh: '中文译文中被截断一半的段落已补全：段食（2 处）、“心即是了知”、大种譬喻以及“智者”一词的第二 / 第三方法。大种譬喻中的“(b)”已更正为“(a)”（英文亦同）。',
+          'zh-Hant': '中文譯文中被截斷一半的段落已補全：段食（2 處）、「心即是了知」、大種譬喻以及「智者」一詞的第二 / 第三方法。大種譬喻中的「(b)」已更正為「(a)」（英文亦同）。'
+        },
+        before: '(b) …',
+        after: '(a) …',
+        link: 'paramattha/rupa.html'
+      },
+      {
+        areas: ['duka'],
+        where: ['දුක මාතිකා', 'අභිධෙය්‍යාර්ථ විස්තරය'],
+        what: {
+          si: 'පිට්ඨි දුකයේ (ගොච්ඡක 13) චීන පරිවර්තනයේ නොතිබූ “සෝවාන් මාර්ගයෙන් නිරවශේෂව ප්‍රහාණය වන දිට්ඨිගත සම්පයුත්ත සිත් සතර” යන වාක්‍යය පරිවර්තනය කර එක් කළා.',
+          en: 'The sentence “the four diṭṭhigata-sampayutta cittas abandoned without remainder by the stream-entry path”, missing from the Chinese translation of the Piṭṭhi Duka (Gocchaka 13), has been translated and added.',
+          my: 'ပိဋ္ဌိဒုက (ဂေါစ္ဆက ၁၃) ၏ တရုတ်ဘာသာပြန်တွင် မပါရှိခဲ့သော “သောတာပတ္တိမဂ်ဖြင့် အကြွင်းမဲ့ ပယ်သတ်အပ်သော ဒိဋ္ဌိဂတသမ္ပယုတ် စိတ် ၄ ပါး” ဟူသော ဝါကျကို ဘာသာပြန်၍ ထည့်သွင်းခဲ့သည်။',
+          zh: '背面二法（第 13 组）中文译文所缺的句子“以预流道无余断除的四个邪见相应心”已译出并补入。',
+          'zh-Hant': '背面二法（第 13 組）中文譯文所缺的句子「以預流道無餘斷除的四個邪見相應心」已譯出並補入。'
+        },
+        after: '以预流道无余断除的四个邪见相应心。',
+        link: 'matika/duka-matika.html?g=13&d=2&k=1'
+      }
+    ]
+  },
+  {
     id: '2026-12-11-3',
     date: '2026-12-11',
     title: {
