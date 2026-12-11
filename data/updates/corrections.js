@@ -26,6 +26,33 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-11-1',
+    date: '2026-12-11',
+    title: {
+      si: 'දුක මාතිකා — ඉංග්‍රීසි දසුනේ රෝම අකුරින් තිබූ සිංහල නම් 57 ඉංග්‍රීසියට පරිවර්තනය කිරීම',
+      en: 'Duka mātikā — 57 Sinhala labels shown in Roman letters in the English view are now translated',
+      my: 'ဒုကမာတိကာ — အင်္ဂလိပ်ဘာသာ မြင်ကွင်းတွင် ရောမအက္ခရာဖြင့် ပြထားသော စင်္ဟလ အမည် ၅၇ ခုကို ဘာသာပြန်ဆိုခြင်း',
+      zh: '双法论母 — 英文界面中以罗马字显示的 57 个僧伽罗文名称现已译出',
+      'zh-Hant': '雙法論母 — 英文介面中以羅馬字顯示的 57 個僧伽羅文名稱現已譯出'
+    },
+    items: [
+      {
+        areas: ['duka'],
+        where: ['දුක මාතිකා', 'ගොච්ඡක 13 ම', 'අභිධෙය්‍යාර්ථ විස්තරය'],
+        what: {
+          si: 'ඉංග්‍රීසි පරිවර්තනයේ අභිධෙය්‍යාර්ථ ලැයිස්තුවල නම් 57 ක් (උදා: “ඉතිරි සිත්”, “දිට්ඨිගත විප්පයුත්ත සිත්”, “චිත්තජ රූප”, “කිලෙස ධර්ම”) සිංහල වචනවල රෝමීකරණයක් පමණක් ලෙස තිබුණි; ඒවා ඉංග්‍රීසියට පරිවර්තනය කළා.',
+          en: 'In the English translation, 57 labels in the denotation lists (for example “ඉතිරි සිත්”, “දිට්ඨිගත විප්පයුත්ත සිත්”, “චිත්තජ රූප”, “කිලෙස ධර්ම”) had only been transliterated from Sinhala; they are now translated into English.',
+          my: 'အင်္ဂလိပ်ဘာသာပြန်ရှိ အဘိဓေယျတ္ထ စာရင်းများတွင် အမည် ၅၇ ခု (ဥပမာ “ඉතිරි සිත්”, “දිට්ඨිගත විප්පයුත්ත සිත්”, “චිත්තජ රූප”, “කිලෙස ධර්ම”) ကို စင်္ဟလစကားလုံးများ၏ ရောမအက္ခရာ ပြောင်းရေးမှုသာ ရှိခဲ့သည်။ ယခု အင်္ဂလိပ်ဘာသာသို့ ပြန်ဆိုထားသည်။',
+          zh: '英文译文的所指义列表中有 57 个名称（例如“ඉතිරි සිත්”“දිට්ඨිගත විප්පයුත්ත සිත්”“චිත්තජ රූප”“කිලෙස ධර්ම”）只是僧伽罗文的罗马字转写，现已译为英文。',
+          'zh-Hant': '英文譯文的所指義列表中有 57 個名稱（例如「ඉතිරි සිත්」「දිට්ඨිගත විප්පයුත්ත සිත්」「චිත්තජ රූප」「කිලෙස ධර්ම」）只是僧伽羅文的羅馬字轉寫，現已譯為英文。'
+        },
+        before: 'itiri sit; diṭṭhigata viprayukta sit; cittaja rūpa; kilesa dharma; dvesa mūla sit; pīti sahagata sit',
+        after: 'Remaining cittas; Cittas dissociated from wrong view; Citta-born rūpas; Defilement (kilesa) dhammas; Dosa-rooted cittas; Cittas accompanied by joy',
+        link: 'matika/duka-matika.html?g=12&d=4&k=1'
+      }
+    ]
+  },
+  {
     id: '2026-12-09-10',
     date: '2026-12-09',
     title: {
