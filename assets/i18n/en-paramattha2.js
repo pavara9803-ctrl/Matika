@@ -2265,7 +2265,6 @@ MX_I18N.add({
  "⟦1⟧ යෝනි 4 (සත්ත්වයන් ඇතිවන ක්‍රම)": "⟦1⟧ The Four Modes of Birth (yoni; ways beings come to be)",
  "<1>1. අණ්ඩජ යෝනිය:</1> <2> බිජුවටින් උපදින්නෝ - පක්ෂි, සර්පාදීහු</2>": "<1>1. Egg-born (aṇḍaja) birth:</1> <2> those born from eggs - birds, snakes and the like</2>",
  "<1>2. ජලාබුජ යෝනිය:</1> <2> වස්ති කෝෂයෙන් උපදින්නෝ - මනුෂ්‍යාදීහු</2>": "<1>2. Womb-born (jalābuja) birth:</1> <2> those born from the womb - humans and the like</2>",
- "<1>3. සංසේදජ යෝනිය:</1> <2> කුණු මස්, කුණු මී, ගම්දාර ගවරවල උපදින්නෝ - මැසි, මදුරු ආදීහු</2>": "<1>3. Moisture-born (saṃsedaja) birth:</1> <2> those born in rotten meat, rotten corpses and in the drains and pits at village gates - flies, mosquitoes and the like</2>",
  "<1>4. ඕපපාතික යෝනිය:</1> <2> හටගත් ලෙසම පහළ වන්නෝ - දෙවියෝ, නිරයේ උපදින්නෝ</2>": "<1>4. Spontaneously arisen (opapātika) birth:</1> <2> those who appear fully formed - devas and beings born in hell</2>",
  "⟦1⟧ ප්‍රතිසන්ධි ක්‍රමය (සංසේදජ/ඕපපාතික)": "⟦1⟧ Rebirth-linking Procedure (Moisture-born / Spontaneous)",
  "සංසේදජයන්ට හා ඕපපාතිකයන්ට ප්‍රතිසන්ධියෙහි උත්කෘෂ්ට වශයෙන් සප්ත දසකයක් ලැබේ:": "For the moisture-born and the spontaneously arisen, at most seven decads are obtained at rebirth-linking:",

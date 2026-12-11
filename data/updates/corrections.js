@@ -68,20 +68,6 @@ window.MATIKA_UPDATES = [
         areas: ['paramattha'],
         where: ['සතර පරමාර්ථ'],
         what: {
-          si: 'සංසේදජ යෝනිය (“කුණු මස්, කුණු මී, ගම්දාර ගවර”): පෙර නිවැරදි කිරීමේදී සිංහලයේ නැති “කුණු බොජුන්” පරිවර්තනයට එක් වී තිබුණි; එය ඉවත් කළා (“කුණු මී” “කුණු මිනී” ලෙස ගත්තා). 2026-12-11-5 සටහනේ “කුණු මාළු” යන්නද නිවැරදි කළා.',
-          en: 'Saṃsedaja birth (“rotten meat, rotten mī, village-gate drains”): the earlier correction had added “rotten food”, which is not in this Sinhala text; it was removed (“kuṇu mī” taken as “kuṇu minī”, rotten corpses). The mention of “rotten fish” in entry 2026-12-11-5 was also corrected.',
-          my: 'သံသေဒဇ ယောနိ — ယခင် ပြင်ဆင်ချက်တွင် ဤစင်္ဟလစာ၌ မပါသော “ပုပ်သော အစာ” ကို ထည့်မိခဲ့သည်။ ၎င်းကို ဖယ်ရှားခဲ့သည် (“ကုဏု မီ” ကို “ကုဏု မိနီ” ပုပ်သော အလောင်း ဟု ယူသည်)။ 2026-12-11-5 မှတ်စုရှိ “ပုပ်သောငါး” ကိုလည်း ပြင်ဆင်ခဲ့သည်။',
-          zh: '湿生（“腐肉、腐 mī、村门沟渠”）：先前的更正加入了此僧伽罗文所无的“腐食”，现已删除（“kuṇu mī”理解为“kuṇu minī”，腐尸）。2026-12-11-5 条目中的“腐鱼”亦已更正。',
-          'zh-Hant': '溼生（「腐肉、腐 mī、村門溝渠」）：先前的更正加入了此僧伽羅文所無的「腐食」，現已刪除（「kuṇu mī」理解為「kuṇu minī」，腐屍）。2026-12-11-5 條目中的「腐魚」亦已更正。'
-        },
-        before: 'rotten meat, rotten corpses, rotten food and in the drains',
-        after: 'rotten meat, rotten corpses and in the drains',
-        link: 'paramattha/rupa.html'
-      },
-      {
-        areas: ['paramattha'],
-        where: ['සතර පරමාර්ථ'],
-        what: {
           si: 'චිත්ත වීථි කොටසේ මූලාශ්‍ර සටහනේ සිංහලයේ නැති “(සම්පූර්ණ පාඨය දැනට සිංහලයෙන් පමණි)” යන වාක්‍යය ඉංග්‍රීසි, බුරුම සහ චීන පරිවර්තනවලින් ඉවත් කළා; චීන අකුරු “藉由” → “借由” (සරල), “游移” → “遊移” (සාම්ප්‍රදායික).',
           en: 'In the source note of the citta-vīthi section, the sentence “(The full text is currently available in Sinhala only.)”, which is not in the Sinhala, was removed from the English, Burmese and Chinese translations; Chinese characters “藉由” → “借由” (Simplified) and “游移” → “遊移” (Traditional).',
           my: 'စိတ္တဝီထိ အပိုင်း၏ မူရင်းမှတ်စုတွင် စင်္ဟလစာ၌ မပါသော “(စာသားအပြည့်အစုံကို ယခုအခါ စင်ဟာလ ဘာသာဖြင့်သာ ရရှိနိုင်သည်။)” ဟူသော ဝါကျကို အင်္ဂလိပ်၊ မြန်မာနှင့် တရုတ် ဘာသာပြန်များမှ ဖယ်ရှားခဲ့သည်။ တရုတ်အက္ခရာ “藉由” → “借由” (ရိုးရှင်း)၊ “游移” → “遊移” (ရိုးရာ)။',
@@ -177,11 +163,11 @@ window.MATIKA_UPDATES = [
         areas: ['duka', 'paramattha'],
         where: ['දුක මාතිකා', 'සතර පරමාර්ථ'],
         what: {
-          si: 'පරිවර්තනවල අර්ථ දෝෂ නිවැරදි කළා: “සුඛ වේදනා තෙසැට” යනු සුඛ වේදනා 63 යි (සිත් 63 නොවේ); “සප්තදශකය” යනු දශක සත යි (රූප 17 ක කලාපයක් නොවේ); “වස්තු පරිශ්‍රය දුරු කරයි” (කය වෙහෙසීම නොවේ); සංසේදජ යෝනිය — කුණු මස්, කුණු මිනී, ගම්දොර ගවරවල.',
-          en: 'Errors of meaning in the translations were corrected: “the sixty-three sukha vedanā” are 63 pleasant feelings (not 63 cittas); “sattadasaka” is seven decads (not a seventeen-rūpa group); “the base removes the danger (parissaya)” (not bodily exhaustion); saṃsedaja birth — in rotten meat, rotten corpses and the drains and pits at village gates.',
-          my: 'ဘာသာပြန်များရှိ အဓိပ္ပာယ် အမှားများကို ပြင်ဆင်ခဲ့သည် — “သုခဝေဒနာ ၆၃” သည် သုခဝေဒနာ ၆၃ ဖြစ်သည် (စိတ် ၆၃ မဟုတ်)၊ “သတ္တဒသက” သည် ဒသက ၇ ခု ဖြစ်သည် (ရုပ် ၁၇ ပါး အုပ်စု မဟုတ်)၊ “ဝတ္ထုသည် ဘေးရန် (ပရိဿယ) ကို ပယ်သည်” (ကိုယ်ပင်ပန်းခြင်း မဟုတ်)၊ သံသေဒဇ ယောနိ — ပုပ်သောအသား၊ ပုပ်သောအလောင်းနှင့် ရွာတံခါးဝရှိ မြောင်းကျင်းများ၌။',
-          zh: '已更正译文中的意义错误：“六十三乐受”是 63 种乐受（非 63 心）；“七十法聚”应为七个十法聚（非十七色聚）；“依处除去危难（parissaya）”（非身体疲劳）；湿生 — 生于腐肉、腐尸以及村门的沟渠坑洼中。',
-          'zh-Hant': '已更正譯文中的意義錯誤：「六十三樂受」是 63 種樂受（非 63 心）；「七十法聚」應為七個十法聚（非十七色聚）；「依處除去危難（parissaya）」（非身體疲勞）；濕生 — 生於腐肉、腐屍以及村門的溝渠坑窪中。'
+          si: 'පරිවර්තනවල අර්ථ දෝෂ නිවැරදි කළා: “සුඛ වේදනා තෙසැට” යනු සුඛ වේදනා 63 යි (සිත් 63 නොවේ); “සප්තදශකය” යනු දශක සත යි (රූප 17 ක කලාපයක් නොවේ); “වස්තු පරිශ්‍රය දුරු කරයි” (කය වෙහෙසීම නොවේ); සංසේදජ යෝනිය — කුණු මස්, කුණු මිනී, කුණු බොජුන්, ගම්දොර ගවරවල.',
+          en: 'Errors of meaning in the translations were corrected: “the sixty-three sukha vedanā” are 63 pleasant feelings (not 63 cittas); “sattadasaka” is seven decads (not a seventeen-rūpa group); “the base removes the danger (parissaya)” (not bodily exhaustion); saṃsedaja birth — in rotten meat, rotten corpses, rotten food and the drains and pits at village gates.',
+          my: 'ဘာသာပြန်များရှိ အဓိပ္ပာယ် အမှားများကို ပြင်ဆင်ခဲ့သည် — “သုခဝေဒနာ ၆၃” သည် သုခဝေဒနာ ၆၃ ဖြစ်သည် (စိတ် ၆၃ မဟုတ်)၊ “သတ္တဒသက” သည် ဒသက ၇ ခု ဖြစ်သည် (ရုပ် ၁၇ ပါး အုပ်စု မဟုတ်)၊ “ဝတ္ထုသည် ဘေးရန် (ပရိဿယ) ကို ပယ်သည်” (ကိုယ်ပင်ပန်းခြင်း မဟုတ်)၊ သံသေဒဇ ယောနိ — ပုပ်သောအသား၊ ပုပ်သောအလောင်း၊ ပုပ်သောအစာနှင့် ရွာတံခါးဝရှိ မြောင်းကျင်းများ၌။',
+          zh: '已更正译文中的意义错误：“六十三乐受”是 63 种乐受（非 63 心）；“七十法聚”应为七个十法聚（非十七色聚）；“依处除去危难（parissaya）”（非身体疲劳）；湿生 — 生于腐肉、腐尸、腐食以及村门的沟渠坑洼中。',
+          'zh-Hant': '已更正譯文中的意義錯誤：「六十三樂受」是 63 種樂受（非 63 心）；「七十法聚」應為七個十法聚（非十七色聚）；「依處除去危難（parissaya）」（非身體疲勞）；濕生 — 生於腐肉、腐屍、腐食以及村門的溝渠坑窪中。'
         },
         before: 'the 63 pleasant-feeling cittas / the septendecad (seventeen-rūpa group) / exhaustion of the body',
         after: 'the 63 pleasant feelings (sukha vedanā) / the seven decads (sattadasaka) / danger (parissaya)'
