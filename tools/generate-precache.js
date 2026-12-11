@@ -28,6 +28,7 @@ const CORE_ICONS = new Set(['favicon.svg', 'icon.svg', '50.png', '180.png', '192
 const isLater = f => {
   const rel = path.relative(ROOT, f).split(path.sep);
   if (rel[0] === 'assets' && rel[1] === 'i18n') return true;
+  if (rel[0] === 'data' && rel[1] === 'search' && /^search-index-(en|my|zh|zh-Hant)\.js$/.test(rel[2])) return true;   // සෙවුමේ පරිවර්තන දර්ශක
   if (rel[0] === 'assets' && rel[1] === 'icons') return !CORE_ICONS.has(rel[rel.length - 1]);
   return false;
 };
