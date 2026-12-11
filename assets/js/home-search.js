@@ -202,6 +202,15 @@
       var keep = (l === 'zh' || l === 'zh-Hant') ? l : zs[0];
       secIdx = secIdx.filter(function (i) { var g = zl(i); return !g || g === keep; });
     }
+    // සිංහල කොටසක් ගැළපුණු විට (සිංහල / රෝම පාළි විමසුම), තෝරාගත් භාෂාවේ එම කොටසේ පරිවර්තනය පෙන්වයි
+    if (code) {
+      secIdx = secIdx.map(function (i) {
+        if (h.R.secs[i].lg) return i;
+        var alt = null;
+        for (var k = 0; k < h.R.secs.length; k++) { var x = h.R.secs[k]; if (x.o === i && x.lg === l) return k; if (x.o === i && x.lg === 'en') alt = k; }
+        return alt != null ? alt : i;
+      }).filter(function (v, k, a) { return a.indexOf(v) === k; });
+    }
     secIdx = secIdx.slice(0, 2);
     var sn = secIdx.map(function (i) { var s = h.R.secs[i]; return '<p class="sr-snip"><b>' + esc(s.l) + '</b>' + snippet(s, toks) + '</p>'; }).join('');
     var href = esc(root() + e.l);
@@ -294,7 +303,7 @@
           var d = X.d[i], R = rows[i]; if (!d) continue;
           for (var j = 0; j < d.length; j++) {
             var nt = norm(d[j][1]);
-            R.secs.push({ l: d[j][0], t: d[j][1], nt: nt, lt: R.ln === null ? null : loose(nt), lg: lg });
+            R.secs.push({ l: d[j][0], t: d[j][1], nt: nt, lt: R.ln === null ? null : loose(nt), lg: lg, o: d[j][2] });
           }
         }
         trState[lg] = 2;

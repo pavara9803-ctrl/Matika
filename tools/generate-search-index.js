@@ -80,9 +80,11 @@ Object.keys(sab).forEach(k => {
 // ───────── පරමාර්ථ ─────────
 const P = 'paramattha/';
 // සිත්
+const CITTA_PA = new Map();   // සිත් 121 වගුවේ නම → පාළි නම (වගුව අනෙක් භාෂාවලදී පාළියෙන් පෙන්වන නිසා)
 const CT = g2('CITTA121_TABLE') || [];
 CT.forEach(sec => (sec.parts || []).forEach(part => (part.subs || []).forEach(sub => (sub.rows || []).forEach(r => {
   const ctx = ['සිත් 121', sec.title, part.title, sub.name].filter(Boolean).join(' › ');
+  CITTA_PA.set(clean((r.c || []).join(' ')), (r.p || []).join(' '));
   push('citta', (r.c || []).join(' '), ctx, P + 'citta.html#c' + r.n, '', [['පාලි', (r.p || []).join(' ')], ['අංකය', 'සිත ' + r.n]]);
 }))));
 (g2('cittaDetailData') || []).forEach(d => push('citta', d.title, 'සිත් › විස්තරය', P + 'citta.html', '', [['විස්තරය', plain(d.desc)]]));
@@ -190,18 +192,19 @@ const EP = [];
 }
 
 // භාෂා 4 ක නාම/සන්දර්භ පරිවර්තන (assets/i18n) — ඉංග්‍රීසි/බුරුම/චීන අකුරින් ද සෙවීමට
-const TRD = {};
+const LANGNAME = { e: 'en', m: 'my', z: 'zh', h: 'zh-Hant' };
+const TRD = {}, TRP = new Map();   // TRP: ශබ්දකෝෂය → ඉලක්කම් සහිත පාඨ සඳහා [RegExp, ආදේශය] (i18n.js lookup() මෙන්)
 const LANGS = { e: /^en-/, m: /^my-/, z: /^zh-(?!Hant)/, h: /^zh-Hant-/ };
 Object.keys(LANGS).forEach(code => {
-  const D = {}; const mx = { add(o) { Object.assign(D, o); }, addPatterns() {}, addRegex() {}, addPattern() {} };
+  const D = {}, P = []; const mx = { add(o) { Object.assign(D, o); }, addPatterns(a) { P.push(...a); }, addRegex() {}, addPattern() {}, t(x) { const k = String(x).replace(/\s+/g, ' ').trim(); return D[k] != null ? D[k] : x; }, lang() { return LANGNAME[code]; } };
   dir('assets/i18n').filter(f => LANGS[code].test(f)).forEach(f => { try { new Function('MX_I18N', 'window', fs.readFileSync(path.join(ROOT, 'assets/i18n/' + f), 'utf8'))(mx, {}); } catch (e) {} });
   const tr = s => s.split(' › ').map(x => D[x] || D[x.replace(/^\d+\.\s*/, '')] || x).join(' › ');
   E.concat(EP).forEach(e => { const n = D[e.n]; const c = tr(e.c); if (n || c !== e.c) e[code] = [n || '', c !== e.c ? c : '']; });
-  TRD[code] = D;
+  TRD[code] = D; TRP.set(D, P);
 });
 
 // ───────── විස්තර පාඨයේ පරිවර්තන (භාෂාවකට එක් ගොනුවක්: data/search/search-index-<භාෂාව>.js) ─────────
-//   E හි අනුපිළිවෙලටම: [ [ලේබලය, පරිවර්තිත පාඨය], ... ] හෝ 0. සෙවුම ඒ ඒ භාෂාවේ අකුරින් ලියූ විට (හෝ එම භාෂාව තෝරා ඇති විට) පූරණය වේ.
+//   E හි අනුපිළිවෙලටම: [ [ලේබලය, පරිවර්තිත පාඨය, මුල් කොටසේ අංකය], ... ] හෝ 0. සෙවුම ඒ ඒ භාෂාවේ අකුරින් ලියූ විට (හෝ එම භාෂාව තෝරා ඇති විට) පූරණය වේ.
 //   ඇප් එකේ තිරයේ පෙනෙන පරිවර්තනය (assets/i18n) ම භාවිත කරයි: පාඨයක් සම්පූර්ණයෙන්ම, නැත්නම් HTML පාඨ කොටස් (text node) අනුව.
 const SIN = /[\u0D80-\u0DFF]/;
 const nk = s => String(s).replace(/\s+/g, ' ').trim();
@@ -243,8 +246,12 @@ function trHtml(html, D) {
   })(parseHtml(html));
   return hit ? clean(out.join(' ').replace(/\s*·\s*(·\s*)+/g, ' · ').replace(/^\s*·\s*|\s*·\s*$/g, '')) : '';
 }
+function patTr(k, D) {
+  for (const [re, r] of TRP.get(D) || []) { re.lastIndex = 0; if (re.test(k)) { re.lastIndex = 0; try { return k.replace(re, r); } catch (e) { return null; } } }
+  return null;
+}
 function trPiece(raw, D) {
-  const v = D[nk(raw)] ?? D[nk(clean(raw))];
+  const v = D[nk(raw)] ?? D[nk(clean(raw))] ?? patTr(nk(clean(raw)), D);
   if (v != null) return clean(deTag(v));
   if (PLAIN.has(raw)) return trHtml(PLAIN.get(raw), D);
   if (/<[a-z]/i.test(raw)) return trHtml(raw, D);
@@ -255,6 +262,7 @@ function trText(text, D) {
   if (pieces) return Array.from(new Set(pieces.map(p => trPiece(p, D)).filter(Boolean))).join(' · ');
   return trPiece(text, D);
 }
+const PS = (() => { const w = {}; new Function('window', 'globalThis', fs.readFileSync(path.join(ROOT, 'assets/js/pali-script.js'), 'utf8'))(w, w); return w.PaliScript; })();
 const LCODE = { e: 'en', m: 'my', z: 'zh', h: 'zh-Hant' };
 // i18n ශබ්දකෝෂවල නැති කොටස් ලේබල
 const LBLTR = {
@@ -265,9 +273,18 @@ const LBLTR = {
 const lblTr = (l, D, code) => D[l] || (LBLTR[l] && LBLTR[l]['emzh'.indexOf(code)]) || l;
 Object.keys(LCODE).forEach(code => {
   const D = TRD[code]; let n = 0;
+  // පිටු ශීර්ෂ වැනි (inline අංග සහිත) නම්: block යතුරෙන් පරිවර්තනය
+  const trName = x => { if (!SIN.test(x)) return ''; const v = PLAIN.has(x) ? trHtml('<div>' + PLAIN.get(x) + '</div>', D) || trPiece(x, D) : trPiece(x, D); return v && !SIN.test(v) ? v : ''; };
+  E.concat(EP).forEach(e => {
+    const cur = e[code] || ['', ''];
+    const pa = CITTA_PA.get(e.n);
+    const nn = cur[0] || (pa ? (code === 'm' ? PS.toMyanmar(pa) : pa) : trName(e.n));
+    const cc = cur[1] || (SIN.test(e.c) ? e.c.split(' › ').map(x => trName(x) || x).join(' › ') : '');
+    if (nn || (cc && cc !== e.c)) e[code] = [nn, cc !== e.c ? cc : ''];
+  });
   const T = E.map(e => {
     const out = [];
-    e.s.forEach(([l, t]) => { if (!SIN.test(t)) return; const x = trText(t, D); if (x && x.replace(/[\u0D80-\u0DFF]/g, '').length > x.length * 0.6) out.push([lblTr(l, D, code), x]); });
+    e.s.forEach(([l, t], si) => { if (!SIN.test(t)) return; const x = trText(t, D); if (x && x.replace(/[\u0D80-\u0DFF]/g, '').length > x.length * 0.6) out.push([lblTr(l, D, code), x, si]); });
     if (out.length) n++;
     return out.length ? out : 0;
   });
@@ -283,3 +300,4 @@ fs.writeFileSync(path.join(ROOT, 'data/search/search-index-pali.js'), outP);
 console.log('✅ පාළි දර්ශකය: ' + EP.length + ' ඡේද · ' + (outP.length / 1024).toFixed(0) + ' KB');
 const by = {}; E.forEach(e => by[e.y] = (by[e.y] || 0) + 1);
 console.log('✅ සෙවුම් දර්ශකය: ' + E.length + ' සටහන් ' + JSON.stringify(by) + ' · ' + (out.length / 1024).toFixed(0) + ' KB');
+
