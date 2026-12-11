@@ -26,6 +26,57 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-11-2',
+    date: '2026-12-11',
+    title: {
+      si: 'ඉංග්‍රීසි පරිවර්තනය — වැරදි සංඛ්‍යා, රෝම අකුරින් තිබූ සිංහල සහ පරිවර්තනය නොවූ නිර්වාණ ඡේද නිවැරදි කිරීම',
+      en: 'English translation — wrong numbers, Sinhala left in Roman letters and untranslated Nibbāna paragraphs corrected',
+      my: 'အင်္ဂလိပ်ဘာသာပြန် — မှားယွင်းသော ကိန်းဂဏန်းများ၊ ရောမအက္ခရာဖြင့် ကျန်ရှိနေသော စင်္ဟလစာများနှင့် ဘာသာမပြန်ရသေးသော နိဗ္ဗာန်စာပိုဒ်များကို ပြင်ဆင်ခြင်း',
+      zh: '英文翻译 — 更正错误数字、以罗马字残留的僧伽罗文以及未翻译的涅槃段落',
+      'zh-Hant': '英文翻譯 — 更正錯誤數字、以羅馬字殘留的僧伽羅文以及未翻譯的涅槃段落'
+    },
+    items: [
+      {
+        areas: ['tika', 'duka', 'suttanta'],
+        where: ['තික මාතිකා', 'දුක මාතිකා', 'සූත්‍රාන්තික දුක'],
+        what: {
+          si: 'පරිවර්තනවල සංඛ්‍යා සිංහලයට නොගැළපුණු තැන් නිවැරදි කළා: “සමවිසි / සමවිස්ස” (20) 24 ලෙස, “සතිස” (36) 37 ලෙස, “සවිස්ස” (26) 24 ලෙස තිබුණි.',
+          en: 'Numbers in the translations that did not match the Sinhala were corrected: “සමවිසි / සමවිස්ස” (20) had been given as 24, “සතිස” (36) as 37 and “සවිස්ස” (26) as 24.',
+          my: 'ဘာသာပြန်များတွင် စင်္ဟလနှင့် မကိုက်ညီသော ကိန်းဂဏန်းများကို ပြင်ဆင်ခဲ့သည် — “සමවිසි / සමවිස්ස” (၂၀) ကို ၂၄၊ “සතිස” (၃၆) ကို ၃၇၊ “සවිස්ස” (၂၆) ကို ၂၄ ဟု ဖော်ပြထားခဲ့သည်။',
+          zh: '译文中与僧伽罗文不符的数字已更正：“සමවිසි / සමවිස්ස”（20）曾译为 24，“සතිස”（36）曾译为 37，“සවිස්ස”（26）曾译为 24。',
+          'zh-Hant': '譯文中與僧伽羅文不符的數字已更正：「සමවිසි / සමවිස්ස」（20）曾譯為 24，「සතිස」（36）曾譯為 37，「සවිස්ස」（26）曾譯為 24。'
+        },
+        before: 'the 24 associated cetasikas excluding diṭṭhi / the 37 cetasikas associated with them / the 24 cetasikas excluding vicikicchā',
+        after: 'the 20 associated cetasikas excluding diṭṭhi / the 36 cetasikas associated with them / the 26 cetasikas excluding vicikicchā'
+      },
+      {
+        areas: ['tika', 'duka', 'suttanta'],
+        where: ['තික මාතිකා', 'දුක මාතිකා', 'සූත්‍රාන්තික දුක'],
+        what: {
+          si: 'ඉංග්‍රීසි දසුනේ ඉංග්‍රීසියට පරිවර්තනය නොකර රෝම අකුරින් පමණක් ලියා තිබූ සිංහල පාඨ 19 ක් (උදා: “පළමු / දෙවන / තෙවන ක්‍රමය”, “නාස්තික දෘෂ්ටිය”, “සත්වැනි ජවනය”) ඉංග්‍රීසියට පරිවර්තනය කළා.',
+          en: 'In the English view, 19 Sinhala texts that had only been written in Roman letters (for example “first / second / third method”, “nihilistic view”, “the seventh javana”) are now translated into English.',
+          my: 'အင်္ဂလိပ်မြင်ကွင်းတွင် ရောမအက္ခရာဖြင့်သာ ရေးထားခဲ့သော စင်္ဟလစာ ၁၉ ခု (ဥပမာ “ပထမ / ဒုတိယ / တတိယ နည်း”၊ “နတ္ထိကဒိဋ္ဌိ”၊ “သတ္တမဇောသည်”) ကို အင်္ဂလိပ်ဘာသာသို့ ပြန်ဆိုခဲ့သည်။',
+          zh: '英文界面中 19 处仅以罗马字书写的僧伽罗文（例如“第一 / 第二 / 第三方法”、“断见”、“第七速行”）现已译成英文。',
+          'zh-Hant': '英文介面中 19 處僅以羅馬字書寫的僧伽羅文（例如「第一 / 第二 / 第三方法」、「斷見」、「第七速行」）現已譯成英文。'
+        },
+        before: 'maggahetuka (paḷamu kramaya) / nāstika drusṭiya / satvāni javanaya',
+        after: 'maggahetuka (first method) / Nihilistic view (natthika-diṭṭhi) / The seventh javana'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['සතර පරමාර්ථ', 'නිබ්බාන පරමාර්ථය'],
+        what: {
+          si: 'නිර්වාණ පිටුවේ ඡේද 6 ක් ඉංග්‍රීසි (සහ අනෙක් භාෂා) දසුනේ සිංහලෙන්ම පෙනුණි. ඒවායේ පරිවර්තන පැරණි සිංහල පාඨයකට බැඳී තිබූ නිසා නිවැරදි සිංහල පාඨයට බැඳ, “මඟනුවණැසින්” යන්න ද “eye of path-knowledge” ලෙස නිවැරදි කළා.',
+          en: 'Six paragraphs of the Nibbāna page were still shown in Sinhala in the English (and other-language) view, because their translations were tied to an older Sinhala text. They are now tied to the corrected Sinhala, and “මඟනුවණැසින්” is now rendered “with the eye of path-knowledge”.',
+          my: 'နိဗ္ဗာန်စာမျက်နှာရှိ စာပိုဒ် ၆ ခုသည် ဘာသာပြန်များ စင်္ဟလစာဟောင်းနှင့် ချိတ်ထားသဖြင့် အင်္ဂလိပ် (နှင့် အခြားဘာသာ) မြင်ကွင်းတွင် စင်္ဟလဖြင့်သာ ပေါ်နေခဲ့သည်။ ယခု မှန်ကန်သော စင်္ဟလစာနှင့် ချိတ်ပြီး “မဂ်ဉာဏ်မျက်စိ” ဟုလည်း ပြင်ဆင်ခဲ့သည်။',
+          zh: '涅槃页面中有 6 个段落在英文（及其他语言）界面中仍显示僧伽罗文，因为其译文对应的是旧的僧伽罗文本。现已改为对应更正后的僧伽罗文，并将“මඟනුවණැසින්”译为“道智之眼”。',
+          'zh-Hant': '涅槃頁面中有 6 個段落在英文（及其他語言）介面中仍顯示僧伽羅文，因為其譯文對應的是舊的僧伽羅文本。現已改為對應更正後的僧伽羅文，並將「මඟනුවණැසින්」譯為「道智之眼」。'
+        },
+        link: 'paramattha/nibbana.html'
+      }
+    ]
+  },
+  {
     id: '2026-12-11-1',
     date: '2026-12-11',
     title: {
