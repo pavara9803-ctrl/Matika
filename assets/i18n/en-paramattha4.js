@@ -250,7 +250,7 @@ MX_I18N.add({
   "4. සායිතුකාමතානිදානකම්මජභූතපදට්ඨානා": "4. sāyitukāmatānidānakammajabhūtapadaṭṭhānā",
   "2. ඵොට්ඨබ්බේසු ආවිඤ්ඡනරසෝ": "2. phoṭṭhabbesu āviñchanaraso",
   "4. ඵුසිතුකාමතානිදානකම්මජභූතපදට්ඨානෝ": "4. phusitukāmatānidānakammajabhūtapadaṭṭhāno",
-  "\"රුප්පතීති භවෙ රූපං විකාර පච්චයෙ සති, රූපරූපං තථා රූප පරියාපන්නතො පරං\"": "\"ruppatiti heva rūpaṃ vikāra pavatteya sati - rūparūpaṃ tathā rūpa pariyāpannetā paraṃ\"",
+  "\"රුප්පතීති භවෙ රූපං විකාර පච්චයෙ සති, රූපරූපං තථා රූප පරියාපන්නතො පරං\"": "\"ruppatīti bhave rūpaṃ vikāra paccaye sati, rūparūpaṃ tathā rūpa pariyāpannato paraṃ\"",
   "<1>7. ආහාර රූප 1:</1> <2>කබලීකාර ආහාරය</2>": "<1>7. One nutriment rūpa:</1> <2>physical nutriment (kabaḷīkāra-āhāra)</2>",
   "• <1>මහාභූත සාමාන්‍ය</1> - මහා භූත බඳු වූ බැවින්": "• <1>Mahābhūta-sāmañña</1> - because they resemble the great spirits (mahābhūta)",
   "<1>පඨවි නම්:</1> කවර දෙයක හෝ පවත්නා කැකුළු බව හෙවත් තද ගතියයි.": "<1>Paṭhavī means:</1> the hardness, the firm quality, present in anything at all.",
@@ -384,3 +384,17 @@ MX_I18N.add({
   "(චතුරාර්‍ය්‍ය සත්‍යය — රේරුකානේ චන්දවිමල හිමි)": "(Caturārya Satya — Ven. Rerukāne Chandavimala Thera)"
 });
 /* ==== /NIBBANA EXTRA ==== */
+/* ==== TRANSLATION FIX 3 (auto) ==== */
+MX_I18N.add({
+  "රසය": "Taste",
+  "නිප්ඵන්න": "Nipphanna (concretely produced)",
+  "අනිප්ඵන්න": "Anipphanna (non-concretely produced)",
+  "විස්ථාර ක්‍රමයට": "extended method",
+  "ගැළපෙන චෛතසිකයක් නැත. නම සිංහලෙන් හෝ පාළි රෝම අකුරින් (උදා: phassa) ලියන්න.": "No matching cetasika. Type the name in Sinhala or in romanized Pāli (e.g. phassa)."
+});
+MX_I18N.addPatterns([
+  [/^(නිප්ඵන්න|අනිප්ඵන්න) › (.+)$/, function (m, a, b) { return MX_I18N.t(a) + ' › ' + MX_I18N.t(b); }],
+  [/^සමඟ යෙදෙන චෛතසික — නියත (\d+) \+ විටෙක (\d+)$/, function (m, a, b) { return 'Associated cetasikas — fixed ' + a + ' + variable ' + b; }],
+  [/^සෙවුමට ගැළපෙන චෛතසික (\d+)ක් ඇත\.$/, function (m, n) { return n + ' cetasikas match the search.'; }]
+]);
+/* ==== /TRANSLATION FIX 3 ==== */
