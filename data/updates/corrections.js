@@ -26,6 +26,74 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-11-7',
+    date: '2026-12-11',
+    title: {
+      si: 'අනෙකුත් භාෂා පරිවර්තන — පරීක්ෂාවේ ඉතිරි වූ අර්ථ දෝෂ සහ අමතර වාක්‍යයක් නිවැරදි කිරීම',
+      en: 'Other-language translations — remaining errors of meaning from the review and an extra sentence corrected',
+      my: 'အခြားဘာသာ ဘာသာပြန်များ — စစ်ဆေးချက်မှ ကျန်ရှိသော အဓိပ္ပာယ် အမှားများနှင့် ပိုလျှံသော ဝါကျတစ်ကြောင်းကို ပြင်ဆင်ခြင်း',
+      zh: '其他语言译文 — 更正审查中剩余的意义错误及一处多余的句子',
+      'zh-Hant': '其他語言譯文 — 更正審查中剩餘的意義錯誤及一處多餘的句子'
+    },
+    items: [
+      {
+        areas: ['tika'],
+        where: ['තික මාතිකා', 'විශේෂ කරුණු'],
+        what: {
+          si: 'උපාදින්න ත්‍රිකයේ ත්‍රිකමුක්ත පාඨය: පරිවර්තනවල “උපාදින්න සහ උපාදානිය ඉන් පිටත ධර්මයක් නැත” ලෙස තිබුණි; සිංහලයෙන් කියන්නේ “උපාදින්න වූත් අනුපාදානිය වූත්” ධර්ම කොටසක් නැති බවයි.',
+          en: 'Triplet-free note of the Upādinna triplet: the translations said “there is no dhamma outside upādinna and anupādāniya”; the Sinhala says there is no class of dhammas that is “both upādinna and anupādāniya”.',
+          my: 'ဥပါဒိန္န တိက၏ တိကမုတ္တ စာသား — ဘာသာပြန်များတွင် “ဥပါဒိန္န၊ ဥပါဒါနိယ အပြင်ဘက်တွင် ဓမ္မ မရှိ” ဟု ဖော်ပြထားခဲ့သည်။ စင်္ဟလစာက “ဥပါဒိန္န ဖြစ်လျက် အနုပါဒါနိယ ဖြစ်သော” ဓမ္မအမျိုးအစား မရှိကြောင်း ဆိုသည်။',
+          zh: '被取三法的离三法说明：译文曾作“在被取与非可取之外没有法”；僧伽罗文所说的是没有“既是被取又是非可取”的法。',
+          'zh-Hant': '被取三法的離三法說明：譯文曾作「在被取與非可取之外沒有法」；僧伽羅文所說的是沒有「既是被取又是非可取」的法。'
+        },
+        before: 'Since there is no special dhamma outside upādinna and anupādāniya',
+        after: 'Since there is no class of dhammas that is upādinna-anupādāniya (both clung-to and not conducive to clinging)',
+        link: 'matika/tika-matika.html?t=3&p=2&open=vishesha'
+      },
+      {
+        areas: ['tika'],
+        where: ['තික මාතිකා', 'විශේෂ කරුණු'],
+        what: {
+          si: 'උප්පන්න ත්‍රිකයේ ත්‍රිකමුක්ත පාඨය: අතීත සිත් 89, චෛතසික 52, රූප 28 ත්‍රික පද තුනට “ඇතුළත් නිසා” ත්‍රිකමුක්ත නොවන ලෙස පරිවර්තනය වී තිබුණි; සිංහලයෙන් කියන්නේ ඒවා පද තුනට ඇතුළත් නොවුණත් ඒ හේතුවෙන් ත්‍රිකමුක්ත ලෙස නොගත යුතු බවයි.',
+          en: 'Triplet-free note of the Uppanna triplet: the translations said the 89 past cittas, 52 cetasikas and 28 rūpas are not triplet-free “because they are not excluded” from the three terms; the Sinhala says that although they are not included in the three terms, they should not on that account be taken as triplet-free.',
+          my: 'ဥပ္ပန္န တိက၏ တိကမုတ္တ စာသား — အတီတ စိတ် ၈၉၊ စေတသိက် ၅၂၊ ရုပ် ၂၈ တို့သည် ပုဒ်သုံးခုမှ “မချန်လှပ်ထားသောကြောင့်” တိကမုတ္တ မဟုတ်ဟု ဘာသာပြန်ထားခဲ့သည်။ စင်္ဟလစာက ၎င်းတို့သည် ပုဒ်သုံးခုတွင် မပါဝင်သော်လည်း ထိုအကြောင်းကြောင့် တိကမုတ္တအဖြစ် မယူရဟု ဆိုသည်။',
+          zh: '已生三法的离三法说明：译文曾说过去的 89 心、52 心所与 28 色“因为没有被排除在三个术语之外”而不是离三法；僧伽罗文所说的是，它们虽然不包含在三个术语之中，但不应因此被取为离三法。',
+          'zh-Hant': '已生三法的離三法說明：譯文曾說過去的 89 心、52 心所與 28 色「因為沒有被排除在三個術語之外」而不是離三法；僧伽羅文所說的是，它們雖然不包含在三個術語之中，但不應因此被取為離三法。'
+        },
+        before: 'should not be taken as a triplet-free term, since they are not excluded from the three terms of this triplet',
+        after: 'Although … are not included in the three terms of this triplet, they should not on that account be taken as a triplet-free term',
+        link: 'matika/tika-matika.html?t=16&p=0&open=vishesha'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['සතර පරමාර්ථ'],
+        what: {
+          si: 'සංසේදජ යෝනිය (“කුණු මස්, කුණු මී, ගම්දාර ගවර”): පෙර නිවැරදි කිරීමේදී සිංහලයේ නැති “කුණු බොජුන්” පරිවර්තනයට එක් වී තිබුණි; එය ඉවත් කළා (“කුණු මී” “කුණු මිනී” ලෙස ගත්තා). 2026-12-11-5 සටහනේ “කුණු මාළු” යන්නද නිවැරදි කළා.',
+          en: 'Saṃsedaja birth (“rotten meat, rotten mī, village-gate drains”): the earlier correction had added “rotten food”, which is not in this Sinhala text; it was removed (“kuṇu mī” taken as “kuṇu minī”, rotten corpses). The mention of “rotten fish” in entry 2026-12-11-5 was also corrected.',
+          my: 'သံသေဒဇ ယောနိ — ယခင် ပြင်ဆင်ချက်တွင် ဤစင်္ဟလစာ၌ မပါသော “ပုပ်သော အစာ” ကို ထည့်မိခဲ့သည်။ ၎င်းကို ဖယ်ရှားခဲ့သည် (“ကုဏု မီ” ကို “ကုဏု မိနီ” ပုပ်သော အလောင်း ဟု ယူသည်)။ 2026-12-11-5 မှတ်စုရှိ “ပုပ်သောငါး” ကိုလည်း ပြင်ဆင်ခဲ့သည်။',
+          zh: '湿生（“腐肉、腐 mī、村门沟渠”）：先前的更正加入了此僧伽罗文所无的“腐食”，现已删除（“kuṇu mī”理解为“kuṇu minī”，腐尸）。2026-12-11-5 条目中的“腐鱼”亦已更正。',
+          'zh-Hant': '溼生（「腐肉、腐 mī、村門溝渠」）：先前的更正加入了此僧伽羅文所無的「腐食」，現已刪除（「kuṇu mī」理解為「kuṇu minī」，腐屍）。2026-12-11-5 條目中的「腐魚」亦已更正。'
+        },
+        before: 'rotten meat, rotten corpses, rotten food and in the drains',
+        after: 'rotten meat, rotten corpses and in the drains',
+        link: 'paramattha/rupa.html'
+      },
+      {
+        areas: ['paramattha'],
+        where: ['සතර පරමාර්ථ'],
+        what: {
+          si: 'චිත්ත වීථි කොටසේ මූලාශ්‍ර සටහනේ සිංහලයේ නැති “(සම්පූර්ණ පාඨය දැනට සිංහලයෙන් පමණි)” යන වාක්‍යය ඉංග්‍රීසි, බුරුම සහ චීන පරිවර්තනවලින් ඉවත් කළා; චීන අකුරු “藉由” → “借由” (සරල), “游移” → “遊移” (සාම්ප්‍රදායික).',
+          en: 'In the source note of the citta-vīthi section, the sentence “(The full text is currently available in Sinhala only.)”, which is not in the Sinhala, was removed from the English, Burmese and Chinese translations; Chinese characters “藉由” → “借由” (Simplified) and “游移” → “遊移” (Traditional).',
+          my: 'စိတ္တဝီထိ အပိုင်း၏ မူရင်းမှတ်စုတွင် စင်္ဟလစာ၌ မပါသော “(စာသားအပြည့်အစုံကို ယခုအခါ စင်ဟာလ ဘာသာဖြင့်သာ ရရှိနိုင်သည်။)” ဟူသော ဝါကျကို အင်္ဂလိပ်၊ မြန်မာနှင့် တရုတ် ဘာသာပြန်များမှ ဖယ်ရှားခဲ့သည်။ တရုတ်အက္ခရာ “藉由” → “借由” (ရိုးရှင်း)၊ “游移” → “遊移” (ရိုးရာ)။',
+          zh: '心路部分的来源说明中，僧伽罗文所无的“（全文目前仅有僧伽罗文。）”一句已从英文、缅文与中文译文中删除；中文字“藉由”→“借由”（简体）、“游移”→“遊移”（繁体）。',
+          'zh-Hant': '心路部分的來源說明中，僧伽羅文所無的「（全文目前僅有僧伽羅文。）」一句已從英文、緬文與中文譯文中刪除；中文字「藉由」→「借由」（簡體）、「游移」→「遊移」（繁體）。'
+        },
+        before: '(The full text is currently available in Sinhala only.)',
+        link: 'paramattha/citta.html#sec-vithi'
+      }
+    ]
+  },
+  {
     id: '2026-12-11-6',
     date: '2026-12-11',
     title: {
@@ -109,11 +177,11 @@ window.MATIKA_UPDATES = [
         areas: ['duka', 'paramattha'],
         where: ['දුක මාතිකා', 'සතර පරමාර්ථ'],
         what: {
-          si: 'පරිවර්තනවල අර්ථ දෝෂ නිවැරදි කළා: “සුඛ වේදනා තෙසැට” යනු සුඛ වේදනා 63 යි (සිත් 63 නොවේ); “සප්තදශකය” යනු දශක සත යි (රූප 17 ක කලාපයක් නොවේ); “වස්තු පරිශ්‍රය දුරු කරයි” (කය වෙහෙසීම නොවේ); සංසේදජ යෝනිය — කුණු මස්, කුණු මී, ගම්දොර ගවරවල.',
-          en: 'Errors of meaning in the translations were corrected: “the sixty-three sukha vedanā” are 63 pleasant feelings (not 63 cittas); “sattadasaka” is seven decads (not a seventeen-rūpa group); “the base removes the danger (parissaya)” (not bodily exhaustion); saṃsedaja birth — in rotten meat, rotten fish and the drains and pits at village gates.',
-          my: 'ဘာသာပြန်များရှိ အဓိပ္ပာယ် အမှားများကို ပြင်ဆင်ခဲ့သည် — “သုခဝေဒနာ ၆၃” သည် သုခဝေဒနာ ၆၃ ဖြစ်သည် (စိတ် ၆၃ မဟုတ်)၊ “သတ္တဒသက” သည် ဒသက ၇ ခု ဖြစ်သည် (ရုပ် ၁၇ ပါး အုပ်စု မဟုတ်)၊ “ဝတ္ထုသည် ဘေးရန် (ပရိဿယ) ကို ပယ်သည်” (ကိုယ်ပင်ပန်းခြင်း မဟုတ်)၊ သံသေဒဇ ယောနိ — ပုပ်သောအသား၊ ပုပ်သောငါးနှင့် ရွာတံခါးဝရှိ မြောင်းကျင်းများ၌။',
-          zh: '已更正译文中的意义错误：“六十三乐受”是 63 种乐受（非 63 心）；“七十法聚”应为七个十法聚（非十七色聚）；“依处除去危难（parissaya）”（非身体疲劳）；湿生 — 生于腐肉、腐鱼以及村门的沟渠坑洼中。',
-          'zh-Hant': '已更正譯文中的意義錯誤：「六十三樂受」是 63 種樂受（非 63 心）；「七十法聚」應為七個十法聚（非十七色聚）；「依處除去危難（parissaya）」（非身體疲勞）；濕生 — 生於腐肉、腐魚以及村門的溝渠坑窪中。'
+          si: 'පරිවර්තනවල අර්ථ දෝෂ නිවැරදි කළා: “සුඛ වේදනා තෙසැට” යනු සුඛ වේදනා 63 යි (සිත් 63 නොවේ); “සප්තදශකය” යනු දශක සත යි (රූප 17 ක කලාපයක් නොවේ); “වස්තු පරිශ්‍රය දුරු කරයි” (කය වෙහෙසීම නොවේ); සංසේදජ යෝනිය — කුණු මස්, කුණු මිනී, ගම්දොර ගවරවල.',
+          en: 'Errors of meaning in the translations were corrected: “the sixty-three sukha vedanā” are 63 pleasant feelings (not 63 cittas); “sattadasaka” is seven decads (not a seventeen-rūpa group); “the base removes the danger (parissaya)” (not bodily exhaustion); saṃsedaja birth — in rotten meat, rotten corpses and the drains and pits at village gates.',
+          my: 'ဘာသာပြန်များရှိ အဓိပ္ပာယ် အမှားများကို ပြင်ဆင်ခဲ့သည် — “သုခဝေဒနာ ၆၃” သည် သုခဝေဒနာ ၆၃ ဖြစ်သည် (စိတ် ၆၃ မဟုတ်)၊ “သတ္တဒသက” သည် ဒသက ၇ ခု ဖြစ်သည် (ရုပ် ၁၇ ပါး အုပ်စု မဟုတ်)၊ “ဝတ္ထုသည် ဘေးရန် (ပရိဿယ) ကို ပယ်သည်” (ကိုယ်ပင်ပန်းခြင်း မဟုတ်)၊ သံသေဒဇ ယောနိ — ပုပ်သောအသား၊ ပုပ်သောအလောင်းနှင့် ရွာတံခါးဝရှိ မြောင်းကျင်းများ၌။',
+          zh: '已更正译文中的意义错误：“六十三乐受”是 63 种乐受（非 63 心）；“七十法聚”应为七个十法聚（非十七色聚）；“依处除去危难（parissaya）”（非身体疲劳）；湿生 — 生于腐肉、腐尸以及村门的沟渠坑洼中。',
+          'zh-Hant': '已更正譯文中的意義錯誤：「六十三樂受」是 63 種樂受（非 63 心）；「七十法聚」應為七個十法聚（非十七色聚）；「依處除去危難（parissaya）」（非身體疲勞）；濕生 — 生於腐肉、腐屍以及村門的溝渠坑窪中。'
         },
         before: 'the 63 pleasant-feeling cittas / the septendecad (seventeen-rūpa group) / exhaustion of the body',
         after: 'the 63 pleasant feelings (sukha vedanā) / the seven decads (sattadasaka) / danger (parissaya)'

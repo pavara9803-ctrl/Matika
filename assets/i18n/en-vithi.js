@@ -652,7 +652,7 @@ MX_I18N.add({
 
 /* ==== VITHI-FULL (auto) ==== */
 MX_I18N.add({
- "මූලාශ්‍රය: <1>අභිධර්ම චිත්තවීථි විනිශ්චය</1> — පූජ්‍ය කඩුවෙල අතුලඤාණ හිමි සම්පාදිත (පළමු මුද්‍රණය 2026 ජුනි; ISBN 978-624-6357-14-6; ථෙරවාද ප්‍රකාශන සමිතිය, සද්ධාතිස්සාරාම මහාවිහාරය, කටුකැලියාව, අනුරාධපුරය). මෙම කොටසෙහි ඇත්තේ අවසරය ඇතිව ඇතුළත් කළ එම ග්‍රන්ථයේ සම්පූර්ණ පාඨයයි. වීථි රූපසටහන් සහ වගු මෙහි නැවත සකස් කර ඇත; පොතේ හමු වූ මුද්‍රණ දෝෂ කිහිපයක් නිවැරදි කර ඇත.": "Source: <1>Abhidharma Cittavīthi Viniścaya</1> — compiled by Ven. Kaduwela Athulagnana (first printing June 2026; ISBN 978-624-6357-14-6; Theravāda Prakāśana Samiti, Saddhātissārāma Mahāvihāra, Katukeliyawa, Anuradhapura). This section contains the full text of that book, included with permission. The vīthi charts and tables have been re-drawn here, and a few misprints found in the book have been corrected. (The full text is currently available in Sinhala only.)"
+ "මූලාශ්‍රය: <1>අභිධර්ම චිත්තවීථි විනිශ්චය</1> — පූජ්‍ය කඩුවෙල අතුලඤාණ හිමි සම්පාදිත (පළමු මුද්‍රණය 2026 ජුනි; ISBN 978-624-6357-14-6; ථෙරවාද ප්‍රකාශන සමිතිය, සද්ධාතිස්සාරාම මහාවිහාරය, කටුකැලියාව, අනුරාධපුරය). මෙම කොටසෙහි ඇත්තේ අවසරය ඇතිව ඇතුළත් කළ එම ග්‍රන්ථයේ සම්පූර්ණ පාඨයයි. වීථි රූපසටහන් සහ වගු මෙහි නැවත සකස් කර ඇත; පොතේ හමු වූ මුද්‍රණ දෝෂ කිහිපයක් නිවැරදි කර ඇත.": "Source: <1>Abhidharma Cittavīthi Viniścaya</1> — compiled by Ven. Kaduwela Athulagnana (first printing June 2026; ISBN 978-624-6357-14-6; Theravāda Prakāśana Samiti, Saddhātissārāma Mahāvihāra, Katukeliyawa, Anuradhapura). This section contains the full text of that book, included with permission. The vīthi charts and tables have been re-drawn here, and a few misprints found in the book have been corrected."
 });
 /* ==== /VITHI-FULL ==== */
 
