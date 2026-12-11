@@ -38,7 +38,7 @@ window.MATIKA_UPDATES = [
     items: [
       {
         areas: ['tika', 'duka', 'suttanta'],
-        where: ['තික මාතිකා', 'දුක මාතිකා', 'සූත්‍රාන්තික දුක'],
+        where: ['තික මාතිකා', 'දුක මාතිකා', 'සුත්තන්ත මාතිකා'],
         what: {
           si: 'පරිවර්තනවල සංඛ්‍යා සිංහලයට නොගැළපුණු තැන් නිවැරදි කළා: “සමවිසි / සමවිස්ස” (20) 24 ලෙස, “සතිස” (36) 37 ලෙස, “සවිස්ස” (26) 24 ලෙස තිබුණි.',
           en: 'Numbers in the translations that did not match the Sinhala were corrected: “සමවිසි / සමවිස්ස” (20) had been given as 24, “සතිස” (36) as 37 and “සවිස්ස” (26) as 24.',
@@ -51,7 +51,7 @@ window.MATIKA_UPDATES = [
       },
       {
         areas: ['tika', 'duka', 'suttanta'],
-        where: ['තික මාතිකා', 'දුක මාතිකා', 'සූත්‍රාන්තික දුක'],
+        where: ['තික මාතිකා', 'දුක මාතිකා', 'සුත්තන්ත මාතිකා'],
         what: {
           si: 'ඉංග්‍රීසි දසුනේ ඉංග්‍රීසියට පරිවර්තනය නොකර රෝම අකුරින් පමණක් ලියා තිබූ සිංහල පාඨ 19 ක් (උදා: “පළමු / දෙවන / තෙවන ක්‍රමය”, “නාස්තික දෘෂ්ටිය”, “සත්වැනි ජවනය”) ඉංග්‍රීසියට පරිවර්තනය කළා.',
           en: 'In the English view, 19 Sinhala texts that had only been written in Roman letters (for example “first / second / third method”, “nihilistic view”, “the seventh javana”) are now translated into English.',
@@ -64,7 +64,7 @@ window.MATIKA_UPDATES = [
       },
       {
         areas: ['paramattha'],
-        where: ['සතර පරමාර්ථ', 'නිබ්බාන පරමාර්ථය'],
+        where: ['නිබ්බාන'],
         what: {
           si: 'නිර්වාණ පිටුවේ ඡේද 6 ක් ඉංග්‍රීසි (සහ අනෙක් භාෂා) දසුනේ සිංහලෙන්ම පෙනුණි. ඒවායේ පරිවර්තන පැරණි සිංහල පාඨයකට බැඳී තිබූ නිසා නිවැරදි සිංහල පාඨයට බැඳ, “මඟනුවණැසින්” යන්න ද “eye of path-knowledge” ලෙස නිවැරදි කළා.',
           en: 'Six paragraphs of the Nibbāna page were still shown in Sinhala in the English (and other-language) view, because their translations were tied to an older Sinhala text. They are now tied to the corrected Sinhala, and “මඟනුවණැසින්” is now rendered “with the eye of path-knowledge”.',

@@ -34,6 +34,7 @@ MX_I18N.add({
  "දුක මාතිකා": "Duka Matika",
  "ගොච්ඡක 13 ට අයත් දුක මාතිකා 100 හි පද සහ ස්වරූපාර්ථ": "Terms and essential meanings of the 100 dyad matikas belonging to the 13 Gocchakas",
  "සුත්තන්ත මාතිකා": "Suttanta Matika",
+ "නිබ්බාන": "Nibbāna",
  "සුත්තන්තික මාතිකා පද සහ ස්වරූපාර්ථ": "Suttanta matika terms and essential meanings",
  "සතර පරමාර්ථ": "The Four Ultimate Realities",
  "අභිධර්ම මාතිකා අධ්‍යනය පිණිස උපාකාරී වන චිත්ත, චෛතසික, රූප සහ නිබ්බාන යන පරමාර්ථ ධර්ම විභාගය": "Analysis of the ultimate realities — consciousness, mental factors, matter and Nibbāna — that support the study of the Abhidhamma Matika",
