@@ -44,6 +44,7 @@ MX_I18N.add({
  "අධිපති ධර්ම සතර:": "The four dominant factors (adhipati):",
  "ප්‍රතිඵලය:": "Result:",
  "දත්ත නොමැත": "No data",
+ "දත්ත නොමැත.": "No data.",
  "ප්‍රතිඵල හමු විය": "results found",
  "විස්තරය": "Details",
  "ලක්ඛණ": "Characteristic",
@@ -64,6 +65,7 @@ MX_I18N.add({
 MX_I18N.addPatterns([
   [/^ත්‍රිකය (\d+)$/, 'Triplet $1'],
   [/^පද (\d+) කින් යුක්ත මාතිකා$/, 'Matika with $1 terms'],
+  [/^(\d+) පද$/, '$1 terms'],
   [/^සෙවුමට ගැළපෙන (සිත්|රූප|චෛතසික) (\d+)ක් ඇත\.$/, function (m, u, n) {
     return n + ' matching ' + ({ 'සිත්': 'cittas', 'රූප': 'rūpas', 'චෛතසික': 'cetasikas' }[u] || u) + ' found.'; }],
   [/^ගැළපෙන (සිත්|රූප|චෛතසික) නැත\. වෙනත් වචනයක් ලියා බලන්න\.$/, function (m, u) {
