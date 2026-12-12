@@ -26,6 +26,42 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-12-2',
+    date: '2026-12-12',
+    title: {"si": "දුක මාතිකා — අනෙකුත් භාෂා පරිවර්තන දෝෂ සහ පිට්ඨි දුකයේ ගණන් තුනක් නිවැරදි කිරීම", "en": "Duka Mātikā — translation errors in the other languages and three Piṭṭhi Duka counts corrected", "my": "ဒုက မာတိကာ — အခြားဘာသာ ဘာသာပြန် အမှားများနှင့် ပိဋ္ဌိဒုက အရေအတွက် သုံးခု ပြင်ဆင်ခြင်း", "zh": "二法论母 — 更正其他语言的译文错误及背面二法中的三个数目", "zh-Hant": "二法論母 — 更正其他語言的譯文錯誤及背面二法中的三個數目"},
+    items: [
+      {
+        areas: ["duka"],
+        where: ["දුක මාතිකා"],
+        what: {"si": "මිශ්‍රක දුකවල විස්තරය (“X දුකයෙහි Y දුකයාගේ Z පදය බහා සකස් වන මිශ්‍රක දුක”) ඉංග්‍රීසි, බුරුම සහ චීන පරිවර්තනවල වැරදි ලෙස, එනම් දුකයන් මාරු වී තිබුණි. සිංහලයේ අර්ථයට ගැළපෙන සේ සියලු මිශ්‍රක දුක (ස්ථාන 65 ක් පමණ) නිවැරදි කළා.", "en": "The description of each mixed duka (“formed by inserting term Z of duka Y into duka X”) had the dukas the wrong way round in the English, Burmese and Chinese. All mixed dukas (about 65 places) now follow the Sinhala.", "my": "ရောနှောဒုက တစ်ခုစီ၏ ဖော်ပြချက်တွင် ဒုကများ ပြောင်းပြန်ဖြစ်နေခဲ့သည်။ ရောနှောဒုက အားလုံး (နေရာ ၆၅ ခုခန့်) ကို စင်္ဟလစာအတိုင်း ပြင်ဆင်ခဲ့သည်။", "zh": "英文、缅文与中文对每个混合二法的说明（“将第 Y 个二法的第 Z 项置入第 X 个二法而成”）把二法的先后弄反了；现已依僧伽罗文更正全部混合二法（约 65 处）。", "zh-Hant": "英文、緬文與中文對每個混合二法的說明（「將第 Y 個二法的第 Z 項置入第 X 個二法而成」）把二法的先後弄反了；現已依僧伽羅文更正全部混合二法（約 65 處）。"},
+        before: "A mixed duka formed by taking the second term of the second duka of the first.",
+        after: "A mixed duka formed by inserting the second term of the second duka into the first duka."
+      },
+      {
+        areas: ["duka"],
+        where: ["දුක මාතිකා", "01. හේතු ගොච්ඡකය", "08. නීවරණ ගොච්ඡකය"],
+        what: {"si": "චීන පරිවර්තනයේ අහේතුක සිත් 18 හි ස්වරූපාර්ථයේ මෝහය වැරදි ලෙස තිබුණි; එය “ඡන්දය හැර චෛතසික 12 ද, මෝහ මූල සිත් දෙකේ මෝහය ද” ලෙස නිවැරදි කළා. බුරුම පරිවර්තනයේ නීවරණ වර්ජිත චෛතසික 46 ලෙස තිබූ ගණන සිංහලයේ මෙන් 44 ලෙස නිවැරදි කළා.", "en": "In the Chinese, the essential meaning for the 18 rootless cittas had the delusion wrong; it now reads “the 12 cetasikas other than desire, and the delusion in the two delusion-rooted cittas”. In the Burmese, the count of cetasikas excluding the hindrances read 46; it is now 44, as in the Sinhala.", "my": "တရုတ်ဘာသာပြန်တွင် အဟိတ်စိတ် ၁၈ ပါး၏ မောဟ ဖော်ပြချက် မှားနေခဲ့သည်ကို ပြင်ဆင်ခဲ့သည်။ နီဝရဏ ကြဉ်သော စေတသိက် ၄၆ ပါးကို စင်္ဟလစာအတိုင်း ၄၄ ပါးဟု ပြင်ဆင်ခဲ့သည်။", "zh": "中文中 18 个无因心的自性义把痴写错了，现改为“除欲之外的 12 个心所、两个痴根心中的痴”。缅文中除盖之外的心所数目原作 46，现依僧伽罗文改为 44。", "zh-Hant": "中文中 18 個無因心的自性義把癡寫錯了，現改為「除欲之外的 12 個心所、兩個癡根心中的癡」。緬文中除蓋之外的心所數目原作 46，現依僧伽羅文改為 44。"},
+        before: "စေတသိက် ၄၆ ပါး",
+        after: "စေတသိက် ၄၄ ပါး"
+      },
+      {
+        areas: ["duka"],
+        where: ["දුක මාතිකා"],
+        what: {"si": "චීන පරිවර්තනයේ පද: චිත්තසමුට්ඨාන “心所生” වෙනුවට “心等起”, උපාදින්න “被执取” වෙනුවට “执受”, ස්වරූපාර්ථ “究竟义” වෙනුවට “自性义”, නීවරණ හා කායගන්ථ නම්, ඒකුප්පාද, අඤ්ඤසමාන චෛතසික. ඉංග්‍රීසියේ කලින් සොයාගත් දෝෂ 50 කට ආසන්න ප්‍රමාණයක් ද නිවැරදි කළා. පරිවර්තනය නොවූ “දුක N” ගණන, මිශ්‍රක දුක ශීර්ෂය සහ “ස්වරූපාර්ථය ඇතුළත් කර නැත” පණිවුඩය ද පරිවර්තනය කළා.", "en": "Chinese terms corrected: cittasamuṭṭhāna 心等起 (not 心所生), upādinna 执受 (not 被执取), svarūpārtha 自性义 (not 究竟义), hindrance and bodily-tie names, ekuppāda and the aññasamāna cetasikas. About 50 earlier English Duka errors are also fixed, and the untranslated “Duka N” count, mixed-duka heading and “Essential meaning not yet added” message are now translated.", "my": "တရုတ် ဝေါဟာရများ၊ အင်္ဂလိပ် အမှား ၅၀ ခန့်နှင့် ဘာသာမပြန်ရသေးသော ခေါင်းစဉ်များကို ပြင်ဆင်ခဲ့သည်။", "zh": "更正中文术语：心等起（原作心所生）、执受（原作被执取）、自性义（原作究竟义）、盖与身系的名称、同生（ekuppāda）及通他心所。另修正约 50 处英文错误，并译出“二法 N”计数、混合二法标题及“尚未录入自性义”提示。", "zh-Hant": "更正中文術語：心等起（原作心所生）、執受（原作被執取）、自性義（原作究竟義）、蓋與身繫的名稱、同生（ekuppāda）及通他心所。另修正約 50 處英文錯誤，並譯出「二法 N」計數、混合二法標題及「尚未錄入自性義」提示。"},
+        before: "心所生之法",
+        after: "心等起之法"
+      },
+      {
+        areas: ["duka"],
+        where: ["දුක මාතිකා", "13. පිට්ඨි දුකය"],
+        what: {"si": "සිංහල මූලයේ ම ගණන් තුනක් එම පදයේ ම අභිධෙය්‍ය ලැයිස්තුවට හා ගණනට පටහැනි විය: අවිතර්ක සිත් “සැට” → “සැටසය” (66), විතර්ක වර්ජිත චෛතසික “තෙතිස්” → “සත්තිස්” (37), විතර්ක විචාර වර්ජිත චෛතසික “තෙතිස්” → “සතිස්” (36). පරිවර්තන ද ඒ අනුව නිවැරදි කළා.", "en": "Three counts in the Sinhala source itself contradicted the term’s own denotation list and count: avitakka cittas “60” → 66, cetasikas excluding vitakka “33” → 37, and cetasikas excluding vitakka and vicāra “33” → 36. The translations now match.", "my": "စင်္ဟလ မူရင်းရှိ အရေအတွက် သုံးခုကို ပြင်ဆင်ခဲ့သည်- အဝိတက်စိတ် ၆၀ → ၆၆၊ ဝိတက် ကြဉ်သော စေတသိက် ၃၃ → ၃၇၊ ဝိတက် ဝိစာရ ကြဉ်သော စေတသိက် ၃၃ → ၃၆။", "zh": "僧伽罗文原文中有三个数目与该词本身的所指义列表及计数相矛盾：无寻心“60”→ 66，除寻之外的心所“33”→ 37，除寻、伺之外的心所“33”→ 36。译文亦已相应更正。", "zh-Hant": "僧伽羅文原文中有三個數目與該詞本身的所指義列表及計數相矛盾：無尋心「60」→ 66，除尋之外的心所「33」→ 37，除尋、伺之外的心所「33」→ 36。譯文亦已相應更正。"},
+        before: "අවිතර්ක සිත් සැට දෙනා ද, විතර්ක වර්ජිත තෙතිස් චෛතසික",
+        after: "අවිතර්ක සිත් සැටසය දෙනා ද, විතර්ක වර්ජිත සත්තිස් චෛතසික",
+        link: "matika/duka-matika.html?g=13&d=5&k=1"
+      }
+    ]
+  },
+  {
     id: '2026-12-12-1',
     date: '2026-12-12',
     title: {"si": "තික මාතිකා — අනෙකුත් භාෂා පරිවර්තන දෝෂ නිවැරදි කිරීම", "en": "Tika Mātikā — translation errors in the other languages corrected", "my": "တိက မာတိကာ — အခြားဘာသာ ဘာသာပြန် အမှားများ ပြင်ဆင်ခြင်း", "zh": "三法论母 — 更正其他语言的译文错误", "zh-Hant": "三法論母 — 更正其他語言的譯文錯誤"},

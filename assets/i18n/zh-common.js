@@ -332,7 +332,7 @@ MX_I18N.add({
  "06. ඕඝ ගොච්ඡකය": "06. 暴流类（Ogha Gocchaka）",
  "07. යෝග ගොච්ඡකය": "07. 轭类（Yoga Gocchaka）",
  "08. නීවරණ ගොච්ඡකය": "08. 盖类（Nīvaraṇa Gocchaka）",
- "09. පරාමාස ගොච්ඡකය": "09. 取着类（Parāmāsa Gocchaka）",
+ "09. පරාමාස ගොච්ඡකය": "09. 执取类（Parāmāsa Gocchaka）",
  "10. මහන්තර දුකය": "10. 大间二法（Mahantara Duka）",
  "11. උපාදාන ගොච්ඡකය": "11. 取类（Upādāna Gocchaka）",
  "12. කිලෙස ගොච්ඡකය": "12. 烦恼类（Kilesa Gocchaka）",
