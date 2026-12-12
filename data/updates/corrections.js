@@ -26,6 +26,44 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-12-1',
+    date: '2026-12-12',
+    title: {"si": "තික මාතිකා — අනෙකුත් භාෂා පරිවර්තන දෝෂ නිවැරදි කිරීම", "en": "Tika Mātikā — translation errors in the other languages corrected", "my": "တိက မာတိကာ — အခြားဘာသာ ဘာသာပြန် အမှားများ ပြင်ဆင်ခြင်း", "zh": "三法论母 — 更正其他语言的译文错误", "zh-Hant": "三法論母 — 更正其他語言的譯文錯誤"},
+    items: [
+      {
+        areas: ["tika"],
+        where: ["තික මාතිකා", "22. සනිදස්සන ත්‍රිකය", "අනිදස්සනසප්පටිඝා ධම්මා"],
+        what: {"si": "“දැකිය හැකි භාවය යන ආරම්මණ ශක්තිය නැත්තා වූ” යන්න රූපාරම්මණයට අයත් ලෙස ඉංග්‍රීසි, බුරුම සහ චීන පරිවර්තනවල තිබුණි. සිංහලයේ මෙන් එය සෙසු රූප 27 ට අයත් ලෙස නිවැරදි කළා.", "en": "The English, Burmese and Chinese said the visible-form object lacks the object-power of being visible. As in the Sinhala, it is now the remaining 27 rūpas that lack it.", "my": "မြင်နိုင်သော အာရုံစွမ်း မရှိခြင်းကို ရူပါရုံနှင့် ဆက်စပ်ထားခဲ့သည်။ စင်္ဟလစာအတိုင်း ကျန်သော ရုပ် ၂၇ ပါးနှင့် ဆက်စပ်အောင် ပြင်ဆင်ခဲ့သည်။", "zh": "英文、缅文与中文曾把“缺乏可见之所缘力”说成是色所缘的性质；现已依僧伽罗文改为其余 27 种色的性质。", "zh-Hant": "英文、緬文與中文曾把「缺乏可見之所緣力」說成是色所緣的性質；現已依僧伽羅文改為其餘 27 種色的性質。"},
+        before: "the 27 rūpas other than the visible-form object, which lacks the object-power of being visible",
+        after: "the remaining 27 rūpas, which (unlike the visible-form object) lack the object-power of being visible",
+        link: "matika/tika-matika.html?t=21&p=1&open=abhidheya"
+      },
+      {
+        areas: ["tika"],
+        where: ["තික මාතිකා", "01. කුසල ත්‍රිකය", "කුසලා ධම්මා"],
+        what: {"si": "කුස නම් ප්‍රඥාවෙන් “ගත යුතු, පැවැත්විය යුතු” යන්න කෙලෙස්වලට අයත් ලෙස පරිවර්තනවල තිබුණි. ලියාලිය යුත්තේ කෙලෙස් ද, ගත යුත්තේ හා පැවැත්විය යුත්තේ කුසල ධර්ම ද බව නිවැරදි කළා.", "en": "The translations said the defilements are to be taken up and maintained by wisdom. Now only the wearing away applies to the defilements; the kusala states are what is taken up and maintained.", "my": "ကိလေသာများကို ယူအပ်၊ ဆောင်ရွက်အပ်သည်ဟု ဖြစ်နေခဲ့သည်။ ယခု ယူအပ်၊ ဆောင်ရွက်အပ်သည်မှာ ကုသိုလ်တရားများဖြစ်ကြောင်း ပြင်ဆင်ခဲ့သည်။", "zh": "译文曾说烦恼应由慧所取、所持；现已改为：烦恼应被磨灭，而善法应由此慧所取、所持行。", "zh-Hant": "譯文曾說煩惱應由慧所取、所持；現已改為：煩惱應被磨滅，而善法應由此慧所取、所持行。"},
+        before: "the defilements are to be worn away, taken up and maintained by that wisdom",
+        after: "the defilements are to be worn away by that wisdom, and these states are to be taken up and maintained by it",
+        link: "matika/tika-matika.html?t=0&p=0&open=nirukthi"
+      },
+      {
+        areas: ["tika"],
+        where: ["තික මාතිකා", "06. විතර්ක ත්‍රිකය", "16. මග්ගාරම්මණ ත්‍රිකය", "15. මිච්ඡත්ත ත්‍රිකය"],
+        what: {"si": "තවත් අර්ථ දෝෂ: සම්ප්‍රයෝගය “සහජාත” ලෙස පැහැදිලි කර තිබීම (06), “මාර්ගය ප්‍රත්‍ය අර්ථයෙන් හේතු වේ” යන්න පෙරළී තිබීම (16), උපපජ්ජවේදනීය කර්මය “subsequently-effective” ලෙස තිබීම (15).", "en": "Other meaning errors: sampayoga was glossed with the words for sahajāta (06); “the path is a cause in the sense of a condition” was reversed (16); upapajjavedanīya kamma read as “subsequently-effective” (15).", "my": "အခြား အနက်အမှားများ (၀၆၊ ၁၆၊ ၁၅) ကို ပြင်ဆင်ခဲ့သည်။", "zh": "其他意义错误：相应（sampayoga）曾以“俱生”解释（06）；“道以缘之义为其因”曾被颠倒（16）。", "zh-Hant": "其他意義錯誤：相應（sampayoga）曾以「俱生」解釋（06）；「道以緣之義為其因」曾被顛倒（16）。"},
+        before: "sampayoga — that is, by arising together and so on",
+        after: "sampayoga — that is, by way of same arising (ekuppāda) and so on",
+        link: "matika/tika-matika.html?t=5&p=0"
+      },
+      {
+        areas: ["tika"],
+        where: ["තික මාතිකා"],
+        what: {"si": "චීන පරිවර්තනයේ වචන දෝෂ: විසිට්ඨ “殊胜” (උසස්) ලෙස තිබීම, සංකිලෙසික “能杂染” ලෙස තිබීම, “නිවැරදි අර්ථ දැක්වීම” මාතෘකාව, නික්ෂේප කාණ්ඩය, මච්ඡරිය “අත් නොහැරීම”, සහ ඉංග්‍රීසියේ පරිවර්තනය නොකළ ප්‍රත්‍යුප්පන්න මාතෘකා.", "en": "Word errors, mostly in the Chinese: visiṭṭha as “excellent”, saṃkilesika as “able to defile”, the heading “Correct definition”, the Nikkhepa-kaṇḍa, macchariya “not left out”; and untranslated paccuppanna headings in the English.", "my": "တရုတ်နှင့် အင်္ဂလိပ် စကားလုံး အမှားအချို့ကို ပြင်ဆင်ခဲ့သည်။", "zh": "中文用词错误：visiṭṭha 误作“殊胜”、saṃkilesika 误作“能杂染”、“正确的释义”标题、《法集论·概说品》、悭“不略去”等。", "zh-Hant": "中文用詞錯誤：visiṭṭha 誤作「殊勝」、saṃkilesika 誤作「能雜染」、「正確的釋義」標題、《法集論·概說品》、慳「不略去」等。"},
+        before: "杂染且能杂染之法",
+        after: "杂染且可杂染之法"
+      }
+    ]
+  },
+  {
     id: '2026-12-11-11',
     date: '2026-12-11',
     title: {
