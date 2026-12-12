@@ -199,7 +199,7 @@ MX_I18N.add({
  "පද දෙකට": "To the two terms",
  "තෝරාගත් මාතිකා පදය": "Selected matika term",
  "පදයේ අර්ථය": "Meaning of the term",
- "නිරුක්ති · අභිධෙය්‍ය · සංග්‍රහ · විශේෂ සටහන්": "Etymology · Denotation · Combinations · Special notes",
+ "නිරුක්ති · අභිධෙය්‍ය · සංග්‍රහ · විශේෂ සටහන්": "Etymology · Denotation · Classification (saṅgaha) · Special notes",
  "ස්වරූපාර්ථ": "Essential meaning (Svarūpārtha)",
  "දුක මුක්ත ධර්ම": "Dhammas free from the Duka",
  "මෙම දුකයට ඇතුළත් නොවන ධර්ම": "Dhammas not included in this dyad",
