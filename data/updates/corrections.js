@@ -26,6 +26,35 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-12-3',
+    date: '2026-12-12',
+    title: {"si": "සුත්තන්ත මාතිකා — අනෙකුත් භාෂා පරිවර්තන දෝෂ නිවැරදි කිරීම", "en": "Suttanta Mātikā — translation errors in the other languages corrected", "my": "သုတ္တန္တ မာတိကာ — အခြားဘာသာ ဘာသာပြန် အမှားများ ပြင်ဆင်ခြင်း", "zh": "经教论母 — 更正其他语言的译文错误", "zh-Hant": "經教論母 — 更正其他語言的譯文錯誤"},
+    items: [
+      {
+        areas: ["suttanta"],
+        where: ["සුත්තන්ත මාතිකා"],
+        what: {"si": "මද්දව පදයේ “කාය මුදුතා - චිත්ත මුදුතා චෛතසික දෙක” යන්න සියලු භාෂාවල “සංසිඳීම” (tranquillity / 轻安, එනම් පස්සද්ධි) ලෙස වැරදියට පරිවර්තනය වී තිබුණි. එය “මෘදු බව” (softness) ලෙස නිවැරදි කළා.", "en": "In the maddava term, “the two cetasikas kāyamudutā and cittamudutā” had been translated in every language as tranquillity (轻安, which is passaddhi). It now reads softness of the mental body and of the mind.", "my": "မဒ္ဒဝ ပုဒ်ရှိ ကာယမုဒုတာ၊ စိတ္တမုဒုတာ စေတသိက် နှစ်ပါးကို ငြိမ်းအေးခြင်း (ပဿဒ္ဓိ) ဟု မှားယွင်းစွာ ဘာသာပြန်ထားခဲ့သည်ကို နူးညံ့ခြင်း ဟု ပြင်ဆင်ခဲ့သည်။", "zh": "柔和（maddava）一词中“身柔软与心柔软两个心所”在各语言中都被误译为“轻安”（即 passaddhi），现改为身柔软与心柔软。", "zh-Hant": "柔和（maddava）一詞中「身柔軟與心柔軟兩個心所」在各語言中都被誤譯為「輕安」（即 passaddhi），現改為身柔軟與心柔軟。"},
+        before: "The two cetasikas: tranquillity (softness) of body and of mind.",
+        after: "The two cetasikas kāyamudutā and cittamudutā (softness of the mental body and of the mind).",
+        link: "matika/suttanta-matika.html?d=23&p=1"
+      },
+      {
+        areas: ["suttanta"],
+        where: ["සුත්තන්ත මාතිකා"],
+        what: {"si": "ඉංග්‍රීසි, බුරුම සහ චීන පරිවර්තනවල තවත් දෝෂ 50 කට ආසන්න ප්‍රමාණයක් නිවැරදි කළා: “ශීලාදී ගුණයෙන් උසස් උතුමන්” (ආර්යයන් නොවේ), මාර්ග ඵල ඥාන (“දෙක” නොවේ), මනෝමය ඍද්ධිය, කිත්තිම නාම, පඤ්ඤත්තිපථා, විමුත්ති, චීන පද (知罪善巧, 是处善巧, 戒本, 经教, 有见, 和蔼, 戒思). පරිවර්තනය නොවූ “දත්ත නොමැත.” හා “N පද” පණිවුඩ ද පරිවර්තනය කළා.", "en": "About 50 more errors fixed in the English, Burmese and Chinese: persons superior in virtue (not noble ones), the path and fruition knowledges (not “two”), mind-made psychic power, kittima names, paññattipathā, vimutti, and Chinese terms (知罪善巧, 是处善巧, 戒本, 经教, 有见, 和蔼, 戒思). The untranslated “No data.” and “N terms” labels are now translated.", "my": "အင်္ဂလိပ်၊ မြန်မာနှင့် တရုတ် ဘာသာပြန်များရှိ အမှား ၅၀ ခန့်နှင့် ဘာသာမပြန်ရသေးသော “ဒေတာ မရှိပါ” နှင့် “ပုဒ် N ခု” စာသားများကို ပြင်ဆင်ခဲ့သည်။", "zh": "另修正英文、缅文与中文约 50 处错误：德行等方面卓越的上位者（非圣者）、道智与果智（非“两种智”）、意所成神变智、假立名、paññattipathā、vimutti，以及中文术语（知罪善巧、是处善巧、戒本、经教、有见、和蔼、戒思）。并译出“无数据。”与“N 个术语”。", "zh-Hant": "另修正英文、緬文與中文約 50 處錯誤：德行等方面卓越的上位者（非聖者）、道智與果智（非「兩種智」）、意所成神變智、假立名、paññattipathā、vimutti，以及中文術語（知罪善巧、是處善巧、戒本、經教、有見、和藹、戒思）。並譯出「無數據。」與「N 個術語」。"},
+        before: "The two knowledges of path and fruition",
+        after: "The path and fruition knowledges"
+      },
+      {
+        areas: ["suttanta"],
+        where: ["සුත්තන්ත මාතිකා"],
+        what: {"si": "සිංහල මූලයේ පාළි මුද්‍රණ දෝෂ දෙකක් නිවැරදි කළා: “උචචතෙ” → “උච්චතෙ”, “සමෙථො” → “සමථො”.", "en": "Two Pali typos in the Sinhala source fixed: “ucacate” → “uccate” and “sametho” → “samatho”.", "my": "စင်္ဟလ မူရင်းရှိ ပါဠိ စာလုံးပေါင်း အမှား နှစ်ခု (uccate, samatho) ကို ပြင်ဆင်ခဲ့သည်။", "zh": "更正僧伽罗文原文中的两处巴利拼写错误：ucacate → uccate，sametho → samatho。", "zh-Hant": "更正僧伽羅文原文中的兩處巴利拼寫錯誤：ucacate → uccate，sametho → samatho。"},
+        before: "උචචතෙ‘ති",
+        after: "උච්චතෙ‘ති"
+      }
+    ]
+  },
+  {
     id: '2026-12-12-2',
     date: '2026-12-12',
     title: {"si": "දුක මාතිකා — අනෙකුත් භාෂා පරිවර්තන දෝෂ සහ පිට්ඨි දුකයේ ගණන් තුනක් නිවැරදි කිරීම", "en": "Duka Mātikā — translation errors in the other languages and three Piṭṭhi Duka counts corrected", "my": "ဒုက မာတိကာ — အခြားဘာသာ ဘာသာပြန် အမှားများနှင့် ပိဋ္ဌိဒုက အရေအတွက် သုံးခု ပြင်ဆင်ခြင်း", "zh": "二法论母 — 更正其他语言的译文错误及背面二法中的三个数目", "zh-Hant": "二法論母 — 更正其他語言的譯文錯誤及背面二法中的三個數目"},
