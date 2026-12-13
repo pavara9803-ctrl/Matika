@@ -165,7 +165,7 @@ MX_I18N.add({
  "විඤ්ඤාණක්ඛන්ධෝ": "Viññāṇakkhandho",
  "මනායතනය": "Manāyatana (mind base)",
  "ධම්මායතනය": "Dhammāyatana (dhamma base)",
- "මනෝවිඤ්ඤාණ ධාතුව": "Manoviññāṇa element",
+ "මනෝවිඤ්ඤාණ ධාතුව": "Mind-consciousness element (manoviññāṇa-dhātu)",
  "ධම්ම ධාතුව": "Dhamma element",
  "දුක්ඛ සත්‍යය": "Truth of suffering (dukkha-sacca)",
  "සමුදය සත්‍යය": "Truth of origin (samudaya-sacca)",
