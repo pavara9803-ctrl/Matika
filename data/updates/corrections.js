@@ -25,6 +25,32 @@
 //   සටහනක් එක් කළ පසු:  node tools/generate-precache.js   (offline cache නැවත ජනනය)
 // ============================================================
 window.MATIKA_UPDATES = [
+  {
+    id: '2026-12-13',
+    date: '2026-12-13',
+    title: {
+      si: 'චීන පරිවර්තන — ධාතු 18 අතර “රූප ධාතුව” සඳහා පදය',
+      en: 'Chinese translations — the term for rūpa-dhātu among the 18 elements',
+      my: 'တရုတ်ဘာသာပြန်များ — ဓာတ် ၁၈ ပါးထဲရှိ ရူပဓာတ်အတွက် ဝေါဟာရ',
+      zh: '中文译文 — 十八界中“色界”（rūpa-dhātu）的译名',
+      'zh-Hant': '中文譯文 — 十八界中「色界」（rūpa-dhātu）的譯名'
+    },
+    items: [
+      {
+        areas: ['tika', 'duka', 'suttanta', 'sabbattika'],
+        where: ['ධාතු වශයෙන්'],
+        what: {
+          si: 'ධාතු 18 අතර “රූප ධාතුව” (වර්ණ රූපය) චීන පරිවර්තනවල “色界” ලෙස තිබුණි. එම පදයෙන් සාමාන්‍යයෙන් රූප ලෝකය (රූපාවචර) අදහස් වන නිසා “色所缘界 / 色所緣界” ලෙස වෙනස් කළා.',
+          en: 'Among the 18 elements, rūpa-dhātu (the visible-form element) was rendered “色界” in Chinese. As that term usually means the fine-material realm (rūpāvacara), it was changed to “色所缘界 / 色所緣界”.',
+          my: 'ဓာတ် ၁၈ ပါးထဲရှိ ရူပဓာတ် (ရူပါရုံ) ကို တရုတ်ဘာသာဖြင့် “色界” ဟု ပြန်ဆိုထားသည်။ ထိုဝေါဟာရသည် များသောအားဖြင့် ရူပဘုံ (ရူပါဝစရ) ကို ဆိုလိုသဖြင့် “色所缘界 / 色所緣界” ဟု ပြောင်းလဲပြီ။',
+          zh: '十八界中的 rūpa-dhātu（色所缘）在中文中曾译为“色界”。由于该词通常指色界天（rūpāvacara），现改为“色所缘界”。',
+          'zh-Hant': '十八界中的 rūpa-dhātu（色所緣）在中文中曾譯為「色界」。由於該詞通常指色界天（rūpāvacara），現改為「色所緣界」。'
+        },
+        before: '色界（rūpa-dhātu）',
+        after: '色所缘界（rūpa-dhātu）'
+      }
+    ]
+  },
 {
 id: '2026-12-12',
 date: '2026-12-12',
