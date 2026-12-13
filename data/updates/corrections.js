@@ -26,6 +26,31 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-13-2',
+    date: '2026-12-13',
+    title: {
+      si: 'ඉංග්‍රීසි පරිවර්තනය — චිත්තවීථි පද විවරණ ඡේද',
+      en: 'English translation — word-explanation paragraphs in the citta-vīthi section',
+      my: 'အင်္ဂလိပ်ဘာသာပြန် — စိတ်ဝီထိ အပိုင်းရှိ ပုဒ်ဖွင့်ဆိုချက် စာပိုဒ်များ',
+      zh: '英文译文 — 心路部分的词义解说段落',
+      'zh-Hant': '英文譯文 — 心路部分的詞義解說段落'
+    },
+    items: [
+      {
+        areas: ['paramattha'],
+        where: ['සතර පරමාර්ථ', 'චිත්තවීථි'],
+        what: {
+          si: 'ඉංග්‍රීසි භාෂාව තෝරාගත් විට චිත්තවීථි කොටසේ පද විවරණ ඡේද 17ක් (සම්පටිච්ඡන, සන්තීරණ, වොත්ථපන, ජවන, තදාරම්මණ, පරිකර්ම, උපචාර, අනුලෝම, ගෝත්‍රභූ, අභිඥා ආදිය) සිංහලෙන්ම පෙනුණි. දැන් ඒවා ඉංග්‍රීසියෙන් පෙනේ.',
+          en: 'With English selected, 17 word-explanation paragraphs in the citta-vīthi section (receiving, investigating, determining, javana, registration, preparation, access, conformity, change-of-lineage, direct knowledges etc.) were shown in Sinhala. They are now shown in English.',
+          my: 'အင်္ဂလိပ်ဘာသာ ရွေးထားသောအခါ စိတ်ဝီထိ အပိုင်းရှိ ပုဒ်ဖွင့်ဆိုချက် စာပိုဒ် ၁၇ ပိုဒ် (သမ္ပဋိစ္ဆန၊ သန္တီရဏ၊ ဝုဋ္ဌော၊ ဇော၊ တဒါရုံ၊ ပရိကမ္မ၊ ဥပစာ၊ အနုလုံ၊ ဂေါတြဘူ၊ အဘိညာဉ် စသည်) ကို သီဟိုဠ်ဘာသာဖြင့်သာ ပြသခဲ့သည်။ ယခု အင်္ဂလိပ်ဘာသာဖြင့် ပြသပြီ။',
+          zh: '选择英文时，心路部分的 17 段词义解说（领受、推度、确定、速行、彼所缘、遍作、近行、随顺、种姓、神通等）仍以僧伽罗文显示；现已以英文显示。',
+          'zh-Hant': '選擇英文時，心路部分的 17 段詞義解說（領受、推度、確定、速行、彼所緣、遍作、近行、隨順、種姓、神通等）仍以僧伽羅文顯示；現已以英文顯示。'
+        },
+        link: 'paramattha/citta.html#sec-vithi'
+      }
+    ]
+  },
+  {
     id: '2026-12-13',
     date: '2026-12-13',
     title: {
