@@ -1,40 +1,73 @@
 # භාවිතය:  python3 tools/icon/generate-icons.py
-# tools/icon/icon-source.jpg (ලා ක්‍රීම් පසුබිම, කොන්වල මල් සැරසිලි, වර්ණවත් ධර්ම චක්‍රය + රෝස නෙලුම් මල + පොත)
+# tools/icon/icon-source.png (දුඹුරු රවුම් කොන් රාමුව, ක්‍රීම් පසුබිම, දුඹුරු ධර්ම චක්‍රය + විවෘත පොත)
 # වෙතින් ඇප් එකේ සියලු icon ප්‍රමාණ ජනනය කරයි.
+#   FRAMED : මුල් රූපය — රාමුවෙන් පිටත කළු කොන් විනිවිද කර ඇත (රවුම් කොන් icon)
+#   CLEAN  : රාමුව ඉවත් කර ක්‍රීම් පසුබිම පමණක් (maskable / රවුම් icon — OS එකම හැඩය කපයි)
 import base64, glob, io, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 ICONS = os.path.join(ROOT, 'assets', 'icons')
-SRC = Image.open(os.path.join(os.path.dirname(__file__), 'icon-source.jpg')).convert('RGB')
-
-# මූලාශ්‍රයේ ස්ථාන (source px)
-FRAME_R = 0.20                      # රවුම් කොන් සහිත icon වල කොන් අරය (පළලේ අනුපාතයක් ලෙස)
-CORE_C = (1003, 1012)               # ධර්ම චක්‍රය + නෙලුම + පොත මධ්‍යය
+SRC = Image.open(os.path.join(os.path.dirname(__file__), 'icon-source.png')).convert('RGB')
+A = np.asarray(SRC).astype(np.int16)
+N = SRC.width
 M = 2048                            # master ප්‍රමාණය
+FRAME_C = (118, 43, 1)              # රාමුවේ දුඹුරු වර්ණය
 
-# පසුබිමේ සාමාන්‍ය වර්ණය (Wide tile පිරවීමට)
-_edge = np.asarray(SRC.crop((900, 100, 1100, 300))).reshape(-1, 3)  # සැරසිලි නැති පසුබිම් කොටසක්
-BG = tuple(int(v) for v in _edge.mean(0))
+def border_component(mask):
+    # රූපයේ දාරය ස්පර්ශ කරන mask කොටස් පමණක්
+    lab, _ = ndimage.label(mask)
+    ids = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    return np.isin(lab, list(ids))
+
+# 1. කොන්වල කළු කොටස → විනිවිද (දාරය සුමට කිරීමට රතු නාලිකාවෙන් alpha)
+black = border_component(A.max(2) < 40)
+edge = ndimage.binary_dilation(black, iterations=4) & ~black
+alpha = np.full(A.shape[:2], 255, np.uint8)
+alpha[black] = 0
+alpha[edge] = np.clip(A[..., 0][edge] * 255 // 112, 0, 255).astype(np.uint8)
+rgb = A.copy().astype(np.uint8)
+rgb[black | edge] = FRAME_C
+FRAMED = Image.fromarray(np.dstack([rgb, alpha]), 'RGBA')
+
+# 2. රාමුව (දාරයට සම්බන්ධ ක්‍රීම් නොවන කොටස) ක්‍රීම් වලින් වසා CLEAN සාදයි
+cream = (A[..., 0] > 200) & (A[..., 1] > 165)
+frame = ndimage.binary_dilation(border_component(~cream), iterations=9)   # රාමුවේ ඇතුළත දීප්ත රේඛාවද ඇතුළුව
+inner = ndimage.binary_dilation(frame, iterations=14) & ~frame          # රාමුවට ආසන්න ක්‍රීම් තීරුව
+BG = tuple(int(v) for v in A[inner].mean(0))
+# රාමුව සහ පිටත කොටස, ඇතුළත ක්‍රීම් පසුබිමේ ආසන්නතම වර්ණයෙන් පුරවා (වර්ණ ශ්‍රේණිය නොකැඩී) බොඳ කරයි
+PAD = 400
+big = np.pad(A.astype(np.float32), ((PAD, PAD), (PAD, PAD), (0, 0)))
+out = np.pad(frame, PAD, constant_values=True)
+_, (iy, ix) = ndimage.distance_transform_edt(out, return_indices=True)
+big = big[iy, ix]
+soft = np.dstack([ndimage.gaussian_filter(big[..., c], 30) for c in range(3)])
+w = ndimage.gaussian_filter(ndimage.binary_dilation(out, iterations=12).astype(np.float32), 8)[..., None]
+cl = np.clip(big * (1 - w) + soft * w, 0, 255).astype(np.uint8)
+CLEAN = Image.fromarray(cl, 'RGB')
+cl = cl[PAD:-PAD, PAD:-PAD]
+
+# චිත්‍රයේ (චක්‍රය + පොත) සීමා — CLEAN හි පසුබිමට වඩා අඳුරු pixel
+ys, xs = np.where((np.abs(cl.astype(int) - BG).sum(2) > 90) & ~frame)
+CX, CY = (int(xs.min()) + int(xs.max())) // 2, (int(ys.min()) + int(ys.max())) // 2
+RAD = int(np.sqrt((xs - CX) ** 2 + (ys - CY) ** 2).max())   # මධ්‍යයේ සිට දුරම ලක්ෂ්‍යය
 
 def region(cx, cy, side):
-    # (cx, cy) මැදි කොට side ප්‍රමාණයේ කොටුවක්; මූලාශ්‍රයෙන් පිටත කොටස් BG වලින් පුරවයි
+    # CLEAN (PAD px දිගු කළ) වෙතින් (cx, cy) මැදි කොට side ප්‍රමාණයේ කොටුවක්
     h = side // 2
-    out = Image.new('RGB', (side, side), BG)
-    x0, y0 = cx - h, cy - h
-    bx = (max(x0, 0), max(y0, 0), min(x0 + side, SRC.width), min(y0 + side, SRC.height))
-    out.paste(SRC.crop(bx), (bx[0] - x0, bx[1] - y0))
-    return out
+    assert h <= N // 2 + PAD, 'side too large'
+    return CLEAN.crop((cx - h + PAD, cy - h + PAD, cx - h + PAD + side, cy - h + PAD + side))
 
 def master(im):
     return im.resize((M, M), Image.LANCZOS)
 
-# පසුබිම රටාව icon එක පුරා ඇති නිසා, රූපය විශාලව පෙනීමට මැදින් crop කරයි
-FULL = master(region(*CORE_C, 1450))                 # සාමාන්‍ය icon (රූපය ~80%)
-TINY = master(region(*CORE_C, 1250))                 # ≤48px: රූපය උපරිම ප්‍රමාණයෙන්
-MASK = master(region(*CORE_C, 2060))                 # maskable: රූපය මධ්‍ය 80% රවුම තුළ
-ROUND = master(region(*CORE_C, 1700))                # Android රවුම් icon
+FULL = master(FRAMED)                                             # රාමුව සහිත (විනිවිද කොන්)
+SQ = Image.new('RGBA', FRAMED.size, FRAME_C + (255,)); SQ.alpha_composite(FRAMED)
+SQUARE = master(SQ.convert('RGB'))                                # පාරාන්ධ හතරැස් (iOS / Android OS කොන් කපයි)
+MASK = master(region(CX, CY, int(RAD / 0.40)))                    # maskable: චිත්‍රය මධ්‍ය 80% රවුම තුළ
+ROUND = master(region(CX, CY, int(RAD / 0.44)))                   # Android රවුම් icon
 
 def shrink(m, size):
     im = m.resize((size, size), Image.LANCZOS)
@@ -43,23 +76,24 @@ def shrink(m, size):
     return im
 
 def square(size):
-    return shrink(TINY if size <= 48 else FULL, size)
+    return shrink(SQUARE, size)
 
 def maskable(size):
     return shrink(MASK, size)
 
-def rounded(im, r_frac=FRAME_R, circle=False):
-    n = im.size[0]; k = 4
-    m = Image.new('L', (n * k, n * k), 0)
-    d = ImageDraw.Draw(m)
-    if circle: d.ellipse((0, 0, n * k - 1, n * k - 1), fill=255)
-    else: d.rounded_rectangle((0, 0, n * k - 1, n * k - 1), radius=int(n * k * r_frac), fill=255)
-    out = im.convert('RGBA'); out.putalpha(m.resize((n, n), Image.LANCZOS))
-    return out
-
 def icon_rounded(size):
-    # විනිවිද රවුම් කොන් සහිත icon
-    return rounded(square(size), FRAME_R)
+    # රාමුව සහිත, විනිවිද රවුම් කොන් icon
+    return shrink(FULL, size)
+
+def circle_icon(size):
+    im = shrink(ROUND, size).convert('RGBA'); k = 4; n = size
+    m = Image.new('L', (n * k, n * k), 0); d = ImageDraw.Draw(m)
+    d.ellipse((0, 0, n * k - 1, n * k - 1), fill=255)
+    ring = Image.new('RGBA', (n * k, n * k), (0, 0, 0, 0)); dr = ImageDraw.Draw(ring)
+    dr.ellipse((0, 0, n * k - 1, n * k - 1), outline=FRAME_C + (255,), width=max(k, int(n * k * 0.035)))
+    im.alpha_composite(ring.resize((n, n), Image.LANCZOS))
+    im.putalpha(m.resize((n, n), Image.LANCZOS))
+    return im
 
 def wide(w, h):
     # පසුබිම් වර්ණය මැද, රවුම් කොන් සහිත icon එක උසෙන් 80%
@@ -83,12 +117,12 @@ for path in glob.glob(os.path.join(ICONS, '*.png')):
     w, h = Image.open(path).size
     if name.startswith('maskable-'): save_png(maskable(w), path)
     elif w != h: save_png(wide(w, h), path)
-    elif name.startswith(('Square44x44Logo', 'StoreLogo')): save_png(icon_rounded(w), path)
+    elif name.startswith(('Square44x44Logo', 'StoreLogo', 'Square150x150Logo', 'LargeTile', 'SmallTile')): save_png(icon_rounded(w), path)
     else: save_png(square(w), path)
 
-square(1080).save(os.path.join(ICONS, 'share-icon.jpg'), quality=90)
+square(1080).convert('RGB').save(os.path.join(ICONS, 'share-icon.jpg'), quality=90)
 svg(icon_rounded(512), os.path.join(ICONS, 'icon.svg'))
-svg(rounded(shrink(TINY, 192), 0.22), os.path.join(ICONS, 'favicon.svg'))
+svg(icon_rounded(192), os.path.join(ICONS, 'favicon.svg'))
 svg(maskable(512), os.path.join(ICONS, 'icon-maskable.svg'))
 
 # Android native ඇප් එක
@@ -96,7 +130,7 @@ RES = os.path.join(ROOT, 'android-native', 'app', 'src', 'main', 'res')
 for path in glob.glob(os.path.join(RES, 'mipmap-*', 'ic_launcher*.png')):
     n = Image.open(path).size[0]
     if path.endswith('_round.png'):
-        save_png(rounded(shrink(ROUND, n), circle=True), path)
+        save_png(circle_icon(n), path)
     else:
         save_png(icon_rounded(n), path)
 
@@ -107,4 +141,4 @@ for name, n in [('32x32.png', 32), ('128x128.png', 128), ('128x128@2x.png', 256)
 ico_sizes = [16, 24, 32, 48, 64, 128, 256]
 ico = [icon_rounded(n) for n in ico_sizes]
 ico[-1].save(os.path.join(TAURI, 'icon.ico'), sizes=[(n, n) for n in ico_sizes], append_images=ico[:-1])
-print('icons generated, BG =', '#%02X%02X%02X' % BG)
+print('icons generated, BG =', '#%02X%02X%02X' % BG, 'centre', (CX, CY), 'radius', RAD)
