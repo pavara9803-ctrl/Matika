@@ -25,6 +25,60 @@
 //   සටහනක් එක් කළ පසු:  node tools/generate-precache.js   (offline cache නැවත ජනනය)
 // ============================================================
 window.MATIKA_UPDATES = [
+{
+id: '2026-12-19-2',
+date: '2026-12-19',
+title: {
+si: 'තික මාතිකා — 17. උප්පන්න ත්‍රිකය: පාරිසේස නයේ උදාහරණය සහ ත්‍රිකමුක්ත පාලි සාධකය',
+en: 'Tika Mātikā — 17. Uppanna triplet: the example of the pārisesa method and the Pāli evidence for the triplet-free dhamma',
+my: 'တိကမာတိကာ — ၁၇။ ဥပ္ပန္နတိက — ပါရိသေသနည်း၏ ဥပမာနှင့် တိကမှ လွတ်သော တရား၏ ပါဠိ အထောက်အထား',
+zh: '三法论母 — 17. 已生三法：余残法之例及离三法之法的巴利依据',
+'zh-Hant': '三法論母 — 17. 已生三法：餘殘法之例及離三法之法的巴利依據'
+},
+items: [
+{
+areas: ['tika'],
+where: ['තික මාතිකා', '17. උප්පන්න ත්‍රිකය'],
+what: {
+si: 'පාරිසේස නයේ උදාහරණයේ "සමාරකං" යන්නෙන් දිව්‍ය භූමි පස ගැනෙන බව කියා තිබුණි. "සමාරකං" යන්නෙන් වශවර්තී භූමිය ද, "සදෙවකං" යන්නෙන් ඉතිරි දිව්‍ය භූමි පස ද ගැනෙන බව නිවැරදි කළා (පොත, 94 පිටුව). ත්‍රිකමුක්ත පාලි සාධකය "නිබ්බානං න වත්තබ්බං උප්පන්නන්තිපි, අනුප්පන්නන්තිපි, උප්පාදිනොතිපි" ලෙස සම්පූර්ණ කර, මූලාශ්‍රය "ධම්මසඞ්ගණී පාළිය, අට්ඨකථාකණ්ඩය" ලෙස නිවැරදි කළා.',
+en: 'In the example of the pārisesa method it was said that the five deva realms are taken by "samārakaṃ". Corrected: "samārakaṃ" takes the Vasavattī realm, and "sadevakaṃ" the remaining five deva realms (book, p. 94). The Pāli evidence for the triplet-free dhamma was completed as "nibbānaṃ na vattabbaṃ uppannantipi, anuppannantipi, uppādinotipi", and its source corrected to the Aṭṭhakathākaṇḍa of the Dhammasaṅgaṇī Pāḷi.',
+my: 'ပါရိသေသနည်း၏ ဥပမာ၌ “သမာရကံ” ဖြင့် နတ်ဘုံ ငါးဘုံကို ယူသည်ဟု ဆိုထားခဲ့သည်။ “သမာရကံ” ဖြင့် ဝသဝတ္တီဘုံကို၊ “သဒေဝကံ” ဖြင့် ကျန်နတ်ဘုံ ငါးဘုံကို ယူသည်ဟု ပြင်ဆင်ပြီ (စာအုပ်၊ စာမျက်နှာ ၉၄)။ တိကမှ လွတ်သော တရား၏ ပါဠိ အထောက်အထားကို “နိဗ္ဗာနံ န ဝတ္တဗ္ဗံ ဥပ္ပန္နန္တိပိ၊ အနုပ္ပန္နန္တိပိ၊ ဥပ္ပါဒိနောတိပိ” ဟု ပြည့်စုံစေပြီး မူရင်းကို ဓမ္မသင်္ဂဏီ ပါဠိ၊ အဋ္ဌကထာကဏ္ဍ ဟု ပြင်ဆင်ပြီ။',
+zh: '余残法之例原说以“samārakaṃ”取五个天界。已更正为：“samārakaṃ”取他化自在天，“sadevakaṃ”取其余五个天界（书中第94页）。离三法之法的巴利依据已补全为“nibbānaṃ na vattabbaṃ uppannantipi, anuppannantipi, uppādinotipi”，出处更正为《法集论》巴利的注释品（Aṭṭhakathākaṇḍa）。',
+'zh-Hant': '餘殘法之例原說以「samārakaṃ」取五個天界。已更正為：「samārakaṃ」取他化自在天，「sadevakaṃ」取其餘五個天界（書中第94頁）。離三法之法的巴利依據已補全為「nibbānaṃ na vattabbaṃ uppannantipi, anuppannantipi, uppādinotipi」，出處更正為《法集論》巴利的註釋品（Aṭṭhakathākaṇḍa）。'
+},
+before: '"සමාරකං" යන වචනයෙන් අවශේෂ දිව්‍ය භූමි පස ගනු ලැබේ',
+after: '"සමාරකං" යන වචනයෙන් වශවර්තී භූමිය ගන්නා බැවින් "සදෙවකං" යන වචනයෙන් අවශේෂ දිව්‍ය භූමි පස ගනු ලැබේ',
+link: 'matika/tika-matika.html?t=16&p=1'
+}
+]
+},
+{
+id: '2026-12-19',
+date: '2026-12-19',
+title: {
+si: 'තික මාතිකා — 18. අතීත ත්‍රිකය: පද බෙදීම, භාෂා දෝෂ සහ ත්‍රිකමුක්ත පාලි සාධකය',
+en: 'Tika Mātikā — 18. Atīta triplet: word division, language errors and Pāli evidence for the triplet-free dhamma',
+my: 'တိကမာတိကာ — ၁၈။ အတီတတိက — ပုဒ်ခွဲခြင်း၊ ဘာသာစကား အမှားများနှင့် တိကမှ လွတ်သော တရား၏ ပါဠိ အထောက်အထား',
+zh: '三法论母 — 18. 过去三法：词分解、语言错误及离三法之法的巴利依据',
+'zh-Hant': '三法論母 — 18. 過去三法：詞分解、語言錯誤及離三法之法的巴利依據'
+},
+items: [
+{
+areas: ['tika'],
+where: ['තික මාතිකා', '18. අතීත ත්‍රිකය'],
+what: {
+si: 'අතීතා පදයේ පද බෙදීම ලෙස නිරුක්ති වාක්‍යය ("අතික්කමිත්වා + ඉතො ගතා") යෙදී තිබුණි; එය "අති + ඉත + ආ ධම්මා" ලෙස නිවැරදි කළා. "වන්නාවූ" → "වන්නා වූ", "\'අනාගතා\' නම් වෙති" → "\'අනාගත\' නම් වෙති", "හේතූන්වලට" → "හේතූන්ට", "පැමිණෙනු ලබන්නා වූ" → "පැමිණෙන්නා වූ", "ත්‍රික මුක්ත" → "ත්‍රිකමුක්ත" ලෙස නිවැරදි කර, ත්‍රිකමුක්ත කොටසට ධම්මසඞ්ගණී පාලි සාධකය එක් කළා.',
+en: 'The word division of the term atītā gave the etymological phrase ("atikkamitvā + ito gatā"); it was corrected to "ati + ita + ā dhammā". Minor Sinhala language errors were corrected, and the Dhammasaṅgaṇī Pāli evidence was added to the triplet-free section.',
+my: 'အတီတာ ပုဒ်၏ ပုဒ်ခွဲခြင်းတွင် နိရုတ္တိ ဝါကျ (“အတိက္ကမိတွာ + ဣတော ဂတာ”) ကို ထည့်ထားခဲ့သည်။ ၎င်းကို “အတိ + ဣတ + အာ ဓမ္မာ” ဟု ပြင်ဆင်ပြီ။ စင်ဟာလ ဘာသာစကား အမှားငယ်များကို ပြင်ဆင်ပြီး တိကမှ လွတ်သော တရား အပိုင်းတွင် ဓမ္မသင်္ဂဏီ ပါဠိ အထောက်အထားကို ထည့်ပြီ။',
+zh: 'atītā 一词的词分解原写为词源句（“atikkamitvā + ito gatā”），已更正为“ati + ita + ā dhammā”。另更正了僧伽罗文的若干语言错误，并在离三法部分加入了《法集论》的巴利依据。',
+'zh-Hant': 'atītā 一詞的詞分解原寫為詞源句（「atikkamitvā + ito gatā」），已更正為「ati + ita + ā dhammā」。另更正了僧伽羅文的若干語言錯誤，並在離三法部分加入了《法集論》的巴利依據。'
+},
+before: 'පද බෙදීම: අතික්කමිත්වා + ඉතො ගතා = අතීතා ධම්මා',
+after: 'පද බෙදීම: අති + ඉත + ආ ධම්මා = අතීතා ධම්මා',
+link: 'matika/tika-matika.html?t=17&p=0'
+}
+]
+},
   {
     id: '2026-12-13-2',
     date: '2026-12-13',
