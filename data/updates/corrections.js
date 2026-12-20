@@ -26,6 +26,47 @@
 // ============================================================
 window.MATIKA_UPDATES = [
 {
+id: '2026-12-20-5',
+date: '2026-12-20',
+title: {
+si: 'තික මාතිකා — 20. අජ්ඣත්ත ත්‍රිකය: රූප 28 පැහැදිලි කිරීම සහ පරිවර්තන',
+en: 'Tika Mātikā — 20. Ajjhatta triplet: the 28 rūpas clarified and translations corrected',
+my: 'တိကမာတိကာ — ၂၀။ အဇ္ဈတ္တတိက — ရုပ် ၂၈ ပါး ရှင်းလင်းချက်နှင့် ဘာသာပြန်များ',
+zh: '三法论母 — 20. 内三法：28 种色的说明与译文更正',
+'zh-Hant': '三法論母 — 20. 內三法：28 種色的說明與譯文更正'
+},
+items: [
+{
+areas: ['tika'],
+type: 'add',
+where: ['තික මාතිකා', '20. අජ්ඣත්ත ත්‍රිකය', 'අජ්ඣත්තා ධම්මා', 'අභිධෙය්‍යාර්ථ විස්තරය'],
+what: {
+si: 'මෙම පදයේ රූප 28 ට ස්වකීය සන්තානයෙහි ඇති ඉන්ද්‍රියබද්ධ රූප පමණක් අයත් බව පැහැදිලි කළා.',
+en: 'Clarified that only rūpas bound to the faculties in one\'s own continuity belong to the 28 rūpas of this term.',
+my: 'ဤပုဒ်၏ ရုပ် ၂၈ ပါး၌ မိမိ၏ သန္တာန်ရှိ ဣန္ဒြိယဗဒ္ဓ ရုပ်များသာ ပါဝင်ကြောင်း ရှင်းလင်းစွာ ဖော်ပြပြီ။',
+zh: '阐明此术语的 28 种色中只包括自己相续中与诸根相连的色。',
+'zh-Hant': '闡明此術語的 28 種色中只包括自己相續中與諸根相連的色。'
+},
+after: 'ස්වකීය සන්තානයෙහි ඇති ඉන්ද්‍රියබද්ධ රූප පමණක් මෙයට අයත් වේ. අනින්ද්‍රියබද්ධ රූප ඒකාන්ත බහිද්ධ ධර්ම බැවින් මෙහි නොලැබේ.',
+link: 'matika/tika-matika.html?t=19&p=0&open=abhidheya'
+},
+{
+areas: ['tika'],
+where: ['තික මාතිකා', '20. අජ්ඣත්ත ත්‍රිකය', 'බහිද්ධා ධම්මා', 'නිරුක්ති විශ්ලේෂණය'],
+what: {
+si: 'අනින්ද්‍රියබද්ධ ධර්ම සත්ව සන්තානවලට සම්බන්ධ යැයි හැඟෙන පරිවර්තන (ඉංග්‍රීසි, බුරුම, චීන) නිවැරදි කළා. සිංහල පාඨය වෙනස් වී නැත.',
+en: 'Corrected the English, Burmese and Chinese translations, which implied that dhammas not bound to the faculties are connected with the continua of beings. The Sinhala text is unchanged.',
+my: 'အနိန္ဒြိယဗဒ္ဓ ဓမ္မများသည် သတ္တဝါတို့၏ သန္တာန်နှင့် ဆက်စပ်သည်ဟု အဓိပ္ပာယ်ရနိုင်သော အင်္ဂလိပ်၊ မြန်မာ၊ တရုတ် ဘာသာပြန်များကို ပြင်ဆင်ပြီ။ စင်ဟာလစာသား မပြောင်းလဲပါ။',
+zh: '更正了英文、缅文与中文译文：原译文使人误以为不与诸根相连的法也与有情相续相连。僧伽罗文未改动。',
+'zh-Hant': '更正了英文、緬文與中文譯文：原譯文使人誤以為不與諸根相連的法也與有情相續相連。僧伽羅文未改動。'
+},
+before: 'Dhammas bound to faculties (indriyabaddha) and dhammas not bound to faculties (anindriyabaddha), connected with the continua of beings other than the ajjhatta dhammas, are called "bahiddhā"',
+after: 'Outside the ajjhatta dhammas, both the dhammas bound to faculties (indriyabaddha), connected with the continua of other beings, and the dhammas not bound to faculties (anindriyabaddha) are called "bahiddhā"',
+link: 'matika/tika-matika.html?t=19&p=1&open=nirukthi'
+}
+]
+},
+{
 id: '2026-12-20-4',
 date: '2026-12-20',
 title: {
