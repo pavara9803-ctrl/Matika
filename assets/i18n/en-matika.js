@@ -915,7 +915,7 @@ MX_I18N.add({
  "බාල දුකයට ම සමාන ය, ඒ අනුව ස්වරූප උදුරනු.": "Exactly the same as the bāla dyad; draw out the essential meaning accordingly.",
  "බාල දුකයට ම සමානය, ඒ අනුව ස්වරූප උදුරනු.": "Exactly the same as the bāla dyad; draw out the essential meaning accordingly.",
  "බාහිර ධර්ම අරමුණු කරන සිත් — ඒකාන්ත 26, අනේකාන්ත 56. චෛතසික 38 / 51.": "Cittas that take external dhammas as object — 26 invariable, 56 variable. Cetasikas 38 / 51.",
- "බාහිර සන්තානයෙහි ඇති සිත් 89, චෛතසික 52, රූප 28, නිර්වාණය.": "89 cittas in the external continuity, 52 cetasikas, 28 rūpas, Nibbāna.",
+ "බාහිර සන්තානයෙහි ඇති සිත් 89, චෛතසික 52, රූප 28; අනින්ද්‍රියබද්ධ රූප සහ නිර්වාණය.": "89 cittas in the external continuity, 52 cetasikas, 28 rūpas; rūpas not bound to the faculties, and Nibbāna.",
  "මහග්ගත ධර්ම අරමුණු කරන සිත් — ඒකාන්ත 6, අනේකාන්ත 31. චෛතසික 30 / 47.": "Cittas that take sublime (mahaggata) dhammas as object — 6 invariable, 31 variable. Cetasikas 30 / 47.",
  "මහත්ගත කුශල් සිත් නවය ද, ක්‍රියා සිත් නවය ද, තත් සම්ප්‍රයුක්ත චෛතසික පන්තිස ද, නිර්වාණ ධාතුව ද.": "9 sublime wholesome cittas and 9 functional cittas; the 35 associated cetasikas; the Nibbāna element.",
  "මහද්ගත සිත් 27, චෛතසික 35 (විරති හැර).": "27 sublime cittas, 35 cetasikas (excluding the abstinences).",
