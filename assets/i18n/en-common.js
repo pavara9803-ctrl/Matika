@@ -407,3 +407,8 @@ MX_I18N.add({
  "චිත්ත පරමාර්ථයේ චිත්තවීථි කොටසේ “අභිධර්ම චිත්තවීථි විනිශ්චය” ග්‍රන්ථයේ සම්පූර්ණ පාඨය ද ඇතුළත්ව ඇත.": "The Cittavīthi section of Citta Paramattha also contains the full text of the book “Abhidharma Cittavīthi Viniścaya”."
 });
 /* ==== /ABOUT-SOURCES ==== */
+/* නිවැරදි කළ කරුණු පිටුවේ ස්ථාන (තික 20 පද නම්) */
+MX_I18N.add({
+ "අජ්ඣත්තා ධම්මා": "Ajjhattā dhammā",
+ "බහිද්ධා ධම්මා": "Bahiddhā dhammā"
+});
