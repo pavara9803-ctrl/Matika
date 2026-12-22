@@ -26,6 +26,33 @@
 // ============================================================
 window.MATIKA_UPDATES = [
   {
+    id: '2026-12-22',
+    date: '2026-12-22',
+    title: {
+      si: 'ස්කන්ධ වගු — සංස්කාරස්කන්ධය යටතේ "සංඛාර චෛතසික" → "ඉතිරි චෛතසික"',
+      en: 'Aggregate tables — under the formations aggregate, "saṅkhāra cetasikas" → "remaining cetasikas"',
+      my: 'ခန္ဓာဇယားများ — သင်္ခါရက္ခန္ဓာအောက်ရှိ “သင်္ခါရ စေတသိက်” → “ကြွင်းသော စေတသိက်”',
+      zh: '蕴表 — 行蕴下“行心所” → “其余心所”',
+      'zh-Hant': '蘊表 — 行蘊下「行心所」 → 「其餘心所」'
+    },
+    items: [
+    {
+      areas: ['tika', 'duka', 'suttanta'],
+      where: ['තික මාතිකා', '01. කුසල ත්‍රිකය', 'කුසලා ධම්මා', 'ස්කන්ධ'],
+      what: {
+        si: 'සංස්කාරස්කන්ධය යටතේ "සංඛාර චෛතසික N" ලෙස තිබූ පාඨයෙන් "සංඛාර" පදය ඉවත් කර, වේදනා සහ සඤ්ඤා හැර ඉතිරි චෛතසික බව පැහැදිලි වන සේ "ඉතිරි චෛතසික N" ලෙස සකස් කළා. තික, දුක සහ සුත්තන්ත මාතිකාවල සියලු ස්කන්ධ වගුවලට මෙය අදාළ වේ.',
+        en: 'Under the formations aggregate, the word "saṅkhāra" was removed from "saṅkhāra cetasikas N", which now reads "N remaining cetasikas" (the cetasikas other than feeling and perception). This applies to every aggregate table in the Tika, Duka and Suttanta Mātikā.',
+        my: 'သင်္ခါရက္ခန္ဓာအောက်ရှိ “သင်္ခါရ စေတသိက် N” မှ “သင်္ခါရ” ကို ဖယ်ရှား၍ “ကြွင်းသော စေတသိက် N” (ဝေဒနာ သညာမှ ကြွင်းသော) ဟု ပြင်ဆင်ပြီ။ တိက၊ ဒုက နှင့် သုတ္တန္တ မာတိကာ ခန္ဓာဇယားအားလုံးနှင့် သက်ဆိုင်သည်။',
+        zh: '行蕴下“N 个行心所”已改为“其余 N 个心所”（受、想以外的心所）。适用于三法、二法及经教论母的所有蕴表。',
+        'zh-Hant': '行蘊下「N 個行心所」已改為「其餘 N 個心所」（受、想以外的心所）。適用於三法、二法及經教論母的所有蘊表。'
+      },
+      before: 'සංස්කාරස්කන්ධය = සංඛාර චෛතසික 36',
+      after: 'සංස්කාරස්කන්ධය = ඉතිරි චෛතසික 36',
+      link: 'matika/tika-matika.html?t=0&p=0&open=sangraha'
+    }
+    ]
+  },
+  {
     id: '2026-12-20-10',
     date: '2026-12-20',
     title: {
