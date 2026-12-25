@@ -82,27 +82,45 @@
   panel.addEventListener('transitionend', place);
   new MutationObserver(place).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
 
-  /* ── පරමාර්ථ මාරුව (.pm-sw): දුරකථන තිරවලදී “පටුන” බොත්තමක් — එබූ විට ලැයිස්තුව පහළට විවෘත වේ (paramattha.css) ── */
-  document.addEventListener('DOMContentLoaded', function () {
-    var sw = document.querySelector('nav.pm-sw');
-    if (!sw) return;
-    sw.id = sw.id || 'pm-sw';
+  /* ── පරමාර්ථ මාරුව (.pm-sw) සහ පිටුවේ කොටස් (.ca-secnav): දුරකථන තිරවලදී “පටුන” බොත්තමක් —
+        එබූ විට ලැයිස්තුව පහළට විවෘත වේ (paramattha.css) ── */
+  function tocButton(nav, id, showCurrent) {
+    if (!nav) return;
+    nav.id = nav.id || id;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'pm-toc';
-    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', sw.id);
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', nav.id);
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
-      '<span>පටුන</span><svg class="pm-toc__caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    sw.parentNode.insertBefore(b, sw);
-    function set(open) { sw.classList.toggle('is-open', open); b.setAttribute('aria-expanded', String(open)); }
-    b.addEventListener('click', function () { set(!sw.classList.contains('is-open')); });
-    sw.addEventListener('click', function (e) {
-      var a = e.target.closest('a'); if (!a) return;
+      '<span class="pm-toc__t">පටුන</span>' + (showCurrent ? '<span class="pm-toc__cur" data-no-i18n></span>' : '') +
+      '<svg class="pm-toc__caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    nav.parentNode.insertBefore(b, nav);
+    function isOpen() { return nav.classList.contains('is-open'); }
+    function set(open) { nav.classList.toggle('is-open', open); b.setAttribute('aria-expanded', String(open)); }
+    b.addEventListener('click', function () {
+      set(!isOpen());
+      if (isOpen()) nav.scrollIntoView({ block: 'nearest', behavior: 'smooth' });   /* ලැයිස්තුව සම්පූර්ණයෙන් තිරයට */
+    });
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest('a, button'); if (!a) return;
       if (a.classList.contains('is-cur') && b.offsetParent) e.preventDefault();   /* දැනට සිටින පිටුව — ලැයිස්තුව වැසීම පමණයි */
       set(false);
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && sw.classList.contains('is-open')) { set(false); b.focus(); }
-    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { set(false); b.focus(); } });
+    if (!showCurrent) return;
+    /* පිටුව මත පාවෙන ලැයිස්තුව — පිටත එබූ විටද වැසේ */
+    document.addEventListener('click', function (e) { if (isOpen() && !nav.contains(e.target) && !b.contains(e.target)) set(false); });
+    /* දැනට තේරූ කොටසේ නම (භාෂාව මාරු වූ විටද යාවත්කාලීන වේ) */
+    var cur = b.querySelector('.pm-toc__cur');
+    function sync() {
+      var s = nav.querySelector('[aria-selected="true"]'), t = s ? s.textContent.trim() : '';
+      if (cur.textContent !== t) cur.textContent = t;
+    }
+    new MutationObserver(sync).observe(nav, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-selected'] });
+    sync();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    tocButton(document.querySelector('nav.pm-sw'), 'pm-sw', false);
+    tocButton(document.querySelector('.ca-secbar .ca-secnav'), 'ca-secnav', true);
   });
 
   /* ── සැකසුම් මෙනුවේ ක්‍රියා (මුල් පිටුවේ app.js නොමැති පිටු සඳහා) ── */
