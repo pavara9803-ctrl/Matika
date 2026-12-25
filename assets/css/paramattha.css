@@ -234,6 +234,9 @@
 .ca-d__grid span { display: block; font-size: 12px; color: var(--m-ink-soft); }
 .ca-d__grid strong { font-size: 14.5px; line-height: 1.5; }
 .ca-d__group { font-size: 14.5px; line-height: 1.85; }
+.ca-d__own, .ca-d__own p, .ca-d__own li { font-size: 15.5px; line-height: 1.85; color: var(--m-ink); }
+.ca-d__own { display: grid; gap: 12px; }
+.ca-d__own ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .ca-d__link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 700; font-size: 14.5px; color: var(--m-lacquer); text-decoration: underline; text-underline-offset: 3px; }
 :root.dark .ca-d__link { color: #fcd34d; }
 .ca-d__palis { margin: 10px 0 0; padding: 10px 12px; border-left: 3px solid var(--ca-ring); background: var(--m-leaf); border-radius: 0 10px 10px 0; font-size: 14px; line-height: 1.85; }

@@ -122,17 +122,45 @@
       ['මූලය', c.root], ['සංඛාරය', c.sankhara], ['ධ්‍යාන අංග', c.jh != null ? JH_ANGA[c.jh] : '']].filter(function (f) { return f[1]; });
   }
 
+  // මේ සිතට පමණක් අදාළ විස්තරය: දිගු විස්තරවලින් (cittaDetailData) එම සිතට වෙන් වූ කොටස තෝරයි.
+  //   කණ්ඩායමේ අනෙක් සිත් මෙහි නොපෙන්වයි; සම්පූර්ණ විස්තර "විස්තරාත්මක විග්‍රහය" කොටසේ ඇත.
+  var essayDom = {};
+  function essayOf(i) {
+    if (!essayDom[i]) { essayDom[i] = document.createElement('template'); essayDom[i].innerHTML = cittaDetailData[i].desc; }
+    return essayDom[i].content;
+  }
+  function ownText(c, g) {
+    var e = ESSAY[c.grp];
+    if (e == null || !cittaDetailData[e]) {
+      // විපාක / ක්‍රියා කණ්ඩායම්: රහතන් වහන්සේට පමණක් උපදින බව වැනි සටහන පමණි
+      var m = /<p[^>]*>(?:(?!<\/p>)[\s\S])*රහතන්[\s\S]*?<\/p>/.exec(g.desc || '');
+      return m ? m[0] : '';
+    }
+    var root = essayOf(e);
+    function heads(sel, re) { return [].filter.call(root.querySelectorAll(sel), function (x) { return re.test(x.textContent.trim()); }); }
+    function card(hd) { if (!hd) return ''; var k = hd.parentElement.cloneNode(true); k.removeChild(k.querySelector(hd.tagName)); return '<div>' + k.innerHTML + '</div>'; }
+    function lis(idx) { var l = root.querySelectorAll('ul > li'); return '<ul>' + idx.map(function (i) { return l[i] ? l[i].outerHTML : ''; }).join('') + '</ul>'; }
+    var n = c.no;
+    switch (c.grp) {
+      case 'lobha8Full': return card(heads('h4', /සිත - /)[n - 1]);
+      case 'dosa2Full': return lis([0, 1]) + card(heads('h4', /සිත - /)[n - 9]);
+      case 'moha2Full': return lis([n - 10]) + card(heads('h4', /සිත$/)[n - 11]);
+      case 'kamaKusala8Full': return lis([c.ved === 'so' ? 0 : -1, 1, c.sankhara === 'අසංඛාරික' ? 2 : -1]);
+      case 'arupaKusala4Full': return lis([ARU.indexOf(c.short)]);
+      case 'akusalaVipaka7Full': case 'kusalaAhetuka8Full': case 'ahetukaKriya3Full': return card(heads('h5', new RegExp('^' + n + '\\.'))[0]);
+      case 'lokuttaraMagga20Full': case 'lokuttaraPhala20Full': return card(root.querySelectorAll('h5')[PATH.indexOf(c.path)]);
+    }
+    return '';
+  }
+
   function detail(id) {
     var c = I[id], g = citta121Data[c.grp] || {};
     var h = '<p class="ca-d__path">' + BHUMI[c.bhumi] + ' › ' + (g.title || '') + '</p>';
     h += '<h2 class="ca-d__name" id="ca-d-title"><span class="ca-d__no">' + c.no + '</span>' + c.name + '</h2>';
     h += '<div class="ca-d__grid">' + factsOf(c).map(function (f) { return fact(f[0], f[1]); }).join('') + '</div>';
     if (c.cet) h += '<a class="ca-d__link" href="caitasika.html#sit=' + c.cet + '">මේ සිත සමඟ යෙදෙන චෛතසික බලන්න</a>';
-    h += '<h3 class="ca-d__h">' + (g.title || '') + '</h3><div class="ca-d__group">' + (g.desc || '') + '</div>';
-    var e = ESSAY[c.grp];
-    if (e != null && cittaDetailData[e]) {
-      h += '<details class="ca-acc" style="margin-top:16px"><summary>' + cittaDetailData[e].title + '</summary><div class="ca-acc__body">' + cittaDetailData[e].desc + '</div></details>';
-    }
+    var own = ownText(c, g);
+    if (own) h += '<h3 class="ca-d__h">විස්තරය</h3><div class="ca-d__group ca-d__own">' + own + '</div>';
     return h;
   }
 
