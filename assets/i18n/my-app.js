@@ -20,10 +20,6 @@ MX_I18N.add({
  "වසන්න": "ပိတ်မည်",
  "විස්තරය": "အသေးစိတ်",
  "✅ Link එක copy කරන ලදී!": "✅ လင့်ခ်ကို ကူးယူပြီးပါပြီ!",
- "✅ යෙදුම සාර්ථකව install කරන ලදී!": "✅ အက်ပ်ကို အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ!",
- "📱 iOS උපාංගයේ install කිරීමට: 1. Safari browser එකේ පහළ ඇති Share බොත්තම ඔබන්න 2. \"Add to Home Screen\" තෝරන්න 3. \"Add\" ඔබන්න": "📱 iOS ကိရိယာတွင် install လုပ်ရန် -\n\n၁။ Safari browser ၏ အောက်ခြေရှိ Share ခလုတ်ကို နှိပ်ပါ\n၂။ \"Add to Home Screen\" ကို ရွေးပါ\n၃။ \"Add\" ကို နှိပ်ပါ",
- "📱 Android උපාංගයේ install කිරීමට: 1. Chrome browser එකේ ඉහළ දකුණේ ඇති ⋮ මෙනුව ඔබන්න 2. \"Install app\" හෝ \"Add to Home screen\" තෝරන්න 3. \"Install\" ඔබන්න": "📱 Android ကိရိယာတွင် install လုပ်ရန် -\n\n၁။ Chrome browser ၏ ညာဘက်အပေါ်ရှိ ⋮ မီနူးကို နှိပ်ပါ\n၂။ \"Install app\" သို့မဟုတ် \"Add to Home screen\" ကို ရွေးပါ\n၃။ \"Install\" ကို နှိပ်ပါ",
- "💻 Desktop එකේ install කිරීමට: 1. Browser එකේ address bar එකේ ඇති install icon එක ඔබන්න 2. හෝ browser මෙනුවෙන් \"Install\" තෝරන්න": "💻 Desktop တွင် install လုပ်ရန် -\n\n၁။ Browser ၏ address bar ရှိ install icon ကို နှိပ်ပါ\n၂။ သို့မဟုတ် browser မီနူးမှ \"Install\" ကို ရွေးပါ",
  "කරුණාකර ප්‍රතිචාරයේ වර්ගය තෝරන්න": "အကြံပြုချက် အမျိုးအစားကို ရွေးချယ်ပါ",
  "කරුණාකර ඔබගේ පණිවිඩය ලියන්න": "သင်၏ စာသားကို ရေးပါ",
  "පණිවිඩය අවම වශයෙන් අකුරු 5ක් වත් විය යුතුය": "စာသားသည် အနည်းဆုံး စာလုံး ၅ လုံး ရှိရမည်",
@@ -83,9 +79,6 @@ MX_I18N.add({
 }, 'my');
 
 MX_I18N.add({
- "📱 iOS උපාංගයේ install කිරීමට:\n\n1. Safari browser එකේ පහළ ඇති Share බොත්තම ඔබන්න\n2. \"Add to Home Screen\" තෝරන්න\n3. \"Add\" ඔබන්න": "📱 iOS ကိရိယာတွင် install လုပ်ရန် -\n\n၁။ Safari browser ၏ အောက်ခြေရှိ Share ခလုတ်ကို နှိပ်ပါ\n၂။ \"Add to Home Screen\" ကို ရွေးပါ\n၃။ \"Add\" ကို နှိပ်ပါ",
- "📱 Android උපාංගයේ install කිරීමට:\n\n1. Chrome browser එකේ ඉහළ දකුණේ ඇති ⋮ මෙනුව ඔබන්න\n2. \"Install app\" හෝ \"Add to Home screen\" තෝරන්න\n3. \"Install\" ඔබන්න": "📱 Android ကိရိယာတွင် install လုပ်ရန် -\n\n၁။ Chrome browser ၏ ညာဘက်အပေါ်ရှိ ⋮ မီနူးကို နှိပ်ပါ\n၂။ \"Install app\" သို့မဟုတ် \"Add to Home screen\" ကို ရွေးပါ\n၃။ \"Install\" ကို နှိပ်ပါ",
- "💻 Desktop එකේ install කිරීමට:\n\n1. Browser එකේ address bar එකේ ඇති install icon එක ඔබන්න\n2. හෝ browser මෙනුවෙන් \"Install\" තෝරන්න": "💻 Desktop တွင် install လုပ်ရန် -\n\n၁။ Browser ၏ address bar ရှိ install icon ကို နှိပ်ပါ\n၂။ သို့မဟုတ် browser မီနူးမှ \"Install\" ကို ရွေးပါ"
 }, 'my');
 MX_I18N.add({
   'අන්තර්ගත රුක': 'မာတိကာ သစ်ပင်'

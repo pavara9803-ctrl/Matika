@@ -1,10 +1,6 @@
 /* en-app.js — පිටු ක්‍රියාකාරී කේතයෙන් (JS) ජනනය වන UI පාඨ : සිංහල → English */
 MX_I18N.add({
  "✅ Link එක copy කරන ලදී!": "✅ Link copied!",
- "✅ යෙදුම සාර්ථකව install කරන ලදී!": "✅ App installed successfully!",
- "📱 iOS උපාංගයේ install කිරීමට:\n\n1. Safari browser එකේ පහළ ඇති Share බොත්තම ඔබන්න\n2. \"Add to Home Screen\" තෝරන්න\n3. \"Add\" ඔබන්න": "📱 To install on an iOS device:\n\n1. Tap the Share button at the bottom of the Safari browser\n2. Choose \"Add to Home Screen\"\n3. Tap \"Add\"",
- "📱 Android උපාංගයේ install කිරීමට:\n\n1. Chrome browser එකේ ඉහළ දකුණේ ඇති ⋮ මෙනුව ඔබන්න\n2. \"Install app\" හෝ \"Add to Home screen\" තෝරන්න\n3. \"Install\" ඔබන්න": "📱 To install on an Android device:\n\n1. Tap the ⋮ menu at the top right of the Chrome browser\n2. Choose \"Install app\" or \"Add to Home screen\"\n3. Tap \"Install\"",
- "💻 Desktop එකේ install කිරීමට:\n\n1. Browser එකේ address bar එකේ ඇති install icon එක ඔබන්න\n2. හෝ browser මෙනුවෙන් \"Install\" තෝරන්න": "💻 To install on a desktop:\n\n1. Click the install icon in the browser's address bar\n2. Or choose \"Install\" from the browser menu",
  "කරුණාකර ප්‍රතිචාරයේ වර්ගය තෝරන්න": "Please select the type of feedback",
  "කරුණාකර ඔබගේ පණිවිඩය ලියන්න": "Please write your message",
  "පණිවිඩය අවම වශයෙන් අකුරු 5ක් වත් විය යුතුය": "The message must be at least 5 characters long",

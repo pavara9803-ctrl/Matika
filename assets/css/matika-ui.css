@@ -968,6 +968,10 @@
 :root.dark #custom-menu .sp__list > :hover, :root.dark .sp__x:hover, :root.dark .sp__step button:hover { background: rgba(252, 211, 77, .12); }
 .sp button:focus-visible, .sp a:focus-visible { outline: 2.5px solid #f59e0b; outline-offset: -2px; }
 .sp__list i.sp__ext { margin-left: auto; font-size: .8rem; color: #a69281; }
+.sp__help { margin: 0 16px 10px 60px; padding: 10px 14px; border-left: 3px solid #16a34a; font-size: .975rem; line-height: 1.7; color: var(--m-ink); }
+.sp__help[hidden] { display: none; }
+.sp__help ol { list-style: decimal; margin: 0; padding-left: 20px; }
+.sp__help p { margin: 6px 0 0; color: var(--m-muted, inherit); }
 .sp__badge { margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #16a34a; color: #fff; font-size: 12px; font-weight: 700; line-height: 22px; text-align: center; }
 
 /* ශීර්ෂ තීරුවේ මෙනු (≡) සහ සැකසුම් (⚙) අයිකන */
