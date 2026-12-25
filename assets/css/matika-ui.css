@@ -946,7 +946,6 @@
 
 /* දකුණු පස සැකසුම් පැනලය (#custom-menu) — assets/js/settings-panel.js */
 .sp {
-  --sp-ico: #25629b;
   position: fixed; z-index: 50; right: 0; bottom: 0; top: var(--m-header-h, 64px);
   width: min(25.5rem, 90vw); overflow-y: auto; overscroll-behavior: contain;
   background: var(--m-surface); color: var(--m-ink);
@@ -954,7 +953,6 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
   animation: sp-in .18s ease-out;
 }
-:root.dark .sp { --sp-ico: #8fbbe6; }
 .sp.hidden, .sp-back[hidden] { display: none; }
 .sp-back { position: fixed; z-index: 49; inset: var(--m-header-h, 64px) 0 0 0; background: rgba(30, 10, 8, .38); }
 @keyframes sp-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
@@ -968,7 +966,8 @@
 .sp__sec:empty { display: none; }
 .sp__tones, .sp__row { display: flex; align-items: center; gap: 14px; }
 .sp__row { font-size: 1.0625rem; }
-.sp__tones > i, .sp__row > i, .sp__list i:first-child { width: 28px; flex: none; text-align: center; font-size: 1.35rem; color: var(--sp-ico); }
+.sp__tones > i, .sp__row > i, .sp__list i:first-child { width: 28px; flex: none; text-align: center; font-size: 1.35rem; }
+:where(.sp__tones > i, .sp__row > i, .sp__list i:first-child) { color: #d97706; } /* අයිකනයට වෙනම වර්ණයක් නැති විට */
 .sp__dots { display: flex; flex-wrap: wrap; gap: 9px; }
 .sp__dot { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--m-rule); cursor: pointer; padding: 0; color: #2b1a12; }
 .sp__dot--leaf { background: #fffdf9; } .sp__dot--sepia { background: #f3e8d0; } .sp__dot--green { background: #dfecdc; }
@@ -993,8 +992,7 @@
 #custom-menu .sp__list > :hover, .sp__x:hover, .sp__step button:hover { background: rgba(120, 72, 40, .10); }
 :root.dark #custom-menu .sp__list > :hover, :root.dark .sp__x:hover, :root.dark .sp__step button:hover { background: rgba(252, 211, 77, .12); }
 .sp button:focus-visible, .sp a:focus-visible { outline: 2.5px solid #f59e0b; outline-offset: -2px; }
-.sp__list i.sp__star:first-child { color: #d9930d; }
-.sp__list i.sp__ext { margin-left: auto; font-size: .8rem; color: var(--m-ink-soft); }
+.sp__list i.sp__ext { margin-left: auto; font-size: .8rem; color: #a69281; }
 .sp__badge { margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #16a34a; color: #fff; font-size: 12px; font-weight: 700; line-height: 22px; text-align: center; }
 
 /* ශීර්ෂ තීරුවේ මෙනු (≡) සහ සැකසුම් (⚙) අයිකන */
