@@ -869,7 +869,7 @@
 
 /* ============================================================
    මුල් පිටුවේ Home බොත්තමෙන් විවෘත වන අන්තර්ගත රුක (tree)
-   — index.html පමණි (assets/js/home-tree.js)
+   — සියලු පිටුවල (assets/js/home-tree.js)
    ============================================================ */
 .ht-btn {
   gap: 3px; position: relative; overflow: hidden;
@@ -893,85 +893,52 @@
 .ht-btn[aria-expanded="true"] .bo .bo__vein { animation: bo-grow .55s ease-out both; }
 @keyframes bo-grow { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
 
+/* වම් පස පැනලය: ශීර්ෂයට පහළින් සම්පූර්ණ උසට, සරල පේළි සහ ඊතල පමණි */
 .ht {
-  position: fixed; z-index: 50;
-  top: calc(var(--m-header-h, 64px) + 6px); left: 12px;
-  width: min(24rem, calc(100vw - 24px));
-  max-height: calc(100vh - var(--m-header-h, 64px) - 20px);
-  max-height: calc(100dvh - var(--m-header-h, 64px) - 20px);
+  position: fixed; z-index: 50; left: 0; bottom: 0;
+  top: var(--m-header-h, 64px);
+  width: min(27rem, 86vw);
   overflow-y: auto; overscroll-behavior: contain;
   background: var(--m-surface); color: var(--m-ink);
-  border: 1px solid #fcd34d; border-radius: 16px;
-  box-shadow: 0 18px 40px -12px rgba(63, 10, 12, .5);
-  animation: ht-in .16s ease-out;
+  border-right: 1px solid var(--m-rule);
+  box-shadow: 10px 0 26px -14px rgba(63, 10, 12, .35);
+  animation: ht-in .18s ease-out;
 }
-.ht[hidden] { display: none; }
-:root.dark .ht { border-color: rgba(252, 211, 77, .4); }
-@keyframes ht-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .ht { animation: none; } .ht-btn__caret, .bo { transition: none; } .ht-btn[aria-expanded="true"] .bo .bo__vein { animation: none; } .ht-btn:hover .bo { transform: none; } }
-
-.ht__bar {
-  position: sticky; top: 0; z-index: 1;
-  display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 14px;
-  background: linear-gradient(180deg, #3f0a0c, #5a1013); color: #fde68a;
-  border-bottom: 2px solid #f59e0b;
-}
-.ht__bar-ico { color: #fbbf24; font-size: 17px; }
-.ht__bar-title { flex: 1; font-weight: 700; font-size: 1.02rem; line-height: 1.4; }
-.ht__x {
-  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px;
-  color: #fde68a; background: rgba(255, 255, 255, .08); border: 0; cursor: pointer;
-}
-.ht__x:hover, .ht__x:focus-visible { background: rgba(255, 255, 255, .2); outline: none; }
+.ht[hidden], .ht-back[hidden] { display: none; }
+.ht-back { position: fixed; z-index: 49; inset: var(--m-header-h, 64px) 0 0 0; }
+@media (max-width: 767px) { .ht-back { background: rgba(30, 10, 8, .38); } }
+@keyframes ht-in { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ht { animation: none; } .ht__caret::before, .bo { transition: none; } .ht-btn[aria-expanded="true"] .bo .bo__vein { animation: none; } .ht-btn:hover .bo { transform: none; } }
 
 .ht__root, .ht__root ul { list-style: none; margin: 0; padding: 0; }
-.ht__root { padding: 8px 8px 12px; }
-.ht__root ul { margin-left: 15px; padding-left: 12px; border-left: 1.5px solid rgba(217, 119, 6, .5); }
-.ht__root ul > li { position: relative; }
-.ht__root ul > li::before {
-  content: ""; position: absolute; left: -12px; top: 21px; width: 10px;
-  border-top: 1.5px solid rgba(217, 119, 6, .5);
-}
+.ht__root { padding: 8px 5px calc(16px + env(safe-area-inset-bottom, 0px)); }
+.ht__root li { text-align: left; }
+.ht__root ul { margin-left: 22px; border-left: 1px solid var(--m-rule); }
 .ht details > summary {
-  list-style: none; display: flex; align-items: center; gap: 4px; cursor: pointer;
-  border-radius: 10px; -webkit-tap-highlight-color: transparent;
+  list-style: none; display: flex; align-items: center; cursor: pointer;
+  border-radius: 6px; -webkit-tap-highlight-color: transparent;
 }
 .ht details > summary::-webkit-details-marker { display: none; }
-.ht details > summary:hover { background: rgba(245, 158, 11, .08); }
-.ht details > summary:focus-visible { outline: 2.5px solid #f59e0b; outline-offset: 1px; }
-.ht__caret {
-  width: 22px; text-align: center; font-size: 11px; color: #b45309;
-  transition: transform .18s ease; flex: none;
+.ht__caret { width: 44px; height: 24px; display: grid; place-items: center; flex: none; color: var(--m-ink-soft); }
+.ht__root ul .ht__caret { width: 40px; }
+.ht__caret::before {
+  content: ""; width: 9px; height: 9px; margin-left: -4px;
+  border: solid currentColor; border-width: 2.5px 2.5px 0 0;
+  transform: rotate(45deg); transition: transform .18s ease;
 }
-:root.dark .ht__caret { color: #fcd34d; }
-.ht details[open] > summary > .ht__caret { transform: rotate(90deg); }
-
+.ht details[open] > summary > .ht__caret::before { transform: translateY(-3px) rotate(135deg); }
 .ht__link, .ht__grp {
-  display: flex; align-items: center; gap: 9px; min-height: 42px; padding: 6px 8px;
-  border-radius: 10px; color: var(--m-ink); text-decoration: none;
-  font-size: 15.5px; line-height: 1.5;
+  display: flex; align-items: center; min-height: 41px; padding: 5px 10px 5px 0;
+  color: var(--m-ink); text-decoration: none; font-size: 17px; line-height: 1.5;
 }
-.ht summary > .ht__link, .ht summary > .ht__grp { flex: 1; min-width: 0; }
-.ht__grp { font-weight: 700; color: var(--m-lacquer); }
-:root.dark .ht__grp { color: #fcd34d; }
-.ht__link:hover, .ht__link:focus-visible { background: rgba(245, 158, 11, .15); outline: none; }
-.ht__link--home { font-weight: 700; color: var(--m-lacquer); margin-left: 2px; }
-:root.dark .ht__link--home { color: #fcd34d; }
-.ht__link--leaf { font-size: 14.5px; min-height: 38px; color: var(--m-ink-soft); }
-.ht__ico { width: 20px; text-align: center; color: #b45309; flex: none; }
-:root.dark .ht__ico { color: #fbbf24; }
-.ht__ico--gem { color: #6d28d9; }
-:root.dark .ht__ico--gem { color: #c4b5fd; }
-.ht__count {
-  font-size: 12px; font-weight: 700; line-height: 1; padding: 4px 9px; margin-right: 6px; flex: none;
-  color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 999px;
-}
-:root.dark .ht__count { color: #fcd34d; background: rgba(245, 158, 11, .14); border-color: rgba(252, 211, 77, .35); }
-.ht__dot { width: 10px; height: 10px; border-radius: 50%; flex: none; margin: 0 5px; background: var(--c, #d97706); }
-.ht__dot--citta { --c: #059669; }
-.ht__dot--caitasika { --c: #e11d48; }
-.ht__dot--rupa { --c: #d97706; }
-.ht__dot--nibbana { --c: #7c3aed; }
+.ht__grp { flex: 1; min-width: 0; }
+.ht__link { padding-left: 44px; border-radius: 6px; }
+.ht__root ul .ht__link { padding-left: 40px; }
+.ht summary:hover, .ht__link:hover, .ht__link.is-cur { background: rgba(120, 72, 40, .10); }
+.ht__link.is-cur { font-weight: 700; color: var(--m-lacquer); }
+.ht summary:focus-visible, .ht__link:focus-visible { outline: 2.5px solid #f59e0b; outline-offset: -2px; }
+:root.dark .ht summary:hover, :root.dark .ht__link:hover, :root.dark .ht__link.is-cur { background: rgba(252, 211, 77, .12); }
+:root.dark .ht__link.is-cur { color: #fcd34d; }
 
 /* ශීර්ෂ තීරුවේ මෙනු (≡) සහ සැකසුම් (⚙) අයිකන */
 .bo--menu { width: 25px; height: 25px; }
