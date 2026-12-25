@@ -21,7 +21,7 @@ const sb2 = { console: sb.console, localStorage: sb.localStorage, location: { ha
   PMAtlas: { create(c) { caps.push(c); return { open() {}, openHtml() {}, state: {} }; } } };
 sb2.window = sb2; sb2.globalThis = sb2; vm.createContext(sb2);
 const load2 = f => { try { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), sb2, { filename: f }); } catch (e) { console.error('⚠', f, e.message.slice(0, 80)); } };
-['data/paramattha/citta-data.js', 'data/paramattha/citta121-table.js', 'data/paramattha/caitasika-data.js', 'data/paramattha/rupa-data.js', 'data/paramattha/rupa-deta-full.js', 'data/paramattha/rupa-deta.js', 'assets/js/pages/rupa-atlas.js'].forEach(load2);
+['data/paramattha/citta-data.js', 'data/paramattha/citta121-table.js', 'data/paramattha/caitasika-data.js', 'data/paramattha/rupa-data.js', 'data/paramattha/rupa-deta-full.js', 'data/paramattha/rupa-deta.js', 'assets/js/pages/rupa-atlas.js', 'assets/js/pages/citta-atlas.js', 'assets/js/pages/caitasika-atlas.js'].forEach(load2);
 const g2 = n => { try { return vm.runInContext(n, sb2); } catch (e) { return undefined; } };
 const PLAIN = new Map();   // plain() ප්‍රතිඵලය → මුල් HTML (පරිවර්තන දර්ශක සඳහා)
 const plain = h => { const t = plain0(h); if (t && h && /</.test(String(h))) PLAIN.set(t, String(h)); return t; };
@@ -30,7 +30,8 @@ const plain0 = h => String(h || '').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' 
 
 const LBL = {
   desc: 'විස්තරය', padaArtha: 'පදාර්ථ', svartha: 'ස්වරූපාර්ථ', nirukthi: 'නිරුක්ති', abhidheya: 'අභිධෙය්‍යාර්ථ', sangraha: 'සංග්‍රහ',
-  vishesha: 'විශේෂ සටහන්', skandha: 'ස්කන්ධ', ayatana: 'ආයතන', dhatu: 'ධාතු', sathya: 'සත්‍ය', mukta: 'මුක්ත ධර්ම', notes: 'සටහන්', note: 'සටහන්', pali: 'පාළි'
+  vishesha: 'විශේෂ සටහන්', skandha: 'ස්කන්ධ', ayatana: 'ආයතන', dhatu: 'ධාතු', sathya: 'සත්‍ය', mukta: 'මුක්ත ධර්ම', notes: 'සටහන්', note: 'සටහන්', pali: 'පාළි',
+  lakkhana: 'ලක්ඛණ', rasa: 'රස', paccupatthana: 'පච්චුපට්ඨාන', padatthana: 'පදට්ඨාන', result: 'ප්‍රතිඵලය'
 };
 const SKIP = new Set(['id', 'num', 'number', 'count', 'dukaCount', 'mishrakaCount']);
 const clean = s => String(s).replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
@@ -39,7 +40,7 @@ function collect(o, label, out) {
   if (o == null) return;
   if (typeof o === 'string') { const t = clean(o); if (t) (out[label] = out[label] || new Map()).has(t) || out[label].set(t, o); return; }
   if (Array.isArray(o)) { o.forEach(x => collect(x, label, out)); return; }
-  if (typeof o === 'object') Object.keys(o).forEach(k => { if (!SKIP.has(k)) collect(o[k], LBL[k] || label, out); });
+  if (typeof o === 'object') Object.keys(o).forEach(k => { if (!SKIP.has(k) || (typeof o[k] === 'string' && /[\u0D80-\u0DFF]/.test(o[k]))) collect(o[k], LBL[k] || label, out); });
 }
 function sections(o, firstLabel) {
   const out = {}; collect(o, firstLabel || 'විස්තරය', out);
@@ -52,6 +53,14 @@ const push = (y, n, c, l, p, s) => { const sec = s.filter(x => x[1]); E.push({ y
 sb.tikaFullData.forEach((t, i) => (t.padas || []).forEach((p, j) => {
   const { name, ...rest } = p; push('tika', name, t.title, 'matika/tika-matika.html?t=' + i + '&p=' + j, '', sections(rest));
 }));
+// මග්ගාරම්මණ ත්‍රිකයේ විශේෂ කොටස් (විස්තරාත්මක විශ්ලේෂණය, මාර්ගය අරමුණු නොකරන ධර්ම, විශේෂ සටහන්)
+sb.tikaFullData.forEach((t, i) => {
+  const D = t.detailedAnalysis, l = j => 'matika/tika-matika.html?t=' + i + '&p=' + j; if (!D) return;
+  (D.sections || []).forEach((x, j) => { const { title, ...rest } = x; push('tika', title, t.title + ' › විස්තරාත්මක විශ්ලේෂණය', l(j), '', sections(rest, 'විස්තරාත්මක විශ්ලේෂණය')); });
+  push('tika', 'විස්තරාත්මක විශ්ලේෂණය', t.title, l(0), '', sections({ a: D.introduction, b: t.introduction }));
+  const N = t.maggaArammanaNaKarana; if (N) { const { title, ...rest } = N; push('tika', title, t.title, l(0), '', sections(rest)); }
+  (t.specialNotes || []).forEach(n => push('tika', n.title, t.title + ' › විශේෂ සටහන්', l(0), '', sections({ c: n.content })));
+});
 // දුක
 const goch = Object.keys(sb).filter(k => /^gochhaka\d\d/.test(k)).sort().map(k => sb[k]).filter(Boolean);
 goch.forEach(g => {
@@ -60,7 +69,8 @@ goch.forEach(g => {
     const extra = sections({ mukta: d.mukta });
     push('duka', name, g.title + ' › ' + d.number + '. ' + d.name, 'matika/duka-matika.html?g=' + g.id + '&d=' + d.number + '&k=' + k, d.pali, sections(rest).concat(extra));
   }));
-  (g.mishrakaDukas || []).forEach(m => push('duka', m.name, g.title + ' › මිශ්‍රක දුක', 'matika/duka-matika.html?g=' + g.id, m.pali, sections({ desc: m.desc, note: m.note, svartha: (m.padas || []).map(p => [p.name, p.svartha].filter(Boolean).join(' — ')), mukta: m.mukta })));
+  (g.mishrakaDukas || []).forEach(m => push('duka', m.name, g.title + ' › මිශ්‍රක දුක', 'matika/duka-matika.html?g=' + g.id, m.pali, sections({ desc: m.desc, note: m.note, svartha: (m.padas || []).map(p => { const j = [p.name, p.svartha].filter(Boolean); JOIN.set(clean(j.join(' — ')), j); return j.join(' — '); }), mukta: m.mukta }).concat(sections({ sangraha: m.sangraha }, 'සංග්‍රහ'), sections({ s: m.source, p: m.padesa }, 'මූලාශ්‍රය'))));
+  if (g.description) push('duka', g.title, 'දුක මාතිකා', 'matika/duka-matika.html?g=' + g.id, '', sections({ desc: g.description }));
   (g.notes || []).forEach(n => push('duka', n.title, g.title + ' › ගොච්ඡක සටහන්', 'matika/duka-matika.html?g=' + g.id, '', sections({ c: n.content })));
 });
 // සුත්තන්ත
@@ -85,55 +95,93 @@ const CT = g2('CITTA121_TABLE') || [];
 CT.forEach(sec => (sec.parts || []).forEach(part => (part.subs || []).forEach(sub => (sub.rows || []).forEach(r => {
   const ctx = ['සිත් 121', sec.title, part.title, sub.name].filter(Boolean).join(' › ');
   CITTA_PA.set(clean((r.c || []).join(' ')), (r.p || []).join(' '));
-  push('citta', (r.c || []).join(' '), ctx, P + 'citta.html#c' + r.n, '', [['පාලි', (r.p || []).join(' ')], ['අංකය', 'සිත ' + r.n]]);
+  const d = sb2.CITTA_ATLAS.describe(r.n);   // විස්තර පත්‍රයේ භූමිය, ජාතිය, වේදනාව, හේතු ආදිය
+  push('citta', (r.c || []).join(' '), ctx, P + 'citta.html#c' + r.n, '', [['පාලි', (r.p || []).join(' ')], ['අංකය', 'සිත ' + r.n], ['විස්තරය', d.name + ' · ' + d.group]].concat(d.facts));
+  JOIN.set(d.name + ' · ' + d.group, [d.name, d.group]);
 }))));
-(g2('cittaDetailData') || []).forEach(d => push('citta', d.title, 'සිත් › විස්තරය', P + 'citta.html', '', [['විස්තරය', plain(d.desc)]]));
+(g2('cittaDetailData') || []).forEach(d => push('citta', d.title, 'සිත් › විස්තරය', P + 'citta.html#sec-essays', '', [['විස්තරය', plain(d.desc)]]));
 const c121 = g2('citta121Data') || {};
-Object.keys(c121).forEach(k => { const d = c121[k]; if (d && d.title) push('citta', d.title, 'සිත් 121 › විස්තරය', P + 'citta.html', '', [['විස්තරය', plain(d.desc)]]); });
-(g2('cittaData') || []).forEach(c => push('citta', c.category, 'සිත් › ' + (c.category || ''), P + 'citta.html', '', sections({ d: c.description, items: c.items })));
+Object.keys(c121).forEach(k => { const d = c121[k]; if (d && d.title) push('citta', d.title, 'සිත් 121 › විස්තරය', P + 'citta.html#sec-groups', '', [['විස්තරය', plain(d.desc)]]); });
+(g2('cittaData') || []).forEach(c => push('citta', c.category, 'සිත් › ' + (c.category || ''), P + 'citta.html#sec-cards', '', sections({ d: c.description, items: c.items })));
 // චෛතසික 52 (atlas හි අනුපිළිවෙලම: සබ්බචිත්ත → ප්‍රකීර්ණක → අකුසල → සෝභන)
 const CG = [['සර්ව චිත්ත සාධාරණ', 'sabbacittaData'], ['ප්‍රකීර්ණක', 'pakirnakaData2'], ['අකුසල', 'akusalaData2'], ['සෝභන', 'sobhanaData']];
 let cn = 0;
-CG.forEach(([gname, v]) => (g2(v) || []).forEach(d => { cn++; const { name, pali, num, yedena, ...rest } = d; push('cetasika', name, 'චෛතසික 52 › ' + gname, P + 'caitasika.html#c' + cn, pali, sections({ lakshana: rest.lakshana, y: typeof yedena === 'string' ? yedena : '', desc: rest.desc }, 'විස්තරය').concat([['අංකය', 'චෛතසික ' + cn]])); }));
-(g2('CAITASIKA_LESSONS') || []).forEach(l => push('cetasika', l.title, 'චෛතසික › පාඩම ' + l.n, P + 'caitasika.html', '', [['පාඩම', plain(l.html)]]));
+const CA = sb2.CAITASIKA_ATLAS;
+CG.forEach(([gname, v]) => (g2(v) || []).forEach(d => { cn++; const { name, pali, num, yedena, ...rest } = d; const L = CA.lr[cn - 1] || {}, M = CA.meta[cn]; push('cetasika', name, 'චෛතසික 52 › ' + gname, P + 'caitasika.html#c' + cn, pali, sections({ lakshana: rest.lakshana, desc: rest.desc }, 'විස්තරය').concat(
+  sections({ yedena: typeof yedena === 'number' ? 'සිත් ' + yedena : yedena }, 'යෙදෙන සිත්'), rest.noyedena ? sections({ n: 'සිත් ' + rest.noyedena }, 'නොයෙදෙන සිත්') : [],
+  sections({ d: L.pali_definition }, 'පාළි'), ...['lakkhana', 'rasa', 'paccupatthana', 'padatthana'].map(k => sections(L[k] ? [L[k].sinhala, L[k].pali] : [], LBL[k])),
+  sections({ notes: L.notes }), [['රාශිය', M.rasi.name + ' › ' + M.sub.name], ['අංකය', 'චෛතසික ' + cn]])); }));
+(g2('CAITASIKA_LESSONS') || []).forEach(l => push('cetasika', l.title, 'චෛතසික › පාඩම ' + l.n, P + 'caitasika.html#sec-lessons', '', [['පාඩම', plain(l.html)]]));
 const LR = g2('CAITASIKA_LR_DATA');
-if (LR) { push('cetasika', LR.title, 'චෛතසික › හැඳින්වීම', P + 'caitasika.html', '', sections({ i: LR.intro })); (LR.categories || []).forEach(c => (c.items || []).forEach(it => push('cetasika', it.name || it.title || c.categoryName, 'චෛතසික › ' + c.categoryName, P + 'caitasika.html', '', sections(it)))); }
+if (LR) { push('cetasika', LR.title, 'චෛතසික › හැඳින්වීම', P + 'caitasika.html', '', sections({ i: LR.intro })); }
+// චෛතසික රාශි (සිතියමේ "රාශිය ගැන")
+const CHTML = fs.readFileSync(path.join(ROOT, 'paramattha/caitasika.html'), 'utf8');
+CA.rasi.forEach(r => {
+  const t = (new RegExp('<template id="' + r.tpl + '">([\\s\\S]*?)</template>').exec(CHTML) || [])[1];
+  push('cetasika', r.name, 'චෛතසික රාශිය', P + 'caitasika.html#rasi=' + r.key, '', [['විස්තරය', plain(t)]].concat(r.subs.map(s => sections(s.ids.map(i => CA.list[i - 1].name), s.name)[0])));
+});
+// සිතක් තේරූ විට ඒ සමඟ යෙදෙන චෛතසික (#sit=<කාණ්ඩය>:<අංකය>)
+CA.cittaGroups.forEach(g => g.items.forEach((c, i) => {
+  const nm = ids => ids.map(x => CA.list[x - 1].name);
+  push('cetasika', c.title, 'චෛතසික › සිත් අනුව › ' + g.name + ' › ' + c.label, P + 'caitasika.html#sit=' + g.key + ':' + i, '',
+    [...sections(nm(c.req), 'නියතව යෙදෙන'), ...sections(nm(c.opt), 'විටෙක යෙදෙන'), ['ගණන', CA.breakdown(c).join(' + ') + ' = ' + (c.req.length + c.opt.length)]]);
+}));
+// සම්ප්‍රයෝග නය 16 / සංග්‍රහ නය 33 / සිත් අනුව වගු (samprayoga.js මගින් පුරවන) — වගුව ඇති කොටසට සබැඳේ
+[['quick-samprayoga-body', 'quickSamprayogaData'], ['niyata-aniyata-cards', 'niyataAniyataData'], ['samprayoga-table-body', 'samprayogaData'], ['lokkuttara-table-body', 'lokkuttaraData'],
+  ['mahaggata-table-body', 'mahaggataData'], ['kamasohana-table-body', 'kamasohanaData'], ['akusala-table-body', 'akusalaData'], ['ahetuka-table-body', 'ahetuka18Data'],
+  ['sangraha5-table-body', 'sangraha5Data'], ['akusala-citta-table-body', 'akusalaCittaData'], ['ahetuka-citta-table-body', 'ahetukaCittaData'], ['kamasohana-citta-table-body', 'kamasohanaCittaData'],
+  ['rupavacara-table-body', 'rupavacaraData'], ['lokuttara-detail-table-body', 'lokuttaraDetailData'], ['ahetuka18-detail-body', 'ahetuka18Detail'], ['ahetuka-naya-cards', 'ahetukaNayaData'],
+  ['kusala8-table-body', 'lobha8Data'], ['akusala2-table-body', 'dosa2Data'], ['abyakata2-table-body', 'moha2Data'], ['akusala-sangraha7-body', 'akusalaSangraha7Data']].forEach(([id, v]) => {
+  const at = CHTML.indexOf('id="' + id + '"'); if (at < 0) { console.error('⚠ වගුව නැත:', id); return; }
+  const sec = Array.from(CHTML.slice(0, at).matchAll(/<section id="(sec-[\w-]+)"[^>]*aria-label="([^"]*)"/g)).pop();
+  const h = Array.from(CHTML.slice(sec.index, at).matchAll(/<h[34][^>]*>([\s\S]*?)<\/h[34]>/g)).pop();
+  const ctx = ['චෛතසික', sec[2], h && plain(h[1])].filter((x, i, a) => x && a.indexOf(x) === i).join(' › ');
+  let grp = '';
+  (g2(v) || []).forEach(r => {
+    if (r.group) { grp = r.group; return; }
+    const { name, rashi, badge, label, sub, num, key, ...rest } = r;
+    const total = r.total != null ? r.total : r.count, unit = v === 'samprayogaData' || v === 'ahetukaNayaData' ? 'සිත් ' : 'චෛතසික ';
+    push('cetasika', sub ? name + ' — ' + sub : name || rashi || badge || label, ctx + (grp ? ' › ' + grp : ''), P + 'caitasika.html#' + sec[1], '',
+      sections(rest).concat(sections({ s: sub }, 'සිත්'), typeof total === 'number' ? [['ගණන', unit + total]] : []));
+  });
+});
 // රූප 28 (PMAtlas detail HTML)
 const rc = caps.find(c => c.hash === 'r');
 if (rc) Object.keys(rc.items).forEach(id => { const it = rc.items[id]; let h = ''; try { h = rc.detail(id, {}); } catch (e) {} push('rupa', it.name, 'රූප 28 › ' + (it.cat || ''), P + 'rupa.html#r' + id, '', [['විස්තරය', plain(h)]]); });
 const RD = g2('rupaDetaData') || {}, RF = g2('rupaDetaFull') || {};
-Object.keys(Object.assign({}, RD, RF)).forEach(k => { const a = RD[k] || {}, f = RF[k] || {}; push('rupa', a.title || k, 'රූප › ' + (a.subtitle || 'පාඩම'), P + 'rupa.html', '', [['පාඩම', plain(f.html || a.content)]]); });
-const RI = g2('rupaIntroData'); if (RI) push('rupa', RI.title, 'රූප › හැඳින්වීම', P + 'rupa.html', '', sections(RI));
-const RB = g2('rupaBhavanaMethod'); if (RB) push('rupa', RB.title, 'රූප › භාවනා ක්‍රමය', P + 'rupa.html', '', sections(RB));
-const VC = g2('vibhagaCategories') || {}; Object.keys(VC).forEach(k => push('rupa', VC[k].title, 'රූප › විභාග', P + 'rupa.html', '', [['විස්තරය', plain(VC[k].desc)]]));
+Object.keys(Object.assign({}, RD, RF)).forEach(k => { const a = RD[k] || {}, f = RF[k] || {}; push('rupa', a.title || k, 'රූප › ' + (a.subtitle || 'පාඩම'), P + 'rupa.html#sec-deta', '', [['පාඩම', plain(f.html || a.content)], ['සාරාංශය', f.html ? plain(a.content) : ''], ['මූලාශ්‍රය', f.pages ? 'අභිධර්මචන්ද්‍රිකාව · පිටු ' + f.pages : '']]); });
+const RI = g2('rupaIntroData'); if (RI) push('rupa', RI.title, 'රූප › හැඳින්වීම', P + 'rupa.html#sec-lr', '', sections(RI));
+const RB = g2('rupaBhavanaMethod'); if (RB) push('rupa', RB.title, 'රූප › භාවනා ක්‍රමය', P + 'rupa.html#sec-lr', '', sections(RB));
+const VC = g2('vibhagaCategories') || {}; Object.keys(VC).forEach(k => push('rupa', VC[k].title, 'රූප › විභාග', P + 'rupa.html#sec-vibhaga', '', [['විස්තරය', plain(VC[k].desc)]]));
 // නිබ්බාන (static HTML)
 {
   const html = fs.readFileSync(path.join(ROOT, 'paramattha/nibbana.html'), 'utf8');
-  const re = /<section id="sec-[a-z]+"[^>]*aria-label="([^"]+)"[\s\S]*?(?=<section id="sec-[a-z]+"|<\/main>|$)/g; let m;
+  const re = /<section id="(sec-[a-z]+)"[^>]*aria-label="([^"]+)"[\s\S]*?(?=<section id="sec-[a-z]+"|<\/main>|$)/g; let m;
   while ((m = re.exec(html))) {
-    const label = m[1], parts = m[0].split(/(?=<h[34][^>]*>)/);
+    const secId = m[1], label = m[2], parts = m[0].split(/(?=<h[34][^>]*>)/);
     parts.forEach((pt, i) => {
       const hm = /<h[34][^>]*>([\s\S]*?)<\/h[34]>/.exec(pt); const txt = plain(pt.replace(/<h[34][^>]*>[\s\S]*?<\/h[34]>/, ''));
       if (txt.length < 20) return;
-      push('nibbana', hm ? plain(hm[1]) : label, 'නිබ්බාන › ' + label, P + 'nibbana.html', '', [['විස්තරය', txt]]);
+      push('nibbana', hm ? plain(hm[1]) : label, 'නිබ්බාන › ' + label, P + 'nibbana.html#' + secId, '', [['විස්තරය', txt]]);
     });
   }
 }
 
 // ───────── පිටුවල ස්ථිතික පාඨ (HTML) — දත්ත ගොනුවල නැති හැඳින්වීම්, විග්‍රහ, උපදෙස් ආදිය ─────────
-//   දැනටමත් දර්ශකයේ ඇති පාඨය නැවත නොයොදයි (ඡේදයෙන් 70% කට වඩා දැනටමත් ඇත්නම් මඟහරියි).
+//   දැනටමත් දර්ශකයේ ඇති පාඨය නැවත නොයොදයි (ඡේදයෙන් 70% කට වඩා දැනටමත් ඇත්නම්, නැති වාක්‍ය පමණක් එක් කරයි).
 {
   const nz = s => String(s).replace(/[‌‍­]/g, '').replace(/\s+/g, ' ').trim();
   const corpus = nz(E.map(e => e.n + ' ' + e.s.map(x => x[1]).join(' ')).join(' \n '));
+  const missing = t => t.split(/ · /).map(x => x.trim()).filter((x, i, a) => x.replace(/[^\u0D80-\u0DFFa-zA-Z]/g, '').length >= 8 && corpus.indexOf(nz(x)) < 0 && a.indexOf(x) === i);
   const known = t => { const ch = nz(t).split(/\s*(?:·|\.|\?|!|;|।)\s*/).filter(x => x.length >= 18); if (!ch.length) return corpus.indexOf(nz(t)) >= 0; return ch.filter(x => corpus.indexOf(x) >= 0).length / ch.length >= 0.7; };
   const PAGES = [
     ['index.html', 'මුල් පිටුව'], ['about.html', 'මෙම යෙදුම ගැන'], ['help.html', 'භාවිත කරන ආකාරය'], ['privacy.html', 'Privacy Policy'],
     ['matika/tika-matika.html', 'තික මාතිකා'], ['matika/duka-matika.html', 'දුක මාතිකා'], ['matika/suttanta-matika.html', 'සුත්තන්ත මාතිකා'], ['matika/sabbattika.html', 'සබ්බත්ථික මාතිකා'],
-    ['paramattha/index.html', 'සතර පරමාර්ථ'], ['paramattha/citta.html', 'සිත්'], ['paramattha/caitasika.html', 'චෛතසික'], ['paramattha/rupa.html', 'රූප']
+    ['paramattha/index.html', 'සතර පරමාර්ථ'], ['paramattha/citta.html', 'සිත්'], ['paramattha/caitasika.html', 'චෛතසික'], ['paramattha/rupa.html', 'රූප'], ['paramattha/nibbana.html', 'නිබ්බාන']
   ];
-  const TYPE = f => /citta/.test(f) ? 'citta' : /caitasika/.test(f) ? 'cetasika' : /rupa/.test(f) ? 'rupa' : /tika-matika/.test(f) ? 'tika' : /duka/.test(f) ? 'duka' : /suttanta/.test(f) ? 'suttanta' : /sabbattika/.test(f) ? 'sabbattika' : 'page';
+  const TYPE = f => /citta/.test(f) ? 'citta' : /caitasika/.test(f) ? 'cetasika' : /rupa/.test(f) ? 'rupa' : /nibbana/.test(f) ? 'nibbana' : /tika-matika/.test(f) ? 'tika' : /duka/.test(f) ? 'duka' : /suttanta/.test(f) ? 'suttanta' : /sabbattika/.test(f) ? 'sabbattika' : 'page';
   let added = 0; const seenT = new Set();
-  const NOISE = /^(සුරැකි මාතිකා|මාතිකා පද තෝරන්න:?|මුල් පිටුව)$/;   // UI බොත්තම් / ලැයිස්තු පමණක් ඇති කොටස්
+  const NOISE = /^(සුරැකි මාතිකා|මාතිකා පද තෝරන්න:?|මුල් පිටුව|යාවත්කාලීන වෙමින්.*)$/;   // UI බොත්තම් / ලැයිස්තු පමණක් ඇති කොටස්
   PAGES.forEach(([file, ptitle]) => {
     let html = fs.readFileSync(path.join(ROOT, file), 'utf8');
     const b = /<body[^>]*>([\s\S]*)<\/body>/i.exec(html); html = b ? b[1] : html;
@@ -150,15 +198,40 @@ const VC = g2('vibhagaCategories') || {}; Object.keys(VC).forEach(k => push('rup
         const hm = /^<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/i.exec(pt);
         if (hm) { const h = plain(hm[1]); if (h) head = h; }
         const txt = plain(hm ? pt.slice(hm[0].length) : pt);
-        if (txt.replace(/[\s·\d]/g, '').length < 40 || NOISE.test(head) || seenT.has(txt) || known(txt)) return;
-        seenT.add(txt);
+        if (NOISE.test(head) || (txt && seenT.has(txt))) return;
+        const part = txt.replace(/[\s·\d]/g, '').length < 40 || known(txt), miss = part ? missing(txt).filter(x => !seenT.has(x)) : null;
+        if (part && !miss.length) {   // පාඨය දැනටමත් ඇත; ශීර්ෂය පමණක් අලුත් නම් එය එක් කරයි
+          if (!hm || head.replace(/[^\u0D80-\u0DFFa-zA-Z]/g, '').length < 6 || corpus.indexOf(nz(head)) >= 0 || seenT.has(head)) return;
+          miss.push(txt || head);
+        }
+        seenT.add(head);
+        seenT.add(txt); if (part) miss.forEach(x => seenT.add(x));
         const ctx = [ptitle, sec && sec.label && sec.label !== head ? sec.label : ''].filter(Boolean).join(' › ');
-        push(TYPE(file), head || ptitle, ctx, file + (sec ? '#sec-' + sec.id : ''), '', [['විස්තරය', txt]]);
+        push(TYPE(file), head || ptitle, ctx, file + (sec ? '#sec-' + sec.id : ''), '', part ? sections(miss) : [['විස්තරය', txt]]);
         added++;
       });
     });
   });
+  // පිටු ස්ක්‍රිප්ට් තුළ ඇති ලැයිස්තු: මූලාශ්‍ර (about.html), සිත් 121 වගුවේ නිවැරදි කළ මුද්‍රණ දෝෂ, පාළි කොටස් හැඳින්වීම (pali-pela.js)
+  const src = /var aboutSources = (\[[\s\S]*?\n\]);/.exec(fs.readFileSync(path.join(ROOT, 'about.html'), 'utf8'));
+  vm.runInNewContext(src[1]).forEach(x => push('page', x.name, 'මෙම යෙදුම ගැන › මූලාශ්‍ර', 'about.html', '', sections({ a: x.author, t: x.type })));
+  push('citta', 'මූලාශ්‍රය සහ නිවැරදි කළ මුද්‍රණ දෝෂ', 'සිත් › සිත් 121 වගුව', P + 'citta.html#sec-table', '', sections({ f: g2('CITTA121_TABLE_FIXES') }));
+  const pp = fs.readFileSync(path.join(ROOT, 'assets/js/pali-pela.js'), 'utf8');
+  for (const m of pp.matchAll(/\{ t: '([^']+)', s: '[^']*',(?: full: '([^']+)',)? d: '([^']+)' \}/g)) push('page', m[2] || m[1], 'පාළිය · අට්ඨකථාව · ටීකාව', 'matika/tika-matika.html?t=0&p=0', '', sections({ d: m[3] }));
   console.log('   ස්ථිතික පිටු කොටස්: ' + added);
+}
+
+// ───────── නිවැරදි කළ / අලුතින් එක් කළ කරුණු (updates.html ← data/updates/corrections.js) ─────────
+//   පරිවර්තන සටහනේම ඇති නිසා (what.en ආදිය) ශබ්දකෝෂය වෙනුවට ඒවා කෙලින්ම (e.tr) යොදයි.
+const UPTR = new Map();
+{
+  const w = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'data/updates/corrections.js'), 'utf8'))(w);
+  (w.MATIKA_UPDATES || []).forEach(r => (r.items || []).forEach((it, i) => {
+    const add = it.type === 'add', T = typeof r.title === 'string' ? { si: r.title } : r.title || {}, W = typeof it.what === 'string' ? { si: it.what } : it.what || {};
+    push('update', T.si || '', [add ? 'අලුතින් එක් කළ කරුණු' : 'නිවැරදි කළ කරුණු', r.date].concat(it.where || []).join(' › '), 'updates.html?tab=' + (add ? 'add' : 'fix') + '#u-' + r.id + '-' + i, '',
+      [['විස්තරය', W.si || ''], [add ? 'එක් කළ පාඨය' : 'දැන්', it.after || ''], ['පෙර', it.before || '']]);
+    UPTR.set(E[E.length - 1], { T, W });
+  }));
 }
 
 // ───────── පාළිය · අට්ඨකථාව · ටීකාව (data/matika/pali) — වෙනම දර්ශකයක (search-index-pali.js) ─────────
@@ -268,9 +341,11 @@ const LCODE = { e: 'en', m: 'my', z: 'zh', h: 'zh-Hant' };
 const LBLTR = {
   'පදාර්ථ': ['Word meaning', 'ပုဒ်အနက်', '词义', '詞義'], 'නිරුක්ති': ['Etymology', 'နိရုတ္တိအနက်', '词源', '詞源'],
   'පාළි': ['Pāḷi', 'ပါဠိ', '巴利', '巴利'], 'පාලි': ['Pāḷi', 'ပါဠိ', '巴利', '巴利'], 'අභිධෙය්‍යාර්ථ': ['Denotation', 'အဘိဓေယျအနက်', '所指义', '所指義'],
-  'සංග්‍රහ': ['Classification', 'သင်္ဂြိုဟ်', '摄类', '攝類'], 'මුක්ත ධර්ම': ['Excluded dhammas', 'ကင်းလွတ်သော ဓမ္မများ', '不摄之法', '不攝之法'], 'පාඩම': ['Lesson', 'သင်ခန်းစာ', '课', '課']
+  'සංග්‍රහ': ['Classification', 'သင်္ဂြိုဟ်', '摄类', '攝類'], 'මුක්ත ධර්ම': ['Excluded dhammas', 'ကင်းလွတ်သော ဓမ္မများ', '不摄之法', '不攝之法'], 'පාඩම': ['Lesson', 'သင်ခန်းစာ', '课', '課'],
+  'පෙර': ['Before', 'ယခင်', '更正前', '更正前'], 'දැන්': ['Now', 'ယခု', '更正后', '更正後'], 'එක් කළ පාඨය': ['Added text', 'ထည့်သွင်းသော စာသား', '新增文句', '新增文句'],
+  'ප්‍රතිඵලය': ['Result', 'ရလဒ်', '结果', '結果'], 'මූලාශ්‍රය': ['Source', 'မူရင်း', '出处', '出處'], 'රාශිය': ['Group', 'အုပ်စု', '类别', '類別']
 };
-const lblTr = (l, D, code) => D[l] || (LBLTR[l] && LBLTR[l]['emzh'.indexOf(code)]) || l;
+const lblTr = (l, D, code) => (LBLTR[l] && LBLTR[l]['emzh'.indexOf(code)]) || D[l] || l;
 Object.keys(LCODE).forEach(code => {
   const D = TRD[code]; let n = 0;
   // පිටු ශීර්ෂ වැනි (inline අංග සහිත) නම්: block යතුරෙන් පරිවර්තනය
@@ -278,13 +353,15 @@ Object.keys(LCODE).forEach(code => {
   E.concat(EP).forEach(e => {
     const cur = e[code] || ['', ''];
     const pa = CITTA_PA.get(e.n);
-    const nn = cur[0] || (pa ? (code === 'm' ? PS.toMyanmar(pa) : pa) : trName(e.n));
+    const up = UPTR.get(e);
+    const nn = up ? up.T[LCODE[code]] || '' : cur[0] || (pa ? (code === 'm' ? PS.toMyanmar(pa) : pa) : trName(e.n));
     const cc = cur[1] || (SIN.test(e.c) ? e.c.split(' › ').map(x => trName(x) || x).join(' › ') : '');
     if (nn || (cc && cc !== e.c)) e[code] = [nn, cc !== e.c ? cc : ''];
   });
   const T = E.map(e => {
-    const out = [];
-    e.s.forEach(([l, t], si) => { if (!SIN.test(t)) return; const x = trText(t, D); if (x && x.replace(/[\u0D80-\u0DFF]/g, '').length > x.length * 0.6) out.push([lblTr(l, D, code), x, si]); });
+    const out = [], up = UPTR.get(e);
+    if (up && up.W[LCODE[code]]) out.push([lblTr('විස්තරය', D, code), clean(up.W[LCODE[code]]), 0]);
+    e.s.forEach(([l, t], si) => { if (!SIN.test(t) || up && si === 0) return; const x = trText(t, D); if (x && x.replace(/[\u0D80-\u0DFF]/g, '').length > x.length * 0.6) out.push([lblTr(l, D, code), x, si]); });
     if (out.length) n++;
     return out.length ? out : 0;
   });

@@ -116,13 +116,17 @@
 
   function fact(label, v) { return v ? '<div><span>' + label + '</span><strong>' + v + '</strong></div>' : ''; }
 
+  // සිතේ ලක්ෂණ: [[ලේබලය, අගය], ...] — විස්තර පත්‍රය සහ සෙවුම් දර්ශකය (tools/generate-search-index.js) යන දෙකම භාවිත කරයි
+  function factsOf(c) {
+    return [['භූමිය', BHUMI[c.bhumi]], ['ජාතිය', c.vk || c.kl || JATI[c.jati]], ['වේදනාව', c.ved && VED[c.ved]], ['හේතු', HETU[c.hetu]],
+      ['මූලය', c.root], ['සංඛාරය', c.sankhara], ['ධ්‍යාන අංග', c.jh != null ? JH_ANGA[c.jh] : '']].filter(function (f) { return f[1]; });
+  }
+
   function detail(id) {
     var c = I[id], g = citta121Data[c.grp] || {};
     var h = '<p class="ca-d__path">' + BHUMI[c.bhumi] + ' › ' + (g.title || '') + '</p>';
     h += '<h2 class="ca-d__name" id="ca-d-title"><span class="ca-d__no">' + c.no + '</span>' + c.name + '</h2>';
-    h += '<div class="ca-d__grid">' + fact('භූමිය', BHUMI[c.bhumi]) + fact('ජාතිය', c.vk || c.kl || JATI[c.jati]) +
-      fact('වේදනාව', c.ved && VED[c.ved]) + fact('හේතු', HETU[c.hetu]) + fact('මූලය', c.root) + fact('සංඛාරය', c.sankhara) +
-      fact('ධ්‍යාන අංග', c.jh != null ? JH_ANGA[c.jh] : '') + '</div>';
+    h += '<div class="ca-d__grid">' + factsOf(c).map(function (f) { return fact(f[0], f[1]); }).join('') + '</div>';
     if (c.cet) h += '<a class="ca-d__link" href="caitasika.html#sit=' + c.cet + '">මේ සිත සමඟ යෙදෙන චෛතසික බලන්න</a>';
     h += '<h3 class="ca-d__h">' + (g.title || '') + '</h3><div class="ca-d__group">' + (g.desc || '') + '</div>';
     var e = ESSAY[c.grp];
@@ -162,6 +166,7 @@
   // සිත් 121 වගුව (citta121-table.js) සඳහා
   window.CITTA_ATLAS = {
     open: openN,
+    describe: function (n) { var c = I[idOf(n)]; return c ? { name: c.name, group: (citta121Data[c.grp] || {}).title || '', facts: factsOf(c) } : null; },
     info: function (n) { var c = I[idOf(n)]; return c ? { jati: c.jati, hetu: c.hetu, ved: c.ved, bhumi: c.bhumi } : null; }
   };
 

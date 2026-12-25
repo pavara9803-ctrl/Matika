@@ -104,7 +104,7 @@
         '<span class="up-rel__d">' + esc(fmtDate(r.date)) + ' · ' + its.length + ' ' + esc(L(tab === 'add' ? UI.itemsAdd : UI.items)) + '</span></div>';
       its.forEach(function (it) {
         var wh = (it.where || []).map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>');
-        out += '<article class="up-item' + (isAdd(it) ? ' up-item--add' : '') + '">' + (wh ? '<p class="up-where">' + wh + '</p>' : '') +
+        out += '<article id="u-' + esc(r.id) + '-' + r.items.indexOf(it) + '" class="up-item' + (isAdd(it) ? ' up-item--add' : '') + '">' + (wh ? '<p class="up-where">' + wh + '</p>' : '') +
           '<p class="up-what" data-no-i18n>' + esc(L(it.what)) + '</p>';
         if (it.before || it.after) {
           out += '<div class="up-cmp" data-no-i18n>' +
@@ -124,6 +124,9 @@
       window.MX_UPDATES.unseenReleases().forEach(function (r) { newIds[r.id] = true; });   // "අලුත්" ලකුණ සඳහා (බැලූ බව සටහන් කිරීමට පෙර)
       window.MX_UPDATES.markSeen();
       render();
+      // සෙවුමෙන් ආ සබැඳිය: #u-<සටහන>-<අංකය> → ඒ කරුණ වෙත
+      var t = /^#u-/.test(location.hash) && document.getElementById(location.hash.slice(1));
+      if (t) { t.style.scrollMarginTop = '90px'; t.scrollIntoView({ block: 'start' }); }
     });
     var te = document.getElementById('up-tabs');
     if (te) te.addEventListener('click', function (e) {
