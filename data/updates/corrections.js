@@ -579,7 +579,7 @@ window.MATIKA_UPDATES = [
           zh: '选择英文时，心路部分的 17 段词义解说（领受、推度、确定、速行、彼所缘、遍作、近行、随顺、种姓、神通等）仍以僧伽罗文显示；现已以英文显示。',
           'zh-Hant': '選擇英文時，心路部分的 17 段詞義解說（領受、推度、確定、速行、彼所緣、遍作、近行、隨順、種姓、神通等）仍以僧伽羅文顯示；現已以英文顯示。'
         },
-        link: 'paramattha/citta.html#sec-vithi'
+        link: 'paramattha/index.html?v=citta#sec-vithi'
       }
     ]
   },
@@ -632,7 +632,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'කාමාවචර, මහද්ගත, අතීත, ප්‍රත්‍යුත්පන්න, අනාගත වන වර්ග සයකට අයත් අරමුණු',
         after: 'කාමාවචර, මහද්ගත, අතීත, ප්‍රත්‍යුත්පන්න, අනාගත වන වර්ග පසකට අයත් අරමුණු',
-        link: 'paramattha/citta.html#sec-vithi'
+        link: 'paramattha/index.html?v=citta#sec-vithi'
       }
     ]
   },
@@ -844,7 +844,7 @@ window.MATIKA_UPDATES = [
           zh: '色部分：“业生色只在生起刹那生起”的整个观点现归于“有些老师说”；威仪——除行之外的住、坐、卧；心所依处的词义——造作并成就有益或有害之事；巴利“mahāvikārāni bhūtāni”已更正。',
           'zh-Hant': '色部分：「業生色只在生起剎那生起」的整個觀點現歸於「有些老師說」；威儀——除行之外的住、坐、臥；心所依處的詞義——造作並成就有益或有害之事；巴利「mahāvikārāni bhūtāni」已更正。'
         },
-        link: 'paramattha/rupa.html'
+        link: 'paramattha/index.html?v=rupa'
       },
       {
         areas: ['paramattha', 'tika', 'duka'],
@@ -858,7 +858,7 @@ window.MATIKA_UPDATES = [
         },
         before: '取 / 非取 · 入流果 · 色心路 · 不堪任 · 限制色 · 非完成色',
         after: '执受 / 非执受 · 须陀洹果 · 色路 · 不适业 · 限定色 · 非成就色',
-        link: 'paramattha/rupa.html'
+        link: 'paramattha/index.html?v=rupa'
       }
     ]
   },
@@ -885,7 +885,7 @@ window.MATIKA_UPDATES = [
         },
         before: '嗔 / 果报 (vipāka)',
         after: '瞋 / 异熟 (vipāka)',
-        link: 'paramattha/citta.html'
+        link: 'paramattha/index.html?v=citta'
       },
       {
         areas: ['tika', 'duka', 'suttanta', 'sabbattika', 'paramattha'],
@@ -923,7 +923,7 @@ window.MATIKA_UPDATES = [
         },
         before: '无行心 / အသင်္ခါရိက',
         after: '有行心 / သသင်္ခါရိက',
-        link: 'paramattha/citta.html'
+        link: 'paramattha/index.html?v=citta'
       },
       {
         areas: ['paramattha'],
@@ -937,7 +937,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'Function / 作用 · ရုပ်ခုနစ်ဆယ့်ရှစ်ပါး · 有形所造色',
         after: 'Taste / 味 · ၂၈ · 成就色',
-        link: 'paramattha/rupa.html'
+        link: 'paramattha/index.html?v=rupa'
       },
       {
         areas: ['paramattha'],
@@ -949,7 +949,7 @@ window.MATIKA_UPDATES = [
           zh: '心所：muditā“喜”→“随喜”；已更正 māyā 与 sāṭheyya 中文用词（谄/诳）的互换，现为诳（māyā）、谄（sāṭheyya）；修正“心所…”的歧义，并翻译心所图的搜索 / 结果文字。',
           'zh-Hant': '心所：muditā「喜」→「隨喜」；已更正 māyā 與 sāṭheyya 中文用詞（諂/誑）的互換，現為誑（māyā）、諂（sāṭheyya）；修正「心所…」的歧義，並翻譯心所圖的搜尋 / 結果文字。'
         },
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       },
       {
         areas: ['paramattha'],
@@ -961,7 +961,7 @@ window.MATIKA_UPDATES = [
           zh: '有余依 / 无余依涅槃：“upādi”指诸蕴（非取 upādāna）；中文译文已更正。关于 89 / 121 心中受的句子亦已更正。',
           'zh-Hant': '有餘依 / 無餘依涅槃：「upādi」指諸蘊（非取 upādāna）；中文譯文已更正。關於 89 / 121 心中受的句子亦已更正。'
         },
-        link: 'paramattha/nibbana.html'
+        link: 'paramattha/index.html?v=nibbana'
       }
     ]
   },
@@ -1122,7 +1122,7 @@ window.MATIKA_UPDATES = [
           'zh-Hant': '心路部分的來源說明中，僧伽羅文所無的「（全文目前僅有僧伽羅文。）」一句已從英文、緬文與中文譯文中刪除；中文字「藉由」→「借由」（簡體）、「游移」→「遊移」（繁體）。'
         },
         before: '(The full text is currently available in Sinhala only.)',
-        link: 'paramattha/citta.html#sec-vithi'
+        link: 'paramattha/index.html?v=citta#sec-vithi'
       }
     ]
   },
@@ -1258,7 +1258,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'nānābaddha: with others / storm',
         after: 'nānābaddha: in various places / lightning strike',
-        link: 'paramattha/citta.html#sec-vithi'
+        link: 'paramattha/index.html?v=citta#sec-vithi'
       }
     ]
   },
@@ -1325,7 +1325,7 @@ window.MATIKA_UPDATES = [
         },
         before: '(b) …',
         after: '(a) …',
-        link: 'paramattha/rupa.html'
+        link: 'paramattha/index.html?v=rupa'
       },
       {
         areas: ['duka'],
@@ -1458,7 +1458,7 @@ window.MATIKA_UPDATES = [
           zh: '涅槃页面中有 6 个段落在英文（及其他语言）界面中仍显示僧伽罗文，因为其译文对应的是旧的僧伽罗文本。现已改为对应更正后的僧伽罗文，并将“මඟනුවණැසින්”译为“道智之眼”。',
           'zh-Hant': '涅槃頁面中有 6 個段落在英文（及其他語言）介面中仍顯示僧伽羅文，因為其譯文對應的是舊的僧伽羅文本。現已改為對應更正後的僧伽羅文，並將「මඟනුවණැසින්」譯為「道智之眼」。'
         },
-        link: 'paramattha/nibbana.html'
+        link: 'paramattha/index.html?v=nibbana'
       }
     ]
   },
@@ -1512,7 +1512,7 @@ window.MATIKA_UPDATES = [
           'zh-Hant': '新增闡明兩種涅槃界的《如是語》偈（涅槃界經），附巴利原文及其含義。'
         },
         after: 'දුවෙ ඉමා චක්ඛුමතා පකාසිතා, නිබ්බානධාතූ අනිස්සිතෙන තාදිනා; එකා හි ධාතු ඉධ දිට්ඨධම්මිකා, සඋපාදිසෙසා භවනෙත්තිසඞ්ඛයා; අනුපාදිසෙසා පන සම්පරායිකා, යම්හි නිරුජ්ඣන්ති භවානි සබ්බසො.',
-        link: 'paramattha/nibbana.html'
+        link: 'paramattha/index.html?v=nibbana'
       },
       {
         type: 'add',
@@ -1526,7 +1526,7 @@ window.MATIKA_UPDATES = [
           'zh-Hant': '依勒魯卡內·禪達維摩羅長老的《四聖諦》，新增證入涅槃的五個階段（入流、一來、不還、阿羅漢、般涅槃）以及有餘依 / 無餘依涅槃的區分。'
         },
         after: 'එක් එක් පුද්ගලයකුට දුඃඛස්කන්ධය නිරුද්ධ වනුයේ … එක් වරක දී නො ව පස් වරක දී ය: 1. සෝවාන් වන කල්හි … 5. පිරිනිවන් පාන කල්හි.',
-        link: 'paramattha/nibbana.html'
+        link: 'paramattha/index.html?v=nibbana'
       }
     ]
   },
@@ -1553,7 +1553,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'සෝපදිශේෂ නිර්වාණ ධාතු … අනුපදිශේෂ නිර්වාණ ධාතු … උපදි යනු තෘෂ්ණා',
         after: 'සෝපාදිශේෂ නිර්වාණ ධාතු … අනුපාදිශේෂ නිර්වාණ ධාතු … උපාදි යනු තෘෂ්ණා',
-        link: 'paramattha/nibbana.html'
+        link: 'paramattha/index.html?v=nibbana'
       },
       {
         areas: ['paramattha'],
@@ -1567,7 +1567,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ලෞකික සුඛ … ලෝකෝත්තර සුඛ',
         after: 'කාම සුඛ … අවේදයිත සුඛ',
-        link: 'paramattha/nibbana.html'
+        link: 'paramattha/index.html?v=nibbana'
       },
       {
         areas: ['paramattha'],
@@ -1581,7 +1581,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'එකස්මින්ති විසයෙ එව … (අභි.සං)',
         after: 'එතස්මින්ති විසයෙ එව … (විභාවිනී ටීකා)',
-        link: 'paramattha/nibbana.html'
+        link: 'paramattha/index.html?v=nibbana'
       },
       {
         areas: ['paramattha'],
@@ -1595,7 +1595,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ගුෂ්කතර්ක … වෙන ත් අනෙක … ප්‍රත්‍ය සමවායයෙකින් … යොද ගත් … ගැහෙයි … මහතුවණැසින්',
         after: 'ශුෂ්කතර්ක … වෙනත් අනේක … ප්‍රත්‍යය සමවායයෙකින් … යොදා ගත් … හැඟෙයි … මඟනුවණැසින්',
-        link: 'paramattha/nibbana.html'
+        link: 'paramattha/index.html?v=nibbana'
       }
     ]
   },
@@ -1622,7 +1622,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'උපරිමය 38 … උපරිමය (38 - විරති 3) = 35 … උපරිමය (38 - විරති 3 - අප්පමඤ්ඤා 2) = 33',
         after: 'යෙදිය හැකි චෛතසික 38 … යෙදිය හැකි චෛතසික (38 - විරති 3) = 35 … යෙදිය හැකි චෛතසික (38 - විරති 3 - අප්පමඤ්ඤා 2) = 33',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       },
       {
         areas: ['paramattha'],
@@ -1636,7 +1636,7 @@ window.MATIKA_UPDATES = [
         },
         before: '(අභි.සං)',
         after: '(විභාවිනී ටීකා)',
-        link: 'paramattha/rupa.html'
+        link: 'paramattha/index.html?v=rupa'
       }
     ]
   },
@@ -1663,7 +1663,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'කර්මජ රූප 20 … චිත්තජ රූප 17 … උතුජ රූප 15 … ආහාරජ රූප 14',
         after: 'කර්මජ රූප 18 … චිත්තජ රූප 15 … උතුජ රූප 13 … ආහාරජ රූප 12',
-        link: 'paramattha/rupa.html'
+        link: 'paramattha/index.html?v=rupa'
       },
       {
         areas: ['paramattha'],
@@ -1677,7 +1677,7 @@ window.MATIKA_UPDATES = [
         },
         before: '7. භාව දසක (ස්ත්‍රී හෝ පුරුෂ) 8. ජීවිත නවක 9. ජීවිත දසකය … ලහුතාදි ද්වාදසක',
         after: '7. ඉත්ථිභාව දසක 8. පුම්භාව දසක 9. ජීවිත නවක … ලහුතාදෙකාදසක',
-        link: 'paramattha/rupa.html'
+        link: 'paramattha/index.html?v=rupa'
       },
       {
         areas: ['paramattha'],
@@ -1691,7 +1691,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'කන් වළලු ඇතුළෙහි … සංඝොසජ … කටුක (කහට) … කසාය (හොදි) … අඩ පතක් පමණ සෙල ඇසුරු',
         after: 'කන් බිල ඇතුළෙහි … සංයොගජ … කටුක (සැර) … කසාය (කහට) … අඩ පතක් පමණ ලෙය ඇසුරු',
-        link: 'paramattha/rupa.html'
+        link: 'paramattha/index.html?v=rupa'
       },
       {
         areas: ['paramattha'],
@@ -1705,7 +1705,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'පඝරණලක්ඛණා … මද්දවානුප්පාදාන … ආවිඤ්ජනරස … කාමතානිදානකම්මභූතපදට්ඨාන',
         after: 'පග්ඝරණලක්ඛණා … මද්දවානුප්පදාන … ආවිඤ්ඡනරස … කාමතානිදානකම්මජභූතපදට්ඨාන',
-        link: 'paramattha/rupa.html'
+        link: 'paramattha/index.html?v=rupa'
       },
       {
         areas: ['paramattha'],
@@ -1719,7 +1719,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'අනිපඵන්නා දසචෙති අට්ඨවීසතිවිධං භවෙ … ඇසිය යුතු හඳඩ ය … ඕලාරික රූප සුබ්‍රම රූප',
         after: 'අනිප්ඵන්නා දස චෙති අට්ඨවීසවිධං භවෙ … ඇසිය යුතු හඬ ය … ඕලාරික රූප සුඛුම රූප',
-        link: 'paramattha/rupa.html'
+        link: 'paramattha/index.html?v=rupa'
       }
     ]
   },
@@ -1746,7 +1746,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'උපරිම යෙදෙන චෛතසික 38',
         after: 'යෙදිය හැකි චෛතසික 38',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       },
       {
         areas: ['paramattha'],
@@ -1760,7 +1760,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'සම්පත්ත විරති, සමාදාන විරති, සමුච්ඡේද විරති',
         after: 'සම්මා වාචා, සම්මා කම්මන්ත, සම්මා ආජීව (මේ එක එකක් සම්පත්ත, සමාදාන, සමුච්ඡේද වශයෙන් තුන් ආකාර වේ)',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       },
       {
         areas: ['paramattha'],
@@ -1774,7 +1774,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ථීන, මිද්ධ; විචිකිච්ඡා (මෝහ මූල)',
         after: 'ථීන, මිද්ධ (සසංඛාරික); විචිකිච්ඡා (මෝහ මූල)',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       },
       {
         areas: ['paramattha'],
@@ -1788,7 +1788,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'කාමසෝහන … සැල පක්ෂවලට … යෙදන බැවින්',
         after: 'කාමසෝභන … සැම පක්ෂවලට … යෙදෙන බැවින්',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       }
     ]
   },
@@ -1815,7 +1815,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ද? … නොයෙදෙන්නේ කුමක් නිසා ද? … 1. විතර්කය යෙදෙන සිත් කොතෙක් ද? නො යෙදෙන සිත්',
         after: '1. විතර්කය යෙදෙන සිත් කොතෙක් ද? නො යෙදෙන සිත් කොතෙක් ද? විචාරාදිය ගැනත් එසේ සොයනු.',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       },
       {
         areas: ['paramattha'],
@@ -1829,7 +1829,7 @@ window.MATIKA_UPDATES = [
         },
         before: '1. ලෝභමූලයේ පළමු වන චිත්තයෙහි අන්‍යසමාන චෛතසික (… අග කොටස් වෙනම ඡේදවල)',
         after: '1. ලෝභමූලයේ පළමු වන චිත්තයෙහි අන්‍යසමාන චෛතසික දහතුනය, අකුශල සාධාරණ සතරය, ලෝභය ය, දිට්ඨිය ය යන චෛතසික දහනවය යෙදේ.',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       },
       {
         areas: ['paramattha'],
@@ -1843,7 +1843,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ඉතිරි සිත් හැර නවයෙහි යෙදේ',
         after: 'ඉතිරි සිත් හැට නවයෙහි යෙදේ',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       },
       {
         areas: ['paramattha'],
@@ -1857,7 +1857,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'පිදුම ං්කිරීම් … තිරි දෙතිස … ඉතිර තිස් හතර … යෙදෙනේනේ … මහද්ගත සිත්වල',
         after: 'පිදුම් කිරීම් … ඉතිරි දෙතිස … ඉතිරි තිස් හතර … යෙදෙන්නේ … මහග්ගත සිත්වල',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       }
     ]
   },
@@ -1884,7 +1884,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ප්‍රකර්ණක චෛතසික',
         after: 'ප්‍රකීර්ණක චෛතසික',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       },
       {
         areas: ['paramattha'],
@@ -1898,7 +1898,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'මෝ මෝහය ඇසෙහි … නැවත නැවත නැවතත් ඉපද',
         after: 'මෝහය ඇසෙහි … නැවත නැවතත් ඉපද',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       },
       {
         areas: ['paramattha'],
@@ -1912,7 +1912,7 @@ window.MATIKA_UPDATES = [
         },
         before: '“මෝහය, අහිරිකය, අනොත්තප්පය … කිරීමට ය. එතෙක් සිත නො පැමිණි',
         after: 'මෝහය, අහිරිකය, අනොත්තප්පය … කිරීමට ය. “එතෙක් සිත නො පැමිණි',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       },
       {
         areas: ['paramattha'],
@@ -1926,7 +1926,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ඵරුෂ වචන … රත්රන් ඔරොත්තු … විශේෂයේ ධ්‍යානාදි',
         after: 'පරුෂ වචන … රත්‍රන් ඔරොත්තු … විශේෂයෙන් ධ්‍යානාදි',
-        link: 'paramattha/caitasika.html'
+        link: 'paramattha/index.html?v=caitasika'
       }
     ]
   },
@@ -1953,7 +1953,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ප්‍රවෘත්ති කාලයෙහි විත්ත සමුට්ඨාන කලාපයේ ද ලැබේ.',
         after: 'ප්‍රවෘත්ති කාලයෙහි චිත්ත සමුට්ඨාන කලාපයේ ද ලැබේ.',
-        link: 'paramattha/rupa.html'
+        link: 'paramattha/index.html?v=rupa'
       },
       {
         areas: ['paramattha'],
@@ -1967,7 +1967,7 @@ window.MATIKA_UPDATES = [
         },
         before: '• සියලු විත්තර රූප',
         after: '• සියලු චිත්තජ රූප',
-        link: 'paramattha/rupa.html'
+        link: 'paramattha/index.html?v=rupa'
       }
     ]
   },
@@ -2021,7 +2021,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'වාතුර්භූමක … විත්ත',
         after: 'චාතුර්භූමක … චිත්ත',
-        link: 'paramattha/citta.html'
+        link: 'paramattha/index.html?v=citta'
       },
       {
         areas: ['paramattha'],
@@ -2035,7 +2035,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'මෙයින් මට විපාක නොලැබේ … ස්වභාවයෙන්ම යුහුසුලු වූ සිතින් … මිථ්‍යාදෘෂ්ටික වැ ලාමක වැ',
         after: 'මෙයින් මතු විපාක නොලැබේ … ස්වභාවයෙන් ම තියුණු වූ සිතින් … මිථ්‍යාදෘෂ්ටික වැ ලා හෙළා',
-        link: 'paramattha/citta.html#sec-groups'
+        link: 'paramattha/index.html?v=citta#sec-groups'
       },
       {
         areas: ['paramattha'],
@@ -2049,7 +2049,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'පටිඝය වෛරීභාව ස්වභාව කොට … සහජයෙන් ම කෙරේ ද ඔහුට දෝමනස්ස සහගත සම්පයුත්ත',
         after: 'පටිඝය චණ්ඩිකම ස්වභාව කොට … සැහැසි වැ ම කෙරේ ද ඔහුට දෝමනස්ස සහගත පටිඝ සම්පයුත්ත',
-        link: 'paramattha/citta.html#sec-groups'
+        link: 'paramattha/index.html?v=citta#sec-groups'
       },
       {
         areas: ['paramattha'],
@@ -2063,7 +2063,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'බුද්ධ, ධර්ම, සංඝ, ශික්ෂා, පූර්වාපර, කර්ම-කර්මඵල, පටිසන්ධි යන අටතැන … මේ සිත් දෙක එකම මෝහ හේතුක …',
         after: 'බුද්ධ, ධර්ම, සංඝ, ශික්ෂා, පූර්වාන්ත, අපරාන්ත, පූර්වාන්තාපරාන්ත, පටිච්චසමුප්පාද යන අටතැන … දෙවන චිත්තයෙහි ද උපේක්ෂා ලක්ෂණය පෙර කී සේ ම ය. …',
-        link: 'paramattha/citta.html#sec-groups'
+        link: 'paramattha/index.html?v=citta#sec-groups'
       },
       {
         areas: ['paramattha'],
@@ -2077,7 +2077,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'මේ සිත් 8 කුසල් සිත් වන අතර ඒවා විපාක හා ක්‍රියා සිත් ලෙසට ද පවතී. … විපාක සිත් 8 ක් ලැබේ.',
         after: 'මේ කුසල් සිත් 8 ට ආකාරයෙන් සමාන වූ සහේතුක විපාක සිත් 8 ක් හා සහේතුක ක්‍රියා සිත් 8 ක් ද ඇත. කාමාවචර කුසලයන්ගේ විපාක සිත් 16 කි: සහේතුක 8 ක්, අහේතුක 8 කි. …',
-        link: 'paramattha/citta.html#sec-groups'
+        link: 'paramattha/index.html?v=citta#sec-groups'
       },
       {
         areas: ['paramattha'],
@@ -2091,7 +2091,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'පළමු විඤ්ඤාණයේ කිසිවක් නැති බව … සංඥාව නොපවත්නා තරම් අතිශය සියුම් වූ තත්ත්වයකට පත්වේ',
         after: 'ප්‍රථම අරූප විඤ්ඤාණයේ නැති බව (නත්ථිභාවය) … ඕලාරික සංඥාව නැති, සූක්ෂ්ම සංඥා මාත්‍රයක් පමණක් ඇති තත්ත්වයකට පත්වේ',
-        link: 'paramattha/citta.html#sec-groups'
+        link: 'paramattha/index.html?v=citta#sec-groups'
       },
       {
         areas: ['paramattha'],
@@ -2105,7 +2105,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'මෙබඳි සකෘදාගාමි … එබඳි ම රහත් … රහත්වැ පිරිනිවන්නා ය … හෝ පමාද වැ',
         after: 'මෙහි දී සකෘදාගාමි … එහිදී ම රහත් … රහත්වැ පිරිනිවෙන්නා ය … හෝ ප්‍රමාද වැ',
-        link: 'paramattha/citta.html#sec-groups'
+        link: 'paramattha/index.html?v=citta#sec-groups'
       },
       {
         areas: ['paramattha'],
@@ -2119,7 +2119,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'පාපාහෙතූක මුත්තානි … අථෙකනවුතිපි වා … ක්‍රියා භේදා - පඤ්චදස විධං භවේ … ක්‍රියා භේදා - පුනද්වාදසධා',
         after: 'පාපාහෙතුකමුත්තානි … අථෙකනවුතීපි වා … ක්‍රියා භෙදා - තං පඤ්චදසධා භවෙ … ක්‍රියා භෙදා - පුන ද්වාදසධා',
-        link: 'paramattha/citta.html'
+        link: 'paramattha/index.html?v=citta'
       }
     ]
   }

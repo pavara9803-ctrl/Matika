@@ -79,6 +79,8 @@
   window.addEventListener('pageshow', function () { leaving = false; });
 
   var api = {
+    // පිටුව තුළම වෙනත් කොටසකට යන විට (pages/paramattha.js): විවෘත overlay අමතක කර, අප එක් කළ entries ගණන ලබා දෙයි
+    leave: function () { var n = have; clearTimeout(cleanTimer); cleanTimer = null; overlays.length = 0; viewBack = null; have = 0; return n; },
     view: function (fn) { viewBack = fn || null; sync(); },
     add: function (fn) { if (typeof fn === 'function' && overlays.indexOf(fn) < 0) { overlays.push(fn); sync(); } },
     remove: function (fn) { var i = overlays.indexOf(fn); if (i >= 0) { overlays.splice(i, 1); sync(); } }

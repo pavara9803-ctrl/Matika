@@ -76,7 +76,7 @@
     if (p.contains(e.target)) {
       /* එම පිටුවේම වෙනත් කොටසකට (#…) යන සබැඳි: කොටස තේරීමට පිටුව නැවත පූරණය කරයි */
       var a = e.target.closest && e.target.closest('a.ht__link');
-      if (a && a.hash && a.getAttribute('href').charAt(0) !== '#' && a.pathname === location.pathname && a.search === location.search) {
+      if (a && !e.defaultPrevented && a.hash && a.getAttribute('href').charAt(0) !== '#' && a.pathname === location.pathname && a.search === location.search) {
         e.preventDefault(); location.hash = a.hash; location.reload();
       }
       return;

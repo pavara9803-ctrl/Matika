@@ -36,8 +36,7 @@
     var p = location.pathname;
     var out = ['en-common.js', 'en-app.js'];
     if (/\/paramattha\//.test(p)) out.push('en-paramattha.js', 'en-paramattha2.js', 'en-paramattha3.js', 'en-paramattha4.js');
-    if (/\/paramattha\/nibbana\.html/.test(p)) out.push('en-nibbana.js');
-    if (/\/paramattha\/citta\.html/.test(p)) out.push('en-vithi.js');
+    if (/\/paramattha\/(index\.html)?$/.test(p)) out.push('en-nibbana.js', 'en-vithi.js');
     if (/\/matika\//.test(p)) out.push('en-matika.js', 'en-pali.js');
     if (/\/sabbattika\.html/.test(p)) out.push('en-sabbattika.js');
     if (/\/tika-matika\.html/.test(p)) out.push('en-tika.js');

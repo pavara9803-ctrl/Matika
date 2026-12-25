@@ -580,6 +580,14 @@
     addPatterns: function (arr, code) { code = patterns[code] ? code : 'en'; patterns[code] = patterns[code].concat(arr); },
     languages: function () { return LANGS.filter(function (l) { return l.ready; }).map(function (l) { return l.code; }); },
     onChange: function (fn) { listeners.push(fn); },
+    /* පිටුව තුළ කොටස් මාරුව (pages/paramattha.js): අංගය මුල් පාඨයට ගෙන පිටුවෙන් ඉවත් කරයි — නැවත එක් කළ විට එවකට ඇති භාෂාවට පරිවර්තනය වේ */
+    detach: function (n) {
+      if (observer) observer.disconnect();
+      if (applied) walk(n, undoText, undoAttrsH);
+      if (n.parentNode) n.parentNode.removeChild(n);
+      observe();
+    },
+    setTitle: function (s) { origTitle = s; doHead(); },
     collect: collect,
     sig: sig
   };
