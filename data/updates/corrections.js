@@ -16,7 +16,7 @@
 //       what:   { si: 'කුමක් නිවැරදි කළාද', en: '…', my: '…', zh: '…', 'zh-Hant': '…' },
 //       before: 'පෙර තිබූ පාඨය (අවශ්‍ය නම්, කෙටි කර)',
 //       after:  'දැන් ඇති නිවැරදි පාඨය',
-//       link:   'matika/tika-matika.html?t=0&p=0&open=abhidheya'   // අදාළ පදයට කෙලින්ම යාමට (අවශ්‍ය නම්)
+//       link:   'matika/index.html?v=tika&t=0&p=0&open=abhidheya'   // අදාළ පදයට කෙලින්ම යාමට (අවශ්‍ය නම්)
 //     } ]
 //   }
 //
@@ -48,7 +48,7 @@ window.MATIKA_UPDATES = [
       },
       before: 'සංස්කාරස්කන්ධය = සංඛාර චෛතසික 36',
       after: 'සංස්කාරස්කන්ධය = ඉතිරි චෛතසික 36',
-      link: 'matika/tika-matika.html?t=0&p=0&open=sangraha'
+      link: 'matika/index.html?v=tika&t=0&p=0&open=sangraha'
     }
     ]
   },
@@ -75,7 +75,7 @@ window.MATIKA_UPDATES = [
       },
       before: 'දේශනා කොට වදාළ (ප්‍රකාශ කළ) ධර්මයෝ නොවන බැවින් "අබ්‍යාකත" නම් වේ.',
       after: 'කුසල අකුසල භාවයෙන් දේශනා කොට නොවදාළ, කුසල අකුසලයන්ගෙන් අන්‍ය වූ ධර්මයෝ "අබ්‍යාකත" නම් වෙති.',
-      link: 'matika/tika-matika.html?t=0&p=2'
+      link: 'matika/index.html?v=tika&t=0&p=2'
     }
     ]
   },
@@ -102,7 +102,7 @@ window.MATIKA_UPDATES = [
       },
       before: 'ලෝකෝත්තර මාර්ග සිත් 4 හි මාර්ගාංග (8 හෝ 7 බැගින්)',
       after: 'මාර්ග 4 හි මාර්ගාංග 8 බැගින් 1 වරක් ද 7 බැගින් 4 වරක් ද මාර්ගාංගයෝ වෙත්',
-      link: 'matika/tika-matika.html?t=0&p=0'
+      link: 'matika/index.html?v=tika&t=0&p=0'
     }
     ]
   },
@@ -129,7 +129,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'මාර්ගාංග 8 හැර ඉතිරි චෛතසික 28 සහ ඵල සිත් 4 හි චෛතසික 36 සත්‍ය විනිර්මුක්තයි',
         after: 'මාර්ගාංග හැර ඉතිරි චෛතසික (උපරිම 28) සහ ඵල සිත් 4 හි චෛතසික (උපරිම 36) සත්‍ය විනිර්මුක්තයි',
-        link: 'matika/tika-matika.html?t=19&p=0&open=sangraha'
+        link: 'matika/index.html?v=tika&t=19&p=0&open=sangraha'
       }
     ]
   },
@@ -156,7 +156,7 @@ window.MATIKA_UPDATES = [
         },
         before: '(1) ගොචරජ්ඣත්ත — ආරම්මණ වන අජ්ඣත්ත ෂඩාරම්මණයෝ ය.',
         after: '(1) ගොචරජ්ඣත්ත — ධ්‍යාන සිතට ගෝචර වූ කසිණාදි අරමුණ, කර්මස්ථානය හෝ නිර්වාණය ය.',
-        link: 'matika/tika-matika.html?t=19&p=0&open=vishesha'
+        link: 'matika/index.html?v=tika&t=19&p=0&open=vishesha'
       },
       {
         areas: ['tika'],
@@ -170,7 +170,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ඒ අජ්ඣත්ත ධර්මයන්ගෙන් බැහැරව ඇති සත්ව සන්තානයන් හා සම්බන්ධ ඉන්ද්‍රියබද්ධ ධර්මයෝ ද අනින්ද්‍රියබද්ධ ධර්මයෝ ද',
         after: 'ඒ අජ්ඣත්ත ධර්මයන්ට බාහිර වූ, අන් සත්වයන්ගේ සන්තානයන්හි ඇති ඉන්ද්‍රියබද්ධ ධර්මයෝ ද කිසිදු සත්ව සන්තානයකට අයත් නොවන අනින්ද්‍රියබද්ධ ධර්මයෝ ද',
-        link: 'matika/tika-matika.html?t=19&p=1&open=nirukthi'
+        link: 'matika/index.html?v=tika&t=19&p=1&open=nirukthi'
       },
       {
         areas: ['tika'],
@@ -184,7 +184,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ලෝකෝත්තර මාර්ග සිත් 4 හි මාර්ගාංග 8 = මාර්ග සත්‍යය',
         after: 'ලෝකෝත්තර මාර්ග සිත් 4 හි මාර්ගාංග 8 (එක් සිතක 8 හෝ 7 බැගින්) = මාර්ග සත්‍යය',
-        link: 'matika/tika-matika.html?t=19&p=0&open=sangraha'
+        link: 'matika/index.html?v=tika&t=19&p=0&open=sangraha'
       }
     ]
   },
@@ -211,7 +211,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'අජ්ඣත්තාරම්මණ සහ බහිද්ධාරම්මණ යන පද දෙකට ම අයත් නොවේ',
         after: 'අජ්ඣත්තාරම්මණ, බහිද්ධාරම්මණ සහ අජ්ඣත්තබහිද්ධාරම්මණ යන පද තුනට ම අයත් නොවේ',
-        link: 'matika/tika-matika.html?t=20&p=1&open=vishesha'
+        link: 'matika/index.html?v=tika&t=20&p=1&open=vishesha'
       },
       {
         areas: ['tika'],
@@ -225,7 +225,7 @@ window.MATIKA_UPDATES = [
           'zh-Hant': '在諦的說明中加入了諦所不攝的法。'
         },
         after: '(ලෝකෝත්තර සිත් 8, මාර්ග සිත් 4 හි මාර්ගාංග 8 හැර ඉතිරි චෛතසික 28 සහ ඵල සිත් 4 හි චෛතසික 36 සත්‍ය විනිර්මුක්තයි.)',
-        link: 'matika/tika-matika.html?t=20&p=1&open=sangraha'
+        link: 'matika/index.html?v=tika&t=20&p=1&open=sangraha'
       },
       {
         areas: ['tika'],
@@ -239,7 +239,7 @@ window.MATIKA_UPDATES = [
           'zh-Hant': '加入了離三法之法的巴利依據，以及色與涅槃離於三法的原因。'
         },
         after: '"ආකිඤ්චඤ්ඤායතනං න වත්තබ්බං අජ්ඣත්තාරම්මණන්තිපි, බහිද්ධාරම්මණන්තිපි, අජ්ඣත්තබහිද්ධාරම්මණන්තිපි. රූපඤ්ච නිබ්බානඤ්ච අනාරම්මණා" (ධම්මසඞ්ගණී පාළිය, අට්ඨකථාකණ්ඩය)',
-        link: 'matika/tika-matika.html?t=20&p=2'
+        link: 'matika/index.html?v=tika&t=20&p=2'
       },
       {
         areas: ['tika'],
@@ -253,7 +253,7 @@ window.MATIKA_UPDATES = [
           'zh-Hant': '加入了五種慳的含義。'
         },
         after: '(1) ආවාස මච්ඡරිය — වාසස්ථානය පිළිබඳ මසුරු බව (2) කුල මච්ඡරිය — තමාගේ දායක පවුල්වලට, නෑ පවුල්වලට අන්‍ය භික්ෂූන්ගේ පැමිණීම අකැමැති බව (3) ලාභ මච්ඡරිය — අන්‍යයන් සිවුපසය ලබනවාට අකැමැති බව (4) වණ්ණ මච්ඡරිය — ශරීර වර්ණය හා ගුණ වර්ණය පිළිබඳ මසුරු බව (5) ධම්ම මච්ඡරිය — තමා දත් ධර්මය අන්‍ය භික්ෂූන් දැන ගන්නවාට අකැමැති බව.',
-        link: 'matika/tika-matika.html?t=20&p=0&open=nirukthi'
+        link: 'matika/index.html?v=tika&t=20&p=0&open=nirukthi'
       },
       {
         areas: ['tika'],
@@ -267,7 +267,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ඇතුලත් | එකම අනේකාන්ත ධර්ම පමණක්',
         after: 'ඇතුළත් | අනේකාන්ත ධර්ම පමණක්',
-        link: 'matika/tika-matika.html?t=20&p=2'
+        link: 'matika/index.html?v=tika&t=20&p=2'
       }
     ]
   },
@@ -294,7 +294,7 @@ window.MATIKA_UPDATES = [
           'zh-Hant': '闡明此術語的 28 種色中只包括自己相續中與諸根相連的色。'
         },
         after: 'ස්වකීය සන්තානයෙහි ඇති ඉන්ද්‍රියබද්ධ රූප පමණක් මෙයට අයත් වේ. අනින්ද්‍රියබද්ධ රූප ඒකාන්ත බහිද්ධ ධර්ම බැවින් මෙහි නොලැබේ.',
-        link: 'matika/tika-matika.html?t=19&p=0&open=abhidheya'
+        link: 'matika/index.html?v=tika&t=19&p=0&open=abhidheya'
       },
       {
         areas: ['tika'],
@@ -308,7 +308,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'Dhammas bound to faculties (indriyabaddha) and dhammas not bound to faculties (anindriyabaddha), connected with the continua of beings other than the ajjhatta dhammas, are called "bahiddhā"',
         after: 'Outside the ajjhatta dhammas, both the dhammas bound to faculties (indriyabaddha), connected with the continua of other beings, and the dhammas not bound to faculties (anindriyabaddha) are called "bahiddhā"',
-        link: 'matika/tika-matika.html?t=19&p=1&open=nirukthi'
+        link: 'matika/index.html?v=tika&t=19&p=1&open=nirukthi'
       }
     ]
   },
@@ -335,7 +335,7 @@ window.MATIKA_UPDATES = [
           'zh-Hant': '在三個術語的諦說明中加入了諦所不攝的法（8 個出世間心及相關心所）。'
         },
         after: '(ලෝකෝත්තර සිත් 8, මාර්ග සිත් 4 හි මාර්ගාංග 8 හැර ඉතිරි චෛතසික 28 සහ ඵල සිත් 4 හි චෛතසික 36 සත්‍ය විනිර්මුක්තයි.)',
-        link: 'matika/tika-matika.html?t=19&p=0&open=sangraha'
+        link: 'matika/index.html?v=tika&t=19&p=0&open=sangraha'
       },
       {
         areas: ['tika'],
@@ -349,7 +349,7 @@ window.MATIKA_UPDATES = [
           'zh-Hant': '加入了《法集論》巴利依據，說明不與諸根相連的色與涅槃純屬外法。'
         },
         after: 'පාලි සාධකය: "අනින්ද්‍රියබද්ධරූපඤ්ච නිබ්බානඤ්ච බහිද්ධා" (ධම්මසඞ්ගණී පාළිය, අට්ඨකථාකණ්ඩය).',
-        link: 'matika/tika-matika.html?t=19&p=1&open=nirukthi'
+        link: 'matika/index.html?v=tika&t=19&p=1&open=nirukthi'
       },
       {
         areas: ['tika'],
@@ -363,7 +363,7 @@ window.MATIKA_UPDATES = [
           'zh-Hant': '闡明此術語的 28 種色中只包括與諸根相連的色。'
         },
         after: 'සත්ව සන්තානයන්හි ඇති ඉන්ද්‍රියබද්ධ රූප පමණක් මෙයට අයත් වේ. අනින්ද්‍රියබද්ධ රූප ඒකාන්ත බහිද්ධ ධර්ම බැවින් මෙහි නොලැබේ.',
-        link: 'matika/tika-matika.html?t=19&p=2&open=abhidheya'
+        link: 'matika/index.html?v=tika&t=19&p=2&open=abhidheya'
       },
       {
         areas: ['tika'],
@@ -377,7 +377,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ඇතුලත් | දෙපණස්',
         after: 'ඇතුළත් | දෙපනස්',
-        link: 'matika/tika-matika.html?t=19&p=2&open=nirukthi'
+        link: 'matika/index.html?v=tika&t=19&p=2&open=nirukthi'
       }
     ]
   },
@@ -404,7 +404,7 @@ window.MATIKA_UPDATES = [
           'zh-Hant': '在離三法的列表中補入了遺漏的「不定以概念為所緣」一組（31 個心、49 個心所）。《法集論》巴利將這些心說為「siyā na vattabbā」。'
         },
         after: 'ප්‍රඥප්ති අනේකාන්ත — අකුසල් සිත් 12, මහාකුසල් සිත් 8, මහාක්‍රියා සිත් 8, මනෝද්වාරාවජ්ජනය, අභිඥා 2 (සිත් 31), විරති හැර චෛතසික 49.',
-        link: 'matika/tika-matika.html?t=18&p=2'
+        link: 'matika/index.html?v=tika&t=18&p=2'
       },
       {
         areas: ['tika'],
@@ -418,7 +418,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'මනෝවිඤ්ඤාණ ධාතුව: ඉතිරි පච්චුප්පන්නාරම්මණ සිත්',
         after: 'මනෝවිඤ්ඤාණ ධාතුව: ඉතිරි පච්චුප්පන්නාරම්මණ සිත් 43',
-        link: 'matika/tika-matika.html?t=18&p=2'
+        link: 'matika/index.html?v=tika&t=18&p=2'
       },
       {
         areas: ['tika'],
@@ -432,7 +432,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'අනාගත ධර්ම සම්පූර්ණයෙන්ම අරමුණු කරන සිත් නොමැත.',
         after: 'අනාගත ධර්ම පමණක් ඒකාන්තයෙන් අරමුණු කරන සිත් නොමැත: "නියොගා අනාගතාරම්මණා නත්ථි" (ධම්මසඞ්ගණී පාළිය, අට්ඨකථාකණ්ඩය).',
-        link: 'matika/tika-matika.html?t=18&p=1&open=vishesha'
+        link: 'matika/index.html?v=tika&t=18&p=1&open=vishesha'
       },
       {
         areas: ['tika'],
@@ -446,7 +446,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ප්‍රථම සහ දෙවන පදයන් විරතිය අතහැර',
         after: 'ප්‍රථම සහ දෙවන පදයන්හි විරතිය අතහැර',
-        link: 'matika/tika-matika.html?t=18&p=0&open=vishesha'
+        link: 'matika/index.html?v=tika&t=18&p=0&open=vishesha'
       }
     ]
   },
@@ -473,7 +473,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'අර්ථය: අතීත නාම රූප ස්කන්ධයන් අරමුණු කරන්නා වූ ධර්මයෝ "අතීතාරම්මණ" නම් වෙති.',
         after: 'අර්ථය: "අතීතං" (අතීත වූ ධර්මයක්) "ආරම්මණං" (අරමුණ) "එතෙසං" (මේ සිත් චෛතසිකයන්ට) "අත්ථි" (ඇත්තේ ය). එබැවින් අතීත ධර්මයක් අරමුණ කොට උපදින සිත් සහ චෛතසික "අතීතාරම්මණ" නම් වෙති.',
-        link: 'matika/tika-matika.html?t=18&p=0&open=nirukthi'
+        link: 'matika/index.html?v=tika&t=18&p=0&open=nirukthi'
       }
     ]
   },
@@ -500,7 +500,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'මනායතනය: අතීතාරම්මණ සිත් | අප්‍රමාණ්‍ය (ලෝකෝත්තර / නිර්වාණ) ඒකාන්ත',
         after: 'මනායතනය: අතීතාරම්මණ සිත් 49 | අප්‍රමාණ (ලෝකෝත්තර / නිර්වාණ) ඒකාන්ත',
-        link: 'matika/tika-matika.html?t=18&p=0'
+        link: 'matika/index.html?v=tika&t=18&p=0'
       }
     ]
   },
@@ -527,7 +527,7 @@ window.MATIKA_UPDATES = [
         },
         before: '"සමාරකං" යන වචනයෙන් අවශේෂ දිව්‍ය භූමි පස ගනු ලැබේ',
         after: '"සමාරකං" යන වචනයෙන් වශවර්තී භූමිය ගන්නා බැවින් "සදෙවකං" යන වචනයෙන් අවශේෂ දිව්‍ය භූමි පස ගනු ලැබේ',
-        link: 'matika/tika-matika.html?t=16&p=1'
+        link: 'matika/index.html?v=tika&t=16&p=1'
       }
     ]
   },
@@ -554,7 +554,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'පද බෙදීම: අතික්කමිත්වා + ඉතො ගතා = අතීතා ධම්මා',
         after: 'පද බෙදීම: අති + ඉත + ආ ධම්මා = අතීතා ධම්මා',
-        link: 'matika/tika-matika.html?t=17&p=0'
+        link: 'matika/index.html?v=tika&t=17&p=0'
       }
     ]
   },
@@ -659,7 +659,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'The two cetasikas: tranquillity (softness) of body and of mind.',
         after: 'The two cetasikas kāyamudutā and cittamudutā (softness of the mental body and of the mind).',
-        link: 'matika/suttanta-matika.html?d=23&p=1'
+        link: 'matika/index.html?v=suttanta&d=23&p=1'
       },
       {
         areas: ['suttanta'],
@@ -751,7 +751,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'අවිතර්ක සිත් සැට දෙනා ද, විතර්ක වර්ජිත තෙතිස් චෛතසික',
         after: 'අවිතර්ක සිත් සැටසය දෙනා ද, විතර්ක වර්ජිත සත්තිස් චෛතසික',
-        link: 'matika/duka-matika.html?g=13&d=5&k=1'
+        link: 'matika/index.html?v=duka&g=13&d=5&k=1'
       }
     ]
   },
@@ -778,7 +778,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'the 27 rūpas other than the visible-form object, which lacks the object-power of being visible',
         after: 'the remaining 27 rūpas, which (unlike the visible-form object) lack the object-power of being visible',
-        link: 'matika/tika-matika.html?t=21&p=1&open=abhidheya'
+        link: 'matika/index.html?v=tika&t=21&p=1&open=abhidheya'
       },
       {
         areas: ['tika'],
@@ -792,7 +792,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'the defilements are to be worn away, taken up and maintained by that wisdom',
         after: 'the defilements are to be worn away by that wisdom, and these states are to be taken up and maintained by it',
-        link: 'matika/tika-matika.html?t=0&p=0&open=nirukthi'
+        link: 'matika/index.html?v=tika&t=0&p=0&open=nirukthi'
       },
       {
         areas: ['tika'],
@@ -806,7 +806,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'sampayoga — that is, by arising together and so on',
         after: 'sampayoga — that is, by way of same arising (ekuppāda) and so on',
-        link: 'matika/tika-matika.html?t=5&p=0'
+        link: 'matika/index.html?v=tika&t=5&p=0'
       },
       {
         areas: ['tika'],
@@ -1014,7 +1014,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'together with the restlessness citta, the moha in the restlessness citta, and the 21 cetasikas excluding diṭṭhi',
         after: 'together with the restlessness citta and the 21 cetasikas excluding the moha in the restlessness citta, diṭṭhi',
-        link: 'matika/tika-matika.html?t=8&p=1'
+        link: 'matika/index.html?v=tika&t=8&p=1'
       },
       {
         areas: ['tika'],
@@ -1028,7 +1028,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'Cittas that take the illimitable as object … (excluding the illimitables)',
         after: 'Cittas that take the immeasurable (appamāṇa) dhammas as object … (excluding the illimitables, appamaññā)',
-        link: 'matika/tika-matika.html?t=12&p=2'
+        link: 'matika/index.html?v=tika&t=12&p=2'
       },
       {
         areas: ['tika'],
@@ -1042,7 +1042,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'excluding the 10 pairs of five-sense consciousness',
         after: 'excluding the 10 cittas of the two sets of five-sense consciousness',
-        link: 'matika/tika-matika.html?t=5&p=0'
+        link: 'matika/index.html?v=tika&t=5&p=0'
       },
       {
         areas: ['suttanta'],
@@ -1095,7 +1095,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'Since there is no special dhamma outside upādinna and anupādāniya',
         after: 'Since there is no class of dhammas that is upādinna-anupādāniya (both clung-to and not conducive to clinging)',
-        link: 'matika/tika-matika.html?t=3&p=2&open=vishesha'
+        link: 'matika/index.html?v=tika&t=3&p=2&open=vishesha'
       },
       {
         areas: ['tika'],
@@ -1109,7 +1109,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'should not be taken as a triplet-free term, since they are not excluded from the three terms of this triplet',
         after: 'Although … are not included in the three terms of this triplet, they should not on that account be taken as a triplet-free term',
-        link: 'matika/tika-matika.html?t=16&p=0&open=vishesha'
+        link: 'matika/index.html?v=tika&t=16&p=0&open=vishesha'
       },
       {
         areas: ['paramattha'],
@@ -1149,7 +1149,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ආර්ය සත්‍ය සමුදය සත්‍යයකි',
         after: 'ආර්ය සත්‍ය දුක්ඛ සත්‍යයකි',
-        link: 'matika/suttanta-matika.html?d=9&p=0'
+        link: 'matika/index.html?v=suttanta&d=9&p=0'
       },
       {
         areas: ['suttanta'],
@@ -1163,7 +1163,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'ආර්ය සත්‍ය මාර්ග සත්‍යයකි',
         after: 'ආර්ය සත්‍ය දුක්ඛ සත්‍යයකි (ලෝකෝත්තර සිත්හි යෙදෙන ඒවා සත්‍ය විනිර්මුක්ත ය)',
-        link: 'matika/suttanta-matika.html?d=15&p=0'
+        link: 'matika/index.html?v=suttanta&d=15&p=0'
       },
       {
         areas: ['suttanta'],
@@ -1177,7 +1177,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'සර්වලබ්ධ නාම දුකයකි, නිප්පදේස දුකයකි.',
         after: 'සර්වලබ්ධ නාම දුකයකි, සප්පදේස දුකයකි. / ආදිලබ්ධ නාම දුකයකි, සප්පදේස දුකයකි.',
-        link: 'matika/suttanta-matika.html?d=29&p=0'
+        link: 'matika/index.html?v=suttanta&d=29&p=0'
       },
       {
         areas: ['suttanta'],
@@ -1191,7 +1191,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'පාපයෙහි බිය නොවීම ලක්ෂණ කොට ඇත්තා වූ අනොත්තප්ප නම් වූ ධර්මයක් ඇත්තේය.',
         after: 'කාය වාග් මනෝ දුශ්චරිතා දී පාපයෙහි ලජ්ජා නොවීම ලක්ෂණ කොට ඇත්තා වූ අහිරික නම් වූ ධර්මයක් ඇත්තේය.',
-        link: 'matika/suttanta-matika.html?d=14&p=0'
+        link: 'matika/index.html?v=suttanta&d=14&p=0'
       }
     ]
   },
@@ -1244,7 +1244,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'a palm tree does not arise from a mango seed / suitability (sātthaka)',
         after: 'a rose-apple (jambu) tree does not arise from a mango seed / purposefulness (sātthaka)',
-        link: 'matika/suttanta-matika.html?d=22&p=1'
+        link: 'matika/index.html?v=suttanta&d=22&p=1'
       },
       {
         areas: ['paramattha'],
@@ -1285,7 +1285,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'စေတသိက် ၃၇',
         after: 'စေတသိက် ၃၆',
-        link: 'matika/suttanta-matika.html?d=24&p=1'
+        link: 'matika/index.html?v=suttanta&d=24&p=1'
       },
       {
         areas: ['suttanta'],
@@ -1297,7 +1297,7 @@ window.MATIKA_UPDATES = [
           zh: '中文（简体与繁体）界面中仍以英文显示的 118 条经教词源导言现已译成中文。',
           'zh-Hant': '中文（簡體與繁體）介面中仍以英文顯示的 118 條經教詞源導言現已譯成中文。'
         },
-        link: 'matika/suttanta-matika.html?d=0&p=0'
+        link: 'matika/index.html?v=suttanta&d=0&p=0'
       },
       {
         areas: ['tika', 'duka'],
@@ -1311,7 +1311,7 @@ window.MATIKA_UPDATES = [
         },
         before: '03. 異熟三法（Vipāka Tika）',
         after: '03. 异熟三法（Vipāka Tika）',
-        link: 'matika/tika-matika.html?t=2&p=0'
+        link: 'matika/index.html?v=tika&t=2&p=0'
       },
       {
         areas: ['paramattha', 'suttanta'],
@@ -1338,7 +1338,7 @@ window.MATIKA_UPDATES = [
           'zh-Hant': '背面二法（第 13 組）中文譯文所缺的句子「以預流道無餘斷除的四個邪見相應心」已譯出並補入。'
         },
         after: '以预流道无余断除的四个邪见相应心。',
-        link: 'matika/duka-matika.html?g=13&d=2&k=1'
+        link: 'matika/index.html?v=duka&g=13&d=2&k=1'
       }
     ]
   },
@@ -1365,7 +1365,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'විජ්ජාභාගිනො ධම්මා - අවිජ්ජාභාගිනො ධම්මාති',
         after: 'විජ්ජාභාගිනො ධම්මා - අවිජ්ජාභාගිනො ධම්මා',
-        link: 'matika/suttanta-matika.html?d=0&p=0'
+        link: 'matika/index.html?v=suttanta&d=0&p=0'
       },
       {
         areas: ['suttanta'],
@@ -1379,7 +1379,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'තෙවන වරට ගමන ඇරඹීම මෙන් සකෘදාගාමී මාර්ගය / අධිවාසනා ක්ෂාන්තිය ඇති ද්වේෂය / ඥාන සම්ප්‍රයුක්ත සිත් සතර',
         after: 'තෙවන වරට ගමන ඇරඹීම මෙන් අනාගාමී මාර්ගය / අධිවාසනා ක්ෂාන්තිය ඇති අද්වේෂය / ඥාන සම්ප්‍රයුක්ත සිත් අට',
-        link: 'matika/suttanta-matika.html?d=24&p=0'
+        link: 'matika/index.html?v=suttanta&d=24&p=0'
       },
       {
         areas: ['suttanta'],
@@ -1393,7 +1393,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'විචිකිච්ඡා වර්ජිත චෛතසික 24 / ම සති චෛතසිකය 1 / කුශල් සිත් එක් 20',
         after: 'විචිකිච්ඡා වර්ජිත චෛතසික 26 / එක ම සති චෛතසිකය / කුශල් සිත් 21',
-        link: 'matika/suttanta-matika.html?d=0&p=1'
+        link: 'matika/index.html?v=suttanta&d=0&p=1'
       },
       {
         areas: ['suttanta'],
@@ -1407,7 +1407,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'දුක්ඛ සත්‍යය: කුසල් සිත් 21 + චෛතසික 38 / වචී විඤ්ඤත්ති රූපය',
         after: 'දුක්ඛ සත්‍යය: ලෞකික කුසල් සිත් 17 + චෛතසික 38 / වචී විඤ්ඤත්ති සහිත වචී ශබ්දය',
-        link: 'matika/suttanta-matika.html?d=36&p=0'
+        link: 'matika/index.html?v=suttanta&d=36&p=0'
       }
     ]
   },
@@ -1485,7 +1485,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'itiri sit; diṭṭhigata viprayukta sit; cittaja rūpa; kilesa dharma; dvesa mūla sit; pīti sahagata sit',
         after: 'Remaining cittas; Cittas dissociated from wrong view; Citta-born rūpas; Defilement (kilesa) dhammas; Dosa-rooted cittas; Cittas accompanied by joy',
-        link: 'matika/duka-matika.html?g=12&d=4&k=1'
+        link: 'matika/index.html?v=duka&g=12&d=4&k=1'
       }
     ]
   },
@@ -1994,7 +1994,7 @@ window.MATIKA_UPDATES = [
         },
         before: 'සතර මාර්ග විත්ත 4',
         after: 'සතර මාර්ග චිත්ත 4',
-        link: 'matika/tika-matika.html?t=15&p=2&open=nirukthi'
+        link: 'matika/index.html?v=tika&t=15&p=2&open=nirukthi'
       }
     ]
   },

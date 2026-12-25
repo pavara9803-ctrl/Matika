@@ -71,7 +71,7 @@ MX_I18N.add({
  "ආචයගාමිත්තිකො": "Ācayagāmittika",
  "ආදිලබ්ධනාම": "Ādilabdhanāma (named after the first term)",
  "ආදිලබ්ධනාම හා සර්වලබ්ධ නාම": "Ādilabdhanāma and Sabbalabdhanāma (names taken from the first term or from all terms)",
- "ඉතිරි චෛතසික 50": "Remaining cetasikas 50",
+ "ඉතිරි චෛතසික 50": "50 remaining cetasikas",
  "ඉතිරි සිත් 76": "The remaining 76 cittas",
  "ඉහත පරමාර්ථ ධර්ම ස්කන්ධ, ආයතන, ධාතු, සච්ච යන සතරට බෙදා දැක්වීම.": "The above ultimate realities (paramattha dhammas) shown divided into the four: aggregates, sense bases, elements and truths.",
  "උප්පන්නත්තිකො": "Uppannattika",

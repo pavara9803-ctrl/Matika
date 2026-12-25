@@ -587,6 +587,12 @@
       if (n.parentNode) n.parentNode.removeChild(n);
       observe();
     },
+    /* පිටුව තුළ වෙනත් කොටසකට අවශ්‍ය ශබ්දකෝෂ පූරණය කර ඉන්පසු cb (pages/matika.js) */
+    ensure: function (cb) {
+      var need = dictFiles(lang).some(function (f) { return loaded[f] !== 'done'; });
+      if (!need) { cb(); return; }
+      loadDicts(lang, function () { if (lang !== 'si') applyAll(); cb(); });
+    },
     setTitle: function (s) { origTitle = s; doHead(); },
     collect: collect,
     sig: sig

@@ -3,22 +3,22 @@
   "redirects": [
     {
       "source": "/sabbattika.html",
-      "destination": "/matika/sabbattika.html",
+      "destination": "/matika/index.html?v=sabbattika",
       "permanent": true
     },
     {
       "source": "/tika-matika.html",
-      "destination": "/matika/tika-matika.html",
+      "destination": "/matika/index.html?v=tika",
       "permanent": true
     },
     {
       "source": "/duka-matika.html",
-      "destination": "/matika/duka-matika.html",
+      "destination": "/matika/index.html?v=duka",
       "permanent": true
     },
     {
       "source": "/suttanta-matika.html",
-      "destination": "/matika/suttanta-matika.html",
+      "destination": "/matika/index.html?v=suttanta",
       "permanent": true
     },
     {

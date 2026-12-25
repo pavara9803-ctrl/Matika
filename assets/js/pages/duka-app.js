@@ -65,9 +65,8 @@ function mxDukaSync() {
   __dukaSyncKey = key;
   dukaGochhakaData.forEach(function(g, i) { mxDukaApply(g, __dukaOrig[i], en); });
 }
-document.addEventListener('DOMContentLoaded', function() {
-  if (!window.MX_I18N) return;
-  MX_I18N.onChange(function() {
+// භාෂාව මාරු වූ විට (assets/js/pages/matika.js මගින්)
+function relangDuka() {
     mxDukaSync();
     var vis = function(id) { var e = document.getElementById(id); return e && !e.classList.contains('hidden'); };
     try {
@@ -77,8 +76,7 @@ document.addEventListener('DOMContentLoaded', function() {
       else if (vis('duka-view-bookmarks')) renderDukaBookmarks();
       else renderGochhakaList();
     } catch (e) {}
-  });
-});
+}
 
 // ============================================================
 // දත්ත ව්‍යුහය ලබා ගැනීමේ helper
@@ -139,7 +137,7 @@ function initDukaApp() {
   openDukaFromUrl();
 }
 
-// ═══ සබැඳි (deep link): ?g=<ගොච්ඡක අංකය>&d=<දුක අංකය>&k=<පදය 0|1> — සෙවුම් පිටුවෙන් කෙලින්ම පදයට පැමිණීමට ═══
+// ═══ සබැඳි (deep link): ?v=duka&g=<ගොච්ඡක අංකය>&d=<දුක අංකය>&k=<පදය 0|1> — සෙවුම් පිටුවෙන් කෙලින්ම පදයට පැමිණීමට ═══
 function openDukaFromUrl() {
   var q;
   try { q = new URLSearchParams(location.search); } catch (e) { return; }
@@ -1238,34 +1236,26 @@ function updateBreadcrumbDuka(view) {
   }
 }
 
-// ============================================================
-// THEME TOGGLE
-// ============================================================
-function toggleDarkMode() {
-  var html = document.documentElement;
-  var icon = document.getElementById('theme-toggle-icon');
-  if (html.classList.contains('dark')) {
-    html.classList.remove('dark');
-    localStorage.setItem('abhidhamma_theme', 'light');
-    if (icon) icon.className = 'fa-solid fa-moon text-lg';
+// arthaVistara section toggle
+function toggleDukaArthaVistaraSection() {
+  var content = document.getElementById('duka-artha-vistara-content');
+  var chevron = document.getElementById('duka-artha-vistara-chevron');
+  if (!content) return;
+  if (content.classList.contains('hidden')) {
+    content.classList.remove('hidden');
+    if (chevron) chevron.classList.add('rotate-180');
   } else {
-    html.classList.add('dark');
-    localStorage.setItem('abhidhamma_theme', 'dark');
-    if (icon) icon.className = 'fa-solid fa-sun text-lg';
+    content.classList.add('hidden');
+    if (chevron) chevron.classList.remove('rotate-180');
   }
 }
 
-if (localStorage.getItem('abhidhamma_theme') === 'dark' ||
-    (!localStorage.getItem('abhidhamma_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-  document.documentElement.classList.add('dark');
-  var themeIcon = document.getElementById('theme-toggle-icon');
-  if (themeIcon) themeIcon.className = 'fa-solid fa-sun text-lg';
+function openDukaMatika() {
+  var section = document.getElementById('gochhaka-section');
+  if (!section) return;
+  section.classList.remove('hidden');
+  renderGochhakaList();
+  setTimeout(function() {
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
 }
-
-// ============================================================
-// INIT
-// ============================================================
-document.addEventListener('DOMContentLoaded', function() {
-  console.log('[Duka App] DOMContentLoaded fired');
-  initDukaApp();
-});

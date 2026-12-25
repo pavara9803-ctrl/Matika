@@ -1,5 +1,5 @@
 /* en-suttanta.js — සුත්තන්ත මාතිකා විස්තර (පදාර්ථ, නිරුක්ති, අභිධෙය්‍යාර්ථ, ස්වරූපාර්ථ, විශේෂ සටහන්) : සිංහල → English.
-   සම්පූර්ණ වාක්‍ය/ඡේද suttanta-matika.html හි mxSuttantaSync() මගින් පරිවර්තනය කරයි. පාලි පාඨ රෝම අකුරට (IAST) ලිප්‍යන්තරණය කර ඇත. */
+   සම්පූර්ණ වාක්‍ය/ඡේද index.html?v=suttanta හි mxSuttantaSync() මගින් පරිවර්තනය කරයි. පාලි පාඨ රෝම අකුරට (IAST) ලිප්‍යන්තරණය කර ඇත. */
 MX_I18N.add({
  "සම්ප්‍රයුක්ත වශයෙන් අෂ්ට විද්‍යාවන් භජනය කරන බැවින් විජ්ජාභාගී නම් වූ, නිස්සත්ව නිර්ජීව පරමාර්ථ ස්වභාව ධර්මයෝ ඇත්තාහ.": "There are ultimate-reality phenomena, devoid of a being and of a soul, called \"vijjābhāgī\", because by association they partake of the eight knowledges (vijjā).",
  "සම්ප්‍රයුක්ත ධර්මයන්ගේ වශයෙන් අෂ්ට විද්‍යාවන් භජනය කරන සම්ප්‍රයුක්ත ධර්ම “විජ්ජාභාගී” නම් වේ. මෙම නය ක්‍රමයට අනුව ස්වරූපාර්ථ ලෙස ගනුයේ සම්ප්‍රයුක්ත ධර්ම ය. අෂ්ට විද්‍යා නොගනු ලැබේ.": "Associated dhammas that, by way of association, partake of the eight knowledges are called \"vijjābhāgī\". According to this method, the essential meaning taken is the associated dhammas; the eight knowledges themselves are not taken.",

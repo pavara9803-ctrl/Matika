@@ -5,8 +5,8 @@
 1. `data/updates/corrections.js` හි ඉහළින්ම අලුත් සටහනක් (අද්විතීය `id`, `date`, `title`, `items[]`) එක් කරන්න.
    - සෑම item එකකම `areas`, `where`, `what` (si, en, my, zh, zh-Hant), `before`, `after`, `link`.
    - මූලාශ්‍රයෙන් අලුතින් එක් කළ කරුණක් නම් (වැරදීමක් නිවැරදි කිරීමක් නොවේ නම්) item එකට `type: 'add'` යොදන්න; එවිට එය updates.html හි “අලුතින් එක් කළ කරුණු” කොටසේ පෙනේ. එවැනි item වලට `before` නොයොදා, එක් කළ පාඨය `after` හි දක්වන්න.
-   - තික පිටුව සඳහා `link`: `matika/tika-matika.html?t=<ත්‍රිකය 0 සිට>&p=<පදය 0 සිට>&open=<nirukthi|abhidheya|sangraha|vishesha>`.
-   - දුක සඳහා `link`: `matika/duka-matika.html?g=<ගොච්ඡක අංකය>&d=<දුක අංකය>&k=<පදය 0|1>`; සුත්තන්ත සඳහා: `matika/suttanta-matika.html?d=<දුකය 0 සිට>&p=<පදය 0|1>`.
+   - තික පිටුව සඳහා `link`: `matika/index.html?v=tika&t=<ත්‍රිකය 0 සිට>&p=<පදය 0 සිට>&open=<nirukthi|abhidheya|sangraha|vishesha>`.
+   - දුක සඳහා `link`: `matika/index.html?v=duka&g=<ගොච්ඡක අංකය>&d=<දුක අංකය>&k=<පදය 0|1>`; සුත්තන්ත සඳහා: `matika/index.html?v=suttanta&d=<දුකය 0 සිට>&p=<පදය 0|1>`.
 2. `node tools/generate-precache.js` ධාවනය කරන්න (ඕනෑම ගොනු වෙනසකට පසු).
    - `corrections.js` හි සටහන් කරන්නේ ධර්ම කරුණු සහ පරිවර්තන නිවැරදි කිරීම් පමණි; තාක්ෂණික/දෘශ්‍ය වෙනස්කම් නොයොදන්න.
    - පරිශීලකයන් දන්වන දෝෂ (updates.html හි “දෝෂයක් දුටුවාද?” කොටස) පරීක්ෂා කර, නිවැරදි කළ යුතු නම් පමණක් සකසා සටහන් කරන්න.

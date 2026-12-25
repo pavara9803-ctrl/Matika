@@ -18,10 +18,10 @@
 
   var NAV = [
     { href: 'index.html',                  label: 'මුල් පිටුව',        match: /^(index\.html)?$/ },
-    { href: 'matika/sabbattika.html',      label: 'සබ්බත්ථික මාතිකා', match: /^matika\/sabbattika\.html$/ },
-    { href: 'matika/tika-matika.html',     label: 'තික මාතිකා',       match: /^matika\/tika-matika\.html$/ },
-    { href: 'matika/duka-matika.html',     label: 'දුක මාතිකා',       match: /^matika\/duka-matika\.html$/ },
-    { href: 'matika/suttanta-matika.html', label: 'සුත්තන්ත මාතිකා',  match: /^matika\/suttanta-matika\.html$/ },
+    { href: 'matika/index.html?v=sabbattika', label: 'සබ්බත්ථික මාතිකා', match: /^matika\/(index\.html)?\?v=sabbattika\b|^matika\/(index\.html)?$/ },
+    { href: 'matika/index.html?v=tika', label: 'තික මාතිකා', match: /^matika\/(index\.html)?\?v=tika\b/ },
+    { href: 'matika/index.html?v=duka', label: 'දුක මාතිකා', match: /^matika\/(index\.html)?\?v=duka\b/ },
+    { href: 'matika/index.html?v=suttanta', label: 'සුත්තන්ත මාතිකා', match: /^matika\/(index\.html)?\?v=suttanta\b/ },
     { href: 'paramattha/index.html',       label: 'සතර පරමාර්ථ',      match: /^paramattha\// }
   ];
 
@@ -76,11 +76,20 @@
       tn.setAttribute('aria-label', 'ප්‍රධාන සංචාලනය');
       var inner = '<div class="m-topnav__in">';
       NAV.forEach(function (n) {
-        var cur = n.match.test(path);
-        inner += '<a href="' + ROOT + n.href + '"' + (cur ? ' class="is-current" aria-current="page"' : '') + '>' + n.label + '</a>';
+        inner += '<a href="' + ROOT + n.href + '">' + n.label + '</a>';
       });
       tn.innerHTML = inner + '</div>';
       header.appendChild(tn);
+      var markNav = function () {
+        var v = /[?&]v=\w+/.exec(location.search), p = path + (v && /^matika\//.test(path) ? '?' + v[0].slice(1) : '');
+        $all('a', tn).forEach(function (a, i) {
+          var cur = NAV[i].match.test(p);
+          a.classList.toggle('is-current', cur);
+          if (cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        });
+      };
+      markNav();
+      document.addEventListener('mx-view', markNav);   /* pages/matika.js: පිටුව තුළ කොටස් මාරුව */
     }
     setHeaderVar();
 
