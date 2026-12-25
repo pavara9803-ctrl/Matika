@@ -125,6 +125,7 @@
 <!-- Feedback Logic -->
 <script src="assets/js/feedback.js"></script>
 
+<script src="assets/js/settings-panel.js"></script>
 <script src="assets/js/font-size.js"></script>
 <script src="assets/js/back-nav.js"></script>
 <script src="assets/js/matika-theme.js"></script>
@@ -195,40 +196,20 @@ body { font-family: 'Noto Serif Sinhala', 'Inter', serif; -webkit-tap-highlight-
 </header>
 
 <!-- ============ මෙනු ලැයිස්තුව ============ -->
-<div id="custom-menu" class="hidden fixed top-16 right-4 z-50 bg-white dark:bg-slate-800 border border-amber-300 dark:border-slate-700 rounded-xl shadow-2xl w-64 overflow-hidden">
-    <div class="py-1">
-        <button id="menu-install-btn" onclick="menuAction('install')" class="hidden w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700">
-            <i class="fa-solid fa-download text-green-600 text-lg w-5"></i> යෙදුම install කරන්න
-        </button>
-        <button onclick="menuAction('rate')" class="w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700">
-            <i class="fa-solid fa-star text-yellow-500 text-lg w-5"></i> මෙම යෙදුමට තරු යොදන්න
-        </button>
-        <button onclick="menuAction('share')" class="w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700">
-            <i class="fa-solid fa-share-nodes text-blue-500 text-lg w-5"></i> මෙම යෙදුම බෙදාගන්න
-        </button>
-        <button onclick="menuAction('about')" class="w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700">
-            <i class="fa-solid fa-circle-info text-saffron-600 text-lg w-5"></i> මෙම යෙදුම ගැන
-        </button>
-        <a href="https://buddhistapps.vercel.app/" target="_blank" rel="noopener" onclick="var m=document.getElementById('custom-menu'); if (m) m.classList.add('hidden');" class="w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700">
-            <i class="fa-solid fa-dharmachakra text-maroon-700 dark:text-saffron-400 text-lg w-5"></i> අප ගැන
-            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 ml-auto" aria-hidden="true"></i>
-        </a>
-        <button onclick="menuAction('help')" class="w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700">
-            <i class="fa-solid fa-circle-question text-purple-600 text-lg w-5"></i> ඇප් එක භාවිත කරන ආකාරය
-        </button>
-        <button onclick="menuAction('video')" class="w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700">
-            <i class="fa-brands fa-youtube text-red-600 text-lg w-5"></i> වීඩියෝ මඟපෙන්වීම
-        </button>
-        <button onclick="menuAction('updates')" class="w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700">
-            <i class="fa-solid fa-clipboard-check text-green-600 text-lg w-5"></i> නිවැරදි කළ කරුණු
-            <span data-mxu-badge data-no-i18n class="hidden ml-auto min-w-[22px] h-[22px] px-1.5 rounded-full bg-green-600 text-white text-xs font-bold leading-[22px] text-center"></span>
-        </button>
-        <button onclick="toggleDarkMode()" class="w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700">
-            <i id="theme-toggle-icon" class="fa-solid fa-moon text-indigo-500 text-lg w-5"></i> ආලෝක / අඳුරු තේමාව
-        </button>
-        <button onclick="menuAction('feedback')" class="w-full text-left px-4 py-3 hover:bg-amber-100 dark:hover:bg-slate-700 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200">
-            <i class="fa-solid fa-comment-dots text-saffron-600 text-lg w-5"></i> අදහස් එවන්න
-        </button>
+<div id="custom-menu" class="hidden sp" role="dialog" aria-labelledby="sp-title">
+    <div class="sp__bar"><span id="sp-title" class="sp__title">සැකසුම්</span><button type="button" class="sp__x" onclick="toggleMenu()" title="වසන්න" aria-label="වසන්න"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+    <div class="sp__sec sp__tones"><i class="fa-solid fa-palette" aria-hidden="true"></i><span class="sp__dots" role="group" aria-label="තේමාව"><button type="button" class="sp__dot sp__dot--leaf" data-tone-set="leaf" aria-pressed="false" title="පුස්කොළ පැහැය" aria-label="පුස්කොළ පැහැය"></button><button type="button" class="sp__dot sp__dot--sepia" data-tone-set="sepia" aria-pressed="false" title="ලා දුඹුරු පැහැය" aria-label="ලා දුඹුරු පැහැය"></button><button type="button" class="sp__dot sp__dot--green" data-tone-set="green" aria-pressed="false" title="ලා කොළ පැහැය" aria-label="ලා කොළ පැහැය"></button><button type="button" class="sp__dot sp__dot--dark" data-tone-set="dark" aria-pressed="false" title="අඳුරු තේමාව" aria-label="අඳුරු තේමාව"></button><button type="button" class="sp__dot sp__dot--auto" data-tone-set="auto" aria-pressed="false" title="උපාංගයේ තේමාව අනුව" aria-label="උපාංගයේ තේමාව අනුව"></button></span><span hidden><i id="theme-toggle-icon"></i></span></div>
+    <div class="sp__sec" id="sp-ctl"></div>
+    <div class="sp__list py-1">
+        <button id="menu-install-btn" class="hidden" type="button" onclick="menuAction('install')"><i class="fa-solid fa-download" aria-hidden="true"></i><span>යෙදුම install කරන්න</span></button>
+        <button type="button" onclick="menuAction('rate')"><i class="fa-solid fa-star sp__star" aria-hidden="true"></i><span>මෙම යෙදුමට තරු යොදන්න</span></button>
+        <button type="button" onclick="menuAction('share')"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span>මෙම යෙදුම බෙදාගන්න</span></button>
+        <button type="button" onclick="menuAction('updates')"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>නිවැරදි කළ කරුණු</span><span data-mxu-badge data-no-i18n class="hidden sp__badge"></span></button>
+        <button type="button" onclick="menuAction('help')"><i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>ඇප් එක භාවිත කරන ආකාරය</span></button>
+        <button type="button" onclick="menuAction('video')"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span>වීඩියෝ මඟපෙන්වීම</span></button>
+        <button type="button" onclick="menuAction('feedback')"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i><span>අදහස් එවන්න</span></button>
+        <button type="button" onclick="menuAction('about')"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>මෙම යෙදුම ගැන</span></button>
+        <a href="https://buddhistapps.vercel.app/" target="_blank" rel="noopener" onclick="var m=document.getElementById('custom-menu'); if (m) m.classList.add('hidden');"><i class="fa-solid fa-dharmachakra" aria-hidden="true"></i><span>අප ගැන</span><i class="fa-solid fa-arrow-up-right-from-square sp__ext" aria-hidden="true"></i></a>
     </div>
 </div>
 
