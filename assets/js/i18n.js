@@ -322,85 +322,51 @@
     observe();
   }
 
-  /* ---------- භාෂා තේරීම (බොත්තම + මෙනුව) ---------- */
-  var pickers = [];       // { btn, menu }
-  function shortOf(code) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i].short; return code; }
-  function closeMenus() {
-    pickers.forEach(function (p) { p.menu.hidden = true; p.btn.setAttribute('aria-expanded', 'false'); });
-  }
+  /* ---------- භාෂා තේරීම: සැකසුම් පැනලයේ (#custom-menu) පේළියක් ---------- */
+  var picker = null;
   function updateButtons() {
-    pickers.forEach(function (p) {
-      p.btn.textContent = shortOf(lang);
-      p.btn.setAttribute('lang', lang);
-      p.btn.setAttribute('title', 'Language / භාෂාව / ဘာသာစကား');
-      p.btn.setAttribute('aria-label', 'Language / භාෂාව / ဘာသာစကား');
-      [].forEach.call(p.menu.children, function (it) {
-        it.setAttribute('aria-checked', String(it.getAttribute('data-lang') === lang));
-      });
-    });
+    if (!picker) return;
+    [].forEach.call(picker.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
   }
 
-  function makePicker(cls) {
-    var wrap = document.createElement('span');
-    wrap.className = 'mx-lang-wrap';
-    wrap.setAttribute('data-mx-lang-toggle', '');
-    wrap.setAttribute('data-no-i18n', '');
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = cls;
-    btn.setAttribute('aria-haspopup', 'menu');
-    btn.setAttribute('aria-expanded', 'false');
-    var menu = document.createElement('div');
-    menu.className = 'mx-lang-menu';
-    menu.setAttribute('role', 'menu');
-    menu.hidden = true;
+  function makePicker() {
+    var box = document.createElement('span');
+    box.className = 'mx-lang';
+    box.setAttribute('data-no-i18n', '');
     LANGS.forEach(function (l) {
       if (!l.ready) return;
-      var it = document.createElement('button');
-      it.type = 'button';
-      it.setAttribute('role', 'menuitemradio');
-      it.setAttribute('data-lang', l.code);
-      it.setAttribute('lang', l.code);
-      it.textContent = l.name;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-lang', l.code);
+      b.setAttribute('lang', l.code);
+      b.textContent = l.name;
       /* ඇඟිල්ල තැබූ සැණින් (click එකට පෙර) පූරණය ආරම්භ කරයි */
-      it.addEventListener('pointerdown', function () { warm(l.code); });
-      it.addEventListener('click', function (e) { e.stopPropagation(); closeMenus(); setLang(l.code); });
-      menu.appendChild(it);
+      b.addEventListener('pointerdown', function () { warm(l.code); });
+      b.addEventListener('click', function () { setLang(l.code); });
+      box.appendChild(b);
     });
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = menu.hidden;
-      closeMenus();
-      menu.hidden = !open;
-      btn.setAttribute('aria-expanded', String(open));
-      /* මෙනුව විවෘත කළ සැණින් අනෙක් භාෂාවල ශබ්දකෝෂ පසුබිමින් පූරණය — තේරූ විට ප්‍රමාදයක් නැත */
-      if (open) LANGS.forEach(function (l) { if (l.ready) warm(l.code); });
-    });
-    wrap.appendChild(btn);
-    wrap.appendChild(menu);
-    pickers.push({ btn: btn, menu: menu });
-    return { wrap: wrap, btn: btn };
+    return box;
   }
 
   function injectToggle() {
-    if (document.querySelector('[data-mx-lang-toggle]')) return;
-    var header = document.querySelector('body > header') || document.querySelector('header');
-    var cls = 'mx-lang-btn p-2 rounded-lg bg-maroon-800 hover:bg-maroon-700 text-saffron-200 ml-1 font-bold text-sm';
-    if (header) {
-      var theme = header.querySelector('[onclick*="toggleDarkMode"]') || header.querySelector('[onclick*="toggleMenu"]');
-      var bar = header.querySelector('.flex.items-center.justify-between') || header.firstElementChild || header;
-      var pk = makePicker(cls);
-      pk.btn.style.minWidth = '2.4rem';
-      if (theme && theme.parentNode) theme.parentNode.insertBefore(pk.wrap, theme);
-      else bar.appendChild(pk.wrap);
+    if (picker) return;
+    picker = makePicker();
+    var row = document.createElement('div');
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'භාෂාව');
+    row.setAttribute('data-mx-lang-toggle', '');
+    var menu = document.getElementById('custom-menu'), ctl = document.getElementById('sp-ctl');
+    if (menu && ctl) {
+      row.className = 'sp__sec sp__lang';
+      row.innerHTML = '<i class="fa-solid fa-globe text-blue-500" aria-hidden="true"></i>';
+      row.appendChild(picker);
+      menu.insertBefore(row, ctl);
     } else {
-      var f = makePicker('mx-lang-btn');
-      f.wrap.style.cssText = 'position:fixed;top:10px;right:10px;z-index:60';
-      f.btn.style.cssText = 'padding:6px 10px;border-radius:10px;background:#581113;color:#fde68a;font-weight:700;font-size:14px;border:1px solid #f59e0b';
-      document.body.appendChild(f.wrap);
+      /* සැකසුම් පැනලයක් නැති පිටු (privacy.html): පිටුවේ මුලින්ම */
+      row.className = 'mx-lang-bar';
+      row.appendChild(picker);
+      document.body.insertBefore(row, document.body.firstChild);
     }
-    document.addEventListener('click', closeMenus);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenus(); });
     updateButtons();
   }
 
@@ -667,19 +633,17 @@
     'html.lang-zh body{font-family:"Noto Serif SC","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}' +
     'html.lang-zh-Hant body{font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}' +
     'html.lang-my [lang="si"],html.lang-zh [lang="si"],html.lang-zh-Hant [lang="si"]{font-family:"Noto Serif Sinhala",serif}' +
-    /* භාෂා මෙනුව */
-    '.mx-lang-wrap{position:relative;display:inline-block}' +
-    /* භාෂා මාරුව: ශබ්දකෝෂ පූරණය වන විට බොත්තම මත කුඩා දර්ශකයක්; crossfade කෙටි කාලයක් */
-    'html.mx-i18n-busy .mx-lang-btn{opacity:.55;cursor:progress}' +
+    /* භාෂා මාරුව: ශබ්දකෝෂ පූරණය වන විට කුඩා දර්ශකයක්; crossfade කෙටි කාලයක් */
+    'html.mx-i18n-busy .mx-lang{opacity:.55}' +
     'html.mx-i18n-busy,html.mx-i18n-busy *{cursor:progress}' +
     '::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}' +
-    '.mx-lang-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:10rem;background:#fffaf0;color:#3b1010;border:1px solid #f59e0b;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:4px;z-index:70;text-align:left}' +
-    '.mx-lang-menu[hidden]{display:none}' +
-    '.mx-lang-menu button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:8px;font-size:15px;line-height:1.6;background:none;border:0;cursor:pointer;color:inherit;font-family:inherit}' +
-    '.mx-lang-menu button:hover{background:#fef3c7}' +
-    '.mx-lang-menu button[aria-checked="true"]{background:#fde68a;font-weight:700}' +
-    ':root.dark .mx-lang-menu{background:#2a1a14;color:#f1e6d8;border-color:#b45309}' +
-    ':root.dark .mx-lang-menu button:hover{background:#3b2a20}' +
-    ':root.dark .mx-lang-menu button[aria-checked="true"]{background:#5a3a1a}';
+    '.mx-lang{display:flex;flex-wrap:wrap;gap:8px}' +
+    '.mx-lang-bar{padding:12px 16px}' +
+    '.mx-lang button{min-height:40px;padding:4px 13px;border-radius:999px;border:1.5px solid #d9c3a5;background:#fffdf9;color:#3b1010;font:inherit;font-size:15px;line-height:1.6;cursor:pointer}' +
+    '.mx-lang button:hover{background:#fef3c7}' +
+    '.mx-lang button[aria-pressed="true"]{background:#fde68a;border-color:#8a2a1a;font-weight:700}' +
+    ':root.dark .mx-lang button{background:#2a1a14;color:#f1e6d8;border-color:#6b4a35}' +
+    ':root.dark .mx-lang button:hover{background:#3b2a20}' +
+    ':root.dark .mx-lang button[aria-pressed="true"]{background:#5a3a1a;border-color:#fcd34d}';
   document.head.appendChild(st);
 })();

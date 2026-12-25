@@ -964,9 +964,9 @@
 .sp__x svg { width: 24px; height: 24px; }
 .sp__sec { padding: 14px 16px; border-bottom: 1px solid var(--m-rule); }
 .sp__sec:empty { display: none; }
-.sp__tones, .sp__row { display: flex; align-items: center; gap: 14px; }
+.sp__tones, .sp__row, .sp__lang { display: flex; align-items: center; gap: 14px; }
 .sp__row { font-size: 1.0625rem; }
-.sp__tones > i, .sp__row > i, .sp__list i:first-child { width: 28px; flex: none; text-align: center; font-size: 1.35rem; }
+.sp__tones > i, .sp__row > i, .sp__lang > i, .sp__list i:first-child { width: 28px; flex: none; text-align: center; font-size: 1.35rem; }
 :where(.sp__tones > i, .sp__row > i, .sp__list i:first-child) { color: #d97706; } /* අයිකනයට වෙනම වර්ණයක් නැති විට */
 .sp__dots { display: flex; flex-wrap: wrap; gap: 9px; }
 .sp__dot { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--m-rule); cursor: pointer; padding: 0; color: #2b1a12; }

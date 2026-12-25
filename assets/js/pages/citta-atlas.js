@@ -14,7 +14,8 @@
   var JHANA = ['ප්‍රථම', 'දුතිය', 'තෘතීය', 'චතුර්ථ', 'පඤ්චම'];
   var JH_ANGA = ['විතක්ක, විචාර, පීති, සුඛ, ඒකග්ගතා', 'විචාර, පීති, සුඛ, ඒකග්ගතා', 'පීති, සුඛ, ඒකග්ගතා', 'සුඛ, ඒකග්ගතා', 'උපේක්ෂා, ඒකග්ගතා'];
   var ESSAY = { lobha8Full: 1, dosa2Full: 2, moha2Full: 3, akusalaVipaka7Full: 4, kusalaAhetuka8Full: 4, ahetukaKriya3Full: 4,
-    kamaKusala8Full: 5, rupaKusala5Full: 6, arupaKusala4Full: 7, lokuttaraMagga20Full: 8, lokuttaraPhala20Full: 9 };
+    kamaKusala8Full: 5, kamaVipaka8Full: 5, kamaKriya8Full: 5, rupaKusala5Full: 6, rupaVipaka5Full: 6, rupaKriya5Full: 6,
+    arupaKusala4Full: 7, arupaVipaka4Full: 7, arupaKriya4Full: 7, lokuttaraMagga20Full: 8, lokuttaraPhala20Full: 9 };
 
   var I = {};      // id → සිත
   var no = 0;
@@ -124,19 +125,25 @@
 
   // මේ සිතට පමණක් අදාළ විස්තරය: දිගු විස්තරවලින් (cittaDetailData) එම සිතට වෙන් වූ කොටස තෝරයි.
   //   කණ්ඩායමේ අනෙක් සිත් මෙහි නොපෙන්වයි; සම්පූර්ණ විස්තර "විස්තරාත්මක විග්‍රහය" කොටසේ ඇත.
+  //   ධ්‍යාන අංග: "7. රූපාවචර කුසල සිත් 5" විස්තරයෙන්; කෘත්‍ය: "සිත්වල කෘත්‍ය 14" කොටසින්.
+  var ANGA = [['විතර්කය', 'අරමුණට සිත නගන්නේ ය.'], ['විචාරය', 'සිත අරමුණෙහි හසුරුවන්නේ ය.'], ['පීතිය', 'අරමුණෙන් සිත පිනවන්නේ ය.'],
+    ['සුඛය', 'සිතට ආරම්මණ රසය අනුභව කරවන්නේ ය.'], ['උපේක්ෂාව', 'සොම්නසුත් නො වැ දොම්නසුත් නො වැ මධ්‍යස්ථ වේදනාව ය.'],
+    ['ඒකග්ගතාව', 'නොයෙක් අරමුණුවල සිත විසිර යා නො දී එක අරමුණෙක යොදා තබන්නේ ය.']];
+  var KICCA = { p: ['පටිසන්ධි', 'නව භවයක් ගැට ගැසීම'], b: ['භවඞ්ග', 'භවයේ පැවැත්ම රැකීම'], c: ['චුති', 'භවයෙන් චුත වීම'],
+    t: ['තදාරම්මණ', 'ජවනයේ අරමුණම ගැනීම'], j: ['ජවන', 'අරමුණ වේගයෙන් රස විඳීම'] };
+  function block(title, rows) {
+    return '<div><h4>' + title + '</h4><ul>' + rows.map(function (r) { return '<li><strong>' + r[0] + '</strong> - ' + r[1] + '</li>'; }).join('') + '</ul></div>';
+  }
+  function angas(jh) { return block('ධ්‍යාන අංග', jh === 4 ? ANGA.slice(4) : ANGA.slice(jh, 4).concat([ANGA[5]])); }
+  function kicca(keys) { return block('කෘත්‍ය', keys.split('').map(function (k) { return KICCA[k]; })); }
+  var RAHAT = '<p>මේ සිත රහතන් වහන්සේට පමණක් උපදී.</p>';
   var essayDom = {};
   function essayOf(i) {
     if (!essayDom[i]) { essayDom[i] = document.createElement('template'); essayDom[i].innerHTML = cittaDetailData[i].desc; }
     return essayDom[i].content;
   }
-  function ownText(c, g) {
-    var e = ESSAY[c.grp];
-    if (e == null || !cittaDetailData[e]) {
-      // විපාක / ක්‍රියා කණ්ඩායම්: රහතන් වහන්සේට පමණක් උපදින බව වැනි සටහන පමණි
-      var m = /<p[^>]*>(?:(?!<\/p>)[\s\S])*රහතන්[\s\S]*?<\/p>/.exec(g.desc || '');
-      return m ? m[0] : '';
-    }
-    var root = essayOf(e);
+  function ownText(c) {
+    var root = essayOf(ESSAY[c.grp]);
     function heads(sel, re) { return [].filter.call(root.querySelectorAll(sel), function (x) { return re.test(x.textContent.trim()); }); }
     function card(hd) { if (!hd) return ''; var k = hd.parentElement.cloneNode(true); k.removeChild(k.querySelector(hd.tagName)); return '<div>' + k.innerHTML + '</div>'; }
     function lis(idx) { var l = root.querySelectorAll('ul > li'); return '<ul>' + idx.map(function (i) { return l[i] ? l[i].outerHTML : ''; }).join('') + '</ul>'; }
@@ -146,7 +153,14 @@
       case 'dosa2Full': return lis([0, 1]) + card(heads('h4', /සිත - /)[n - 9]);
       case 'moha2Full': return lis([n - 10]) + card(heads('h4', /සිත$/)[n - 11]);
       case 'kamaKusala8Full': return lis([c.ved === 'so' ? 0 : -1, 1, c.sankhara === 'අසංඛාරික' ? 2 : -1]);
-      case 'arupaKusala4Full': return lis([ARU.indexOf(c.short)]);
+      case 'kamaVipaka8Full': return '<p>කාමාවචර කුසල් සිත් 8 අතුරෙන් මේ නමින් ම ඇති සිතට ආකාරයෙන් සමාන වූ සහේතුක විපාක සිත ය.</p>' + kicca('pbtc');
+      case 'kamaKriya8Full': return '<p>කාමාවචර කුසල් සිත් 8 අතුරෙන් මේ නමින් ම ඇති සිතට ආකාරයෙන් සමාන වූ සහේතුක ක්‍රියා සිත ය.</p>' + RAHAT + kicca('j');
+      case 'rupaKusala5Full': return angas(c.jh) + '<div><h4>නීවරණ දුරු කිරීම</h4>' + lis([0, 1, 2, 3, 4].slice(c.jh)) + '</div>';
+      case 'rupaVipaka5Full': return angas(c.jh) + kicca('pbc');
+      case 'rupaKriya5Full': return RAHAT + angas(c.jh) + kicca('j');
+      case 'arupaKusala4Full': return lis([ARU.indexOf(c.short)]) + angas(4);
+      case 'arupaVipaka4Full': return lis([ARU.indexOf(c.short)]) + angas(4) + kicca('pbc');
+      case 'arupaKriya4Full': return RAHAT + lis([ARU.indexOf(c.short)]) + angas(4) + kicca('j');
       case 'akusalaVipaka7Full': case 'kusalaAhetuka8Full': case 'ahetukaKriya3Full': return card(heads('h5', new RegExp('^' + n + '\\.'))[0]);
       case 'lokuttaraMagga20Full': case 'lokuttaraPhala20Full': return card(root.querySelectorAll('h5')[PATH.indexOf(c.path)]);
     }
@@ -159,7 +173,7 @@
     h += '<h2 class="ca-d__name" id="ca-d-title"><span class="ca-d__no">' + c.no + '</span>' + c.name + '</h2>';
     h += '<div class="ca-d__grid">' + factsOf(c).map(function (f) { return fact(f[0], f[1]); }).join('') + '</div>';
     if (c.cet) h += '<a class="ca-d__link" href="index.html?v=caitasika#sit=' + c.cet + '">මේ සිත සමඟ යෙදෙන චෛතසික බලන්න</a>';
-    var own = ownText(c, g);
+    var own = ownText(c);
     if (own) h += '<h3 class="ca-d__h">විස්තරය</h3><div class="ca-d__group ca-d__own">' + own + '</div>';
     return h;
   }
