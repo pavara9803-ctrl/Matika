@@ -82,6 +82,8 @@
   if (CODES.indexOf(lang) < 0) lang = 'si';
 
   var html = document.documentElement;
+  /* තෝරාගත් පිටු පැහැය (settings-panel.js) — පළමු ඇඳීමට පෙර යොදයි */
+  try { var tone = localStorage.getItem('mx_tone'); if (tone === 'sepia' || tone === 'green') html.setAttribute('data-tone', tone); } catch (e) {}
   /* බොත්තම් එබීමේ ප්‍රමාදය (double-tap zoom බලාපොරොත්තුව) ඉවත් කිරීම */
   var st = document.createElement('style');
   st.textContent =

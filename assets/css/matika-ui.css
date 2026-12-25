@@ -33,6 +33,10 @@
   color-scheme: dark;
 }
 
+/* තෝරාගත් පිටු පැහැය (සැකසුම් පැනලය) — ආලෝක තේමාවේදී පමණි */
+:root[data-tone="sepia"]:not(.dark) { --m-leaf: #f3e8d0; --m-surface: #fbf4e3; --m-rule: #dfcfae; }
+:root[data-tone="green"]:not(.dark) { --m-leaf: #e4eee2; --m-surface: #f5faf3; --m-rule: #cbdac7; }
+
 /* ---------- 1. පදනම: අකුරු සහ පත්‍රය ---------- */
 :root body {
   font-family: "Noto Serif Sinhala", "Iskoola Pota", Inter, serif;
@@ -939,6 +943,57 @@
 .ht summary:focus-visible, .ht__link:focus-visible { outline: 2.5px solid #f59e0b; outline-offset: -2px; }
 :root.dark .ht summary:hover, :root.dark .ht__link:hover, :root.dark .ht__link.is-cur { background: rgba(252, 211, 77, .12); }
 :root.dark .ht__link.is-cur { color: #fcd34d; }
+
+/* දකුණු පස සැකසුම් පැනලය (#custom-menu) — assets/js/settings-panel.js */
+.sp {
+  position: fixed; z-index: 50; right: 0; bottom: 0; top: var(--m-header-h, 64px);
+  width: min(25.5rem, 90vw); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--m-surface); color: var(--m-ink);
+  border-left: 1px solid var(--m-rule); box-shadow: -10px 0 26px -14px rgba(63, 10, 12, .35);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  animation: sp-in .18s ease-out;
+}
+.sp.hidden, .sp-back[hidden] { display: none; }
+.sp-back { position: fixed; z-index: 49; inset: var(--m-header-h, 64px) 0 0 0; background: rgba(30, 10, 8, .38); }
+@keyframes sp-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sp { animation: none; } }
+.sp__bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--m-rule); }
+.sp__title { font-size: 1.25rem; line-height: 1.5; color: var(--m-lacquer); }
+:root.dark .sp__title { color: #fcd34d; }
+.sp__x { width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--m-ink); cursor: pointer; }
+.sp__x svg { width: 24px; height: 24px; }
+.sp__sec { padding: 14px 16px; border-bottom: 1px solid var(--m-rule); }
+.sp__sec:empty { display: none; }
+.sp__tones, .sp__row { display: flex; align-items: center; gap: 14px; }
+.sp__row { font-size: 1.0625rem; }
+.sp__tones > i, .sp__row > i, .sp__list i:first-child { width: 28px; flex: none; text-align: center; font-size: 1.35rem; }
+:where(.sp__tones > i, .sp__row > i, .sp__list i:first-child) { color: #d97706; } /* අයිකනයට වෙනම වර්ණයක් නැති විට */
+.sp__dots { display: flex; flex-wrap: wrap; gap: 9px; }
+.sp__dot { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--m-rule); cursor: pointer; padding: 0; color: #2b1a12; }
+.sp__dot--leaf { background: #fffdf9; } .sp__dot--sepia { background: #f3e8d0; } .sp__dot--green { background: #dfecdc; }
+.sp__dot--dark { background: #1d1613; color: #fff; } .sp__dot--auto { background: linear-gradient(135deg, #fffdf9 50%, #1d1613 50%); }
+.sp__dot[aria-pressed="true"] { border-color: #8a2a1a; box-shadow: 0 0 0 1px #8a2a1a; }
+:root.dark .sp__dot[aria-pressed="true"] { border-color: #fcd34d; box-shadow: 0 0 0 1px #fcd34d; }
+.sp__dot[aria-pressed="true"]::after {
+  content: ""; position: absolute; left: 50%; top: 45%; width: 8px; height: 15px;
+  border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: translate(-50%, -50%) rotate(45deg);
+}
+.sp__dot--auto[aria-pressed="true"]::after { color: #d97706; }
+.sp__step { margin-left: auto; display: flex; align-items: center; gap: 3px; flex: none; }
+@media (max-width: 420px) { .sp__row { font-size: 1rem; gap: 12px; } .sp__row .sp__step button { width: 37px; height: 37px; } }
+.sp__step button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--m-rule); background: var(--m-surface); color: var(--m-ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+#mx-zoom-val { min-width: 2.9rem; text-align: center; font-size: 1rem; }
+#custom-menu .sp__list { padding: 8px 0; border-bottom: 1px solid var(--m-rule); }
+#custom-menu .sp__list > button, #custom-menu .sp__list > a {
+  position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 52px; padding: 8px 16px;
+  border: 0; background: none; color: var(--m-ink); text-align: left; text-decoration: none; font-size: 1.0625rem; font-weight: 400; line-height: 1.5; cursor: pointer;
+}
+#custom-menu .sp__list > .hidden, #custom-menu .sp__badge.hidden { display: none; }
+#custom-menu .sp__list > :hover, .sp__x:hover, .sp__step button:hover { background: rgba(120, 72, 40, .10); }
+:root.dark #custom-menu .sp__list > :hover, :root.dark .sp__x:hover, :root.dark .sp__step button:hover { background: rgba(252, 211, 77, .12); }
+.sp button:focus-visible, .sp a:focus-visible { outline: 2.5px solid #f59e0b; outline-offset: -2px; }
+.sp__list i.sp__ext { margin-left: auto; font-size: .8rem; color: #a69281; }
+.sp__badge { margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #16a34a; color: #fff; font-size: 12px; font-weight: 700; line-height: 22px; text-align: center; }
 
 /* ශීර්ෂ තීරුවේ මෙනු (≡) සහ සැකසුම් (⚙) අයිකන */
 .bo--menu { width: 25px; height: 25px; }

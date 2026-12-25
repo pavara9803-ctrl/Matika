@@ -1,4 +1,4 @@
-/* font-size.js — අකුරු ප්‍රමාණය වෙනස් කිරීම (සැකසුම් මෙනුවේ A− / A+). ඇප් එකේදී WebView textZoom (සියලු අකුරු), බ්‍රවුසරයේදී html font-size. */
+/* font-size.js — අකුරු ප්‍රමාණය වෙනස් කිරීම (සැකසුම් පැනලයේ − / +). ඇප් එකේදී WebView textZoom (සියලු අකුරු), බ්‍රවුසරයේදී html font-size. */
 (function () {
   'use strict';
   var STEPS = [80, 90, 100, 110, 125, 150, 175];
@@ -15,18 +15,16 @@
   }
   function init() {
     if (!(N && N.setTextZoom)) { var s = cur(); if (s !== 100) document.documentElement.style.fontSize = s + '%'; }
-    var list = document.querySelector('#custom-menu .py-1');
+    var list = document.getElementById('sp-ctl');
     if (!list || document.getElementById('mx-zoom-row')) return;
-    var cls = 'w-8 h-8 rounded-lg bg-amber-100 dark:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold';
     var row = document.createElement('div');
     row.id = 'mx-zoom-row';
-    row.className = 'w-full px-4 py-3 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200 border-b border-amber-100 dark:border-slate-700';
-    row.innerHTML = '<i class="fa-solid fa-text-height text-saffron-600 text-lg w-5"></i><span>අකුරු ප්‍රමාණය</span>' +
-      '<span class="ml-auto flex items-center gap-1" data-no-i18n><button type="button" data-zoom="-1" class="' + cls + '" aria-label="A−">A−</button>' +
-      '<span id="mx-zoom-val" class="w-11 text-center text-xs">' + cur() + '%</span>' +
-      '<button type="button" data-zoom="1" class="' + cls + '" aria-label="A+">A+</button></span>';
-    var fb = list.lastElementChild;
-    list.insertBefore(row, fb);
+    row.className = 'sp__row';
+    row.innerHTML = '<i class="fa-solid fa-text-height" aria-hidden="true"></i><span>අකුරු ප්‍රමාණය</span>' +
+      '<span class="sp__step" data-no-i18n><button type="button" data-zoom="-1" aria-label="A−">−</button>' +
+      '<span id="mx-zoom-val">' + cur() + '%</span>' +
+      '<button type="button" data-zoom="1" aria-label="A+">+</button></span>';
+    list.appendChild(row);
     row.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-zoom]'); if (!b) return;
       e.stopPropagation();
