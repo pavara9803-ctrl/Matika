@@ -236,6 +236,8 @@
 .ca-d__group { font-size: 14.5px; line-height: 1.85; }
 .ca-d__own, .ca-d__own p, .ca-d__own li { font-size: 15.5px; line-height: 1.85; color: var(--m-ink); }
 .ca-d__own { display: grid; gap: 12px; }
+.ca-d__own h4 { font-size: 16px; font-weight: 700; color: var(--m-lacquer); margin: 4px 0 6px; }
+.ca-d__own li { text-align: left; }
 .ca-d__own ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .ca-d__link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 700; font-size: 14.5px; color: var(--m-lacquer); text-decoration: underline; text-underline-offset: 3px; }
 :root.dark .ca-d__link { color: #fcd34d; }
