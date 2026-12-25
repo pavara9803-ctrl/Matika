@@ -1,7 +1,6 @@
 /* ============================================================
    matika-ui.js — අභිධර්ම මාතිකා : පොදු සංචාලන උපකරණ
    • කියවීමේ ප්‍රගති රේඛාව (header යටින්)
-   • ප්‍රධාන සංචාලන තීරුව — tablet / laptop තිරවල (header යටින්)
    • "පටුන" — පිටුවේ ශීර්ෂ වලින් ස්වයංක්‍රීයව සැදෙන අන්තර්ගත ලැයිස්තුව
        – phone / tablet : පාවෙන බොත්තමෙන් විවෘත වන පත්‍රයක්
        – laptop (≥1280px) : දකුණු පසින් ස්ථාවර පටුන් තීරුවක්
@@ -11,19 +10,6 @@
 (function () {
   'use strict';
   if (window.__matikaUI) return; window.__matikaUI = true;
-
-  // යෙදුමේ මූල ලිපිනය (මෙම ගොනුව assets/js/ තුළ ඇත)
-  var SCRIPT = document.currentScript && document.currentScript.src;
-  var ROOT = SCRIPT ? SCRIPT.replace(/assets\/js\/matika-ui\.js(\?.*)?$/, '') : './';
-
-  var NAV = [
-    { href: 'index.html',                  label: 'මුල් පිටුව',        match: /^(index\.html)?$/ },
-    { href: 'matika/index.html?v=sabbattika', label: 'සබ්බත්ථික මාතිකා', match: /^matika\/(index\.html)?\?v=sabbattika\b|^matika\/(index\.html)?$/ },
-    { href: 'matika/index.html?v=tika', label: 'තික මාතිකා', match: /^matika\/(index\.html)?\?v=tika\b/ },
-    { href: 'matika/index.html?v=duka', label: 'දුක මාතිකා', match: /^matika\/(index\.html)?\?v=duka\b/ },
-    { href: 'matika/index.html?v=suttanta', label: 'සුත්තන්ත මාතිකා', match: /^matika\/(index\.html)?\?v=suttanta\b/ },
-    { href: 'paramattha/index.html',       label: 'සතර පරමාර්ථ',      match: /^paramattha\// }
-  ];
 
   var SVG = {
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>',
@@ -68,29 +54,7 @@
       header.appendChild(bar);
     }
 
-    /* ---- 2. ප්‍රධාන සංචාලන තීරුව (tablet / laptop) ---- */
-    if (header && !$('.m-topnav', header)) {
-      var path = (location.origin + location.pathname).replace(ROOT, '');
-      var tn = document.createElement('nav');
-      tn.className = 'm-topnav';
-      tn.setAttribute('aria-label', 'ප්‍රධාන සංචාලනය');
-      var inner = '<div class="m-topnav__in">';
-      NAV.forEach(function (n) {
-        inner += '<a href="' + ROOT + n.href + '">' + n.label + '</a>';
-      });
-      tn.innerHTML = inner + '</div>';
-      header.appendChild(tn);
-      var markNav = function () {
-        var v = /[?&]v=\w+/.exec(location.search), p = path + (v && /^matika\//.test(path) ? '?' + v[0].slice(1) : '');
-        $all('a', tn).forEach(function (a, i) {
-          var cur = NAV[i].match.test(p);
-          a.classList.toggle('is-current', cur);
-          if (cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-        });
-      };
-      markNav();
-      document.addEventListener('mx-view', markNav);   /* pages/matika.js: පිටුව තුළ කොටස් මාරුව */
-    }
+    /* ---- 2. ශීර්ෂයේ උස ---- */
     setHeaderVar();
 
     /* ---- 3. පාවෙන බොත්තම් ---- */
