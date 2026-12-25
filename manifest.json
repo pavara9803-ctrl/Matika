@@ -150,7 +150,7 @@
       "name": "රූප විභාගය",
       "short_name": "රූප",
       "description": "රූප 28 වර්ගීකරණය සහ සමුට්ඨාන නය අධ්‍යයනය කරන්න",
-      "url": "./paramattha/rupa.html",
+      "url": "./paramattha/index.html?v=rupa",
       "icons": [
         {
           "src": "./assets/icons/192.png",

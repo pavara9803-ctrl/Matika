@@ -347,6 +347,13 @@
   function init() {
     if (!$('#ca-map')) return;
     buildMap(); buildPicker(); buildDialog(); buildSections(); paint();
+    fromHash();
+    document.addEventListener('pm-hash', function () { if (dlg.isConnected) fromHash(); });
+  }
+
+  function fromHash() {
+    var sc = /^#sec-([\w-]+)$/.exec(location.hash);
+    if (sc && $('#sec-' + sc[1])) window.caShowSection(sc[1], false);
     var m = /^#c(\d{1,2})$/.exec(location.hash);
     if (m && +m[1] >= 1 && +m[1] <= 52) openCet(+m[1]);
     // සෙවුමෙන් ආ සබැඳිය: #rasi=an|ak|so → ඒ චෛතසික රාශියේ විස්තරය
@@ -355,9 +362,11 @@
     // සිත් පිටුවෙන් ආ සබැඳිය: #sit=ak:3 → ඒ සිත තෝරා පෙන්වීම
     var s = /^#sit=(\w+):(\d+)$/.exec(location.hash);
     if (s) {
+      var secEl = $('.ca-tools') && $('.ca-tools').closest('.ca-sec');
+      if (secEl && secEl.hidden) window.caShowSection(secEl.id.slice(4), false);
       var chip = $('.ca-chip[data-g="' + s[1] + '"]');
       if (chip) {
-        chip.click();
+        if (chip.getAttribute('aria-pressed') !== 'true') chip.click();
         var o = $('.ca-opt[data-k="' + s[1] + ':' + s[2] + '"]'); if (o) o.click();
         var tools = $('.ca-tools'); if (tools) setTimeout(function () { tools.scrollIntoView({ block: 'start' }); window.scrollBy(0, -80); }, 60);
       }

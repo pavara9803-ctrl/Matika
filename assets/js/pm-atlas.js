@@ -202,8 +202,12 @@
     function init() {
       if (!$('#ca-map')) return;
       buildMap(); buildPickers(); buildDialog(); buildSections(); paint();
-      var m = new RegExp('^#' + (cfg.hash || 'i') + '([\\w-]+)$').exec(location.hash);
-      if (m && cfg.items[m[1]]) openItem(m[1]);
+      function fromHash() {
+        var m = dlg.isConnected !== false && new RegExp('^#' + (cfg.hash || 'i') + '([\\w-]+)$').exec(location.hash);
+        if (m && cfg.items[m[1]]) openItem(m[1]);
+      }
+      fromHash();
+      document.addEventListener('pm-hash', fromHash);
       if (cfg.onReady) cfg.onReady(api);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
@@ -213,7 +217,7 @@
   // ---------- කොටස් (පිටු සියල්ලට) ----------
   function sections(onSection) {
     var nav = $('#ca-secnav'); if (!nav) return null;
-    var btns = $all('button', nav), key = 'pm-sec:' + location.pathname;
+    var btns = $all('button', nav), key = 'pm-sec:' + (window.PM_VIEW || location.pathname);
     function go(k, scroll) {
       btns.forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.sec === k)); });
       btns.forEach(function (b) { if (b.dataset.sec === k) nav.scrollLeft = Math.max(0, b.offsetLeft - 24); });
@@ -230,6 +234,10 @@
     var hm = /^#sec-([\w-]+)$/.exec(location.hash || '');
     var want = hm && $('#sec-' + hm[1]) ? hm[1] : (saved && $('#sec-' + saved) ? saved : btns[0].dataset.sec);
     go(want, false);
+    document.addEventListener('pm-hash', function () {
+      var m = nav.isConnected && /^#sec-([\w-]+)$/.exec(location.hash);
+      if (m && $('#sec-' + m[1])) go(m[1], false);
+    });
     return go;
   }
 

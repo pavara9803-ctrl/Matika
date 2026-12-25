@@ -158,7 +158,7 @@
     var h = '<p class="ca-d__path">' + BHUMI[c.bhumi] + ' › ' + (g.title || '') + '</p>';
     h += '<h2 class="ca-d__name" id="ca-d-title"><span class="ca-d__no">' + c.no + '</span>' + c.name + '</h2>';
     h += '<div class="ca-d__grid">' + factsOf(c).map(function (f) { return fact(f[0], f[1]); }).join('') + '</div>';
-    if (c.cet) h += '<a class="ca-d__link" href="caitasika.html#sit=' + c.cet + '">මේ සිත සමඟ යෙදෙන චෛතසික බලන්න</a>';
+    if (c.cet) h += '<a class="ca-d__link" href="index.html?v=caitasika#sit=' + c.cet + '">මේ සිත සමඟ යෙදෙන චෛතසික බලන්න</a>';
     var own = ownText(c, g);
     if (own) h += '<h3 class="ca-d__h">විස්තරය</h3><div class="ca-d__group ca-d__own">' + own + '</div>';
     return h;
@@ -201,7 +201,9 @@
   function start() {
     buildReading();
     if (window.PMAtlas) PMAtlas.sections();
-    var m = /^#c(\d{1,3})$/.exec(location.hash); if (m) openN(+m[1]);
+    function fromHash() { var m = dlg && dlg.isConnected !== false && /^#c(\d{1,3})$/.exec(location.hash); if (m) openN(+m[1]); }
+    fromHash();
+    document.addEventListener('pm-hash', fromHash);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 

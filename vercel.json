@@ -28,32 +28,32 @@
     },
     {
       "source": "/Citta/citta.html",
-      "destination": "/paramattha/citta.html",
+      "destination": "/paramattha/index.html?v=citta",
       "permanent": true
     },
     {
       "source": "/caitasika/caitasika.html",
-      "destination": "/paramattha/caitasika.html",
+      "destination": "/paramattha/index.html?v=caitasika",
       "permanent": true
     },
     {
       "source": "/caitasika/caitasika.lr.html",
-      "destination": "/paramattha/caitasika.html",
+      "destination": "/paramattha/index.html?v=caitasika",
       "permanent": true
     },
     {
       "source": "/Rupa/rupa.html",
-      "destination": "/paramattha/rupa.html",
+      "destination": "/paramattha/index.html?v=rupa",
       "permanent": true
     },
     {
       "source": "/Rupa/rupa-lr.html",
-      "destination": "/paramattha/rupa.html",
+      "destination": "/paramattha/index.html?v=rupa",
       "permanent": true
     },
     {
       "source": "/nibbana/nibbana.html",
-      "destination": "/paramattha/nibbana.html",
+      "destination": "/paramattha/index.html?v=nibbana",
       "permanent": true
     },
     {
