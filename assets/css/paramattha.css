@@ -438,7 +438,7 @@ a.mx-pager__link { color: var(--m-ink-soft); }
 @media (max-width: 520px) { .pm-sw__a { padding: 6px 10px; } .pm-sw__nm { font-size: 13.5px; } }
 
 /* ශීර්ෂ + කොටස් තීරුව යටට මාතෘකා නොයන ලෙස */
-.ca-sec { scroll-margin-top: calc(var(--m-header-h, 64px) + 80px); }
+.ca-sec, .ca-sec .ca-tools { scroll-margin-top: calc(var(--m-header-h, 64px) + 80px); }
 .ca-sec h2, .ca-sec h3, .ca-sec h4, .ca-sec [id] { scroll-margin-top: calc(var(--m-header-h, 64px) + 80px); }
 @media (max-width: 520px) { .ca-secnav button { padding: 8px 12px; font-size: 13.5px; } .ca-secbar { padding: 6px 0; } }
 html, body { overflow-x: clip; }
