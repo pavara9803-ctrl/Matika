@@ -349,6 +349,9 @@
     buildMap(); buildPicker(); buildDialog(); buildSections(); paint();
     var m = /^#c(\d{1,2})$/.exec(location.hash);
     if (m && +m[1] >= 1 && +m[1] <= 52) openCet(+m[1]);
+    // සෙවුමෙන් ආ සබැඳිය: #rasi=an|ak|so → ඒ චෛතසික රාශියේ විස්තරය
+    var ra = /^#rasi=(\w+)$/.exec(location.hash);
+    if (ra) RASI.forEach(function (r) { if (r.key === ra[1]) openRasi(r); });
     // සිත් පිටුවෙන් ආ සබැඳිය: #sit=ak:3 → ඒ සිත තෝරා පෙන්වීම
     var s = /^#sit=(\w+):(\d+)$/.exec(location.hash);
     if (s) {
@@ -362,6 +365,6 @@
     }
   }
 
-  window.CAITASIKA_ATLAS = { list: LIST, cittaGroups: CITTA_GROUPS, openCet: function (id) { openCet(id); } };
+  window.CAITASIKA_ATLAS = { list: LIST, lr: LR, rasi: RASI, meta: META, breakdown: breakdown, cittaGroups: CITTA_GROUPS, openCet: function (id) { openCet(id); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
