@@ -1086,3 +1086,4 @@ MX_I18N.add({
 MX_I18N.add({
  "අහේතුක සිත් 18, ඡන්දය හැර චෛතසික 12, මෝහ මූල දෙසිත්හි මෝහය, රූප 28, නිර්වාණය.": "18 rootless cittas, 12 cetasikas excluding chanda, moha in the two moha-rooted cittas, 28 rūpas, Nibbāna."
 });
+MX_I18N.add({ "මාතිකා අතර මාරු වන්න": "Move between mātikās" });

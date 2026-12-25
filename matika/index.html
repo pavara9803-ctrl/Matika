@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="si" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="../assets/fonts/noto-serif-sinhala-sinhala.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<script src="../assets/js/i18n-boot.js"></script>
+<title>සබ්බත්ථික මාතිකා - අභිධර්ම මාතිකා</title>
+
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/180.png">
+<link rel="icon" href="../assets/icons/50.png">
+
+<meta name="theme-color" content="#3f0a0c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="සබ්බත්ථික මාතිකා">
+
+
+<script src="../assets/js/back-nav.js"></script>
+<script src="../assets/js/matika-theme.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- කොටසේ <style> මෙතැනට (matika-ui.css ට පෙර) pages/matika.js මගින් යොදයි -->
+<style>body { font-family: 'Noto Serif Sinhala', 'Inter', serif; -webkit-tap-highlight-color: transparent; }</style>
+<link rel="stylesheet" id="mv-css-anchor" href="../assets/css/matika-ui.css">
+<link rel="stylesheet" href="../assets/css/tailwind-built.css">
+<link rel="stylesheet" href="../assets/css/pali-pela.css">
+</head>
+
+<body class="h-full flex flex-col text-slate-800 dark:text-slate-100 bg-amber-50/30 dark:bg-slate-900 antialiased">
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-30 bg-maroon-900 text-amber-100 shadow-md border-b-2 border-saffron-500">
+  <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <a href="../index.html" class="p-2 rounded-lg bg-maroon-800 hover:bg-maroon-700 text-saffron-200 transition-colors" title="මුල් පිටුවට">
+        <i class="fa-solid fa-house text-lg"></i>
+      </a>
+      <button onclick="showTikaBookmarksView()" data-mv="tika" style="display:none" class="p-2 rounded-lg bg-maroon-800 hover:bg-maroon-700 text-saffron-200 relative transition-colors" title="සුරැකි මාතිකා">
+        <i class="fa-solid fa-bookmark text-lg"></i>
+        <span id="tika-fav-badge" class="hidden absolute -top-1 -right-1 bg-saffron-500 text-maroon-950 font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+      </button>
+      <button onclick="showDukaBookmarksView()" data-mv="duka" style="display:none" class="p-2 rounded-lg bg-maroon-800 hover:bg-maroon-700 text-saffron-200 relative transition-colors" title="සුරැකි මාතිකා">
+        <i class="fa-solid fa-bookmark text-lg"></i>
+        <span id="duka-fav-badge" class="hidden absolute -top-1 -right-1 bg-saffron-500 text-maroon-950 font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+      </button>
+      <button onclick="showSuttantaBookmarksView()" data-mv="suttanta" style="display:none" class="p-2 rounded-lg bg-maroon-800 hover:bg-maroon-700 text-saffron-200 relative transition-colors" title="සුරැකි මාතිකා">
+        <i class="fa-solid fa-bookmark text-lg"></i>
+        <span id="suttanta-fav-badge" class="hidden absolute -top-1 -right-1 bg-saffron-500 text-maroon-950 font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+      </button>
+    </div>
+
+    <div class="flex items-center">
+      <div class="w-9 h-9 rounded-full bg-saffron-500/20 border border-saffron-400 flex items-center justify-center text-saffron-300 shrink-0">
+        <i class="fa-solid fa-dharmachakra text-xl"></i>
+      </div>
+      <h1 class="font-bold text-lg sm:text-xl ml-2 text-saffron-100" id="mv-h1">සබ්බත්ථික මාතිකා</h1>
+    </div>
+
+    <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-maroon-800 hover:bg-maroon-700 text-saffron-200 transition-colors" title="තේමාව">
+      <i id="theme-toggle-icon" class="fa-solid fa-moon text-lg"></i>
+    </button>
+  </div>
+</header>
+<script src="../assets/js/site-header.js"></script>
+
+<!-- ============ BREADCRUMB (කොටස අනුව) ============ -->
+<nav id="mv-crumb" class="max-w-3xl w-full mx-auto px-4 pt-3 text-xs text-amber-800 dark:text-saffron-300 flex items-center gap-2 flex-wrap"></nav>
+
+<!-- ============ MAIN ============ -->
+<main class="flex-1 max-w-3xl w-full mx-auto p-4 sm:p-6 pb-12">
+  <nav class="pm-sw mv-sw" aria-label="මාතිකා අතර මාරු වන්න"><a href="index.html?v=sabbattika" class="pm-sw__a"><span class="pm-sw__nm">සබ්බත්ථික මාතිකා</span></a><a href="index.html?v=tika" class="pm-sw__a"><span class="pm-sw__nm">තික මාතිකා</span><span class="pm-sw__ct">22</span></a><a href="index.html?v=duka" class="pm-sw__a"><span class="pm-sw__nm">දුක මාතිකා</span><span class="pm-sw__ct">100</span></a><a href="index.html?v=suttanta" class="pm-sw__a"><span class="pm-sw__nm">සුත්තන්ත මාතිකා</span><span class="pm-sw__ct">42</span></a></nav>
+  <div id="mv-view"></div>
+</main>
+
+<footer class="bg-maroon-900 text-amber-100 py-4 border-t-2 border-saffron-500">
+  <div class="flex justify-center items-center">
+    <p class="text-xs text-amber-200/70">අභිධර්ම මාතිකා &copy; 2026</p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     මාතිකා — එකම පිටුවේ කොටස් 4 (?v=sabbattika | tika | duka | suttanta; නැතිනම් සබ්බත්ථික)
+     සෑම කොටසක්ම පහත <template> එකකය; assets/js/pages/matika.js මගින් තේරූ කොටස #mv-view තුළට යොදයි.
+     (එක් වරකට එක් කොටසක් පමණක් පිටුවේ ඇති නිසා කොටස් අතර සමාන id / CSS ගැටෙන්නේ නැත.)
+     ============================================================ -->
+
+<!-- view:sabbattika -->
+<template id="mv-sabbattika">
+<style>
+    p, .justify-text {
+      text-align: justify;
+      text-justify: inter-word;
+      line-height: 1.8;
+    }
+    .pali-text {
+      font-family: 'Noto Serif Sinhala', serif;
+      letter-spacing: 0.02em;
+    }
+    .pali-card {
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.6) 0%, rgba(253, 230, 138, 0.3) 100%);
+      border-left: 4px solid #d97706;
+    }
+    .dark .pali-card {
+      background: linear-gradient(135deg, rgba(69, 26, 3, 0.4) 0%, rgba(30, 41, 59, 0.7) 100%);
+      border-left: 4px solid #f59e0b;
+    }
+    .custom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0.75rem;
+      border-bottom: 1px solid #fef3c7;
+      gap: 1rem;
+    }
+    .dark .custom-row { border-bottom-color: #40332b; }
+    .custom-row:last-child { border-bottom: none; }
+    
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+    .accordion-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+<div data-crumb>
+    <a href="../index.html" class="hover:underline flex items-center gap-1">
+      <i class="fa-solid fa-house text-[10px]"></i> මුල් පිටුව
+    </a>
+    <i class="fa-solid fa-chevron-right text-[10px] text-amber-400"></i>
+    <a href="index.html?v=tika" class="hover:underline">තික මාතිකා</a>
+    <i class="fa-solid fa-chevron-right text-[10px] text-amber-400"></i>
+    <span class="font-bold text-amber-900 dark:text-saffron-200">සබ්බත්ථික මාතිකා (ස්කන්ධ, ආයතන, ධාතු, සත්‍ය විග්‍රහය)</span>
+  
+</div>
+    <!-- 1. හැඳින්වීම -->
+    <section class="bg-gradient-to-br from-amber-800 to-maroon-900 text-amber-50 rounded-2xl p-6 shadow-lg border border-amber-600/30 relative overflow-hidden">
+      <div class="absolute -right-6 -bottom-6 opacity-10 text-amber-100 text-9xl pointer-events-none">
+        <i class="fa-solid fa-dharmachakra"></i>
+      </div>
+      <span class="inline-block px-3 py-1 bg-saffron-500/20 border border-saffron-400/40 rounded-full text-xs text-saffron-300 font-medium mb-3">
+        අභිධර්ම පිටකය · සර්වසංග්‍රාහී විශ්ලේෂණය
+      </span>
+      <h2 id="intro-title" class="text-2xl font-bold text-saffron-200 mb-2"></h2>
+      <p id="intro-desc" class="text-sm text-amber-100/95 leading-relaxed justify-text"></p>
+    </section>
+
+    <!-- 2. පරමාර්ථ ධර්ම 04 -->
+    <section class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-amber-200 dark:border-slate-700 shadow-sm space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-100 dark:border-slate-700 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-slate-700 text-amber-800 dark:text-saffron-300 flex items-center justify-center text-sm font-bold">
+            <i class="fa-solid fa-gem"></i>
+          </span>
+          <h3 id="paramartha-title" class="font-bold text-base sm:text-lg text-maroon-900 dark:text-saffron-200"></h3>
+        </div>
+        <span class="text-xs bg-amber-100 dark:bg-slate-700 text-amber-900 dark:text-saffron-300 font-semibold px-2.5 py-1 rounded-full">04 කි</span>
+      </div>
+      <div id="paramartha-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div class="p-3 bg-amber-50/70 dark:bg-slate-900/60 rounded-xl border border-amber-200/60 dark:border-slate-700 text-xs text-amber-900 dark:text-saffron-300 italic flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-saffron-600"></i>
+        <span id="paramartha-note"></span>
+      </div>
+      <div class="pm-cta">
+        <p class="pm-cta__t">සතර පරමාර්ථ ගැන මූලික අවබෝධයක් ලබා ගැනීමට "සතර පරමාර්ථ" කොටස අධ්‍යයනය කරන්න.</p>
+        <a class="pm-cta__b" href="../paramattha/index.html"><i class="fa-solid fa-gem" aria-hidden="true"></i><span>සතර පරමාර්ථ වෙත</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <!-- 3. ස්කන්ධ, ආයතන, ධාතු, සත්‍ය - සිරස් Accordion ලැයිස්තුව -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h3 class="font-bold text-base sm:text-lg text-maroon-900 dark:text-saffron-200 flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-saffron-600"></i> ස්කන්ධ, ආයතන, ධාතු, සත්‍ය විග්‍රහය
+        </h3>
+        <span class="text-xs text-amber-800 dark:text-saffron-400">විස්තර බැලීමට ක්ලික් කරන්න</span>
+      </div>
+
+      <!-- Item 1: ස්කන්ධ 5 -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl border border-amber-200 dark:border-slate-700 shadow-sm overflow-hidden" id="acc-item-skandha">
+        <button onclick="toggleAccordion('skandha')" class="w-full flex items-center justify-between p-4 bg-amber-50/60 dark:bg-slate-800/80 hover:bg-amber-100/60 dark:hover:bg-slate-700/60 transition-colors text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-saffron-700 dark:text-saffron-300 flex items-center justify-center text-base font-bold shrink-0">
+              <i class="fa-solid fa-cubes"></i>
+            </span>
+            <div>
+              <h4 id="skandha-title" class="font-bold text-sm sm:text-base text-maroon-900 dark:text-saffron-200"></h4>
+              <p class="text-[11px] text-amber-800 dark:text-saffron-400">ස්කන්ධ වශයෙන් පරමාර්ථ ධර්ම බෙදීම</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-xs bg-saffron-500 text-maroon-950 font-bold px-2.5 py-0.5 rounded-full">5 කි</span>
+            <i id="chevron-skandha" class="accordion-chevron fa-solid fa-chevron-down text-amber-800 dark:text-saffron-300 text-sm"></i>
+          </div>
+        </button>
+        <div id="content-skandha" class="p-4 border-t border-amber-100 dark:border-slate-700">
+      <details class="ps-intro">
+        <summary><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>පඤ්චස්කන්ධය හැඳින්වීම</span><span class="ps-intro__hint">විස්තරය බැලීම සඳහා ක්ලික් කරන්න</span><i class="fa-solid fa-chevron-down ps-intro__chev" aria-hidden="true"></i></summary>
+        <div class="ps-intro__body">
+          <p class="ps-intro__kicker">8 වන පාඩම</p>
+          <p class="text-justify">රූපස්කන්ධය වේදනාස්කන්ධය සංඥාස්කන්ධය සංස්කාරස්කන්ධය විඥානස්කන්ධය යි ස්කන්ධ පසෙකි.</p>
+          <p class="text-justify"><strong>රූපස්කන්ධය</strong> යනු රූප පරිච්ඡේදයේ දැක්වුණු රූප විසි අටය. අතීතාදි වශයෙන් භේද වූ රූප සියල්ල රූපභාවයෙන් සිතින් එක් සමූහයක් වශයෙන් ගෙන සියල්ලට ම රූපස්කන්ධය යි කියනු ලැබේ. ස්කන්ධ යන වචනයේ තේරුම සමූහය යනුයි. රූප සමූහය රූපස්කන්ධය ය.</p>
+          <p class="text-justify"><strong>වේදනාස්කන්ධය</strong> යනු දෙපනස් චෛතසිකයන් ගෙන් එකක් වන වේදනා චෛතසිකය ය. අතීතාදි වශයෙන් අනේකාකාරයෙන් බෙදී ඇති වේදනා සියල්ල වේදනා භාවයෙන් සිතින් එක් කොට සියල්ල ම වේදනා ස්කන්ධය යි කියනු ලැබේ.</p>
+          <p class="text-justify"><strong>සංඥාස්කන්ධය</strong> යනු සංඥා චෛතසිකය ය. අතීතාදි වශයෙන් අනේකප්‍ර‍කාර වන සංඥා සියල්ල සංඥා භාවයෙන් සිතින් එක් කොට සියල්ලට සංඥාස්කන්ධ යයි කියනු ලැබේ.</p>
+          <p class="text-justify"><strong>සංස්කාරස්කන්ධ</strong> යනු වේදනා සංඥා දෙක හැර ඉතිරි චෛතසික පනස ය. අතීතාදි වශයෙන් අනේක ප්‍ර‍කාර වන ඒ චෛතසික රාශිය සංස්කාර භාවයෙන් එක් සමූහයක් වශයෙන් සිතින් සලකා සංස්කාරස්කන්ධ යයි කියනු ලැබේ.</p>
+          <p class="text-justify"><strong>විඥානස්කන්ධය</strong> යනු එකුන් අනූ චිත්තය ය. අතීතාදි වශයෙන් අනේකප්‍ර‍කාර වන විඤ්ඤාණ රාශිය විඥාන වශයෙන් එක් සමූහයක් කොට විඥානස්කන්ධ යයි කියනු ලැබේ.</p>
+          <p class="text-justify">සතර පරමාර්ථයෙන් නිර්වාණය හැර ඉතිරි සියල්ල පඤ්චස්කන්ධයට අයත් ය. අතීතාදි වශයෙන් ප්‍රභේදයක් නැතිව එක ම ධර්මයක් ම පවත්නා බැවින් නිර්වාණ සමූහයක් නැත. එබැවින් එය ස්කන්ධ සංග්‍ර‍හයට ඇතුළත් නො වේ.</p>
+          <p class="text-justify">සංස්කාර යන වචනය අර්ථ කීපයක යෙදේ. “අනිච්චා වත සංඛාරා” යන ගාථාවෙහි සංස්කාර යනුවෙන් කියැවෙන්නේ ප්‍ර‍ත්‍යයෙන් හටගත් දෙය ය. පඤ්චස්කන්ධයට අයත් සියල්ල ම ප්‍ර‍ත්‍යයෙන් හට ගන්නා ධර්ම වන බැවින් “අනිච්චා වත සඞ්ඛාරා” යන්නෙහි එන “සඞ්ඛාර” ශබ්දයෙන් පඤ්චස්කන්ධය ම කියැවේ. සංස්කාරස්කන්ධය යි කියන තැන සංස්කාර නාමයෙන් ගැනෙන්නේ වේදනා සංඥාවන්ගෙන් අන්‍ය වූ චෛතසික පනස ය. කරුණු අවුල් නො වීම පිණිස සංස්කාර යන වචනයෙන් කියැවෙන මේ අර්ථ දෙක මතක තබා ගත යුතු ය.</p>
+          <p class="text-justify">නාම රූප ධර්ම සමූහය රූප වේදනාදි වශයෙන් මෙසේ පස් කොටසකට බෙදා තිබෙන්නේ ආත්ම සංඥාව දුරු කර ගැනීමට පහසු වීම පිණිස ය. ආත්ම සංඥාව රූපාදි පස් කොටසෙහි වෙන් වෙන් වශයෙන් ඇති වේ. මම ලස්සනය, මම උසය, මිටිය, තරය යනාදීන් රූපයෙහි ආත්ම සංඥාව ඇති වේ. මම සැප විඳිමිය, දුක් විඳිමිය, සැප දුක් විඳින්නේ මාය යනාදීන් වේදනාව ආත්ම කොට ගනියි. මම අසවල් අසවල් දේ දනිමිය, දන්නේ මාය කියා සැලකීම් වශයෙන් සංඥාව ආත්ම කොට ගනියි. දෙන්නේත් මාය, ගන්නේත් මාය, යන්නේත් මාය, ඇලුම් කරන්නේත් මාය, කිපෙන්නේත් මාය යනාදීන් සංස්කාරයන් ආත්ම කොට ගනියි. මම දකිමිය, අසමිය යනාදීන් විඥානය ආත්ම කොට ගනියි. සාමාන්‍ය ජනයා එසේ ආත්ම වශයෙන් ගන්නා දේවල් රූපාදි ධර්මයන් බව තේරුම් ගත් කල්හි ආත්ම සංඥාව දුරු වේ. පඤ්චස්කන්ධය දැන ගැනීමේ ප්‍රයෝජනය ආත්ම සංඥාව දුරු කර ගත හැකි වීම ය.</p>
+          <h4 class="ps-intro__h">උපාදානස්කන්ධ පස</h4>
+          <p class="text-justify">රූපෝපාදානස්කන්ධය, වේදනෝපාදානස්කන්ධය, සංඥෝපාදානස්කන්ධය, සංස්කාරෝපාදානස්කන්ධය, විඥානෝපාදානස්කන්ධය කියා උපාදානස්කන්ධ පසෙකි. රූපාදිය මගේ ය කියා ද මම ය කියා ද තදින් ගන්නා තෘෂ්ණා දෘෂ්ටි දෙක උපාදාන නම් වේ. සම්පූර්ණ පඤ්චස්කන්ධය ම උපාදානයන් ගේ ගැන්මට හසු නො වේ. උපාදානයන්ගේ ගැන්මට හසු වන්නේ උපාදානයන්ගේ පැවැත්මට ස්ථාන වන්නේ ලෞකික ධර්මයන්ය. ලෝකෝත්තර ධර්ම උපාදානයන්ට හසු නොවේ. සසර දුකින් මිදීමට උපාදාන නැති කළ යුතු ය. ඒවා නැති කළ හැක්කේ උපාදානයන් වැඩීමට ස්ථානවන රූපාරූප ධර්මයන් විදර්ශනා කිරීමෙනි. උපාදානයන්ට හසුවන හසු නො වන ධර්ම දෙ කොටස ම පඤ්චස්කන්ධයට අයත් ය. විදර්ශනාවට ගත යුතු ධර්ම වෙන් කොට දැක්වීම සඳහා උපාදානස්කන්ධ පස වදාරා තිබේ.</p>
+          <p class="text-justify"><strong>රූපෝපාදානස්කන්ධය</strong> යනු අටවිසි රූපය ය. රූප ලෞකික බැවින් සියල්ල ම උපාදානයන්ට ස්ථාන වේ.</p>
+          <p class="text-justify"><strong>වේදනෝපාදානස්කන්ධය</strong> යනු ලෞකික සිත් අසූ එකෙහි වේදනා චෛතසිකය ය.</p>
+          <p class="text-justify"><strong>සංඥෝපාදානස්කන්ධය</strong> යනු ලෞකික සිත් එක් අසූවෙහි සංඥා චෛතසිකය ය.</p>
+          <p class="text-justify"><strong>සංස්කාරෝපාදානස්කන්ධය</strong> යනු ලෞකික සිත්වල යෙදෙන ඉතිරි චෛතසික පනස ය.</p>
+          <p class="text-justify"><strong>විඥානෝපාදානස්කන්ධය</strong> යනු ලෞකික සිත් එක් අසූව ය.</p>
+          <p class="ps-intro__src">උපුටා ගැනීම — අභිධර්ම මාර්ගය</p>
+        </div>
+      </details>
+          <div id="skandha-list" class="divide-y divide-amber-100 dark:divide-slate-700"></div>
+        </div>
+      </div>
+
+      <!-- Item 2: ආයතන 12 -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl border border-amber-200 dark:border-slate-700 shadow-sm overflow-hidden" id="acc-item-ayatana">
+        <button onclick="toggleAccordion('ayatana')" class="w-full flex items-center justify-between p-4 bg-amber-50/60 dark:bg-slate-800/80 hover:bg-amber-100/60 dark:hover:bg-slate-700/60 transition-colors text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-saffron-700 dark:text-saffron-300 flex items-center justify-center text-base font-bold shrink-0">
+              <i class="fa-solid fa-door-open"></i>
+            </span>
+            <div>
+              <h4 id="ayatana-title" class="font-bold text-sm sm:text-base text-maroon-900 dark:text-saffron-200"></h4>
+              <p class="text-[11px] text-amber-800 dark:text-saffron-400">ආයතන වශයෙන් පරමාර්ථ ධර්ම බෙදීම</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-xs bg-saffron-500 text-maroon-950 font-bold px-2.5 py-0.5 rounded-full">12 කි</span>
+            <i id="chevron-ayatana" class="accordion-chevron fa-solid fa-chevron-down text-amber-800 dark:text-saffron-300 text-sm"></i>
+          </div>
+        </button>
+        <div id="content-ayatana" class="hidden p-4 border-t border-amber-100 dark:border-slate-700">
+      <details class="ps-intro">
+        <summary><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>ආයතන දොළොස හැඳින්වීම</span><span class="ps-intro__hint">විස්තරය බැලීම සඳහා ක්ලික් කරන්න</span><i class="fa-solid fa-chevron-down ps-intro__chev" aria-hidden="true"></i></summary>
+        <div class="ps-intro__body">
+          <p class="ps-intro__kicker">9 වන පාඩම</p>
+          <p class="text-justify"><strong>චක්ඛායතනය</strong> <strong>සෝතායතනය</strong> <strong>ඝානායතනය</strong> <strong>ජිව්හායතනය</strong> <strong>කායායතනය</strong> <strong>මනායතනය</strong> <strong>රූපායතනය</strong> <strong>සද්දායතනය</strong> <strong>ගන්ධායතනය</strong> <strong>රසායතනය</strong> <strong>ඵොට්ඨබ්බායතනය</strong> <strong>ධම්මායතනය</strong> කියා ආයතන දොළොසෙකි.</p>
+          <p class="text-justify"><strong>චක්ඛායතනය</strong> යනු චක්ෂුඃ ප්‍ර‍සාදය ය. <strong>සෝත - ඝාන - ජිව්හා - කායායතනයෝ</strong> ද ඒ ඒ ප්‍ර‍සාද රූපයෝ ය. <strong>මනායතනය</strong> යනු එකුන් අනූ චිත්තය ය. <strong>රූපායතනය</strong> යනු වර්ණරූපය ය. <strong>සද්දායතනය</strong> යනු ශබ්ද රූපය ය. <strong>ගන්ධායතනය</strong> යනු ගන්ධ රූපය ය. <strong>රසායතනය</strong> යනු රස රූපය ය. <strong>ඵොට්ඨබ්බායතනය</strong> යනු පඨවි තේජෝ වායෝ යන භූතරූප තුන ය. <strong>ධම්මායතනය</strong> යනු චෛතසික දෙපනස ය, සූක්ෂ්ම රූප සොළොසය ය, නිර්වාණය යන මේවා ය.</p>
+          <p class="text-justify">මේ ආයතන දොළොසෙන් චක්ඛායතනාදි සය <strong>ආධ්‍යාත්මිකායතන</strong> නම් වේ. රූපායතනාදි සය <strong>බාහිරායතන</strong> නම් වේ.</p>
+          <p class="text-justify">ආයතන නාමයෙන් දක්වා ඇත්තේ ද ස්කන්ධ නාමයෙන් දැක්වුණු පරමාර්ථ ධර්මයන් ම ය. වෙනස ආයතන විභාගයට නිර්වාණයත් ඇතුළු කර තිබීම පමණෙකි. පරමාර්ථ ධර්ම සමූහය ආයතන නාමයෙන් දොළොසකට බෙදා තිබෙන්නේ චිත්ත චෛතසිකයන්ගේ ක්‍රියා කිරීම අනුව ය. චක්ඛායතන රූපායතන දෙක්හි චක්ෂුද්වාරික චිත්ත චෛතසිකයෝ ක්‍රියා කරති. සෝතායතන සද්දායතන දෙක්හි සෝතද්වාරික චිත්ත චෛතසිකයෝ ක්‍රියා කරති. ඝානායතන ගන්ධායතන දෙක්හි ඝ්‍රාණද්වාරික චිත්ත චෛතසිකයෝ ක්‍රියා කරති. ජිව්හායතන රසායතන දෙක්හි ජිව්හාද්වාරික චිත්ත චෛතසිකයෝ ක්‍රියා කරති. කායායතන ඵොට්ඨබ්බායතන දෙක්හි කායද්වාරික චිත්ත චෛතසිකයෝ ක්‍රියා කරති. මනායතන ධම්මායතන දෙක්හි මනෝද්වාරික චිත්ත චෛතසිකයෝ ක්‍රියා කරති. චක්ෂුඃ ප්‍ර‍සාදාදියට ආයතනය යි කියනුයේ චිත්ත චෛතසිකයන් ක්‍රියා කරන ස්ථානයෝ ය යන අර්ථයෙනි. චිත්ත චෛතසිකයන් ඉපද තම තමා අයත් කෘත්‍යයන් සිදු කරන ස්ථාන <strong>ආයතන</strong> නම් වේ.</p>
+          <p class="text-justify">ඇතැමෙක් දැනීම් - රසවිඳීම් - හැඳිනීම් - සතුටුවීම් - විරුද්ධවීම් ආදි ක්‍රියා සිදුකරන නාම ධර්මයන් ආත්මය වශයෙන් තදින් ගෙන සිටිති. ස්කන්ධ ක්‍ර‍මයෙන් විදර්ශනා කිරීමෙන් ඔවුන්ගේ සත්කාය - දෘෂ්ටිය දුරු නො වේ. ආයතන ක්‍ර‍මයෙන් විදර්ශනා කිරීමෙන් ඔවුන්ගේ <strong>සත්කාය දෘෂ්ටිය</strong> දුරු වේ. එබැවින් ඔවුන් සඳහා මෙසේ පරමාර්ථ ධර්ම සමූහය ආයතන වශයෙන් දොළොස් කොටසකට බෙදා තිබේ.</p>
+          <p class="ps-intro__src">උපුටා ගැනීම — අභිධර්ම මාර්ගය</p>
+        </div>
+      </details>
+          <div id="ayatana-list" class="grid grid-cols-1 md:grid-cols-2 gap-x-4 divide-y md:divide-y-0 divide-amber-100 dark:divide-slate-700"></div>
+        </div>
+      </div>
+
+      <!-- Item 3: ධාතු 18 -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl border border-amber-200 dark:border-slate-700 shadow-sm overflow-hidden" id="acc-item-dhatu">
+        <button onclick="toggleAccordion('dhatu')" class="w-full flex items-center justify-between p-4 bg-amber-50/60 dark:bg-slate-800/80 hover:bg-amber-100/60 dark:hover:bg-slate-700/60 transition-colors text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-saffron-700 dark:text-saffron-300 flex items-center justify-center text-base font-bold shrink-0">
+              <i class="fa-solid fa-circle-nodes"></i>
+            </span>
+            <div>
+              <h4 id="dhatu-title" class="font-bold text-sm sm:text-base text-maroon-900 dark:text-saffron-200"></h4>
+              <p class="text-[11px] text-amber-800 dark:text-saffron-400">ධාතු වශයෙන් පරමාර්ථ ධර්ම බෙදීම</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-xs bg-saffron-500 text-maroon-950 font-bold px-2.5 py-0.5 rounded-full">18 කි</span>
+            <i id="chevron-dhatu" class="accordion-chevron fa-solid fa-chevron-down text-amber-800 dark:text-saffron-300 text-sm"></i>
+          </div>
+        </button>
+        <div id="content-dhatu" class="hidden p-4 border-t border-amber-100 dark:border-slate-700">
+      <details class="ps-intro">
+        <summary><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>ධාතු අටළොස හැඳින්වීම</span><span class="ps-intro__hint">විස්තරය බැලීම සඳහා ක්ලික් කරන්න</span><i class="fa-solid fa-chevron-down ps-intro__chev" aria-hidden="true"></i></summary>
+        <div class="ps-intro__body">
+          <p class="text-justify"><strong>චක්ඛුධාතුවය</strong> <strong>සෝතධාතුවය</strong> <strong>ඝානධාතුවය</strong> <strong>ජිව්හා ධාතුවය</strong> <strong>කායධාතුවය</strong> <strong>රූපධාතුවය</strong> <strong>සද්දධාතුවය</strong> <strong>ගන්ධ ධාතුවය</strong> <strong>රසධාතුවය</strong> <strong>ඵොට්ඨබ්බධාතුවය</strong> <strong>චක්ඛුවිඤ්ඤාණ ධාතුවය</strong> <strong>සෝතවිඤ්ඤාණ ධාතුවය</strong> <strong>ඝානවිඤ්ඤාණධාතුවය</strong> <strong>ජිව්හාවිඤ්ඤාණධාතුවය</strong> <strong>කායවිඤ්ඤාණධාතුවය</strong> <strong>මනෝ ධාතුවය</strong> <strong>මනෝවිඤ්ඤාණධාතුවය</strong> <strong>ධම්මධාතුවය</strong> යි ධාතු අටළොසෙකි.</p>
+          <p class="text-justify"><strong>ධාතු</strong> යන වචනයේ තේරුම සත්ත්වයකු නො වන, පුද්ගලයකු නො වන දෙය ය යනු යි. චක්ෂුඃ ප්‍ර‍සාදය ම සත්ත්වයකු පුද්ගලයකු නො වන ස්වභාවයක් බැවින් <strong>චක්ඛුධාතු</strong> නම් වේ. සෝතධාතු ආදියත් ශ්‍රෝත්‍රාදි ප්‍ර‍සාද රූපයෝ ම ය. වර්ණ රූපය ම සත්ත්ව පුද්ගල නො වීමෙන් <strong>රූපධාතු</strong> නම් වේ. සද්ද - ගන්ධ - රස - ඵොට්ඨබ්බ ධාතූහු ද පිළිවෙළින් ශබ්ද - ගන්ධ - රස - ස්ප්‍ර‍ෂ්ටව්‍යයෝ ය. එක ම මනායතනය මෙහි ධාතු සතකට බෙදා තිබේ.</p>
+          <p class="text-justify">සිත් අසූනවයෙන් චක්ඛු විඤ්ඤාණ දෙක <strong>චක්ඛු විඤ්ඤාණධාතුව</strong> ය. සෝත විඤ්ඤාණ දෙක <strong>සෝත විඤ්ඤාණධාතුව</strong> ය. ඝාන විඤ්ඤාණ දෙක <strong>ඝාන විඤ්ඤාණධාතුව</strong> ය. ජිව්හා විඤ්ඤාණ දෙක <strong>ජිව්හා විඤ්ඤාණධාතුව</strong> ය. කාය විඤ්ඤාණ දෙක <strong>කාය විඤ්ඤාණධාතුව</strong> ය. පඤ්චද්වාරාවජ්ජනය ය, සම්පටිච්ඡන දෙක ය යන මේ සිත් තුන <strong>මනෝධාතුව</strong> ය. ඉතිරි සිත් සැත්තෑසය <strong>මනෝවිඤ්ඤාණ ධාතුව</strong> ය. චෛතසික දෙපනස ය. සූක්ෂ්මරූප සොළොස ය, නිර්වාණය යන මේවා <strong>ධර්ම ධාතුව</strong> ය.</p>
+          <p class="text-justify">ධාතු වශයෙන් අටළොසකට බෙදා තිබෙන්නේ ද ආයතන වශයෙන් දොළොසකට බෙදන ලද ධර්ම සමූහය ම ය. එකක් වූ මනායතනය ධාතු විභාගයේ දී චක්ඛුවිඤ්ඤාණධාතු සෝතවිඤ්ඤාණධාතු ඝානවිඤ්ඤාණධාතු ජිව්හාවිඤ්ඤාණධාතු කායවිඤ්ඤාණධාතු මනෝ ධාතු මනෝවිඤ්ඤාණධාතු කියා සතකට බෙදා තිබේ. ආයතන ධාතු දෙකොටසෙහි ඇති වෙනස එය ය. සමහරුන්ට විඤ්ඤාණයෙහි <strong>ආත්ම සංඥාව</strong> තදින් ඇත්තේ ය. විඤ්ඤාණය පිළිබඳ විභාගයක් නැති ආයතන ක්‍ර‍මයෙන් විදර්ශනා කිරීමෙන් ඔවුන්ගේ ආත්ම සංඥාව දුරු නො වේ. එබැවින් විඥානයෙහි තදින් ආත්ම සංඥාව ඇතියන් සඳහා ඔවුන්ගේ ආත්ම සංඥාව දුරු කර ගැනීමට පහසු වනු සඳහා විඤ්ඤාණය වැඩිදුරටත් විභාග කොට දැක්වෙන මේ ධාතු විභාග දේශනය කර තිබේ.</p>
+          <p class="ps-intro__src">උපුටා ගැනීම — අභිධර්ම මාර්ගය</p>
+        </div>
+      </details>
+          <div id="dhatu-list" class="grid grid-cols-1 md:grid-cols-2 gap-x-4 divide-y md:divide-y-0 divide-amber-100 dark:divide-slate-700"></div>
+        </div>
+      </div>
+
+      <!-- Item 4: සච්ච (චතුරාර්ය සත්‍යය) -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl border border-amber-200 dark:border-slate-700 shadow-sm overflow-hidden" id="acc-item-sacca">
+        <button onclick="toggleAccordion('sacca')" class="w-full flex items-center justify-between p-4 bg-amber-50/60 dark:bg-slate-800/80 hover:bg-amber-100/60 dark:hover:bg-slate-700/60 transition-colors text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-saffron-700 dark:text-saffron-300 flex items-center justify-center text-base font-bold shrink-0">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </span>
+            <div>
+              <h4 id="sacca-title" class="font-bold text-sm sm:text-base text-maroon-900 dark:text-saffron-200"></h4>
+              <p class="text-[11px] text-amber-800 dark:text-saffron-400">චතුරාර්ය සත්‍ය වශයෙන් බෙදීම</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-xs bg-saffron-500 text-maroon-950 font-bold px-2.5 py-0.5 rounded-full">4 කි</span>
+            <i id="chevron-sacca" class="accordion-chevron fa-solid fa-chevron-down text-amber-800 dark:text-saffron-300 text-sm"></i>
+          </div>
+        </button>
+        <div id="content-sacca" class="hidden p-4 border-t border-amber-100 dark:border-slate-700">
+      <details class="ps-intro">
+        <summary><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>චතුරාර්‍ය්‍ය සත්‍යය හැඳින්වීම</span><span class="ps-intro__hint">විස්තරය බැලීම සඳහා ක්ලික් කරන්න</span><i class="fa-solid fa-chevron-down ps-intro__chev" aria-hidden="true"></i></summary>
+        <div class="ps-intro__body">
+          <p class="ps-intro__kicker">10 වන පාඩම</p>
+          <p class="text-justify"><strong>දුඃඛාර්‍ය්‍ය සත්‍යය</strong>, <strong>දුඃඛ සමුදයාර්‍ය්‍ය සත්‍යය</strong>, <strong>දුඃඛ නිරෝධාර්‍ය්‍ය සත්‍යය</strong>, <strong>දුඃඛ නිරෝධගාමිනී ප්‍ර‍තිපදාර්‍ය්‍ය සත්‍යය</strong> කියා ආර්‍ය්‍ය සත්‍ය සතරෙකි.</p>
+          <p class="text-justify">ඒකාන්තයෙන් ඇති ඒ සැටියට ම වන අන් ආකාරයකින් නො වන දෙය <strong>සත්‍ය</strong> නම් වේ. සත්‍යය යි කීමෙන් පමණක් නො නවත්වා ආර්‍ය්‍ය යන වචනය මුලට යොදා මේ සත්‍යයන්ට ආර්‍ය්‍ය සත්‍යය යි නම් කර තිබෙන්නේ කරුණු කීපයක් නිසා ය. සමහර සත්‍යයක් එක් ආකාරයකින් සත්‍ය වතුදු තවත් ආකාරයකින් බලන කල්හි අසත්‍ය වේ. බුදුන් වහන්සේ විසින් වදාළ දුඃඛාදි සත්‍ය සතරෙහි කවර ආකාරයකින්වත් අසත්‍ය වීමක් නැත. ඒවා එසේ ම ය. කවර ආකාරයකින් වත් වෙනස් නො වන සත්‍යය, සත්‍යයන් අතුරෙන් උතුම් සත්‍ය වේ. මෙහි සත්‍යය යන වචනයට මුලින් ආර්‍ය්‍ය යන වචනය යොදා ඇත්තේ මේ සත්‍යයන්ගේ උතුම් බව දැක්වීමට ය. උත්තම වූ සත්‍යය <strong>ආර්‍ය්‍ය සත්‍ය</strong> නම් වේ.</p>
+          <p class="text-justify">මේ සත්‍ය සතර ප්‍ර‍කාශ කරන ලදුයේ බුදුන් වහන්සේ විසිනි. දෙවියන් සහිත ලෝකයා විසින් පුදනු ලබන බැවින් බුදුන් වහන්සේ ආර්‍ය්‍ය නම් වෙති. ආර්‍ය්‍ය වූ බුදුන් වහන්සේ විසින් දැක ලෝකයට ප්‍ර‍කාශ කරන ලද ඒවා වන බැවින් මේ සත්‍යයෝ බුදුන් වහන්සේ ගේ ය. ආර්‍ය්‍යයන් වහන්සේ ගේ සත්‍යයෝ ය යන අර්ථයෙන් මේවාට ආර්‍ය්‍ය සත්‍යයෝය යි කියනු ලැබේ.</p>
+          <p class="text-justify">යමකු විසින් මේ සත්‍ය සතර ප්‍ර‍ත්‍යක්ෂ කර ගත්තේ නම් ඒ තැනැත්තා පෘථග්ජන භාවය ඉක්මවා ආර්‍ය්‍ය පුද්ගල භාවයට පැමිණේ. ප්‍ර‍ත්‍යක්ෂ කරගත් තැනැත්තා ආර්‍ය්‍ය භාවයට පමුණුවන බැවින් ද මේ සත්‍යයන්ට ආර්ය්‍ය සත්‍යය යි කියනු ලැබේ.</p>
+          <h4 class="ps-intro__h">දුඃඛාර්‍ය්‍ය සත්‍යය</h4>
+          <p class="text-justify">ලෞකික සිත් එක් අසූව ය. ලෝභයෙන් අන්‍ය වූ චෛතසික එක් පනස ය, රූප අටවිස්ස ය යන මේ ධර්ම සමූහය දුඃඛ සත්‍යයට අයත් ය.</p>
+          <p class="text-justify">ඉපදීමේ දුකය, දිරීමේ දුකය, මරණ දුකය, ඤාති ව්‍යසනාදිය නිසා ශෝක කරන්නට - හඬන්නට සිදු වීමේ දුකය. ඥාති ව්‍යසනාදිය නිසා අධිකව සිත වෙහෙසීමේ දුකය, අප්‍රියයන් හා එක් වීමේ දුකය, ප්‍රියයන්ගෙන් වෙන් වීමේ දුකය, වුවමනා දෑ නැති කමේ දුකය යන මේ සියල්ල ම ඇති වන්නේ ඒ සියල්ලට ම වස්තු වන්නේ දුඃඛ සත්‍යයට අයත් ය කී ධර්ම සමූහය ය. ඒ ධර්ම අතර ජාති - ජරා - මරණ යන මේ තුනෙන් මිදුණ එක ම ධර්මයකුදු නැත. එබැවින් ඒ ධර්ම සමූහය ඒකාන්තයෙන් ම දුක් ය. ඒකාන්තයෙන් දුක් වන නිසා ඒවාට දුඃඛ සත්‍යය යි කියනු ලැබේ.</p>
+          <p class="text-justify">තව ද දුඃඛ සත්‍යය යි කියන ලද ඒ සංස්කාර ධර්ම රාශියට ඇලුම් කර ගෙන සිටින තැනැත්තා <strong>සංස්කාර දුඃඛය</strong> - <strong>විපරිණාම දුඃඛය</strong> - <strong>දුඃඛ දුඃඛය</strong> යන මේ දුක් තුනෙන් පෙළෙන නිසා ද ඒ ධර්මයෝ ඒකාන්තයෙන් දුක් වෙති.</p>
+          <p class="text-justify">ඒ දුක් තුනෙන් <strong>සංස්කාර දුඃඛය</strong> යනු යම් කිසිවක් පළමුවෙන් ඇති කර ගැනීම සම්බන්ධයෙන් හා පවත්වා ගැනීම සම්බන්ධයෙන් ඇති වන දුක ය, මිනිස් ලොව මිනිසකු වශයෙන් ඉපදීමට යම් කිසි පිනක් තිබිය යුතු ය. පිනක් නැතිව මනුෂ්‍ය පඤ්චස්කන්ධයක් නො ලැබිය හැකි ය. එබැවින් ලබනු කැමති තැනැත්තා විසින් එය සඳහා පින් කළ යුතු ය. පින් කරන්නට වීම මනුෂ්‍ය පඤ්චස්කන්ධය සම්බන්ධයෙන් ඇති වන එක් දුකෙකි. පින් කළේ ද බොහෝ පව් කම් කළ හොත් එය නො ලැබේ. එබැවින් පවින් වැළකිය යුතු ය. පවින් වැළකී සිටීමත් පහසු කරුණක් නො වේ. පවින් වැළකී සිටින්නට වීමත් මනුෂ්‍ය පඤ්චස්කන්ධය ඇති කර ගැනීම සම්බන්ධයෙන් ඇති එක් දුකෙකි. මිනිස් ලොව උපන් පසු මිනිස් ජීවිත ඉබේ රැකෙන්නේ නො වේ. එය නැසෙන්නට නො දී පවත්වා ගැනීමට ආහාර පාන සැපයීමටත් ආරක්ෂා කිරීමටත් බොහෝ වෙහෙසිය යුතු ය. ඒ වෙහෙසීම උපන් පසු දිවි පැවැත්වීම සම්බන්ධයෙන් ඇත්තා වූ දුක ය. ඒ සියල්ල මනුෂ්‍ය පඤ්චස්කන්ධයෙන් ඇති කරන සංස්කාර දුඃඛය යි.</p>
+          <p class="text-justify"><strong>විපරිණාම දුඃඛය</strong> යනු ඇති වූ සංස්කාරයන් දිරායාමෙන් හා බිඳීයාමෙන් වන දුක ය. මේ මනුෂ්‍ය පඤ්චස්කන්ධය කෙසේ පෝෂණය කළත් දිර දිරා වෙනස් වන්නේ ය. වුවමනා පමණට ආහාරාදිය නො ලැබීමෙන් හෝ වුවමනා පරිදි ප්‍ර‍ත්‍යයන් නො ලැබීමෙන් හෝ අන්කිසි අන්තරායකින් හෝ මරණයට පැමිණෙන්නට වීමෙන් එය විනාශ විය හැකිය. ආයුෂය ගෙවීමෙන් කවදා හෝ මරණයට පැමිණ එය සම්පූර්ණයෙන් විනාශ වන්නේ ය. එය කවර බලයකින් වත් නො වැලැක්විය හැකි ය. පඤ්චස්කන්ධය නැසී යා හැකි රෝගාදි කරුණු දුටු කල්හි එය රැක ගැනීමට බොහෝ වෙහෙසෙන්නට සිදු වන්නේ ය. විනාශ වීමේ නිමිති දුටු කල්හි මහත් වූ බියක් හා ශෝකයක් ද ඇති වේ. ඒ සියල්ල මනුෂ්‍ය පඤ්චස්කන්ධය පිළිබඳ විපරිණාම දුඃඛ ය.</p>
+          <p class="text-justify">වරින් වර නොයෙක් කරුණෙන් ශරීරයේ නොයෙක් තැන් වල ඇති වන දුඃඛ වේදනා හා නොයෙක් කරුණෙන් ඇති වන මානසික දුඃඛ වේදනා <strong>දුඃඛ දුඃඛ</strong> නම් වේ. එක් ජීවිත කාලයකදී එබඳු දුක් බොහෝ ඇති වන්නේ ය. මනුෂ්‍ය පඤ්චස්කන්ධයක් නැති නම් ඒ දුක් එකකුදු ඇති නො වේ. එබැවින් ඒ දුක් සියල්ල ම මනුෂ්‍ය පඤ්චස්කන්ධයෙන් ම ඇති කරන ඒවා බව කිය යුතු ය. අන්‍ය පඤ්චස්කන්ධවලින් ද එසේ ම ඒ ත්‍රිවිධ දුඃඛය ඇති කරනු ලැබේ. ඉහත දුඃඛ සත්‍යයට අයත් යයි කී සංස්කාර සියල්ල ම ත්‍රිවිධ දුඃඛය නිසා ඒවාට ඇලුම් කරන තැනැත්තාට ඇති කර දෙන්නේ ය. එබැවින් ඒ සංස්කාර සමූහය සත්‍ය වූ දුක හෙවත් දුඃඛ සත්‍යය වන්නේ ය.</p>
+          <h4 class="ps-intro__h">දුඃඛ සමුදයාර්‍ය්‍ය සත්‍යය</h4>
+          <p class="text-justify">දුක් ඇති වීමේ සැබෑ හේතුව දුඃඛ සමුදයාර්‍ය්‍ය සත්‍ය නම් වේ. එනම් <strong>තණ්හාව</strong> ය. මෙහි අදහස් කරන තණ්හාව නම් පඤ්චස්කන්ධය හොඳ දෙයක් සැටියට, සැපය පවත්නා තැනක් සැටියට ගෙන එයට ඇලුම් කරන ස්වභාවය ය. අප්‍ර‍හීණ භාවයෙන් ඒ තණ්හාව පවත්නා තාක් සත්ත්වයා ලැබූ පඤ්චස්කන්ධය පවත්වා ගැනීම සඳහාත් අනාගත පඤ්චස්කන්ධයන් ලබනු සඳහාත් ක්‍රියා කරන්නේ ය. <strong>කර්මය</strong> යි කියනුයේ ඒවාට ය. සත්ත්වයා කර්ම කරන තාක් ම ඔහුට නැවත නැවත පඤ්චස්කන්ධය ලැබෙන්නේ ය. පඤ්චස්කන්ධය ලැබෙනතාක් සත්ත්වයා කියන ලද දුක් තුනෙන් නො මිදෙන්නේ ය. එබැවින් ඒ තණ්හාව දුක් ඇති කිරීමේ සැබෑ හේතුව වශයෙන් කියනු ලැබේ.</p>
+          <h4 class="ps-intro__h">දුඃඛ නිරෝධාර්‍ය්‍ය සත්‍යය</h4>
+          <p class="text-justify"><strong>නිර්වාණය</strong> දුඃඛ නිරෝධාර්‍ය්‍ය සත්‍ය නම් වේ. පඤ්චස්කන්ධය යම් තාක් කල් පවතී නම් එතෙක් කියන ලද තුන් ආකාර දුඃඛය ද පවත්නේ ය. තුන් ආකාර දුඃඛය නො පවත්නේ පඤ්චස්කන්ධය නිවී ගිය කල්හි ය. එබැවින් පඤ්චස්කන්ධයාගේ නිරෝධය දුඃඛ නිරෝධාර්‍ය්‍ය සත්‍යය යි කියනු ලැබේ.</p>
+          <h4 class="ps-intro__h">දුඃඛ නිරෝධගාමිනී ප්‍ර‍තිපදාර්‍ය්‍ය සත්‍යය</h4>
+          <p class="text-justify">ලෝකෝත්තර මාර්ග චිත්තයෙහි ඇති වන <strong>සම්මා දිට්ඨි සම්මාසඞ්කප්ප සම්මා වාචා සම්මා කම්මන්ත සම්මා ආජීව සම්මා වායාම සම්මා සති සම්මා සමාධි</strong> යන මාර්ගාඞ්ග අට ඒ දුඃඛ නිරෝධ ගාමිනී ප්‍ර‍තිපදාර්‍ය්‍ය සත්‍යය ය. තෘෂ්ණාව ඇති තාක් මේ දුක නැවත නැවත එන බැවින් දුකින් මිදීමේ එක ම මාර්ගය ඒ දුක් උපදවන තණ්හාව නැසීම ය. කියන ලද ලෝකෝත්තර මාර්ගය ඇති වන්නේ ඒ තෘෂ්ණාව නසමින් ය. තණ්හාව නැසීමේ බලය ඇති එක ම දෙය ඒ <strong>අෂ්ටාඞ්ගික මාර්ගය</strong> ය. එබැවින් එයට දුඃඛනිරෝධගාමිනීප්‍ර‍තිපදා ආර්‍ය්‍ය සත්‍යය යි කියනු ලැබේ. (මෙහි සෑම තැනක ම පඤ්චස්කන්ධය යි කීයේ ලෞකික ධර්මයන්ට පමණක් බව ද සැලකිය යුතු ය.)</p>
+          <h4 class="ps-intro__h">කොටින් චතුරාර්‍ය්‍ය සත්‍යය</h4>
+          <p class="text-justify">ලෞකික සිත් එක් අසූව ය, චෛතසික එක් පනස ය, රූප විසි අට ය යන මේවා <strong>දුඃඛ සත්‍යය</strong> ය. තෘෂ්ණාව හෙවත් ලෝභ චෛතසිකය <strong>සමුදය සත්‍යය</strong> ය. නිවන <strong>නිරෝධ සත්‍යය</strong> ය. ලෝකෝත්තර කුසල් සිත් සතරෙහි යෙදෙන සම්මාදිට්ඨි ආදි මාර්ගාඞ්ග අට <strong>මාර්ග සත්‍ය</strong> ය.</p>
+          <p class="text-justify">ලෝකෝත්තර කුසල්සිත් සතර ය, ඒවායේ යෙදෙන මාර්ගාඞ්ග අටෙන් අන්‍ය වූ චෛතසිකයෝ ය. ඵල සිත් සතර හා ඒවායේ යෙදෙන චෛතසිකයෝ ය. යන මේ ධර්මයෝ සත්‍ය සඞ්ග්‍ර‍හයට ඇතුළත් නො වෙති. චතුරාර්‍ය්‍ය සත්‍යයට අයත් නො වෙති.</p>
+          <p class="text-justify">මෙතෙකින් සමුච්චය සංග්‍ර‍හ නම්වූ සප්තම පරිච්ඡේදය නිමියේ ය.</p>
+          <p class="ps-intro__src">උපුටා ගැනීම — අභිධර්ම මාර්ගය</p>
+        </div>
+      </details>
+          <div id="sacca-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. මාර්ග අඞ්ග 08 -->
+    <section class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-amber-200 dark:border-slate-700 shadow-sm space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-100 dark:border-slate-700 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 flex items-center justify-center text-sm font-bold">
+            <i class="fa-solid fa-signs-post"></i>
+          </span>
+          <h3 id="marga-title" class="font-bold text-base sm:text-lg text-maroon-900 dark:text-saffron-200"></h3>
+        </div>
+        <span class="text-xs bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 font-semibold px-2.5 py-1 rounded-full">අංග 08</span>
+      </div>
+        <details class="ps-intro">
+          <summary><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>මාර්ගාඞ්ග හැඳින්වීම</span><span class="ps-intro__hint">විස්තරය බැලීම සඳහා ක්ලික් කරන්න</span><i class="fa-solid fa-chevron-down ps-intro__chev" aria-hidden="true"></i></summary>
+          <div class="ps-intro__body">
+            <p class="text-justify"><strong>සම්මාදිට්ඨි</strong> <strong>සම්මාසඞ්කප්ප</strong> <strong>සම්මාවාචා</strong> <strong>සම්මාකම්මන්ත</strong> <strong>සම්මාආජීව</strong> <strong>සම්මාවායාම</strong> <strong>සම්මාසති</strong> <strong>සම්මාසමාධි</strong> <strong>මිච්ඡාදිට්ඨි</strong> <strong>මිච්ඡාසඞ්කප්ප</strong> <strong>මිච්ඡාවායාම</strong> <strong>මිච්ඡාසමාධි</strong> කියා මාර්ගාඞ්ග දොළොසෙකි.</p>
+            <p class="text-justify">මෙහි <strong>සම්මා දිට්ඨි</strong> යනු ප්‍ර‍ඥා චෛතසිකය ය. <strong>සම්මා සඞ්කප්ප</strong> යනු විතර්ක චෛතසිකය ය. <strong>සම්මා වාචාදි තුන</strong> විරති චෛතසිකයෝ ය. <strong>සම්මා වායාම</strong> යනු වීර්‍ය්‍ය චෛතසිකය ය. <strong>සම්මා සති</strong> යනු සති චෛතසිකය ය. <strong>සම්මා සමාධි</strong> යනු ඒකග්ගතා චෛතසිකය ය. <strong>මිච්ඡාදිට්ඨි</strong> යනු අකුශල දිට්ඨි චෛතසිකය ය. <strong>මිච්ඡාසංකප්ප</strong> යනු අකුශල චිත්තයන්හි යෙදෙන විතර්ක චෛතසිකය ය. <strong>මිච්ඡා වායාම</strong> යනු අකුසල් සිත්වල යෙදෙන වීර්‍ය්‍ය චෛතසිකය ය. <strong>මිච්ඡා සමාධි</strong> යනු විචිකිච්ඡා සහගත සිත හැර ඉතිරි අකුශල චිත්තයන්හි ඒකග්ගතා චෛතසිකය ය. විචිකිච්ඡා සහගත සිත්හි ඒකග්ගතාව ඉන්ද්‍රිය - බල භාවයට ද නො පැමිණෙන බව මතක තබා ගත යුතු ය.</p>
+            <p class="text-justify">මෙහි <strong>විතක්ක - විරිය - ඒකග්ගතා</strong> යන චෛතසික තුන දෙතැන දෙතැන යෙදී ඇති බැවින් ධර්ම වශයෙන් ලැබෙන්නේ මාර්ගාඞ්ග නවයෙකි. <strong>ප්‍ර‍ඥා - විතර්ක - සම්මා වාචා - සම්මාකම්මන්ත - සම්මා ආජීව - වීර්‍ය්‍ය - සති - ඒකග්ගතා - දිට්ඨි</strong> යනු මාර්ගාඞ්ග වන චෛතසික නවය ය.</p>
+            <p class="text-justify">සම්මා දිට්ඨි ආදි මේ ධර්මයෝ සමූහ සමූහ වී සිත දුර්ගතියට අභිමුඛ කොට අකුශල විෂයයෙහි ද, සුගතියට හා නිවනට අභිමුඛ කොට කුශල ක්‍රියා විෂයයෙහි ද ගමන් කරවති. දුර්ගති සුගති නිර්වාණයන්ට පමුණුවන මාර්ගයන්ගේ අඞ්ග වීමෙන් සම්මා දිට්ඨි ආදිය <strong>මාර්ගාඞ්ග</strong> නම් වෙති. මෙහි <strong>මාර්ග</strong> යයි කියනුයේ උපායට ය.</p>
+            <p class="text-justify">ප්‍රාණඝාත කර්මයෙහි විතක්ක - විචාර - දෝමනස්ස - ඒකග්ගතා යන <strong>චතුරඞ්ගික ධ්‍යානය</strong> ද, <strong>මිච්ඡාසඞ්කප්ප - මිච්ඡාවායාම - මිච්ඡාසමාධි</strong> යන අඞ්ග තුනෙන් යුක්ත වන මාර්ගය ද ලැබේ. මෙසේ සකල කුශලාකුශලයන් විෂයයෙහි ධ්‍යාන හා මාර්ග ලැබෙන සැටි ඒ ඒ සිත්වල යෙදෙන චෛතසිකයන් අනුව තේරුම් ගත යුතු ය.</p>
+            <p class="ps-intro__src">උපුටා ගැනීම — අභිධර්ම මාර්ගය</p>
+          </div>
+        </details>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="bg-amber-50 dark:bg-slate-700/60 border-b border-amber-200 dark:border-slate-600 text-amber-950 dark:text-saffron-200 font-bold">
+              <th id="th-col-id" class="py-2.5 px-3 w-20 text-center">අංකය</th>
+              <th id="th-col-name" class="py-2.5 px-3">මාර්ග අඞ්ග (පාලි)</th>
+              <th id="th-col-cetasika" class="py-2.5 px-3">චෛතසික වශයෙන්</th>
+            </tr>
+          </thead>
+          <tbody id="marga-table-body" class="divide-y divide-amber-100 dark:divide-slate-700"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. තික මාතිකා සහ දුක මාතිකා වර්ගීකරණය -->
+    <section class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-amber-200 dark:border-slate-700 shadow-sm space-y-6">
+      
+      <!-- ප්‍රධාන ශීර්ෂය -->
+      <div class="border-b border-amber-100 dark:border-slate-700 pb-3">
+        <h3 id="class-main-title" class="font-bold text-base sm:text-lg text-maroon-900 dark:text-saffron-200"></h3>
+      </div>
+
+      <!-- I. ආදිලබ්ධනාම හා සර්වලබ්ධ නාම -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 flex items-center justify-center text-xs font-bold">
+            <i class="fa-solid fa-tags"></i>
+          </span>
+          <h4 id="naming-title" class="font-bold text-sm sm:text-base text-maroon-900 dark:text-saffron-200"></h4>
+        </div>
+        <p id="naming-desc" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 justify-text"></p>
+        
+        <div id="naming-examples" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1"></div>
+        <p id="naming-note" class="p-3 bg-blue-50 dark:bg-slate-900/60 rounded-xl border border-blue-200 dark:border-slate-700 text-xs text-blue-900 dark:text-blue-300 italic"></p>
+      </div>
+
+      <hr class="border-amber-100 dark:border-slate-700">
+
+      <!-- II. සප්පදේස සහ නිප්පදේස -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300 flex items-center justify-center text-xs font-bold">
+            <i class="fa-solid fa-sitemap"></i>
+          </span>
+          <h4 id="sap-nip-title" class="font-bold text-sm sm:text-base text-maroon-900 dark:text-saffron-200"></h4>
+        </div>
+        
+        <!-- මූලික පාලි විග්‍රහය (Highlight Callout) -->
+        <div class="pali-card p-4 rounded-xl shadow-sm">
+          <div class="flex items-center gap-2 text-xs font-bold text-amber-900 dark:text-amber-300 mb-1.5 uppercase tracking-wide">
+            <i class="fa-solid fa-scroll"></i> මූලික පාළි පාඨය:
+          </div>
+          <p id="sap-nip-desc" class="pali-text text-xs sm:text-sm text-amber-950 dark:text-amber-100 leading-relaxed font-semibold justify-text"></p>
+        </div>
+
+        <!-- කාණ්ඩ 4 ක්: සප්පදේස තික, සප්පදේස දුක, නිප්පදේස තික, නිප්පදේස දුක -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <!-- 1. සප්පදේස තික (9) -->
+          <div class="border border-rose-200 dark:border-rose-900/50 bg-rose-50/30 dark:bg-rose-950/20 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <h5 class="font-bold text-rose-900 dark:text-rose-300 text-sm flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check text-rose-600"></i> සප්පදේස තික
+                </h5>
+                <span id="badge-sap-tika" class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-200 text-rose-900 dark:bg-rose-900 dark:text-rose-200"></span>
+              </div>
+              <div id="list-sap-tika" class="flex flex-wrap gap-1.5 mt-3"></div>
+            </div>
+
+            <!-- පාලි පාඨය -->
+            <div class="mt-3 pt-3 border-t border-rose-200/60 dark:border-rose-900/40">
+              <span class="inline-block text-[10px] font-bold text-rose-800 dark:text-rose-300 uppercase mb-1">
+                <i class="fa-solid fa-quote-left"></i> අදාළ පාළි පාඨය:
+              </span>
+              <p id="desc-sap-tika" class="pali-text text-xs text-rose-950 dark:text-rose-200 leading-relaxed justify-text font-medium bg-rose-100/50 dark:bg-rose-900/30 p-2.5 rounded-lg border border-rose-200/50 dark:border-rose-800/40"></p>
+            </div>
+          </div>
+
+          <!-- 2. සප්පදේස දුක (71) -->
+          <div class="border border-orange-200 dark:border-orange-900/50 bg-orange-50/30 dark:bg-orange-950/20 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <h5 class="font-bold text-orange-900 dark:text-orange-300 text-sm flex items-center gap-1.5">
+                  <i class="fa-solid fa-list-ol text-orange-600"></i> සප්පදේස දුක
+                </h5>
+                <span id="badge-sap-duka" class="text-xs font-bold px-2 py-0.5 rounded-full bg-orange-200 text-orange-900 dark:bg-orange-900 dark:text-orange-200"></span>
+              </div>
+              <div id="breakdown-sap-duka" class="space-y-2 mt-3 text-xs"></div>
+            </div>
+
+            <!-- පාලි පාඨය -->
+            <div class="mt-3 pt-3 border-t border-orange-200/60 dark:border-orange-900/40">
+              <span class="inline-block text-[10px] font-bold text-orange-800 dark:text-orange-300 uppercase mb-1">
+                <i class="fa-solid fa-quote-left"></i> අදාළ පාළි පාඨය:
+              </span>
+              <p id="desc-sap-duka" class="pali-text text-xs text-orange-950 dark:text-orange-200 leading-relaxed justify-text font-medium bg-orange-100/50 dark:bg-orange-900/30 p-2.5 rounded-lg border border-orange-200/50 dark:border-orange-800/40"></p>
+            </div>
+          </div>
+
+          <!-- 3. නිප්පදේස තික (13) -->
+          <div class="border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/30 dark:bg-emerald-950/20 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <h5 class="font-bold text-emerald-900 dark:text-emerald-300 text-sm flex items-center gap-1.5">
+                  <i class="fa-solid fa-globe text-emerald-600"></i> නිප්පදේස තික
+                </h5>
+                <span id="badge-nip-tika" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-200"></span>
+              </div>
+              <div id="list-nip-tika" class="flex flex-wrap gap-1.5 mt-3"></div>
+            </div>
+
+            <!-- පාලි පාඨය -->
+            <div class="mt-3 pt-3 border-t border-emerald-200/60 dark:border-emerald-900/40">
+              <span class="inline-block text-[10px] font-bold text-emerald-800 dark:text-emerald-300 uppercase mb-1">
+                <i class="fa-solid fa-quote-left"></i> අදාළ පාළි පාඨය:
+              </span>
+              <p id="desc-nip-tika" class="pali-text text-xs text-emerald-950 dark:text-emerald-200 leading-relaxed justify-text font-medium bg-emerald-100/50 dark:bg-emerald-900/30 p-2.5 rounded-lg border border-emerald-200/50 dark:border-emerald-800/40"></p>
+            </div>
+          </div>
+
+          <!-- 4. නිප්පදේස දුක (71) -->
+          <div class="border border-cyan-200 dark:border-cyan-900/50 bg-cyan-50/30 dark:bg-cyan-950/20 rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <h5 class="font-bold text-cyan-900 dark:text-cyan-300 text-sm flex items-center gap-1.5">
+                  <i class="fa-solid fa-check-double text-cyan-600"></i> නිප්පදේස දුක
+                </h5>
+                <span id="badge-nip-duka" class="text-xs font-bold px-2 py-0.5 rounded-full bg-cyan-200 text-cyan-900 dark:bg-cyan-900 dark:text-cyan-200"></span>
+              </div>
+              <p id="desc-nip-duka" class="text-xs text-slate-700 dark:text-slate-300 mt-3 leading-relaxed justify-text"></p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-cyan-100/50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800 text-[11px] text-cyan-900 dark:text-cyan-300">
+              ඉහත සප්පදේස 71 හැර ඉතිරි සියලු දුක නිප්පදේස වේ.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- සාරාංශය -->
+        <div class="p-4 bg-amber-50 dark:bg-slate-900 rounded-xl border border-amber-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 justify-text leading-relaxed">
+          <span class="font-bold text-maroon-900 dark:text-saffron-300 block mb-1">සාරාංශය:</span>
+          <span id="sap-nip-summary"></span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 6. සප්පදේස තික හා දුක සාරාංශය (sappadesaSummary Object) -->
+    <section class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-amber-200 dark:border-slate-700 shadow-sm space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-100 dark:border-slate-700 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-300 flex items-center justify-center text-sm font-bold">
+            <i class="fa-solid fa-book-bookmark"></i>
+          </span>
+          <h3 id="summary-section-title" class="font-bold text-base sm:text-lg text-maroon-900 dark:text-saffron-200"></h3>
+        </div>
+        <span id="summary-reference-badge" class="text-xs font-medium text-amber-900 dark:text-saffron-300 bg-amber-100 dark:bg-slate-700 px-3 py-1 rounded-full"></span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- සාරාංශ: සප්පදේස තික -->
+        <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="flex justify-between items-center">
+            <h5 id="sum-sap-tika-title" class="font-bold text-xs text-maroon-900 dark:text-saffron-200"></h5>
+            <span id="sum-sap-tika-count" class="text-xs px-2 py-0.5 rounded-full bg-rose-200 text-rose-900 dark:bg-rose-900 dark:text-rose-200 font-bold"></span>
+          </div>
+          <div id="sum-sap-tika-items" class="space-y-1 pt-1"></div>
+        </div>
+
+        <!-- සාරාංශ: නිප්පදෙස තික -->
+        <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="flex justify-between items-center">
+            <h5 id="sum-nip-tika-title" class="font-bold text-xs text-maroon-900 dark:text-saffron-200"></h5>
+            <span id="sum-nip-tika-count" class="text-xs px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-200 font-bold"></span>
+          </div>
+          <div id="sum-nip-tika-items" class="space-y-1 pt-1"></div>
+        </div>
+
+        <!-- සාරාංශ: සප්පදේස දුක -->
+        <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="flex justify-between items-center">
+            <h5 id="sum-sap-duka-title" class="font-bold text-xs text-maroon-900 dark:text-saffron-200"></h5>
+            <span id="sum-sap-duka-count" class="text-xs px-2 py-0.5 rounded-full bg-orange-200 text-orange-900 dark:bg-orange-900 dark:text-orange-200 font-bold"></span>
+          </div>
+          <div id="sum-sap-duka-items" class="space-y-2 pt-1 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+  
+</template>
+<!-- /view:sabbattika -->
+
+<!-- view:tika -->
+<template id="mv-tika">
+<style>
+
+/* ============================================================ */
+/* ✅ Justify සැකසුම් - සියලුම වචන පේළි */
+/* ============================================================ */
+
+/* සියලුම ඡේද (paragraphs) justify කරන්න */
+p {
+  text-align: justify;
+  text-justify: inter-word;
+  word-spacing: 0.05em;
+  line-height: 1.8;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* ලැයිස්තු අයිතම justify කරන්න */
+li {
+  text-align: justify;
+  text-justify: inter-word;
+  line-height: 1.7;
+}
+
+/* ස්වරූපාර්ථ box එකේ වචන justify කරන්න */
+.svartha-box,
+.artha-box {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  word-spacing: 0.05em;
+}
+
+/* අර්ථ box එකේ වචන justify කරන්න */
+#tika-pada-artha-text,
+#tika-pada-svartha,
+#tika-pada-desc {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* විස්තර දත්ත කොටස් justify කරන්න */
+#tika-skandha-list,
+#tika-ayatana-list,
+#tika-dhatu-list,
+#tika-sathya-list,
+#tika-mukta-content,
+#mg-nirukthi-list,
+#mg-detailed-list,
+#mg-artavikalpa-list,
+#mg-paccaya-list,
+#mg-maggaNaKarana-list,
+#mg-related-list,
+#mg-specialnotes-list,
+#tika-bookmarks-container,
+#artha-vistara-content {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Breakdown items වල text justify කරන්න */
+.breakdown-item .name {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* ශීර්ෂක left aligned තබන්න */
+h1, h2, h3, h4, h5, h6 {
+  text-align: left;
+}
+
+/* බටන් center aligned තබන්න */
+button, .btn, .badge {
+  text-align: center;
+}
+
+/* ටේබල් හෙඩර් left aligned තබන්න */
+th {
+  text-align: left;
+}
+
+/* Tailwind text-justify class override */
+.text-justify {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* ============================================================ */
+/* වෙනත් ස්ටයිල් */
+/* ============================================================ */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ============================================================ */
+/* BREAKDOWN ITEMS */
+/* ============================================================ */
+.breakdown-item {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 0.65rem 0.5rem; border-bottom: 1px solid #fef3c7;
+  gap: 0.75rem; border-radius: 0.5rem; transition: background 0.15s;
+}
+.breakdown-item:hover { background: rgba(251, 191, 36, 0.06); }
+.breakdown-item:last-child { border-bottom: none; }
+.breakdown-item .num {
+  font-weight: 700; color: #92400e; min-width: 1.8rem; flex-shrink: 0;
+  background: rgba(251, 191, 36, 0.15); border-radius: 50%;
+  width: 1.8rem; height: 1.8rem;
+  display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
+}
+.breakdown-item .name { color: #78350f; flex: 1; font-weight: 500; }
+.breakdown-item .value {
+  color: #b45309; font-weight: 600; text-align: right;
+  flex-shrink: 0; max-width: 60%; font-size: 0.85rem;
+}
+/* දුරකථන තිර: value කොටස දකුණට කැපී නොයන සේ පහළට ගෙන සම්පූර්ණ පළලින් පෙන්වයි */
+.breakdown-item .name { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .breakdown-item { flex-wrap: wrap; }
+  .breakdown-item .value { flex: 1 1 100%; max-width: 100%; min-width: 0; text-align: left; overflow-wrap: anywhere; padding-left: 2.55rem; }
+}
+.dark .breakdown-item { border-bottom-color: #40332b; }
+.dark .breakdown-item .num { color: #fcd34d; background: rgba(252, 211, 77, 0.15); }
+.dark .breakdown-item .name { color: #fde68a; }
+.dark .breakdown-item .value { color: #fbbf24; }
+
+/* ============================================================ */
+/* පදයේ අර්ථය box */
+/* ============================================================ */
+.artha-box {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  white-space: pre-line;
+  line-height: 1.8;
+  font-size: 0.9rem;
+  color: #1d1613;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.dark .artha-box {
+  background: #2b211c;
+  border-color: #40332b;
+  color: #e2e8f0;
+}
+
+/* ============================================================ */
+/* ස්වරූපාර්ථ box */
+/* ============================================================ */
+.svartha-box {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  white-space: pre-line;
+  line-height: 1.8;
+  font-size: 0.9rem;
+  color: #052e16;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.dark .svartha-box {
+  background: #14532d;
+  border-color: #166534;
+  color: #dcfce7;
+}
+
+/* ═══ NEW: විස්තරාත්මක විවරණය box ═══ */
+.artha-vistara-box {
+  background: #faf5ff;
+  border: 1px solid #e9d5ff;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  line-height: 1.8;
+  font-size: 0.9rem;
+  color: #3b0764;
+}
+.dark .artha-vistara-box {
+  background: #2e1065;
+  border-color: #6b21a8;
+  color: #e9d5ff;
+}
+
+/* ═══ NEW: Accordion transition ═══ */
+#artha-vistara-content {
+  transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+}
+#artha-vistara-chevron,
+[id^="av-chevron-"] {
+  transition: transform 0.25s ease;
+}
+
+/* ═══ NEW: Artha Vistara block hover ═══ */
+[id^="av-body-"] {
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.3s ease-out; }
+
+/* ═══ ත්‍රික navigation බටන් - disabled තත්ත්වය (Tailwind variant නොමැති විටත් ක්‍රියා කරයි) ═══ */
+#tika-prev-btn:disabled, #tika-next-btn:disabled {
+  opacity: 0.4; cursor: not-allowed; pointer-events: none; filter: grayscale(0.4);
+}
+#tika-prev-btn, #tika-next-btn { cursor: pointer; }
+
+</style>
+<div data-crumb>
+  <a href="../index.html" class="hover:underline flex items-center gap-1">
+    <i class="fa-solid fa-house text-[10px]"></i> මුල් පිටුව
+  </a>
+  <i class="fa-solid fa-chevron-right text-[10px] text-amber-400"></i>
+  <button onclick="backToTikaList()" class="hover:underline font-bold text-amber-900 dark:text-saffron-200">තික මාතිකා</button>
+  <i id="bc-sep-tika" class="fa-solid fa-chevron-right text-[10px] text-amber-400 hidden"></i>
+  <span id="bc-tika" class="text-amber-700 dark:text-saffron-400 hidden truncate max-w-[200px]"></span>
+</div>
+  <!-- ============================================================ -->
+  <!-- VIEW 1: තික ලැයිස්තුව -->
+  <!-- ============================================================ -->
+  <section id="tika-view-list" class="space-y-4 fade-in">
+    
+    <!-- බැනරය - ක්ලික් කළ විට ලැයිස්තුවට scroll වේ -->
+    <button onclick="scrollToTikaList()" class="w-full text-left bg-gradient-to-br from-amber-800 to-maroon-900 text-amber-50 rounded-2xl p-5 shadow-lg hover:shadow-2xl border border-amber-600/30 relative overflow-hidden transition-all group cursor-pointer">
+      <div class="absolute -right-6 -bottom-6 opacity-10 text-amber-100 text-9xl pointer-events-none">
+        <i class="fa-solid fa-dharmachakra"></i>
+      </div>
+      <span class="inline-block px-3 py-1 bg-saffron-500/20 border border-saffron-400/40 rounded-full text-xs text-saffron-300 font-medium mb-2">
+        අභිධර්ම පිටකය
+      </span>
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex-1 min-w-0">
+          <h2 class="text-xl sm:text-2xl font-bold text-saffron-200 mb-2">තික මාතිකා (22)</h2>
+          <p class="text-sm text-amber-100/90 leading-relaxed text-justify">
+            ත්‍රික කොටස් 22 කින් යුක්ත මාතිකා පද 66 හි ස්වරූපාර්ථ, ස්කන්ධ, ආයතන, ධාතු සහ සත්‍ය බෙදීම් විස්තරාත්මකව අධ්‍යයනය කරන්න.
+          </p>
+        </div>
+        <i class="fa-solid fa-arrow-down text-saffron-300 text-2xl group-hover:translate-y-1 transition-transform shrink-0"></i>
+      </div>
+      <div class="mt-3 pt-3 border-t border-saffron-500/30 text-xs text-saffron-300 font-medium flex items-center gap-1.5">
+        <i class="fa-solid fa-hand-pointer"></i> තික මාතිකා 22 බැලීමට ක්ලික් කරන්න
+      </div>
+    </button>
+
+    <!-- සෙවුම් තීරුව -->
+    <div class="relative">
+      <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-amber-700 dark:text-saffron-400">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      <input type="text" id="tika-search" oninput="handleTikaSearch(this.value)"
+             placeholder="මාතිකා පදය, ස්වරූපාර්ථ අනුව සොයන්න..."
+             class="w-full pl-10 pr-10 py-3 bg-white dark:bg-slate-800 border border-amber-300 dark:border-slate-700 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 text-sm">
+      <button id="tika-search-clear" onclick="clearTikaSearch()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- තික ලැයිස්තුව -->
+    <div id="tika-list-container" class="space-y-3"></div>
+
+    <!-- ත්‍රික පිළිබඳව (තික මාතිකාවේ අවසාන සාරාංශය) -->
+    <section id="tika-about" class="ta-card" aria-labelledby="tika-about-h">
+      <h3 id="tika-about-h" class="ta-h"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>ත්‍රික පිළිබඳව</span></h3>
+      <p class="ta-intro">තික මාතිකාවේ අවසානයේ, ත්‍රික 22 ටම අදාළ සාරාංශය.</p>
+
+      <h4 class="ta-sub">ආදිලබ්ධනාම සහ සර්වලබ්ධනාම ත්‍රික</h4>
+      <p>ත්‍රික 22 අතුරෙන් ත්‍රික 21 ක් මුල් පදයෙන් නම ලැබූ බැවින් ආදිලබ්ධනාම ත්‍රික වෙති. උදාහරණයක් ලෙස “කුසලා ධම්මා, අකුසලා ධම්මා, අබ්‍යාකතා ධම්මා” යන ත්‍රිකය මුල් පදය අනුව “කුසල ත්‍රිකය” නම් වේ.</p>
+      <p>වේදනා ත්‍රිකය සියලු පදයන්හි ඇති “වේදනා” පදය අනුව නම ලැබූ බැවින් සර්වලබ්ධනාම ත්‍රිකයකි.</p>
+
+      <h4 class="ta-sub">පදෙස, සප්පදෙස, නිප්පදෙස</h4>
+      <ul class="ta-defs">
+        <li>පදෙස — ප්‍රදේශය, එනම් පරමාර්ථ ධර්මයන්ගෙන් එක් කොටසකි.</li>
+        <li>සප්පදෙස — ප්‍රදේශ සහිත ත්‍රිකය යි. එහි පද තුනට පරමාර්ථ ධර්මයන්ගෙන් කොටසක් පමණක් ඇතුළත් වන අතර, සෙසු ධර්ම ත්‍රිකමුක්ත වෙති.</li>
+        <li>නිප්පදෙස — ප්‍රදේශ රහිත ත්‍රිකය යි. එහි පද තුනට සියලු පරමාර්ථ ධර්ම ඇතුළත් වන බැවින් ත්‍රිකමුක්ත ධර්ම නැත.</li>
+      </ul>
+      <blockquote class="ta-quote">සප්පදෙසනිප්පදෙසවසෙන ද්වෙ කොට්ඨාසා හොන්ති. තෙසු හි නව තිකා එකසත්තති ච දුකා සප්පදෙසානං රූපාරූපධම්මානං පරිග්ගහිතත්තා සප්පදෙසා නාම. අවසෙසා තෙරස තිකා එකසත්තති ච දුකා නිප්පදෙසා නාම. (ධම්.සඞ්.අ)</blockquote>
+
+      <h4 class="ta-sub">සප්පදේශ ත්‍රික 9</h4>
+      <ul class="ta-chips">
+        <li><a class="ta-chip" href="index.html?v=tika&t=1">02. වේදනා ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=5">06. විතර්ක ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=6">07. ප්‍රීති ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=16">17. උප්පන්න ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=17">18. අතීත ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=12">13. පරිත්තාරම්මණ ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=15">16. මග්ගාරම්මණ ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=18">19. අතීතාරම්මණ ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=20">21. අජ්ඣත්තාරම්මණ ත්‍රිකය</a></li>
+      </ul>
+
+      <h4 class="ta-sub">නිප්පදේශ ත්‍රික 13</h4>
+      <ul class="ta-chips">
+        <li><a class="ta-chip" href="index.html?v=tika&t=0">01. කුසල ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=2">03. විපාක ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=3">04. උපාදින්න ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=4">05. සංකිලිට්ඨ ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=7">08. දස්සන ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=8">09. දස්සනහේතු ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=9">10. ආචයගාමී ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=10">11. සෙක්ඛ ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=11">12. පරිත්ත ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=13">14. හීන ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=14">15. මිච්ඡත්ත ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=19">20. අජ්ඣත්ත ත්‍රිකය</a></li>
+        <li><a class="ta-chip" href="index.html?v=tika&t=21">22. සනිදස්සන ත්‍රිකය</a></li>
+      </ul>
+
+      <p class="ta-more"><a href="index.html?v=sabbattika"><span>තික සහ දුක වර්ගීකරණය සබ්බත්ථික මාතිකා පිටුවේ විස්තරාත්මකව බලන්න</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+    </section>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- VIEW 2: පද විස්තර -->
+  <!-- ============================================================ -->
+  <section id="tika-view-pada-detail" class="hidden space-y-4 fade-in">
+    <div class="bg-amber-100/80 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex-1 min-w-0">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-saffron-500 text-maroon-950">තික මාතිකා</span>
+          <h2 id="tika-detail-title" class="text-lg sm:text-xl font-bold text-maroon-900 dark:text-saffron-200 mt-1"></h2>
+          <p id="tika-detail-subtitle" class="text-xs text-amber-800 dark:text-saffron-400"></p>
+        </div>
+        <button onclick="backToTikaList()" class="shrink-0 text-xs text-amber-900 dark:text-saffron-200 bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-700 px-3 py-1.5 rounded-lg hover:bg-amber-50 dark:hover:bg-slate-800 transition-colors">
+          <i class="fa-solid fa-arrow-left"></i> ලැයිස්තුවට
+        </button>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between">
+      <h3 class="text-sm font-semibold text-amber-900 dark:text-saffron-300">
+        <i class="fa-solid fa-layer-group text-saffron-600"></i> මාතිකා පද තෝරන්න:
+      </h3>
+    </div>
+    <div id="tika-pada-tabs-container" class="grid grid-cols-1 gap-2"></div>
+
+    <div id="tika-pada-detail-breakdown" class="hidden flex flex-col space-y-4 pt-2 w-full">
+      
+      <!-- ============================================================ -->
+      <!-- තෝරාගත් පදය -->
+      <!-- ============================================================ -->
+      <div class="bg-[#fdf2f2] dark:bg-gradient-to-br dark:from-[#4a1a1c] dark:to-[#2a0a0c] text-slate-900 dark:text-amber-50 p-4 rounded-xl shadow-lg border border-rose-200 dark:border-amber-600/40 w-full">
+        <div class="flex justify-between items-start gap-3">
+          <div class="flex-1 min-w-0">
+            <div class="text-xs text-rose-700 dark:text-saffron-300 font-medium mb-1 flex items-center gap-1.5">
+              <i class="fa-solid fa-bookmark"></i> තෝරාගත් මාතිකා පදය
+            </div>
+            <h3 id="tika-pada-name" class="text-lg font-bold text-maroon-900 dark:text-saffron-100"></h3>
+          </div>
+          <button onclick="toggleTikaBookmark()" class="text-2xl text-rose-500 dark:text-amber-300 hover:text-rose-700 dark:hover:text-saffron-400 p-1 transition-colors shrink-0" title="සුරකින්න">
+            <i id="tika-bookmark-icon" class="fa-regular fa-bookmark"></i>
+          </button>
+        </div>
+        <p id="tika-pada-desc" class="text-xs text-slate-600 dark:text-amber-200/90 mt-2 text-justify"></p>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- පදයේ අර්ථය -->
+      <!-- ============================================================ -->
+      <div id="tika-pada-artha-section" class="hidden bg-slate-100 dark:bg-gradient-to-br dark:from-slate-800 dark:to-slate-900 text-slate-900 dark:text-slate-100 p-4 rounded-xl shadow-lg border border-slate-300 dark:border-slate-600/40 w-full">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-300 dark:border-slate-500/30">
+          <i class="fa-solid fa-book text-blue-600 dark:text-blue-300"></i>
+          <span class="text-sm font-bold text-slate-800 dark:text-blue-200">පදයේ අර්ථය</span>
+        </div>
+        <div id="tika-pada-artha-text" class="artha-box"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- ═══ NEW: විස්තරාත්මක විවරණය (Artha Vistara) ═══ -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <div id="tika-artha-vistara-section" class="hidden bg-white dark:bg-slate-800 rounded-2xl border border-purple-200 dark:border-purple-700/40 shadow-sm overflow-hidden w-full">
+        <!-- Section header (toggle) -->
+        <button onclick="toggleArthaVistaraSection()" 
+                class="w-full flex items-center justify-between gap-2 p-4 hover:bg-purple-50 dark:hover:bg-slate-700 transition-colors">
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="w-8 h-8 rounded-lg bg-purple-200 dark:bg-purple-700 text-purple-700 dark:text-purple-100 flex items-center justify-center text-sm shrink-0">
+              <i class="fa-solid fa-magnifying-glass-chart"></i>
+            </span>
+            <span class="text-left min-w-0">
+              <span class="block font-bold text-sm text-maroon-900 dark:text-purple-200 truncate">විස්තරාත්මක විවරණය</span>
+              <span class="block text-[10px] text-purple-700 dark:text-purple-300/80">නිරුක්ති · අභිධෙය්‍ය · සංග්‍රහ · විශේෂ සටහන්</span>
+            </span>
+          </span>
+          <i id="artha-vistara-chevron" class="fa-solid fa-chevron-down text-purple-600 dark:text-purple-300 text-sm transition-transform shrink-0"></i>
+        </button>
+
+        <!-- Section body (dynamic content) -->
+        <div id="artha-vistara-content" class="hidden p-4 pt-0 space-y-3"></div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- ස්වරූපාර්ථ -->
+      <!-- ============================================================ -->
+      <div class="bg-emerald-50 dark:bg-gradient-to-br dark:from-emerald-900 dark:to-green-950 text-slate-900 dark:text-emerald-50 p-4 rounded-xl shadow-lg border border-emerald-200 dark:border-emerald-600/40 w-full">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-emerald-200 dark:border-emerald-500/30">
+          <i class="fa-solid fa-book-bookmark text-emerald-600 dark:text-emerald-300"></i>
+          <span class="text-sm font-bold text-emerald-800 dark:text-emerald-200">ස්වරූපාර්ථ</span>
+        </div>
+        <div id="tika-pada-svartha" class="svartha-box"></div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- Tabs -->
+      <!-- ============================================================ -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl border border-amber-200 dark:border-slate-700 shadow-sm overflow-hidden">
+        <div class="flex border-b border-amber-200 dark:border-slate-700 overflow-x-auto hide-scrollbar">
+          <button onclick="switchTikaTab('skandha')" id="tika-tab-btn-skandha"
+                  class="tab-btn flex-1 min-w-[110px] px-3 py-3 text-xs sm:text-sm font-bold whitespace-nowrap transition-colors border-b-2 border-saffron-600 text-saffron-700 dark:text-saffron-400 bg-saffron-500/10">
+            <i class="fa-solid fa-cubes"></i> ස්කන්ධ
+            <span class="block text-[10px] font-normal opacity-75">(5)</span>
+          </button>
+          <button onclick="switchTikaTab('ayatana')" id="tika-tab-btn-ayatana"
+                  class="tab-btn flex-1 min-w-[110px] px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border-b-2 border-transparent text-amber-800 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-slate-700">
+            <i class="fa-solid fa-door-open"></i> ආයතන
+            <span class="block text-[10px] font-normal opacity-75">(12)</span>
+          </button>
+          <button onclick="switchTikaTab('dhatu')" id="tika-tab-btn-dhatu"
+                  class="tab-btn flex-1 min-w-[110px] px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border-b-2 border-transparent text-amber-800 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-slate-700">
+            <i class="fa-solid fa-circle-nodes"></i> ධාතු
+            <span class="block text-[10px] font-normal opacity-75">(18)</span>
+          </button>
+          <button onclick="switchTikaTab('sathya')" id="tika-tab-btn-sathya"
+                  class="tab-btn flex-1 min-w-[110px] px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border-b-2 border-transparent text-amber-800 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-slate-700">
+            <i class="fa-solid fa-scale-balanced"></i> සත්‍ය
+            <span class="block text-[10px] font-normal opacity-75">(4)</span>
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <!-- ස්කන්ධ -->
+          <div id="tika-panel-skandha" class="space-y-3">
+            <div class="flex items-center justify-between bg-amber-50 dark:bg-slate-900 p-3 rounded-lg border border-amber-200 dark:border-slate-700">
+              <span class="font-bold text-amber-900 dark:text-saffron-300 text-sm">
+                <i class="fa-solid fa-cubes text-saffron-600"></i> පරමාර්ථ ධර්ම ස්කන්ධ 5 ට බෙදීම
+              </span>
+              <span id="tika-skandha-count" class="bg-saffron-500 text-maroon-950 font-bold px-3 py-0.5 rounded-full text-xs">0</span>
+            </div>
+            <div id="tika-skandha-list" class="text-sm"></div>
+          </div>
+
+          <!-- ආයතන -->
+          <div id="tika-panel-ayatana" class="hidden space-y-3">
+            <div class="flex items-center justify-between bg-amber-50 dark:bg-slate-900 p-3 rounded-lg border border-amber-200 dark:border-slate-700">
+              <span class="font-bold text-amber-900 dark:text-saffron-300 text-sm">
+                <i class="fa-solid fa-door-open text-saffron-600"></i> පරමාර්ථ ධර්ම ආයතන 12 ට බෙදීම
+              </span>
+              <span id="tika-ayatana-count" class="bg-saffron-500 text-maroon-950 font-bold px-3 py-0.5 rounded-full text-xs">0</span>
+            </div>
+            <div id="tika-ayatana-list" class="text-sm"></div>
+          </div>
+
+          <!-- ධාතු -->
+          <div id="tika-panel-dhatu" class="hidden space-y-3">
+            <div class="flex items-center justify-between bg-amber-50 dark:bg-slate-900 p-3 rounded-lg border border-amber-200 dark:border-slate-700">
+              <span class="font-bold text-amber-900 dark:text-saffron-300 text-sm">
+                <i class="fa-solid fa-circle-nodes text-saffron-600"></i> පරමාර්ථ ධර්ම ධාතු 18 ට බෙදීම
+              </span>
+              <span id="tika-dhatu-count" class="bg-saffron-500 text-maroon-950 font-bold px-3 py-0.5 rounded-full text-xs">0</span>
+            </div>
+            <div id="tika-dhatu-list" class="text-sm"></div>
+          </div>
+
+          <!-- සත්‍ය -->
+          <div id="tika-panel-sathya" class="hidden space-y-3">
+            <div class="flex items-center justify-between bg-amber-50 dark:bg-slate-900 p-3 rounded-lg border border-amber-200 dark:border-slate-700">
+              <span class="font-bold text-amber-900 dark:text-saffron-300 text-sm">
+                <i class="fa-solid fa-scale-balanced text-saffron-600"></i> චතුරාර්ය සත්‍යය
+              </span>
+              <span id="tika-sathya-count" class="bg-saffron-500 text-maroon-950 font-bold px-3 py-0.5 rounded-full text-xs">0</span>
+            </div>
+            <div id="tika-sathya-list" class="text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- ත්‍රික මුක්ත ධර්ම -->
+      <!-- ============================================================ -->
+      <div id="tika-mukta-section" class="hidden bg-purple-50 dark:bg-gradient-to-br dark:from-purple-900 dark:to-indigo-950 border border-purple-200 dark:border-purple-600/40 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center gap-2 mb-3 border-b border-purple-200 dark:border-purple-500/30 pb-2">
+          <span class="w-9 h-9 rounded-xl bg-purple-200 dark:bg-purple-700 text-purple-700 dark:text-purple-100 flex items-center justify-center text-sm shrink-0">
+            <i class="fa-solid fa-circle-notch"></i>
+          </span>
+          <div>
+            <h3 class="font-bold text-sm text-purple-900 dark:text-purple-200">ත්‍රික මුක්ත ධර්ම</h3>
+            <p class="text-[10px] text-purple-700 dark:text-purple-300/80">මෙම තිකයට ඇතුළත් නොවන ධර්ම</p>
+          </div>
+        </div>
+        <p id="tika-mukta-content" class="text-xs text-purple-900 dark:text-purple-100 leading-relaxed whitespace-pre-line text-justify"></p>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- මග්ගාරම්මණ තිකයට විශේෂිත අමතර කොටස් -->
+      <!-- ============================================================ -->
+      <div id="maggarammana-extras" class="hidden space-y-4 mt-4">
+        
+        <!-- නිරුක්ති විශ්ලේෂණය -->
+        <div id="mg-nirukthi-section" class="hidden bg-white dark:bg-slate-800 rounded-2xl p-5 border border-amber-200 dark:border-slate-700 shadow-sm space-y-3">
+          <h3 class="font-bold text-base text-maroon-900 dark:text-saffron-200 border-b border-amber-100 dark:border-slate-700 pb-2">
+            <i class="fa-solid fa-book text-blue-600"></i> නිරුක්ති විශ්ලේෂණය
+          </h3>
+          <p id="mg-nirukthi-intro" class="text-xs text-slate-600 dark:text-slate-300 italic text-justify"></p>
+          <div id="mg-nirukthi-list" class="space-y-3"></div>
+        </div>
+
+        <!-- විස්තරාත්මක විශ්ලේෂණය -->
+        <div id="mg-detailed-section" class="hidden bg-white dark:bg-slate-800 rounded-2xl p-5 border border-amber-200 dark:border-slate-700 shadow-sm space-y-3">
+          <h3 class="font-bold text-base text-maroon-900 dark:text-saffron-200 border-b border-amber-100 dark:border-slate-700 pb-2">
+            <i class="fa-solid fa-magnifying-glass-chart text-purple-600"></i> විස්තරාත්මක විශ්ලේෂණය
+          </h3>
+          <p id="mg-detailed-intro" class="text-xs text-slate-600 dark:text-slate-300 italic text-justify"></p>
+          <div id="mg-detailed-list" class="space-y-4"></div>
+        </div>
+
+        <!-- අර්ථ විකල්ප -->
+        <div id="mg-artavikalpa-section" class="hidden bg-white dark:bg-slate-800 rounded-2xl p-5 border border-amber-200 dark:border-slate-700 shadow-sm space-y-3">
+          <h3 class="font-bold text-base text-maroon-900 dark:text-saffron-200 border-b border-amber-100 dark:border-slate-700 pb-2">
+            <i class="fa-solid fa-diagram-project text-green-600"></i> අර්ථ විකල්ප
+          </h3>
+          <div id="mg-artavikalpa-list" class="space-y-3"></div>
+        </div>
+
+        <!-- ප්‍රත්‍ය විශ්ලේෂණය -->
+        <div id="mg-paccaya-section" class="hidden bg-white dark:bg-slate-800 rounded-2xl p-5 border border-amber-200 dark:border-slate-700 shadow-sm space-y-3">
+          <h3 class="font-bold text-base text-maroon-900 dark:text-saffron-200 border-b border-amber-100 dark:border-slate-700 pb-2">
+            <i class="fa-solid fa-link text-saffron-600"></i> ප්‍රත්‍ය විශ්ලේෂණය
+          </h3>
+          <p id="mg-paccaya-intro" class="text-xs text-slate-600 dark:text-slate-300 italic text-justify"></p>
+          <div id="mg-paccaya-list" class="space-y-2"></div>
+        </div>
+
+        <!-- මාර්ගය අරමුණු නොකරන ධර්ම -->
+        <div id="mg-maggaNaKarana-section" class="hidden bg-white dark:bg-slate-800 rounded-2xl p-5 border border-amber-200 dark:border-slate-700 shadow-sm space-y-3">
+          <h3 class="font-bold text-base text-maroon-900 dark:text-saffron-200 border-b border-amber-100 dark:border-slate-700 pb-2">
+            <i class="fa-solid fa-ban text-red-600"></i> මාර්ගය අරමුණු නොකරන ධර්ම
+          </h3>
+          <p id="mg-maggaNaKarana-desc" class="text-xs text-slate-600 dark:text-slate-300 italic text-justify"></p>
+          <div id="mg-maggaNaKarana-list" class="space-y-1 text-sm"></div>
+          <div class="bg-amber-50 dark:bg-slate-900 border border-amber-200 dark:border-slate-700 p-3 rounded-lg mt-2">
+            <div class="text-xs font-bold text-maroon-900 dark:text-saffron-300 mb-1"><i class="fa-solid fa-lightbulb"></i> සාරාංශය:</div>
+            <p id="mg-maggaNaKarana-summary" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed text-justify"></p>
+          </div>
+        </div>
+
+        <!-- සම්බන්ධිත තික -->
+        <div id="mg-related-section" class="hidden bg-white dark:bg-slate-800 rounded-2xl p-5 border border-amber-200 dark:border-slate-700 shadow-sm space-y-3">
+          <h3 class="font-bold text-base text-maroon-900 dark:text-saffron-200 border-b border-amber-100 dark:border-slate-700 pb-2">
+            <i class="fa-solid fa-sitemap text-blue-600"></i> සම්බන්ධිත තික
+          </h3>
+          <div id="mg-related-list" class="space-y-2"></div>
+        </div>
+
+        <!-- විශේෂ සටහන් -->
+        <div id="mg-specialnotes-section" class="hidden bg-white dark:bg-slate-800 rounded-2xl p-5 border border-amber-200 dark:border-slate-700 shadow-sm space-y-3">
+          <h3 class="font-bold text-base text-maroon-900 dark:text-saffron-200 border-b border-amber-100 dark:border-slate-700 pb-2">
+            <i class="fa-solid fa-circle-info text-saffron-600"></i> විශේෂ සටහන්
+          </h3>
+          <div id="mg-specialnotes-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+
+    </div>
+
+      <!-- ✅ පෙර / ඊළඟ (නවීන පිටු-සංචාලනය) -->
+      <nav class="mx-pager" aria-label="ත්‍රිකය අතර යාම">
+        <button type="button" id="tika-prev-btn" class="mx-pager__btn mx-pager__btn--prev">
+          <span class="mx-pager__dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> පෙර ත්‍රිකය</span>
+          <span class="mx-pager__name"></span>
+        </button>
+        <button type="button" id="tika-next-btn" class="mx-pager__btn mx-pager__btn--next">
+          <span class="mx-pager__dir">ඊළඟ ත්‍රිකය <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          <span class="mx-pager__name"></span>
+        </button>
+      </nav>
+      <div class="mx-pager__links">
+        <button type="button" id="tika-list-btn" onclick="backToTikaList()" class="mx-pager__link"><i class="fa-solid fa-list" aria-hidden="true"></i><span>ත්‍රික ලැයිස්තුව</span></button>
+      </div>
+
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- VIEW 3: සුරැකි මාතිකා -->
+  <!-- ============================================================ -->
+  <section id="tika-view-bookmarks" class="hidden space-y-4 fade-in">
+    <div class="bg-gradient-to-br from-amber-700 to-maroon-900 text-amber-50 rounded-2xl p-5 shadow-lg border border-amber-600/30">
+      <div class="flex items-center gap-2 mb-2">
+        <i class="fa-solid fa-bookmark text-saffron-300 text-2xl"></i>
+        <h2 class="text-xl font-bold text-saffron-200">සුරැකි මාතිකා</h2>
+      </div>
+      <p class="text-xs text-amber-100/90 text-justify">ඔබ විසින් සුරකිමින් අධ්‍යයනය කරන මාතිකා පද</p>
+    </div>
+    <button onclick="backToTikaList()" class="w-full text-xs text-amber-900 dark:text-saffron-200 bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-700 px-3 py-2 rounded-lg hover:bg-amber-50 dark:hover:bg-slate-800 transition-colors">
+      <i class="fa-solid fa-arrow-left"></i> ලැයිස්තුවට
+    </button>
+    <div id="tika-bookmarks-container" class="space-y-2"></div>
+  </section>
+</template>
+<!-- /view:tika -->
+
+<!-- view:duka -->
+<template id="mv-duka">
+<style>
+
+/* Justify සැකසුම් */
+p, li {
+  text-align: justify;
+  text-justify: inter-word;
+  word-spacing: 0.05em;
+  line-height: 1.8;
+}
+
+.svartha-box, .artha-box {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+#duka-pada-artha-text,
+#duka-pada-svartha,
+#duka-pada-desc,
+#duka-artha-vistara-content,
+#duka-mukta-content {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+#duka-skandha-list, #duka-ayatana-list, #duka-dhatu-list, #duka-sathya-list,
+#gochhaka-list, #duka-list-container, #duka-pair-container, #duka-bookmarks-container,
+#duka-list-notes, #duka-mishraka-container {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.breakdown-item .name {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+h1, h2, h3, h4, h5, h6 { text-align: left; }
+button, .btn, .badge { text-align: center; }
+th { text-align: left; }
+
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* BREAKDOWN ITEMS */
+.breakdown-item {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 0.65rem 0.5rem; border-bottom: 1px solid #fef3c7;
+  gap: 0.75rem; border-radius: 0.5rem; transition: background 0.15s;
+}
+.breakdown-item:hover { background: rgba(251, 191, 36, 0.06); }
+.breakdown-item:last-child { border-bottom: none; }
+.breakdown-item .num {
+  font-weight: 700; color: #92400e; min-width: 1.8rem; flex-shrink: 0;
+  background: rgba(251, 191, 36, 0.15); border-radius: 50%;
+  width: 1.8rem; height: 1.8rem;
+  display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
+}
+.breakdown-item .name { color: #78350f; flex: 1; font-weight: 500; }
+.breakdown-item .value {
+  color: #b45309; font-weight: 600; text-align: right;
+  flex-shrink: 0; max-width: 60%; font-size: 0.85rem;
+}
+/* දුරකථන තිර: value කොටස දකුණට කැපී නොයන සේ පහළට ගෙන සම්පූර්ණ පළලින් පෙන්වයි */
+.breakdown-item .name { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .breakdown-item { flex-wrap: wrap; }
+  .breakdown-item .value { flex: 1 1 100%; max-width: 100%; min-width: 0; text-align: left; overflow-wrap: anywhere; padding-left: 2.55rem; }
+}
+.dark .breakdown-item { border-bottom-color: #40332b; }
+.dark .breakdown-item .num { color: #fcd34d; background: rgba(252, 211, 77, 0.15); }
+.dark .breakdown-item .name { color: #fde68a; }
+.dark .breakdown-item .value { color: #fbbf24; }
+
+/* පදයේ අර්ථය box */
+.artha-box {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  white-space: pre-line;
+  line-height: 1.8;
+  font-size: 0.9rem;
+  color: #1d1613;
+  text-align: justify;
+}
+.dark .artha-box {
+  background: #2b211c;
+  border-color: #40332b;
+  color: #e2e8f0;
+}
+
+/* ස්වරූපාර්ථ box */
+.svartha-box {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  white-space: pre-line;
+  line-height: 1.8;
+  font-size: 0.9rem;
+  color: #052e16;
+  text-align: justify;
+}
+.dark .svartha-box {
+  background: #14532d;
+  border-color: #166534;
+  color: #dcfce7;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.3s ease-out; }
+
+/* පෙර/ඊළඟ පදය බටන් - disabled තත්ත්වය */
+#duka-prev-btn:disabled, #duka-next-btn:disabled {
+  opacity: 0.4; cursor: not-allowed; pointer-events: none; filter: grayscale(0.4);
+}
+</style>
+<div data-crumb>
+  <a href="../index.html" class="hover:underline flex items-center gap-1">
+    <i class="fa-solid fa-house text-[10px]"></i> මුල් පිටුව
+  </a>
+  <i class="fa-solid fa-chevron-right text-[10px] text-amber-400"></i>
+  <button onclick="backToGochhakaList()" class="hover:underline font-bold text-amber-900 dark:text-saffron-200">දුක මාතිකා</button>
+  <i id="bc-sep-gochhaka" class="fa-solid fa-chevron-right text-[10px] text-amber-400 hidden"></i>
+  <span id="bc-gochhaka" class="text-amber-700 dark:text-saffron-400 hidden truncate max-w-[200px]"></span>
+</div>
+  <!-- VIEW 1: ගොච්ඡක ලැයිස්තුව -->
+  <section id="duka-view-list" class="space-y-4 fade-in">
+    <div class="bg-gradient-to-br from-amber-800 to-maroon-900 text-amber-50 rounded-2xl p-5 shadow-lg border border-amber-600/30 relative overflow-hidden">
+      <div class="absolute -right-6 -bottom-6 opacity-10 text-amber-100 text-9xl pointer-events-none">
+        <i class="fa-solid fa-dharmachakra"></i>
+      </div>
+      <span class="inline-block px-3 py-1 bg-saffron-500/20 border border-saffron-400/40 rounded-full text-xs text-saffron-300 font-medium mb-2">අභිධර්ම පිටකය</span>
+      <h2 class="text-xl sm:text-2xl font-bold text-saffron-200 mb-2">දුක මාතිකා (100)</h2>
+      <p class="text-sm text-amber-100/90 leading-relaxed text-justify">
+        ගොච්ඡක 13 ට අයත් දුක මාතිකා 100 හි මාතිකා පදවල ස්වරූපාර්ථ, ස්කන්ධ, ආයතන, ධාතු සහ සත්‍ය බෙදීම් විස්තරාත්මකව අධ්‍යයනය කරන්න.
+      </p>
+    </div>
+
+    <div id="gochhaka-section" class="space-y-4">
+      <div class="flex items-center gap-2 pb-2 border-b-2 border-amber-200 dark:border-slate-700">
+        <div class="w-8 h-8 rounded-lg bg-saffron-500/20 flex items-center justify-center text-saffron-600">
+          <i class="fa-solid fa-list-ul"></i>
+        </div>
+        <h3 class="font-bold text-base text-maroon-900 dark:text-saffron-200">ගොච්ඡක 13 ලැයිස්තුව</h3>
+        <span class="ml-auto text-xs bg-saffron-500/20 text-saffron-700 dark:text-saffron-300 px-2 py-0.5 rounded-full font-bold">දුක 100</span>
+      </div>
+
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-amber-700 dark:text-saffron-400">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <input type="text" id="duka-search" oninput="handleDukaSearch(this.value)"
+               placeholder="මාතිකා පදය, දුක, ස්වරූපාර්ථ අනුව සොයන්න..."
+               class="w-full pl-10 pr-10 py-3 bg-white dark:bg-slate-800 border border-amber-300 dark:border-slate-700 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 text-sm">
+        <button id="duka-search-clear" onclick="clearDukaSearch()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div id="gochhaka-list" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: දුක ලැයිස්තුව -->
+  <section id="duka-view-duka-list" class="hidden space-y-4 fade-in">
+    <div class="bg-amber-100/80 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex-1 min-w-0">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-saffron-500 text-maroon-950">දුක මාතිකා</span>
+          <h2 id="duka-list-title" class="text-lg sm:text-xl font-bold text-maroon-900 dark:text-saffron-200 mt-1"></h2>
+          <p id="duka-list-subtitle" class="text-xs text-amber-800 dark:text-saffron-400"></p>
+        </div>
+        <button onclick="backToGochhakaList()" class="shrink-0 text-xs text-amber-900 dark:text-saffron-200 bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-700 px-3 py-1.5 rounded-lg hover:bg-amber-50 dark:hover:bg-slate-800 transition-colors">
+          <i class="fa-solid fa-arrow-left"></i> ගොච්ඡක ලැයිස්තුවට
+        </button>
+      </div>
+    </div>
+    <div id="duka-list-container" class="space-y-3"></div>
+    
+    <!-- ගොච්ඡක සටහන් -->
+    <div id="duka-list-notes" class="hidden"></div>
+    
+    <!-- මිශ්‍රක දුක -->
+    <div id="duka-mishraka-container" class="hidden space-y-2"></div>
+  </section>
+
+  <!-- VIEW 3: පද දෙක -->
+  <section id="duka-view-pada-pair" class="hidden space-y-4 fade-in">
+    <div class="bg-amber-100/80 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex-1 min-w-0">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-saffron-500 text-maroon-950">දුක මාතිකා</span>
+          <h2 id="duka-pair-title" class="text-lg sm:text-xl font-bold text-maroon-900 dark:text-saffron-200 mt-1"></h2>
+          <p id="duka-pair-subtitle" class="text-xs text-amber-800 dark:text-saffron-400"></p>
+        </div>
+        <button onclick="backToDukaList()" class="shrink-0 text-xs text-amber-900 dark:text-saffron-200 bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-700 px-3 py-1.5 rounded-lg hover:bg-amber-50 dark:hover:bg-slate-800 transition-colors">
+          <i class="fa-solid fa-arrow-left"></i> දුක ලැයිස්තුවට
+        </button>
+      </div>
+    </div>
+    <div id="duka-pair-container" class="space-y-3"></div>
+  </section>
+
+  <!-- VIEW 4: පද විස්තර -->
+  <section id="duka-view-pada-detail" class="hidden space-y-4 fade-in">
+    <div class="bg-amber-100/80 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex-1 min-w-0">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-saffron-500 text-maroon-950">දුක මාතිකා පදය</span>
+          <h2 class="text-lg sm:text-xl font-bold text-maroon-900 dark:text-saffron-200 mt-1">මාතිකා පද විස්තරය</h2>
+          <p class="text-xs text-amber-800 dark:text-saffron-400">ස්වරූපාර්ථ, ස්කන්ධ, ආයතන, ධාතු සහ සත්‍ය බෙදීම්</p>
+        </div>
+        <button onclick="backToPadaPair()" class="shrink-0 text-xs text-amber-900 dark:text-saffron-200 bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-700 px-3 py-1.5 rounded-lg hover:bg-amber-50 dark:hover:bg-slate-800 transition-colors">
+          <i class="fa-solid fa-arrow-left"></i> පද දෙකට
+        </button>
+      </div>
+    </div>
+
+    <!-- මෙම දුකයේ පද දෙක (ඕනෑම එකකට මාරු විය හැක) -->
+    <div id="duka-pada-tabs" class="hidden grid grid-cols-1 gap-2"></div>
+
+    <!-- තෝරාගත් පදය -->
+    <div class="bg-[#fdf2f2] dark:bg-gradient-to-br dark:from-[#4a1a1c] dark:to-[#2a0a0c] text-slate-900 dark:text-amber-50 p-4 rounded-xl shadow-lg border border-rose-200 dark:border-amber-600/40 w-full">
+      <div class="flex justify-between items-start gap-3">
+        <div class="flex-1 min-w-0">
+          <div class="text-xs text-rose-700 dark:text-saffron-300 font-medium mb-1 flex items-center gap-1.5">
+            <i class="fa-solid fa-bookmark"></i> තෝරාගත් මාතිකා පදය
+          </div>
+          <h3 id="duka-pada-name" class="text-lg font-bold text-maroon-900 dark:text-saffron-100"></h3>
+        </div>
+        <button onclick="toggleDukaBookmark()" class="text-2xl text-rose-500 dark:text-amber-300 hover:text-rose-700 dark:hover:text-saffron-400 p-1 transition-colors shrink-0" title="සුරකින්න">
+          <i id="duka-bookmark-icon" class="fa-regular fa-bookmark"></i>
+        </button>
+      </div>
+      <p id="duka-pada-desc" class="text-xs text-slate-600 dark:text-amber-200/90 mt-2 text-justify"></p>
+    </div>
+
+    <!-- පදයේ අර්ථය (padaArtha) -->
+    <div id="duka-pada-artha-section" class="hidden bg-slate-100 dark:bg-gradient-to-br dark:from-slate-800 dark:to-slate-900 text-slate-900 dark:text-slate-100 p-4 rounded-xl shadow-lg border border-slate-300 dark:border-slate-600/40 w-full">
+      <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-300 dark:border-slate-500/30">
+        <i class="fa-solid fa-book text-blue-600 dark:text-blue-300"></i>
+        <span class="text-sm font-bold text-slate-800 dark:text-blue-200">පදයේ අර්ථය</span>
+      </div>
+      <div id="duka-pada-artha-text" class="artha-box"></div>
+    </div>
+
+    <!-- විස්තරාත්මක විවරණය (arthaVistara) -->
+    <div id="duka-artha-vistara-section" class="hidden bg-white dark:bg-slate-800 rounded-2xl border border-purple-200 dark:border-purple-700/40 shadow-sm overflow-hidden w-full">
+      <button onclick="toggleDukaArthaVistaraSection()" class="w-full flex items-center justify-between gap-2 p-4 hover:bg-purple-50 dark:hover:bg-slate-700 transition-colors">
+        <span class="flex items-center gap-2 min-w-0">
+          <span class="w-8 h-8 rounded-lg bg-purple-200 dark:bg-purple-700 text-purple-700 dark:text-purple-100 flex items-center justify-center text-sm shrink-0">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+          </span>
+          <span class="text-left min-w-0">
+            <span class="block font-bold text-sm text-maroon-900 dark:text-purple-200 truncate">විස්තරාත්මක විවරණය</span>
+            <span class="block text-[10px] text-purple-700 dark:text-purple-300/80">නිරුක්ති · අභිධෙය්‍ය · සංග්‍රහ · විශේෂ සටහන්</span>
+          </span>
+        </span>
+        <i id="duka-artha-vistara-chevron" class="fa-solid fa-chevron-down text-purple-600 dark:text-purple-300 text-sm transition-transform shrink-0"></i>
+      </button>
+      <div id="duka-artha-vistara-content" class="hidden p-4 pt-0 space-y-3"></div>
+    </div>
+
+    <!-- ස්වරූපාර්ථ -->
+    <div class="bg-emerald-50 dark:bg-gradient-to-br dark:from-emerald-900 dark:to-green-950 text-slate-900 dark:text-emerald-50 p-4 rounded-xl shadow-lg border border-emerald-200 dark:border-emerald-600/40 w-full">
+      <div class="flex items-center gap-2 mb-3 pb-2 border-b border-emerald-200 dark:border-emerald-500/30">
+        <i class="fa-solid fa-book-bookmark text-emerald-600 dark:text-emerald-300"></i>
+        <span class="text-sm font-bold text-emerald-800 dark:text-emerald-200">ස්වරූපාර්ථ</span>
+      </div>
+      <div id="duka-pada-svartha" class="svartha-box"></div>
+    </div>
+
+    <!-- දුක මුක්ත ධර්ම -->
+    <div id="duka-mukta-section" class="hidden bg-purple-50 dark:bg-gradient-to-br dark:from-purple-900 dark:to-indigo-950 border border-purple-200 dark:border-purple-600/40 rounded-2xl p-4 shadow-lg">
+      <div class="flex items-center gap-2 mb-3 border-b border-purple-200 dark:border-purple-500/30 pb-2">
+        <span class="w-9 h-9 rounded-xl bg-purple-200 dark:bg-purple-700 text-purple-700 dark:text-purple-100 flex items-center justify-center text-sm shrink-0">
+          <i class="fa-solid fa-circle-notch"></i>
+        </span>
+        <div>
+          <h3 class="font-bold text-sm text-purple-900 dark:text-purple-200">දුක මුක්ත ධර්ම</h3>
+          <p class="text-[10px] text-purple-700 dark:text-purple-300/80">මෙම දුකයට ඇතුළත් නොවන ධර්ම</p>
+        </div>
+      </div>
+      <p id="duka-mukta-content" class="text-xs text-purple-900 dark:text-purple-100 leading-relaxed whitespace-pre-line text-justify"></p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-amber-200 dark:border-slate-700 shadow-sm overflow-hidden">
+      <div class="flex border-b border-amber-200 dark:border-slate-700 overflow-x-auto hide-scrollbar">
+        <button onclick="switchDukaTab('skandha')" id="duka-tab-btn-skandha" class="tab-btn flex-1 min-w-[110px] px-3 py-3 text-xs sm:text-sm font-bold whitespace-nowrap transition-colors border-b-2 border-saffron-600 text-saffron-700 dark:text-saffron-400 bg-saffron-500/10">
+          <i class="fa-solid fa-cubes"></i> ස්කන්ධ
+          <span class="block text-[10px] font-normal opacity-75">(5)</span>
+        </button>
+        <button onclick="switchDukaTab('ayatana')" id="duka-tab-btn-ayatana" class="tab-btn flex-1 min-w-[110px] px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border-b-2 border-transparent text-amber-800 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-slate-700">
+          <i class="fa-solid fa-door-open"></i> ආයතන
+          <span class="block text-[10px] font-normal opacity-75">(12)</span>
+        </button>
+        <button onclick="switchDukaTab('dhatu')" id="duka-tab-btn-dhatu" class="tab-btn flex-1 min-w-[110px] px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border-b-2 border-transparent text-amber-800 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-slate-700">
+          <i class="fa-solid fa-circle-nodes"></i> ධාතු
+          <span class="block text-[10px] font-normal opacity-75">(18)</span>
+        </button>
+        <button onclick="switchDukaTab('sathya')" id="duka-tab-btn-sathya" class="tab-btn flex-1 min-w-[110px] px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border-b-2 border-transparent text-amber-800 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-slate-700">
+          <i class="fa-solid fa-scale-balanced"></i> සත්‍ය
+          <span class="block text-[10px] font-normal opacity-75">(4)</span>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5">
+        <div id="duka-panel-skandha" class="space-y-3">
+          <div class="flex items-center justify-between bg-amber-50 dark:bg-slate-900 p-3 rounded-lg border border-amber-200 dark:border-slate-700">
+            <span class="font-bold text-amber-900 dark:text-saffron-300 text-sm"><i class="fa-solid fa-cubes text-saffron-600"></i> පරමාර්ථ ධර්ම ස්කන්ධ 5 ට බෙදීම</span>
+            <span id="duka-skandha-count" class="bg-saffron-500 text-maroon-950 font-bold px-3 py-0.5 rounded-full text-xs">0 / 5</span>
+          </div>
+          <div id="duka-skandha-list" class="text-sm"></div>
+        </div>
+
+        <div id="duka-panel-ayatana" class="hidden space-y-3">
+          <div class="flex items-center justify-between bg-amber-50 dark:bg-slate-900 p-3 rounded-lg border border-amber-200 dark:border-slate-700">
+            <span class="font-bold text-amber-900 dark:text-saffron-300 text-sm"><i class="fa-solid fa-door-open text-saffron-600"></i> පරමාර්ථ ධර්ම ආයතන 12 ට බෙදීම</span>
+            <span id="duka-ayatana-count" class="bg-saffron-500 text-maroon-950 font-bold px-3 py-0.5 rounded-full text-xs">0 / 12</span>
+          </div>
+          <div id="duka-ayatana-list" class="text-sm"></div>
+        </div>
+
+        <div id="duka-panel-dhatu" class="hidden space-y-3">
+          <div class="flex items-center justify-between bg-amber-50 dark:bg-slate-900 p-3 rounded-lg border border-amber-200 dark:border-slate-700">
+            <span class="font-bold text-amber-900 dark:text-saffron-300 text-sm"><i class="fa-solid fa-circle-nodes text-saffron-600"></i> පරමාර්ථ ධර්ම ධාතු 18 ට බෙදීම</span>
+            <span id="duka-dhatu-count" class="bg-saffron-500 text-maroon-950 font-bold px-3 py-0.5 rounded-full text-xs">0 / 18</span>
+          </div>
+          <div id="duka-dhatu-list" class="text-sm"></div>
+        </div>
+
+        <div id="duka-panel-sathya" class="hidden space-y-3">
+          <div class="flex items-center justify-between bg-amber-50 dark:bg-slate-900 p-3 rounded-lg border border-amber-200 dark:border-slate-700">
+            <span class="font-bold text-amber-900 dark:text-saffron-300 text-sm"><i class="fa-solid fa-scale-balanced text-saffron-600"></i> චතුරාර්ය සත්‍යය</span>
+            <span id="duka-sathya-count" class="bg-saffron-500 text-maroon-950 font-bold px-3 py-0.5 rounded-full text-xs">0 / 4</span>
+          </div>
+          <div id="duka-sathya-list" class="text-sm"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ පෙර / ඊළඟ (නවීන පිටු-සංචාලනය) -->
+      <nav class="mx-pager" aria-label="පදය අතර යාම">
+        <button type="button" id="duka-prev-btn" onclick="goToPrevPada()" class="mx-pager__btn mx-pager__btn--prev">
+          <span class="mx-pager__dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> පෙර පදය</span>
+          <span class="mx-pager__name"></span>
+        </button>
+        <button type="button" id="duka-next-btn" onclick="goToNextPada()" class="mx-pager__btn mx-pager__btn--next">
+          <span class="mx-pager__dir">ඊළඟ පදය <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          <span class="mx-pager__name"></span>
+        </button>
+      </nav>
+      <div class="mx-pager__links">
+        <button type="button" id="duka-gochhaka-btn" onclick="backToDukaList()" class="mx-pager__link"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>අදාළ ගොච්චකයට</span></button>
+        <button type="button" id="duka-gochhaka-list-btn" onclick="backToGochhakaList()" class="mx-pager__link"><i class="fa-solid fa-list" aria-hidden="true"></i><span>ගොච්චක ලැයිස්තුව</span></button>
+      </div>
+
+
+  </section>
+
+  <!-- VIEW 5: සුරැකි මාතිකා -->
+  <section id="duka-view-bookmarks" class="hidden space-y-4 fade-in">
+    <div class="bg-gradient-to-br from-amber-700 to-maroon-900 text-amber-50 rounded-2xl p-5 shadow-lg border border-amber-600/30">
+      <div class="flex items-center gap-2 mb-2">
+        <i class="fa-solid fa-bookmark text-saffron-300 text-2xl"></i>
+        <h2 class="text-xl font-bold text-saffron-200">සුරැකි මාතිකා</h2>
+      </div>
+      <p class="text-xs text-amber-100/90 text-justify">ඔබ විසින් සුරකිමින් අධ්‍යයනය කරන මාතිකා පද</p>
+    </div>
+    <button onclick="backToGochhakaList()" class="w-full text-xs text-amber-900 dark:text-saffron-200 bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-700 px-3 py-2 rounded-lg hover:bg-amber-50 dark:hover:bg-slate-800 transition-colors">
+      <i class="fa-solid fa-arrow-left"></i> ලැයිස්තුවට
+    </button>
+    <div id="duka-bookmarks-container" class="space-y-2"></div>
+  </section>
+</template>
+<!-- /view:duka -->
+
+<!-- view:suttanta -->
+<template id="mv-suttanta">
+<style>
+
+/* ============================================================ */
+/* ✅ Justify සැකසුම් - සියලුම වචන පේළි */
+/* ============================================================ */
+
+/* සියලුම ඡේද (paragraphs) justify කරන්න */
+p {
+  text-align: justify;
+  text-justify: inter-word;
+  word-spacing: 0.05em;
+  line-height: 1.8;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* ලැයිස්තු අයිතම justify කරන්න */
+li {
+  text-align: justify;
+  text-justify: inter-word;
+  line-height: 1.7;
+}
+
+/* ස්වරූපාර්ථ box එකේ වචන justify කරන්න */
+.svartha-box,
+.artha-box {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  word-spacing: 0.05em;
+}
+
+/* අර්ථ box එකේ වචන justify කරන්න */
+#suttanta-pada-artha-text,
+#suttanta-pada-svartha,
+#suttanta-pada-desc {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* විස්තර දත්ත කොටස් justify කරන්න */
+#suttanta-skandha-list,
+#suttanta-ayatana-list,
+#suttanta-dhatu-list,
+#suttanta-sathya-list,
+#suttanta-bookmarks-container,
+#artha-vistara-content {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Breakdown items වල text justify කරන්න */
+.breakdown-item .name {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* ශීර්ෂක left aligned තබන්න */
+h1, h2, h3, h4, h5, h6 {
+  text-align: left;
+}
+
+/* බටන් center aligned තබන්න */
+button, .btn, .badge {
+  text-align: center;
+}
+
+/* ටේබල් හෙඩර් left aligned තබන්න */
+th {
+  text-align: left;
+}
+
+/* Tailwind text-justify class override */
+.text-justify {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* ============================================================ */
+/* වෙනත් ස්ටයිල් */
+/* ============================================================ */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ============================================================ */
+/* BREAKDOWN ITEMS */
+/* ============================================================ */
+.breakdown-item {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 0.65rem 0.5rem; border-bottom: 1px solid #fef3c7;
+  gap: 0.75rem; border-radius: 0.5rem; transition: background 0.15s;
+}
+.breakdown-item:hover { background: rgba(251, 191, 36, 0.06); }
+.breakdown-item:last-child { border-bottom: none; }
+.breakdown-item .num {
+  font-weight: 700; color: #92400e; min-width: 1.8rem; flex-shrink: 0;
+  background: rgba(251, 191, 36, 0.15); border-radius: 50%;
+  width: 1.8rem; height: 1.8rem;
+  display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
+}
+.breakdown-item .name { color: #78350f; flex: 1; font-weight: 500; }
+.breakdown-item .value {
+  color: #b45309; font-weight: 600; text-align: right;
+  flex-shrink: 0; max-width: 60%; font-size: 0.85rem;
+}
+/* දුරකථන තිර: value කොටස දකුණට කැපී නොයන සේ පහළට ගෙන සම්පූර්ණ පළලින් පෙන්වයි */
+.breakdown-item .name { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .breakdown-item { flex-wrap: wrap; }
+  .breakdown-item .value { flex: 1 1 100%; max-width: 100%; min-width: 0; text-align: left; overflow-wrap: anywhere; padding-left: 2.55rem; }
+}
+.dark .breakdown-item { border-bottom-color: #40332b; }
+.dark .breakdown-item .num { color: #fcd34d; background: rgba(252, 211, 77, 0.15); }
+.dark .breakdown-item .name { color: #fde68a; }
+.dark .breakdown-item .value { color: #fbbf24; }
+
+/* ============================================================ */
+/* පදයේ අර්ථය box */
+/* ============================================================ */
+.artha-box {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  white-space: pre-line;
+  line-height: 1.8;
+  font-size: 0.9rem;
+  color: #1d1613;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.dark .artha-box {
+  background: #2b211c;
+  border-color: #40332b;
+  color: #e2e8f0;
+}
+
+/* ============================================================ */
+/* ස්වරූපාර්ථ box */
+/* ============================================================ */
+.svartha-box {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  white-space: pre-line;
+  line-height: 1.8;
+  font-size: 0.9rem;
+  color: #052e16;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.dark .svartha-box {
+  background: #14532d;
+  border-color: #166534;
+  color: #dcfce7;
+}
+
+/* ═══ NEW: විස්තරාත්මක විවරණය box ═══ */
+.artha-vistara-box {
+  background: #faf5ff;
+  border: 1px solid #e9d5ff;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  line-height: 1.8;
+  font-size: 0.9rem;
+  color: #3b0764;
+}
+.dark .artha-vistara-box {
+  background: #2e1065;
+  border-color: #6b21a8;
+  color: #e9d5ff;
+}
+
+/* ═══ NEW: Accordion transition ═══ */
+#artha-vistara-content {
+  transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+}
+#artha-vistara-chevron,
+[id^="av-chevron-"] {
+  transition: transform 0.25s ease;
+}
+
+/* ═══ NEW: Artha Vistara block hover ═══ */
+[id^="av-body-"] {
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.3s ease-out; }
+</style>
+<div data-crumb>
+  <a href="../index.html" class="hover:underline flex items-center gap-1">
+    <i class="fa-solid fa-house text-[10px]"></i> මුල් පිටුව
+  </a>
+  <i class="fa-solid fa-chevron-right text-[10px] text-amber-400"></i>
+  <button onclick="backToSuttantaList()" class="hover:underline font-bold text-amber-900 dark:text-saffron-200">සුත්තන්ත මාතිකා</button>
+  <i id="bc-sep-suttanta" class="fa-solid fa-chevron-right text-[10px] text-amber-400 hidden"></i>
+  <span id="bc-suttanta" class="text-amber-700 dark:text-saffron-400 hidden truncate max-w-[200px]"></span>
+</div>
+  <!-- ============================================================ -->
+  <!-- VIEW 1: සුත්තන්ත ලැයිස්තුව -->
+  <!-- ============================================================ -->
+  <section id="suttanta-view-list" class="space-y-4 fade-in">
+    
+    <!-- බැනරය -->
+    <button onclick="scrollToSuttantaList()" class="w-full text-left bg-gradient-to-br from-maroon-900 to-amber-900 text-amber-50 rounded-2xl p-5 shadow-lg hover:shadow-2xl border border-amber-600/30 relative overflow-hidden transition-all group cursor-pointer">
+      <div class="absolute -right-6 -bottom-6 opacity-10 text-amber-100 text-9xl pointer-events-none">
+        <i class="fa-solid fa-scroll"></i>
+      </div>
+      <span class="inline-block px-3 py-1 bg-saffron-500/20 border border-saffron-400/40 rounded-full text-xs text-saffron-300 font-medium mb-2">
+        අභිධර්ම පිටකය
+      </span>
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex-1 min-w-0">
+          <h2 class="text-xl sm:text-2xl font-bold text-saffron-200 mb-2">සුත්තන්ත මාතිකා (42)</h2>
+          <p class="text-sm text-amber-100/90 leading-relaxed text-justify">
+            සුත්තන්තික මාතිකා පද සහ ස්වරූපාර්ථ, ස්කන්ධ, ආයතන, ධාතු සහ සත්‍ය බෙදීම් විස්තරාත්මකව අධ්‍යයනය කරන්න.
+          </p>
+        </div>
+        <i class="fa-solid fa-arrow-down text-saffron-300 text-2xl group-hover:translate-y-1 transition-transform shrink-0"></i>
+      </div>
+      <div class="mt-3 pt-3 border-t border-saffron-500/30 text-xs text-saffron-300 font-medium flex items-center gap-1.5">
+        <i class="fa-solid fa-hand-pointer"></i> සුත්තන්ත මාතිකා 42 බැලීමට ක්ලික් කරන්න
+      </div>
+    </button>
+
+    <!-- සෙවුම් තීරුව -->
+    <div class="relative">
+      <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-amber-700 dark:text-saffron-400">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      <input type="text" id="suttanta-search" oninput="handleSuttantaSearch(this.value)"
+             placeholder="මාතිකා පදය, ස්වරූපාර්ථ අනුව සොයන්න..."
+             class="w-full pl-10 pr-10 py-3 bg-white dark:bg-slate-800 border border-amber-300 dark:border-slate-700 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 text-sm">
+      <button id="suttanta-search-clear" onclick="clearSuttantaSearch()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- සුත්තන්ත ලැයිස්තුව -->
+    <div id="suttanta-list-container" class="space-y-3"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- VIEW 2: පද විස්තර -->
+  <!-- ============================================================ -->
+  <section id="suttanta-view-pada-detail" class="hidden space-y-4 fade-in">
+    <div class="bg-amber-100/80 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex-1 min-w-0">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-saffron-500 text-maroon-950">සුත්තන්ත මාතිකා</span>
+          <h2 id="suttanta-detail-title" class="text-lg sm:text-xl font-bold text-maroon-900 dark:text-saffron-200 mt-1"></h2>
+          <p id="suttanta-detail-subtitle" class="text-xs text-amber-800 dark:text-saffron-400"></p>
+        </div>
+        <button onclick="backToSuttantaList()" class="shrink-0 text-xs text-amber-900 dark:text-saffron-200 bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-700 px-3 py-1.5 rounded-lg hover:bg-amber-50 dark:hover:bg-slate-800 transition-colors">
+          <i class="fa-solid fa-arrow-left"></i> ලැයිස්තුවට
+        </button>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between">
+      <h3 class="text-sm font-semibold text-amber-900 dark:text-saffron-300">
+        <i class="fa-solid fa-layer-group text-saffron-600"></i> මාතිකා පද තෝරන්න:
+      </h3>
+    </div>
+    <div id="suttanta-pada-tabs-container" class="grid grid-cols-1 gap-2"></div>
+
+    <div id="suttanta-pada-detail-breakdown" class="hidden flex flex-col space-y-4 pt-2 w-full">
+      
+      <!-- ============================================================ -->
+      <!-- තෝරාගත් පදය -->
+      <!-- ============================================================ -->
+      <div class="bg-[#fdf2f2] dark:bg-gradient-to-br dark:from-[#4a1a1c] dark:to-[#2a0a0c] text-slate-900 dark:text-amber-50 p-4 rounded-xl shadow-lg border border-rose-200 dark:border-amber-600/40 w-full">
+        <div class="flex justify-between items-start gap-3">
+          <div class="flex-1 min-w-0">
+            <div class="text-xs text-rose-700 dark:text-saffron-300 font-medium mb-1 flex items-center gap-1.5">
+              <i class="fa-solid fa-bookmark"></i> තෝරාගත් මාතිකා පදය
+            </div>
+            <h3 id="suttanta-pada-name" class="text-lg font-bold text-maroon-900 dark:text-saffron-100"></h3>
+          </div>
+          <button onclick="toggleSuttantaBookmark()" class="text-2xl text-rose-500 dark:text-amber-300 hover:text-rose-700 dark:hover:text-saffron-400 p-1 transition-colors shrink-0" title="සුරකින්න">
+            <i id="suttanta-bookmark-icon" class="fa-regular fa-bookmark"></i>
+          </button>
+        </div>
+        <p id="suttanta-pada-desc" class="text-xs text-slate-600 dark:text-amber-200/90 mt-2 text-justify"></p>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- පදයේ අර්ථය -->
+      <!-- ============================================================ -->
+      <div id="suttanta-pada-artha-section" class="hidden bg-slate-100 dark:bg-gradient-to-br dark:from-slate-800 dark:to-slate-900 text-slate-900 dark:text-slate-100 p-4 rounded-xl shadow-lg border border-slate-300 dark:border-slate-600/40 w-full">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-300 dark:border-slate-500/30">
+          <i class="fa-solid fa-book text-blue-600 dark:text-blue-300"></i>
+          <span class="text-sm font-bold text-slate-800 dark:text-blue-200">පදයේ අර්ථය</span>
+        </div>
+        <div id="suttanta-pada-artha-text" class="artha-box"></div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <!-- ═══ NEW: විස්තරාත්මක විවරණය (Artha Vistara) ═══ -->
+      <!-- ═══════════════════════════════════════════════════════════ -->
+      <div id="suttanta-artha-vistara-section" class="hidden bg-white dark:bg-slate-800 rounded-2xl border border-purple-200 dark:border-purple-700/40 shadow-sm overflow-hidden w-full">
+        <!-- Section header (toggle) -->
+        <button onclick="suttantaToggleArthaVistaraSection()" 
+                class="w-full flex items-center justify-between gap-2 p-4 hover:bg-purple-50 dark:hover:bg-slate-700 transition-colors">
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="w-8 h-8 rounded-lg bg-purple-200 dark:bg-purple-700 text-purple-700 dark:text-purple-100 flex items-center justify-center text-sm shrink-0">
+              <i class="fa-solid fa-magnifying-glass-chart"></i>
+            </span>
+            <span class="text-left min-w-0">
+              <span class="block font-bold text-sm text-maroon-900 dark:text-purple-200 truncate">විස්තරාත්මක විවරණය</span>
+              <span class="block text-[10px] text-purple-700 dark:text-purple-300/80">නිරුක්ති · අභිධෙය්‍ය · සංග්‍රහ · විශේෂ සටහන්</span>
+            </span>
+          </span>
+          <i id="artha-vistara-chevron" class="fa-solid fa-chevron-down text-purple-600 dark:text-purple-300 text-sm transition-transform shrink-0"></i>
+        </button>
+
+        <!-- Section body (dynamic content) -->
+        <div id="artha-vistara-content" class="hidden p-4 pt-0 space-y-3"></div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- ස්වරූපාර්ථ -->
+      <!-- ============================================================ -->
+      <div class="bg-emerald-50 dark:bg-gradient-to-br dark:from-emerald-900 dark:to-green-950 text-slate-900 dark:text-emerald-50 p-4 rounded-xl shadow-lg border border-emerald-200 dark:border-emerald-600/40 w-full">
+        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-emerald-200 dark:border-emerald-500/30">
+          <i class="fa-solid fa-book-bookmark text-emerald-600 dark:text-emerald-300"></i>
+          <span class="text-sm font-bold text-emerald-800 dark:text-emerald-200">ස්වරූපාර්ථ</span>
+        </div>
+        <div id="suttanta-pada-svartha" class="svartha-box"></div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- Tabs -->
+      <!-- ============================================================ -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl border border-amber-200 dark:border-slate-700 shadow-sm overflow-hidden">
+        <div class="flex border-b border-amber-200 dark:border-slate-700 overflow-x-auto hide-scrollbar">
+          <button onclick="switchSuttantaTab('skandha')" id="suttanta-tab-btn-skandha"
+                  class="tab-btn flex-1 min-w-[110px] px-3 py-3 text-xs sm:text-sm font-bold whitespace-nowrap transition-colors border-b-2 border-saffron-600 text-saffron-700 dark:text-saffron-400 bg-saffron-500/10">
+            <i class="fa-solid fa-cubes"></i> ස්කන්ධ
+            <span class="block text-[10px] font-normal opacity-75">(5)</span>
+          </button>
+          <button onclick="switchSuttantaTab('ayatana')" id="suttanta-tab-btn-ayatana"
+                  class="tab-btn flex-1 min-w-[110px] px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border-b-2 border-transparent text-amber-800 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-slate-700">
+            <i class="fa-solid fa-door-open"></i> ආයතන
+            <span class="block text-[10px] font-normal opacity-75">(12)</span>
+          </button>
+          <button onclick="switchSuttantaTab('dhatu')" id="suttanta-tab-btn-dhatu"
+                  class="tab-btn flex-1 min-w-[110px] px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border-b-2 border-transparent text-amber-800 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-slate-700">
+            <i class="fa-solid fa-circle-nodes"></i> ධාතු
+            <span class="block text-[10px] font-normal opacity-75">(18)</span>
+          </button>
+          <button onclick="switchSuttantaTab('sathya')" id="suttanta-tab-btn-sathya"
+                  class="tab-btn flex-1 min-w-[110px] px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border-b-2 border-transparent text-amber-800 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-slate-700">
+            <i class="fa-solid fa-scale-balanced"></i> සත්‍ය
+            <span class="block text-[10px] font-normal opacity-75">(4)</span>
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-5">
+          <!-- ස්කන්ධ -->
+          <div id="suttanta-panel-skandha" class="space-y-3">
+            <div class="flex items-center justify-between bg-amber-50 dark:bg-slate-900 p-3 rounded-lg border border-amber-200 dark:border-slate-700">
+              <span class="font-bold text-amber-900 dark:text-saffron-300 text-sm">
+                <i class="fa-solid fa-cubes text-saffron-600"></i> පරමාර්ථ ධර්ම ස්කන්ධ 5 ට බෙදීම
+              </span>
+              <span id="suttanta-skandha-count" class="bg-saffron-500 text-maroon-950 font-bold px-3 py-0.5 rounded-full text-xs">0</span>
+            </div>
+            <div id="suttanta-skandha-list" class="text-sm"></div>
+          </div>
+
+          <!-- ආයතන -->
+          <div id="suttanta-panel-ayatana" class="hidden space-y-3">
+            <div class="flex items-center justify-between bg-amber-50 dark:bg-slate-900 p-3 rounded-lg border border-amber-200 dark:border-slate-700">
+              <span class="font-bold text-amber-900 dark:text-saffron-300 text-sm">
+                <i class="fa-solid fa-door-open text-saffron-600"></i> පරමාර්ථ ධර්ම ආයතන 12 ට බෙදීම
+              </span>
+              <span id="suttanta-ayatana-count" class="bg-saffron-500 text-maroon-950 font-bold px-3 py-0.5 rounded-full text-xs">0</span>
+            </div>
+            <div id="suttanta-ayatana-list" class="text-sm"></div>
+          </div>
+
+          <!-- ධාතු -->
+          <div id="suttanta-panel-dhatu" class="hidden space-y-3">
+            <div class="flex items-center justify-between bg-amber-50 dark:bg-slate-900 p-3 rounded-lg border border-amber-200 dark:border-slate-700">
+              <span class="font-bold text-amber-900 dark:text-saffron-300 text-sm">
+                <i class="fa-solid fa-circle-nodes text-saffron-600"></i> පරමාර්ථ ධර්ම ධාතු 18 ට බෙදීම
+              </span>
+              <span id="suttanta-dhatu-count" class="bg-saffron-500 text-maroon-950 font-bold px-3 py-0.5 rounded-full text-xs">0</span>
+            </div>
+            <div id="suttanta-dhatu-list" class="text-sm"></div>
+          </div>
+
+          <!-- සත්‍ය -->
+          <div id="suttanta-panel-sathya" class="hidden space-y-3">
+            <div class="flex items-center justify-between bg-amber-50 dark:bg-slate-900 p-3 rounded-lg border border-amber-200 dark:border-slate-700">
+              <span class="font-bold text-amber-900 dark:text-saffron-300 text-sm">
+                <i class="fa-solid fa-scale-balanced text-saffron-600"></i> චතුරාර්ය සත්‍යය
+              </span>
+              <span id="suttanta-sathya-count" class="bg-saffron-500 text-maroon-950 font-bold px-3 py-0.5 rounded-full text-xs">0</span>
+            </div>
+            <div id="suttanta-sathya-list" class="text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- දුක මුක්ත ධර්ම -->
+      <!-- ============================================================ -->
+      <div id="suttanta-mukta-section" class="hidden bg-purple-50 dark:bg-gradient-to-br dark:from-purple-900 dark:to-indigo-950 border border-purple-200 dark:border-purple-600/40 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center gap-2 mb-3 border-b border-purple-200 dark:border-purple-500/30 pb-2">
+          <span class="w-9 h-9 rounded-xl bg-purple-200 dark:bg-purple-700 text-purple-700 dark:text-purple-100 flex items-center justify-center text-sm shrink-0">
+            <i class="fa-solid fa-circle-notch"></i>
+          </span>
+          <div>
+            <h3 class="font-bold text-sm text-purple-900 dark:text-purple-200">දුක මුක්ත ධර්ම</h3>
+            <p class="text-[10px] text-purple-700 dark:text-purple-300/80">මෙම දුකයට ඇතුළත් නොවන ධර්ම</p>
+          </div>
+        </div>
+        <p id="suttanta-mukta-content" class="text-xs text-purple-900 dark:text-purple-100 leading-relaxed whitespace-pre-line text-justify"></p>
+      </div>
+
+      <!-- ✅ පෙර / ඊළඟ (නවීන පිටු-සංචාලනය) -->
+      <nav class="mx-pager" aria-label="දුකය අතර යාම">
+        <button type="button" id="suttanta-prev-btn" onclick="goToPrevSuttanta()" class="mx-pager__btn mx-pager__btn--prev">
+          <span class="mx-pager__dir"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> පෙර දුකය</span>
+          <span class="mx-pager__name"></span>
+        </button>
+        <button type="button" id="suttanta-next-btn" onclick="goToNextSuttanta()" class="mx-pager__btn mx-pager__btn--next">
+          <span class="mx-pager__dir">ඊළඟ දුකය <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          <span class="mx-pager__name"></span>
+        </button>
+      </nav>
+      <div class="mx-pager__links">
+        <button type="button" id="suttanta-list-btn" onclick="backToSuttantaList()" class="mx-pager__link"><i class="fa-solid fa-list" aria-hidden="true"></i><span>සූත්‍රාන්ත දුක ලැයිස්තුව</span></button>
+      </div>
+
+
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- VIEW 3: සුරැකි මාතිකා -->
+  <!-- ============================================================ -->
+  <section id="suttanta-view-bookmarks" class="hidden space-y-4 fade-in">
+    <div class="bg-gradient-to-br from-amber-700 to-maroon-900 text-amber-50 rounded-2xl p-5 shadow-lg border border-amber-600/30">
+      <div class="flex items-center gap-2 mb-2">
+        <i class="fa-solid fa-bookmark text-saffron-300 text-2xl"></i>
+        <h2 class="text-xl font-bold text-saffron-200">සුරැකි මාතිකා</h2>
+      </div>
+      <p class="text-xs text-amber-100/90 text-justify">ඔබ විසින් සුරකිමින් අධ්‍යයනය කරන මාතිකා පද</p>
+    </div>
+    <button onclick="backToSuttantaList()" class="w-full text-xs text-amber-900 dark:text-saffron-200 bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-700 px-3 py-2 rounded-lg hover:bg-amber-50 dark:hover:bg-slate-800 transition-colors">
+      <i class="fa-solid fa-arrow-left"></i> ලැයිස්තුවට
+    </button>
+    <div id="suttanta-bookmarks-container" class="space-y-2"></div>
+  </section>
+</template>
+<!-- /view:suttanta -->
+
+<script src="../assets/js/pages/matika.js"></script>
+<script src="../assets/js/pali-script.js" defer></script>
+<script src="../assets/js/pali-pela.js" defer></script>
+<script src="../assets/js/i18n.js" defer></script>
+<script src="../assets/js/matika-ui.js" defer></script>
+<script src="../assets/js/sw-update.js" defer></script>
+<script src="../assets/js/updates-notice.js" defer></script>
+</body>
+</html>

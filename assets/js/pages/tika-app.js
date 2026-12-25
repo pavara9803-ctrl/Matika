@@ -1,7 +1,7 @@
 // ============================================================
 // tika-app.js
 // තික මාතිකා යෙදුම් logic
-// tika-matika.html සමඟ භාවිත කිරීමට
+// matika/index.html?v=tika සමඟ භාවිත කිරීමට
 // ============================================================
 
 // ============================================================
@@ -46,9 +46,8 @@ function mxTikaSync() {
   __tikaSyncKey = key;
   for (var i = 0; i < __tikaOrig.length; i++) tikaFullData[i] = en ? mxDeepTr(__tikaOrig[i]) : __tikaOrig[i];
 }
-document.addEventListener('DOMContentLoaded', function() {
-  if (!window.MX_I18N) return;
-  MX_I18N.onChange(function() {
+// භාෂාව මාරු වූ විට (assets/js/pages/matika.js මගින්)
+function relangTika() {
     mxTikaSync();
     var det = document.getElementById('tika-view-pada-detail');
     if (det && !det.classList.contains('hidden')) {
@@ -57,8 +56,7 @@ document.addEventListener('DOMContentLoaded', function() {
       var t0 = tikaFullData[currentTikaIndex], te = document.getElementById('tika-detail-title');
       if (te && t0) te.innerText = t0.title || te.innerText;
     } else if (typeof renderTikaList === 'function') { try { renderTikaList(); } catch (e) {} }
-  });
-});
+}
 
 // ============================================================
 // VIEW MANAGEMENT
@@ -1175,31 +1173,6 @@ function renderSpecialNotes(data) {
 }
 
 // ============================================================
-// THEME TOGGLE
-// ============================================================
-function toggleDarkMode() {
-  var html = document.documentElement;
-  var icon = document.getElementById('theme-toggle-icon');
-  if (html.classList.contains('dark')) {
-    html.classList.remove('dark');
-    localStorage.setItem('abhidhamma_theme', 'light');
-    if (icon) icon.className = 'fa-solid fa-moon text-lg';
-  } else {
-    html.classList.add('dark');
-    localStorage.setItem('abhidhamma_theme', 'dark');
-    if (icon) icon.className = 'fa-solid fa-sun text-lg';
-  }
-}
-
-// Theme initialize
-if (localStorage.getItem('abhidhamma_theme') === 'dark' ||
-    (!localStorage.getItem('abhidhamma_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-  document.documentElement.classList.add('dark');
-  var themeIcon = document.getElementById('theme-toggle-icon');
-  if (themeIcon) themeIcon.className = 'fa-solid fa-sun text-lg';
-}
-
-// ============================================================
 // INIT
 // ============================================================
 function initTikaApp() {
@@ -1226,7 +1199,7 @@ function initTikaApp() {
   openTikaFromUrl();
 }
 
-// ═══ සබැඳි (deep link): ?t=<ත්‍රිකය 0 සිට>&p=<පදය 0 සිට>&open=<nirukthi|abhidheya|sangraha|vishesha> ═══
+// ═══ සබැඳි (deep link): ?v=tika&t=<ත්‍රිකය 0 සිට>&p=<පදය 0 සිට>&open=<nirukthi|abhidheya|sangraha|vishesha> ═══
 // "නිවැරදි කළ කරුණු" පිටුවෙන් අදාළ පදයට කෙලින්ම පැමිණීමට භාවිත වේ.
 function openTikaFromUrl() {
   var q;
@@ -1252,11 +1225,4 @@ function openTikaFromUrl() {
       }, 150);
     }
   } catch (err) { console.error('[tika-app] deep link', err); }
-}
-
-// DOMContentLoaded event එකේදී යෙදුම initialize කරන්න
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initTikaApp);
-} else {
-  initTikaApp();
 }

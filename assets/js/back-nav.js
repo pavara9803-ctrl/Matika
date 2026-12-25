@@ -81,6 +81,17 @@
   var api = {
     // පිටුව තුළම වෙනත් කොටසකට යන විට (pages/paramattha.js): විවෘත overlay අමතක කර, අප එක් කළ entries ගණන ලබා දෙයි
     leave: function () { var n = have; clearTimeout(cleanTimer); cleanTimer = null; overlays.length = 0; viewBack = null; have = 0; return n; },
+    /* leave() මෙන්ම, නමුත් අප එක් කළ entries ඉවත් කර (all: සියල්ල; නැතිනම් එකක් ඉතිරි කර) ඉන්පසු cb(ඉතිරි ගණන) — pages/matika.js */
+    leaveTo: function (all, cb) {
+      var n = api.leave(), back = all ? n : n - 1, t = null;
+      if (back <= 0) { cb(n); return; }
+      var done = function () { window.removeEventListener('popstate', done); clearTimeout(t); cb(n - back); };
+      window.addEventListener('popstate', done);
+      t = setTimeout(done, 700);
+      history.go(-back);
+    },
+    current: function () { return viewBack; },
+    wire: function () { wireViews(); },               // පසුව පූරණය වූ කොටස් (pages/matika.js)
     view: function (fn) { viewBack = fn || null; sync(); },
     add: function (fn) { if (typeof fn === 'function' && overlays.indexOf(fn) < 0) { overlays.push(fn); sync(); } },
     remove: function (fn) { var i = overlays.indexOf(fn); if (i >= 0) { overlays.splice(i, 1); sync(); } }
@@ -118,13 +129,14 @@
   // සෑම පිටුවකම "view එක පෙන්වන" ශ්‍රිතය wrap කර, root නොවන view එකකදී Back ශ්‍රිතය ලියාපදිංචි කරයි.
   function wrap(showName, backOf) {
     var orig = window[showName];
-    if (typeof orig !== 'function') return;
-    window[showName] = function (id) {
+    if (typeof orig !== 'function' || orig.__mxb) return;
+    var w = function (id) {
       var r = orig.apply(this, arguments);
       var name = backOf(id);
       api.view(name ? function () { if (typeof window[name] === 'function') window[name](); } : null);
       return r;
     };
+    w.__mxb = true; window[showName] = w;
   }
 
   function wireViews() {

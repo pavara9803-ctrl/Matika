@@ -368,7 +368,7 @@
     var a = ev.target.closest('a.sr-item'); if (!a) return;
     var newTab = ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button;
     if (newTab) return;
-    if ((!a.search || /^\?(g=\d+|v=\w+)$/.test(a.search)) && (!a.hash || /^#sec-/.test(a.hash))) {
+    if ((!a.search || /^\?v=\w+(&g=\d+)?$/.test(a.search)) && (!a.hash || /^#sec-/.test(a.hash))) {
       try { sessionStorage.setItem(HIT, JSON.stringify({ p: a.pathname, n: a.getAttribute('data-n'), n2: a.getAttribute('data-n2'), q: lastQ })); } catch (e) {}
     }
     // එම පිටුවේම වෙනත් කොටසක් නම් බ්‍රව්සරය hash එක පමණක් මාරු කරයි; පිටුව නැවත පූරණය කළ විට පමණක් එය විවෘත වේ

@@ -12,12 +12,9 @@
 ├── vercel.json           පැරණි URL → නව URL යොමු කිරීම් (redirects)
 ├── google…html, .well-known/   Google / Android සත්‍යාපන ගොනු
 │
-├── matika/               මාතිකා පිටු
-│   ├── sabbattika.html   සබ්බත්තික මාතිකා
-│   ├── tika-matika.html  තික මාතිකා
-│   ├── duka-matika.html  දුක මාතිකා
-│   └── suttanta-matika.html සුත්තන්ත මාතිකා
-│
+├── matika/
+│   ├── index.html        මාතිකා පිටුව (කොටස් 4: ?v=sabbattika | tika | duka | suttanta)
+│   └── *-matika.html, sabbattika.html   පැරණි ලිපින (index.html වෙත යොමු කරයි)
 ├── paramattha/           සතර පරමාර්ථ පිටු
 │   ├── index.html        සතර පරමාර්ථ (සාරාංශය)
 │   ├── citta.html        චිත්ත

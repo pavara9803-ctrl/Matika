@@ -19,25 +19,25 @@
 
   <!-- සබ්බත්තික මාතිකා -->
   <url>
-    <loc>https://matika-snowy.vercel.app/matika/sabbattika.html</loc>
+    <loc>https://matika-snowy.vercel.app/matika/index.html?v=sabbattika</loc>
     <priority>0.80</priority>
   </url>
 
   <!-- තික මාතිකා -->
   <url>
-    <loc>https://matika-snowy.vercel.app/matika/tika-matika.html</loc>
+    <loc>https://matika-snowy.vercel.app/matika/index.html?v=tika</loc>
     <priority>0.80</priority>
   </url>
 
   <!-- දුක මාතිකා -->
   <url>
-    <loc>https://matika-snowy.vercel.app/matika/duka-matika.html</loc>
+    <loc>https://matika-snowy.vercel.app/matika/index.html?v=duka</loc>
     <priority>0.80</priority>
   </url>
 
   <!-- සුත්තන්ත මාතිකා -->
   <url>
-    <loc>https://matika-snowy.vercel.app/matika/suttanta-matika.html</loc>
+    <loc>https://matika-snowy.vercel.app/matika/index.html?v=suttanta</loc>
     <priority>0.80</priority>
   </url>
 

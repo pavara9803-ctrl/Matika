@@ -349,5 +349,5 @@
       load(bk).then(function (d) { if (host.dataset.key === key) render(host, key, d, bk); }, function () {});
     });
   });
-  window.MXPaliPela = { load: load, mount: mount };
+  window.MXPaliPela = { load: load, mount: mount, boot: boot };
 })();

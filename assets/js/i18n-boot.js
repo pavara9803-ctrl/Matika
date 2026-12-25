@@ -38,10 +38,10 @@
     if (/\/paramattha\//.test(p)) out.push('en-paramattha.js', 'en-paramattha2.js', 'en-paramattha3.js', 'en-paramattha4.js');
     if (/\/paramattha\/(index\.html)?$/.test(p)) out.push('en-nibbana.js', 'en-vithi.js');
     if (/\/matika\//.test(p)) out.push('en-matika.js', 'en-pali.js');
-    if (/\/sabbattika\.html/.test(p)) out.push('en-sabbattika.js');
-    if (/\/tika-matika\.html/.test(p)) out.push('en-tika.js');
-    if (/\/duka-matika\.html/.test(p)) out.push('en-duka.js');
-    if (/\/suttanta-matika\.html/.test(p)) out.push('en-suttanta.js');
+    if (/\/matika\/(index\.html)?$/.test(p)) {        /* එකම පිටුවේ කොටස් (pages/matika.js) — දැනට අවශ්‍ය කොටසේ පමණි */
+      var v = window.MATIKA_NEXT || (/[?&]v=(tika|duka|suttanta)\b/.exec(location.search) || [])[1] || 'sabbattika';
+      out.push('en-' + v + '.js');
+    }
     if (lang !== 'en' && lang !== 'si') {
       var ok = AVAILABLE[lang] || [];
       out.slice().forEach(function (f) {
