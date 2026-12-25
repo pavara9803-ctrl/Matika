@@ -1037,8 +1037,7 @@
 :root.dark .hs-panel .ca-chip[aria-pressed="true"] { background:#fbbf24; border-color:#fbbf24; color:#3f0a0c; }
 
 /* ── මුල් පිටුවේ ශීර්ෂය: උස වැඩි, සැරසිලි සහිත සැලසුම ── */
-:root:has(.home-header) { --m-header-h: 61px; }
-:root .home-header > div:first-child { padding-top: 6px; padding-bottom: 8px; }   /* අඩු උස: 61px (පහළ 3px රන් ඉර) */
+:root:has(.home-header) { --m-header-h: 80px; }
 .home-header { position: sticky; background: radial-gradient(120% 140% at 50% 0%, #5a1215 0%, #3f0a0c 55%, #2a0708 100%); border-bottom: 0; box-shadow: 0 6px 18px -8px rgba(0,0,0,.55); }
 .home-header::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, transparent, #b45309 12%, #fcd34d 50%, #b45309 88%, transparent); }
 .home-header::before { content:""; position:absolute; inset:0 0 3px 0; pointer-events:none; opacity:.5;
@@ -1048,7 +1047,7 @@
   background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 3px 12px -4px rgba(0,0,0,.5); transition: box-shadow .15s, border-color .15s; }
 .hs-wrap:focus-within { border-color:#fcd34d; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 4px rgba(252,211,77,.25), 0 3px 14px -4px rgba(0,0,0,.5); }
 .hs-ico { flex:none; width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:linear-gradient(180deg,#fcd34d,#f59e0b); color:#3f0a0c; font-size:13px; }
-.hs-input { flex:1; min-width:0; border:0; outline:0; background:transparent; color:#fef3c7; font:inherit; font-size:16px; line-height:1.5; padding:8px 0; }
+.hs-input { flex:1; min-width:0; border:0; outline:0; background:transparent; color:#fef3c7; font:inherit; font-size:16px; padding:11px 0; }
 @media (min-width: 640px) { .hs-wrap { flex: 0 1 560px; margin: 0 auto; } }   /* tablet / පරිගණක */
 
 /* ============================================================
