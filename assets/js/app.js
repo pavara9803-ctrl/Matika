@@ -13,7 +13,6 @@
   var currentView = 'home';
 
   function initApp() {
-    checkIfInstalled();
     console.log('[App] Initialized');
   }
 
@@ -209,115 +208,12 @@
   }
 
   // ============================================================
-  // PWA INSTALL
-  // ============================================================
-  var deferredInstallPrompt = null;
-  var isAppInstalled = false;
-
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    console.log('[App] Install prompt available');
-    showInstallButton();
-  });
-
-  function showInstallButton() {
-    if (isAppInstalled) return;
-    if (isStandalone()) return;
-    if (isFromPlayStore()) return;
-    var btn = document.getElementById('install-btn');
-    if (btn) btn.classList.remove('hidden');
-    var menuBtn = document.getElementById('menu-install-btn');
-    if (menuBtn) menuBtn.classList.remove('hidden');
-  }
-
-  function hideInstallButton() {
-    var btn = document.getElementById('install-btn');
-    if (btn) btn.classList.add('hidden');
-    var menuBtn = document.getElementById('menu-install-btn');
-    if (menuBtn) menuBtn.classList.add('hidden');
-  }
-
-  function isStandalone() {
-    return window.matchMedia('(display-mode: standalone)').matches ||
-           window.navigator.standalone === true ||
-           document.referrer.includes('android-app://');
-  }
-
-  function isFromPlayStore() {
-    var urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('utm_source') === 'playstore' || urlParams.get('ref') === 'playstore') return true;
-    if (localStorage.getItem('abhidhamma_installed') === 'true') return true;
-    if (document.referrer &&
-        (document.referrer.includes('play.google.com') ||
-         document.referrer.includes('market://'))) return true;
-    return false;
-  }
-
-  window.installApp = function () {
-    if (!deferredInstallPrompt) {
-      showInstallInstructions();
-      return;
-    }
-    deferredInstallPrompt.prompt();
-    deferredInstallPrompt.userChoice.then(function (choiceResult) {
-      if (choiceResult.outcome === 'accepted') {
-        isAppInstalled = true;
-        localStorage.setItem('abhidhamma_installed', 'true');
-        hideInstallButton();
-        showShareToast('✅ යෙදුම සාර්ථකව install කරන ලදී!', 'success');
-      }
-      deferredInstallPrompt = null;
-    });
-  };
-
-  function showInstallInstructions() {
-    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    var isAndroid = /android/i.test(navigator.userAgent);
-    var message = '';
-    if (isIOS) {
-      message = '📱 iOS උපාංගයේ install කිරීමට:\n\n1. Safari browser එකේ පහළ ඇති Share බොත්තම ඔබන්න\n2. "Add to Home Screen" තෝරන්න\n3. "Add" ඔබන්න';
-    } else if (isAndroid) {
-      message = '📱 Android උපාංගයේ install කිරීමට:\n\n1. Chrome browser එකේ ඉහළ දකුණේ ඇති ⋮ මෙනුව ඔබන්න\n2. "Install app" හෝ "Add to Home screen" තෝරන්න\n3. "Install" ඔබන්න';
-    } else {
-      message = '💻 Desktop එකේ install කිරීමට:\n\n1. Browser එකේ address bar එකේ ඇති install icon එක ඔබන්න\n2. හෝ browser මෙනුවෙන් "Install" තෝරන්න';
-    }
-    alert(message);
-  }
-
-  window.addEventListener('appinstalled', function () {
-    isAppInstalled = true;
-    localStorage.setItem('abhidhamma_installed', 'true');
-    hideInstallButton();
-    deferredInstallPrompt = null;
-    var menu = document.getElementById('custom-menu');
-    if (menu) menu.classList.add('hidden');
-  });
-
-  function checkIfInstalled() {
-    if (isStandalone() || isFromPlayStore() || localStorage.getItem('abhidhamma_installed') === 'true') {
-      isAppInstalled = true;
-      hideInstallButton();
-      return true;
-    }
-    return false;
-  }
-
-  window.matchMedia('(display-mode: standalone)').addEventListener('change', function (e) {
-    if (e.matches) {
-      isAppInstalled = true;
-      hideInstallButton();
-    }
-  });
-
-  // ============================================================
   // MENU ACTIONS
   // ============================================================
   window.menuAction = function (action) {
     var menu = document.getElementById('custom-menu');
     if (menu) menu.classList.add('hidden');
     switch (action) {
-      case 'install': window.installApp(); break;
       case 'rate': openRateCard(); break;
       case 'share': shareThisApp(); break;
       case 'about': window.location.href = 'about.html'; break;

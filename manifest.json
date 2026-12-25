@@ -165,35 +165,35 @@
   "screenshots": [
     {
       "src": "./assets/screenshots/screenshot1.png",
-      "sizes": "1080x1920",
+      "sizes": "2136x3200",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "මුල් පිටුව - ජංගම දුරකථනය"
     },
     {
       "src": "./assets/screenshots/screenshot2.png",
-      "sizes": "1080x1920",
+      "sizes": "2136x3200",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "තික මාතිකා - ජංගම දුරකථනය"
     },
     {
       "src": "./assets/screenshots/screenshot3.png",
-      "sizes": "1080x1920",
+      "sizes": "2136x3200",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "දුක මාතිකා - ජංගම දුරකථනය"
     },
     {
       "src": "./assets/screenshots/screenshot4.png",
-      "sizes": "1080x1920",
+      "sizes": "2136x3200",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "සුත්තන්ත මාතිකා - ජංගම දුරකථනය"
     },
     {
       "src": "./assets/screenshots/screenshot5.png",
-      "sizes": "1080x1920",
+      "sizes": "2136x3200",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "රූප විභාගය - ජංගම දුරකථනය"
