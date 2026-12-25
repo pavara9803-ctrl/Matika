@@ -82,6 +82,29 @@
   panel.addEventListener('transitionend', place);
   new MutationObserver(place).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
 
+  /* ── පරමාර්ථ මාරුව (.pm-sw): දුරකථන තිරවලදී “පටුන” බොත්තමක් — එබූ විට ලැයිස්තුව පහළට විවෘත වේ (paramattha.css) ── */
+  document.addEventListener('DOMContentLoaded', function () {
+    var sw = document.querySelector('nav.pm-sw');
+    if (!sw) return;
+    sw.id = sw.id || 'pm-sw';
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pm-toc';
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', sw.id);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
+      '<span>පටුන</span><svg class="pm-toc__caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    sw.parentNode.insertBefore(b, sw);
+    function set(open) { sw.classList.toggle('is-open', open); b.setAttribute('aria-expanded', String(open)); }
+    b.addEventListener('click', function () { set(!sw.classList.contains('is-open')); });
+    sw.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (!a) return;
+      if (a.classList.contains('is-cur') && b.offsetParent) e.preventDefault();   /* දැනට සිටින පිටුව — ලැයිස්තුව වැසීම පමණයි */
+      set(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sw.classList.contains('is-open')) { set(false); b.focus(); }
+    });
+  });
+
   /* ── සැකසුම් මෙනුවේ ක්‍රියා (මුල් පිටුවේ app.js නොමැති පිටු සඳහා) ── */
   if (typeof window.toggleMenu !== 'function') {
     window.toggleMenu = function () { var m = document.getElementById('custom-menu'); if (m) m.classList.toggle('hidden'); };

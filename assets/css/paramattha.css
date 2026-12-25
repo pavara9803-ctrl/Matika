@@ -438,7 +438,21 @@ body > header > div > div:nth-child(2) { flex-shrink: 1; }
 .pm-next { margin-top: 36px; }
 a.mx-pager__btn { text-decoration: none; }
 a.mx-pager__link { color: var(--m-ink-soft); }
-@media (max-width: 520px) { .pm-sw__a { padding: 6px 10px; } .pm-sw__nm { font-size: 13.5px; } }
+/* දුරකථන තිර: “පටුන” බොත්තම + පහළට විවෘත වන ලැයිස්තුව (site-header.js) */
+.pm-toc { display: none; }
+@media (max-width: 640px) {
+  .pm-toc { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 14px; margin: 0 0 8px; border: 1px solid var(--m-rule); border-radius: 14px; background: var(--ca-panel); color: var(--m-lacquer); font: inherit; font-size: 1.0625rem; font-weight: 700; text-align: left; cursor: pointer; }
+  :root.dark .pm-toc { color: #fcd34d; }
+  .pm-toc:focus-visible { outline: 2.5px solid var(--ca-ring); outline-offset: 2px; }
+  .pm-toc svg { width: 22px; height: 22px; flex: none; }
+  .pm-toc__caret { margin-left: auto; transition: transform .15s; }
+  .pm-toc[aria-expanded="true"] .pm-toc__caret { transform: rotate(180deg); }
+  .pm-toc + .pm-sw { display: none; }
+  .pm-toc + .pm-sw.is-open { display: flex; flex-direction: column; margin-bottom: 12px; }
+  .pm-toc + .pm-sw .pm-sw__a { flex: none; flex-direction: row; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 14px; }
+  .pm-toc + .pm-sw .pm-sw__nm { font-size: 1.0625rem; }
+  .pm-toc + .pm-sw .pm-sw__ct { font-size: .9375rem; white-space: nowrap; }
+}
 
 /* ශීර්ෂ + කොටස් තීරුව යටට මාතෘකා නොයන ලෙස */
 .ca-sec, .ca-sec .ca-tools { scroll-margin-top: calc(var(--m-header-h, 64px) + 80px); }
