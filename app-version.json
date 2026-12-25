@@ -1,9 +1,9 @@
 {
   "android": {
-    "versionCode": 64,
-    "versionName": "3.0.43",
-    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/android-v3.0.43-code64",
-    "date": "2026-12-20"
+    "versionCode": 65,
+    "versionName": "3.0.44",
+    "page": "https://github.com/pavara9803-ctrl/Matika/releases/tag/android-v3.0.44-code65",
+    "date": "2026-12-25"
   },
   "windows": {
     "version": "1.0.44",
