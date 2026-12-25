@@ -144,7 +144,7 @@
 
   function go(a) {
     var v = viewOf(a.search), url = location.pathname + a.search + a.hash, same = v === cur;
-    var tab = !same && made[v] && a.closest('.pm-sw, .m-topnav');      // පටුන / සංචාලන තීරුව: පෙර සිටි තැනටම
+    var tab = !same && made[v] && a.closest('.pm-sw');      // පටුන: පෙර සිටි තැනටම
     var was = cur && made[cur], menu = document.getElementById('custom-menu');
     if (was) was.back = window.MxBack ? MxBack.current() : null;
     moving = true;
