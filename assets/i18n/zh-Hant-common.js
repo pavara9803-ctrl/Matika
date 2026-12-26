@@ -461,3 +461,11 @@ MX_I18N.add({
  "සාසව දුකය": "有漏二法（Sāsava Duka）",
  "සාසවා ධම්මා": "有漏之法（Sāsavā dhammā）"
 });
+
+MX_I18N.add({
+ "සංයෝජන දුකය": "結二法（Saṃyojana Duka）",
+ "සංයොජනා ධම්මා": "結法（Saṃyojanā dhammā）",
+ "සංයෝජනිය දුකය": "結所繫二法（Saṃyojaniya Duka）",
+ "සංයොජනියා ධම්මා": "結所繫之法（Saṃyojaniyā dhammā）",
+ "නො සංයොජනා ධම්මා": "非結法（No saṃyojanā dhammā）"
+});

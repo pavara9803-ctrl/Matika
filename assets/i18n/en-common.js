@@ -466,3 +466,11 @@ MX_I18N.add({
  "සාසව දුකය": "Sāsava Duka",
  "සාසවා ධම්මා": "Sāsavā dhammā"
 });
+
+MX_I18N.add({
+ "සංයෝජන දුකය": "Saṃyojana Duka",
+ "සංයොජනා ධම්මා": "Saṃyojanā dhammā",
+ "සංයෝජනිය දුකය": "Saṃyojaniya Duka",
+ "සංයොජනියා ධම්මා": "Saṃyojaniyā dhammā",
+ "නො සංයොජනා ධම්මා": "No saṃyojanā dhammā"
+});
