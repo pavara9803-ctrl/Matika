@@ -157,14 +157,18 @@
         if (pin && !(e.target.closest && e.target.closest('.m-rail, .m-sheet'))) { pin = null; markCurrent(); }
       }, { passive: true });
     });
-    /* ගසක ආකෘතිය: උප කොටස් ඇති පේළිවලට ඊතලයක්; වැසූ කාණ්ඩ (folded) පිටුවේ සිටින තාක් මතකයේ රැඳේ */
-    var folded = {};
+    /* ගසක ආකෘතිය: උප කොටස් ඇති පේළිවලට ඊතලයක්. මුලින් පදය පමණක් දිග හැර ඇත; එහි උප කාණ්ඩ (lvl 3) වසා ඇත.
+       පරිශීලකයා වෙනස් කළ කාණ්ඩ (folded) එම පදයේ සිටින තාක් පමණක් රැඳේ */
+    var folded = {}, foldOf = '';
+    function isFolded(it, key) { return key in folded ? folded[key] : it.lvl === 3; }
     function fillOwn(list, items, onPick) {
       var sig = items.map(function (it) { return [it.lvl, it.label, it.sub, it.on].join('|'); }).join('\n');
       list.__items = items; list.__pick = onPick;
       if (list.__sig === sig && list.firstChild) return;      // වෙනසක් නැත්නම් නැවත නොසාදයි (focus / scroll රැකේ)
       var top = list.parentNode.scrollTop, at = $all('a', list).indexOf(document.activeElement), stack = [{ lvl: 0, ol: list }];
       list.innerHTML = ''; list.__sig = sig; list.classList.add('m-tree');
+      var here = items.filter(function (it) { return it.lvl === 1 || it.on; }).map(function (it) { return it.label; }).join('|');
+      if (here !== foldOf) { foldOf = here; folded = {}; }
       items.forEach(function (it, i) {
         while (stack[stack.length - 1].lvl >= it.lvl) stack.pop();
         var up = stack[stack.length - 1];
@@ -176,9 +180,9 @@
         if (kids || it.more) {
           var c = document.createElement('button'); c.type = 'button'; c.className = 'm-tree__c';
           c.setAttribute('aria-label', it.label);
-          var set = function () { var f = it.more || folded[key]; li.classList.toggle('is-folded', !!f); c.setAttribute('aria-expanded', String(!f)); };
+          var set = function () { var f = it.more || isFolded(it, key); li.classList.toggle('is-folded', !!f); c.setAttribute('aria-expanded', String(!f)); };
           set();
-          c.addEventListener('click', function () { if (it.more) { a.click(); return; } folded[key] = !folded[key]; set(); markCurrent(); });
+          c.addEventListener('click', function () { if (it.more) { a.click(); return; } folded[key] = !isFolded(it, key); set(); markCurrent(); });
           row.appendChild(c);
         }
         a.href = '#';
@@ -189,7 +193,7 @@
           e.preventDefault();
           if (list.__pick) list.__pick();
           pin = keyOf(list.__items, i);
-          if (folded[pin]) { folded[pin] = false; list.__sig = null; fillOwn(list, list.__items, list.__pick); }
+          if (li.classList.contains('is-folded') && !it.more) { folded[pin] = false; list.__sig = null; fillOwn(list, list.__items, list.__pick); }
           list.__items[i].go(function (el) { scrollToEl(el); setTimeout(markCurrent, 0); });
         });
         row.appendChild(a); li.appendChild(row); up.ol.appendChild(li);
