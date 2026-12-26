@@ -778,3 +778,9 @@ body { height: auto !important; min-height: 100vh; }
   .r28-div dl > div { grid-template-columns: minmax(0, 1fr); }
   .r28-div dt { justify-content: flex-start; padding: 8px 12px; }
 }
+
+/* වර්ගීකරණ සාරාංශය: “මුළු ගණන” පේළිය වෙනත් පාටකින් */
+.ca-sum .is-total.is-total { background: var(--m-lacquer); border-color: var(--m-lacquer); }
+.ca-sum .is-total.is-total dt, .ca-sum .is-total.is-total dd { color: #fde68a; font-weight: 700; }
+:root.dark .ca-sum .is-total.is-total { background: #fbbf24; border-color: #fbbf24; }
+:root.dark .ca-sum .is-total.is-total dt, :root.dark .ca-sum .is-total.is-total dd { color: #3f0a0c; }

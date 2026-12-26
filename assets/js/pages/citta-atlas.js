@@ -197,7 +197,7 @@
     var s = typeof cittaData !== 'undefined' && cittaData[i]; if (!dlg || !s) return;
     curS = i; curN = 0;
     body.innerHTML = '<h2 class="ca-d__name" id="ca-d-title">' + s.category + '</h2><p class="ca-d__desc">' + s.description + '</p>' +
-      '<dl class="ca-sum">' + s.items.map(function (it) { return '<div><dt>' + it.name + '</dt><dd>' + it.role + '</dd></div>'; }).join('') + '</dl>';
+      '<dl class="ca-sum">' + s.items.map(function (it) { return '<div' + (it.name === 'මුළු ගණන' ? ' class="is-total"' : '') + '><dt>' + it.name + '</dt><dd>' + it.role + '</dd></div>'; }).join('') + '</dl>';
     document.getElementById('ca-prev').disabled = i <= 0;
     document.getElementById('ca-next').disabled = i >= cittaData.length - 1;
     document.getElementById('ca-pos').textContent = (i + 1) + ' / ' + cittaData.length;
