@@ -717,10 +717,9 @@
   }
   #tika-list-container > *, #gochhaka-list > *, #duka-list-container > *, #suttanta-list-container > *,
   #tika-bookmarks-container > *, #duka-bookmarks-container > *, #suttanta-bookmarks-container > * { margin-top: 0 !important; }
-  #tika-pada-tabs-container, #suttanta-pada-tabs-container, #duka-pair-container {
+  #tika-pada-tabs-container, #suttanta-pada-tabs-container {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
   }
-  #duka-pair-container > * { margin-top: 0 !important; }
 }
 
 /* ============================================================

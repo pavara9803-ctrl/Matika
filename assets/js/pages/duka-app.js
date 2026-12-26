@@ -24,7 +24,6 @@ var dukaGochhakaData = [
 
 var dukaState = {
   currentGochhaka: null,
-  currentDukaPair: null,
   currentPada: null,
   currentPadaIndex: 0,
   activeTab: 'skandha',
@@ -71,7 +70,6 @@ function relangDuka() {
     var vis = function(id) { var e = document.getElementById(id); return e && !e.classList.contains('hidden'); };
     try {
       if (vis('duka-view-pada-detail')) openPadaDetail(dukaState.currentPadaIndex);
-      else if (vis('duka-view-pada-pair') && dukaState.currentDukaPair) { var dp = dukaState.currentDukaPair; var dk = getGochhakaDukas(dukaState.currentGochhaka).find(function(d) { return d.number === dp.number; }) || {}; openDukaPair(dp.number, dp.padaIndex1, dp.padaIndex2, dk.name || dp.name, dk.pali || dp.pali); }
       else if (vis('duka-view-duka-list') && dukaState.currentGochhaka) openGochhaka(dukaState.currentGochhaka.id);
       else if (vis('duka-view-bookmarks')) renderDukaBookmarks();
       else renderGochhakaList();
@@ -155,7 +153,7 @@ function openDukaFromUrl() {
 // දර්ශන මාරු කිරීමේ helper
 // ============================================================
 function showDukaView(viewId) {
-  ['duka-view-list', 'duka-view-duka-list', 'duka-view-pada-pair', 'duka-view-pada-detail', 'duka-view-bookmarks'].forEach(function(id) {
+  ['duka-view-list', 'duka-view-duka-list', 'duka-view-pada-detail', 'duka-view-bookmarks'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) {
       if (id === viewId) el.classList.remove('hidden');
@@ -207,7 +205,6 @@ function openDukaDirect(gochhaka, duka, k) {
   var pd = (duka.padas || [])[k] || (duka.padas || [])[0];
   var idx = allPadas.indexOf(pd);
   if (idx < 0) return;
-  openDukaPair(duka.number, allPadas.indexOf((duka.padas || [])[0]), (duka.padas || [])[1] ? allPadas.indexOf(duka.padas[1]) : -1, duka.name, duka.pali || '');
   openPadaDetail(idx);
 }
 
@@ -408,7 +405,6 @@ function renderDukaList(gochhaka) {
 
     var dukaNumber = duka.number || (index + 1);
     var dukaName = duka.name || ('දුක මාතිකා ' + dukaNumber);
-    var dukaPali = duka.pali || '';
     var padas = duka.padas || [];
 
     var pada1 = padas[0] || null;
@@ -417,17 +413,13 @@ function renderDukaList(gochhaka) {
     var card = document.createElement('section');
     card.className = 'tl-card';
 
-    var open = function() {
-      var allPadas = getGochhakaPadas(gochhaka);
-      var idx1 = allPadas.indexOf(pada1);
-      var idx2 = pada2 ? allPadas.indexOf(pada2) : -1;
-      openDukaPair(dukaNumber, idx1, idx2, dukaName, dukaPali);
-    };
+    // දුකය ක්ලික් කළ විට එහි පළමු පදයේ විස්තරයට කෙලින්ම; පද දෙක අතර මාරුව විස්තර පිටුවේම
+    var open = function(pd) { var ix = getGochhakaPadas(gochhaka).indexOf(pd); if (ix > -1) openPadaDetail(ix); };
 
     var head = document.createElement('button');
     head.type = 'button';
     head.className = 'tl-head';
-    head.onclick = open;
+    head.onclick = function() { open(pada1); };
     var num = document.createElement('span'); num.className = 'tl-num'; num.textContent = String(dukaNumber);
     var ttl = document.createElement('span'); ttl.className = 'tl-title'; ttl.textContent = dukaName;
     head.appendChild(num); head.appendChild(ttl);
@@ -440,7 +432,7 @@ function renderDukaList(gochhaka) {
       var li = document.createElement('li');
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'tl-pada';
-      b.onclick = function() { var all = getGochhakaPadas(gochhaka); var ix = all.indexOf(pd); if (ix < 0) { open(); return; } open(); openPadaDetail(ix); };
+      b.onclick = function() { open(pd); };
       var n = document.createElement('span'); n.className = 'tl-pn'; n.textContent = String(k + 1);
       var t = document.createElement('span'); t.className = 'tl-pt'; t.textContent = pd.name;
       var c = document.createElement('i'); c.className = 'fa-solid fa-chevron-right tl-chev'; c.setAttribute('aria-hidden', 'true');
@@ -453,68 +445,7 @@ function renderDukaList(gochhaka) {
 }
 
 // ============================================================
-// 3. දුකයක් click → පද දෙක
-// ============================================================
-function openDukaPair(dukaNumber, padaIndex1, padaIndex2, dukaName, dukaPali) {
-  mxDukaSync();
-  var gochhaka = dukaState.currentGochhaka;
-  if (!gochhaka) return;
-
-  var allPadas = getGochhakaPadas(gochhaka);
-  var pada1 = allPadas[padaIndex1];
-  var pada2 = (padaIndex2 >= 0 && padaIndex2 < allPadas.length) ? allPadas[padaIndex2] : null;
-
-  dukaState.currentDukaPair = {
-    number: dukaNumber,
-    name: dukaName || ('දුක මාතිකා ' + dukaNumber),
-    pali: dukaPali || '',
-    pada1: pada1,
-    pada2: pada2,
-    padaIndex1: padaIndex1,
-    padaIndex2: padaIndex2
-  };
-
-  showDukaView('duka-view-pada-pair');
-
-  document.getElementById('duka-pair-title').innerText = dukaState.currentDukaPair.name;
-  document.getElementById('duka-pair-subtitle').innerText = dukaState.currentDukaPair.pali || (gochhaka.title + ' → දුක මාතිකා ' + dukaNumber);
-
-  renderDukaPair(pada1, pada2);
-
-  if (typeof updateBreadcrumbDuka === 'function') updateBreadcrumbDuka('pada-pair');
-  window.scrollTo(0, 0);
-}
-
-function renderDukaPair(pada1, pada2) {
-  var container = document.getElementById('duka-pair-container');
-  if (!container) return;
-  container.innerHTML = '';
-
-  if (pada1) container.appendChild(createPadaPairCard(pada1, 1, dukaState.currentDukaPair.padaIndex1));
-  if (pada2) container.appendChild(createPadaPairCard(pada2, 2, dukaState.currentDukaPair.padaIndex2));
-}
-
-function createPadaPairCard(pada, number, padaIndex) {
-  var card = document.createElement('div');
-  card.className = 'mx-card mx-card--accent bg-gradient-to-br from-saffron-500/10 to-amber-100/30 dark:from-slate-800 dark:to-slate-800/50 border-2 border-saffron-500/40 rounded-xl p-4 shadow-sm hover:shadow-md cursor-pointer transition-all fade-in';
-  card.onclick = function() { openPadaDetail(padaIndex); };
-
-  card.innerHTML =
-    '<div class="flex items-center justify-between mb-3">' +
-      '<div class="flex items-center gap-2">' +
-        '<span class="w-9 h-9 rounded-full bg-saffron-500 text-maroon-950 font-bold text-sm flex items-center justify-center shrink-0">' + number + '</span>' +
-        '<h3 class="font-bold text-base text-maroon-900 dark:text-saffron-200">' + pada.name + '</h3>' +
-      '</div>' +
-      '<i class="fa-solid fa-chevron-right text-saffron-500"></i>' +
-    '</div>' +
-    '<p class="text-xs text-slate-600 dark:text-slate-300 mb-3">' + (pada.desc || '') + '</p>' +
-    '<div class="text-[10px] text-saffron-600 dark:text-saffron-400 font-bold"><i class="fa-solid fa-hand-pointer"></i> ස්වරූපාර්ථ + ස්කන්ධ/ආයතන/ධාතු/සත්‍ය බැලීමට click කරන්න</div>';
-
-  return card;
-}
-
-// ============================================================
-// 4. පදයක් click → ස්වරූපාර්ථ + බෙදීම්
+// 3. දුකයක් / පදයක් click → ස්වරූපාර්ථ + බෙදීම්
 // ============================================================
 function openPadaDetail(padaIndex) {
   mxDukaSync();
@@ -529,6 +460,7 @@ function openPadaDetail(padaIndex) {
   dukaState.currentPadaIndex = padaIndex;
 
   showDukaView('duka-view-pada-detail');
+  renderDukaDetailHead(gochhaka, pada);
 
   document.getElementById('duka-pada-name').innerText = pada.name;
   document.getElementById('duka-pada-desc').innerText = pada.desc || '';
@@ -623,36 +555,16 @@ function getCurrentPadaPosition(list) {
   return -1;
 }
 
-// "පද දෙකට" ආපසු යන විට නිවැරදි දුකයේ පද දෙක පෙන්වන සේ pair දර්ශනය යාවත්කාලීන කිරීම
-function syncDukaPairForPada(gochhaka, padaIndex) {
-  var allPadas = getGochhakaPadas(gochhaka);
-  var pada = allPadas[padaIndex];
+// විස්තර පිටුවේ ශීර්ෂය: පදය අයත් දුකයේ නම සහ පාළිය
+function renderDukaDetailHead(gochhaka, pada) {
   var dukas = getGochhakaDukas(gochhaka);
-
   for (var i = 0; i < dukas.length; i++) {
     var d = dukas[i];
-    if (d && d.padas && d.padas.indexOf(pada) > -1) {
-      var p1 = d.padas[0];
-      var p2 = d.padas[1] || null;
-      var number = d.number || (i + 1);
-
-      dukaState.currentDukaPair = {
-        number: number,
-        name: d.name || ('දුක මාතිකා ' + number),
-        pali: d.pali || '',
-        pada1: p1,
-        pada2: p2,
-        padaIndex1: allPadas.indexOf(p1),
-        padaIndex2: p2 ? allPadas.indexOf(p2) : -1
-      };
-
-      var t = document.getElementById('duka-pair-title');
-      var st = document.getElementById('duka-pair-subtitle');
-      if (t) t.innerText = dukaState.currentDukaPair.name;
-      if (st) st.innerText = dukaState.currentDukaPair.pali || (gochhaka.title + ' → දුක මාතිකා ' + number);
-      renderDukaPair(p1, p2);
-      return;
-    }
+    if (!d || (d.padas || []).indexOf(pada) < 0) continue;
+    var name = 'දුක මාතිකා ' + (d.number || (i + 1));
+    document.getElementById('duka-detail-title').innerText = d.name || name;
+    document.getElementById('duka-detail-subtitle').innerText = d.pali || (gochhaka.title + ' → ' + name);
+    return;
   }
 }
 
@@ -666,7 +578,6 @@ function goToAdjacentPada(offset) {
 
   var t = list[target];
   dukaState.currentGochhaka = t.gochhaka;
-  syncDukaPairForPada(t.gochhaka, t.padaIndex);
   openPadaDetail(t.padaIndex);
 }
 
@@ -937,28 +848,17 @@ function switchDukaTab(tabName) {
 
 function backToGochhakaList() {
   dukaState.currentGochhaka = null;
-  dukaState.currentDukaPair = null;
   dukaState.currentPada = null;
   showDukaView('duka-view-list');
   if (typeof updateBreadcrumbDuka === 'function') updateBreadcrumbDuka('list');
   window.scrollTo(0, 0);
 }
 
+// පද අතර ගමන් කිරීමේදී හෝ සුරැකි පදයකින් ගොච්ඡකය වෙනස් වී තිබිය හැකි නිසා ලැයිස්තුව නැවත සාදයි
 function backToDukaList() {
   if (!dukaState.currentGochhaka) { backToGochhakaList(); return; }
-  dukaState.currentDukaPair = null;
   dukaState.currentPada = null;
-  showDukaView('duka-view-duka-list');
-  if (typeof updateBreadcrumbDuka === 'function') updateBreadcrumbDuka('duka-list');
-  window.scrollTo(0, 0);
-}
-
-function backToPadaPair() {
-  if (!dukaState.currentDukaPair) { backToDukaList(); return; }
-  dukaState.currentPada = null;
-  showDukaView('duka-view-pada-pair');
-  if (typeof updateBreadcrumbDuka === 'function') updateBreadcrumbDuka('pada-pair');
-  window.scrollTo(0, 0);
+  openGochhaka(dukaState.currentGochhaka.id);
 }
 
 // ============================================================
@@ -1218,8 +1118,6 @@ function updateBreadcrumbDuka(view) {
 
   if (view === 'duka-list' && dukaState.currentGochhaka) {
     text = dukaState.currentGochhaka.title;
-  } else if (view === 'pada-pair' && dukaState.currentDukaPair) {
-    text = dukaState.currentDukaPair.name || dukaState.currentGochhaka.title;
   } else if (view === 'pada-detail' && dukaState.currentPada) {
     text = dukaState.currentGochhaka.title + ' → ' + dukaState.currentPada.name;
   } else if (view === 'bookmarks') {

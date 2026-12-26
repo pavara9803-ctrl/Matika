@@ -143,11 +143,10 @@
     // තික මාතිකා
     wrap('showTikaView', function (id) { return id === 'tika-view-list' ? null : 'backToTikaList'; });
 
-    // දුක මාතිකා: විස්තරය → පද යුගලය → දුක ලැයිස්තුව → ගොච්ඡක ලැයිස්තුව
+    // දුක මාතිකා: විස්තරය → දුක ලැයිස්තුව → ගොච්ඡක ලැයිස්තුව
     wrap('showDukaView', function (id) {
       switch (id) {
-        case 'duka-view-pada-detail': return 'backToPadaPair';
-        case 'duka-view-pada-pair': return 'backToDukaList';
+        case 'duka-view-pada-detail': return 'backToDukaList';
         case 'duka-view-duka-list':
         case 'duka-view-bookmarks': return 'backToGochhakaList';
         default: return null;                                     // duka-view-list
