@@ -1199,6 +1199,80 @@ function initTikaApp() {
   openTikaFromUrl();
 }
 
+// ═══ පරිගණක තිරයේ දකුණු පස දිගු පටුන (matika-ui.js මගින් පෙන්වයි) ═══
+//   ත්‍රිකයේ පද 3 + තෝරාගත් පදයේ කොටස් සියල්ල + පාළිය / අට්ඨකථාව / ටීකා
+var tikaTocBooks = 0;      // 0 = පූරණය කර නැත, 1 = පූරණය වෙමින්, 2 = අවසන්
+function tikaTocItems() {
+  var view = document.getElementById('tika-view-pada-detail');
+  if (!view || !view.getClientRects().length || typeof tikaFullData === 'undefined') return null;
+  mxTikaSync();
+  var tika = tikaFullData[currentTikaIndex], pada = tika && tika.padas && tika.padas[currentPadaIndex];
+  if (!pada) return null;
+  var T = function (s) { return window.MX_I18N && MX_I18N.t ? MX_I18N.t(s) : s; };
+  var $id = function (id) { return document.getElementById(id); };
+  var out = [], P = window.MXPaliPela;
+  function add(lvl, label, el, open, sub) {
+    out.push({ lvl: lvl, label: T(label), sub: sub ? T(sub) : '', el: el, go: function (scroll) { if (open) open(scroll); else scroll(el); } });
+  }
+  add(1, tika.title || tika.name, $id('tika-detail-title'));
+  tika.padas.forEach(function (p, i) {
+    add(2, p.name, i === currentPadaIndex ? $id('tika-pada-name').closest('.p-4') : null, function (scroll) {
+      if (i !== currentPadaIndex) selectTikaPada(i);
+      scroll($id('tika-pada-name').closest('.p-4'));
+    });
+    if (i !== currentPadaIndex) return;
+    out[out.length - 1].on = true;
+    var shown = function (id) { var e = $id(id); return e && !e.classList.contains('hidden') ? e : null; };
+    if (shown('tika-pada-artha-section')) add(3, 'පදයේ අර්ථය', $id('tika-pada-artha-section'));
+    if (shown('tika-artha-vistara-section')) {
+      var sec = $id('tika-artha-vistara-section'), av = pada.arthaVistara || {};
+      var openSec = function () { if ($id('artha-vistara-content').classList.contains('hidden')) toggleArthaVistaraSection(); };
+      add(3, 'විස්තරාත්මක විවරණය', sec, function (scroll) { openSec(); scroll(sec); });
+      [['nirukthi', 'නිරුක්ති විශ්ලේෂණය'], ['abhidheya', 'අභිධෙය්‍යාර්ථ විස්තරය'], ['sangraha', 'සංග්‍රහ විස්තරය'], ['vishesha', 'විශේෂ සටහන්']].forEach(function (k) {
+        var b = $id('av-body-' + k[0]); if (!av[k[0]] || !b) return;
+        add(4, k[1], b.parentNode, function (scroll) {
+          openSec(); if (!arthaVistaraOpenState[k[0]]) toggleArthaVistaraBlock(k[0]);
+          scroll($id('av-body-' + k[0]).parentNode);
+        });
+      });
+    }
+    add(3, 'ස්වරූපාර්ථ', $id('tika-pada-svartha').parentNode);
+    [['skandha', 'ස්කන්ධ'], ['ayatana', 'ආයතන'], ['dhatu', 'ධාතු'], ['sathya', 'සත්‍ය']].forEach(function (k) {
+      add(3, k[1], shown('tika-panel-' + k[0]) && $id('tika-tab-btn-' + k[0]), function (scroll) { switchTikaTab(k[0]); scroll($id('tika-tab-btn-' + k[0])); });
+    });
+    var host = $id('tika-pali-pela');
+    if (P && host && !host.hidden) {
+      var key = 't:' + currentTikaIndex + ',' + currentPadaIndex, isOpen = host.dataset.open === '1';
+      var onTab = host.querySelector('.pp-tab.is-on'), tabW = onTab && onTab.dataset.w;
+      P.order.forEach(function (b) {
+        var parts = P.partsOf(b, key); if (parts && !parts.length) return;      // මෙම පදයට විවරණයක් නැති ග්‍රන්ථ
+        var cur = isOpen ? host.dataset.book === b : b === 'pali';
+        add(3, P.books[b].t, cur ? host : null, function (scroll) { P.openAt('tika-pali-pela', b, parts && parts[0].w, scroll); }, P.books[b].s);
+        (parts || []).forEach(function (x) {
+          add(4, x.t, isOpen && cur && tabW === x.w ? host.querySelector('.pp-tabs') : null, function (scroll) {
+            P.openAt('tika-pali-pela', b, x.w, function (h) { scroll(h.querySelector('.pp-tabs')); });
+          });
+        });
+      });
+      // පදයට ඇති කොටස් දැන ගැනීමට ග්‍රන්ථ පූරණය (පිටුව පෙනීමෙන් පසු, එක් වරක් පමණි)
+      if (!tikaTocBooks) {
+        tikaTocBooks = 1;
+        setTimeout(function () {
+          Promise.all(P.order.map(function (b) { return P.load(b).catch(function () {}); })).then(function () {
+            tikaTocBooks = 2; document.dispatchEvent(new CustomEvent('mx-toc-refresh'));
+          });
+        }, 400);
+      }
+    }
+    if (shown('tika-mukta-section')) add(3, 'ත්‍රික මුක්ත ධර්ම', $id('tika-mukta-section'));
+    if (shown('maggarammana-extras')) [].forEach.call($id('maggarammana-extras').children, function (s) {
+      var h = s.querySelector('h3'); if (h && !s.classList.contains('hidden')) add(3, h.textContent.replace(/\s+/g, ' ').trim(), s);
+    });
+  });
+  return out;
+}
+window.MX_TOC_ITEMS = tikaTocItems;
+
 // ═══ සබැඳි (deep link): ?v=tika&t=<ත්‍රිකය 0 සිට>&p=<පදය 0 සිට>&open=<nirukthi|abhidheya|sangraha|vishesha> ═══
 // "නිවැරදි කළ කරුණු" පිටුවෙන් අදාළ පදයට කෙලින්ම පැමිණීමට භාවිත වේ.
 function openTikaFromUrl() {
