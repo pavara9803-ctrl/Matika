@@ -862,3 +862,18 @@ body { height: auto !important; min-height: 100vh; }
   .vgm-v > .vgm-steps::before { left: 27px; }
   .vgm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* පරිගණක තිරය: වීථි සටහන් සම්පූර්ණ පළලට, විශාල අකුරින් */
+@media (min-width: 1024px) {
+  .vg-h { font-size: 17px; padding: 10px 14px; }
+  table.vg-t:not(.vg-leg) { width: 100%; table-layout: fixed; margin: 0; border-style: hidden; }
+  table.vg-t:not(.vg-leg) td, table.vg-t:not(.vg-leg) th { min-width: 0; height: 52px; padding: 4px 2px; font-size: 20px; font-weight: 700; line-height: 1.35; vertical-align: middle; }
+  table.vg-t:not(.vg-leg) thead td, table.vg-t:not(.vg-leg) thead th { height: 34px; }
+  table.vg-t:not(.vg-leg) .vg-o { height: 26px; font-size: 12px !important; letter-spacing: 0; }
+  table.vg-t:not(.vg-leg) .vg-n { font-size: 16px; font-weight: 600; }
+  table.vg-t:not(.vg-leg) .vg-l { font-size: 15px; }
+  /* පැහැදිලි කිරීමේ පුළුල් කොටුවක් ඇති සටහන්: එහි වචන නොකැඩෙන සේ තීරු පළල */
+  table.vg-t.has-sp:not(.vg-leg) { table-layout: auto; }
+  table.vg-t.has-sp:not(.vg-leg) td { min-width: 36px; }
+  table.vg-t.has-sp:not(.vg-leg) .vg-sp { width: 12%; white-space: normal; overflow-wrap: normal; font-size: 13.5px; font-weight: 600; padding: 6px; }
+}
