@@ -474,3 +474,15 @@ MX_I18N.add({
  "සංයොජනියා ධම්මා": "Saṃyojaniyā dhammā",
  "නො සංයොජනා ධම්මා": "No saṃyojanā dhammā"
 });
+
+MX_I18N.add({
+ "ගන්ථ සම්පයුත්ත දුකය": "Gantha Sampayutta Duka",
+ "ගන්ථසම්පයුත්තා ධම්මා": "Ganthasampayuttā dhammā",
+ "ගන්ථ ගන්ථසම්පයුත්ත දුකය": "Gantha Ganthasampayutta Duka",
+ "ගන්ථා චෙව ධම්මා ගන්ථසම්පයුත්තා ච": "Ganthā ceva dhammā ganthasampayuttā ca",
+ "ගන්ථවිප්පයුත්ත ගන්ථනිය දුකය": "Ganthavippayutta Ganthaniya Duka",
+ "ගන්ථනිය දුකය": "Ganthaniya Duka",
+ "ගන්ථනියා ධම්මා": "Ganthaniyā dhammā",
+ "ගන්ථ දුකය": "Gantha Duka",
+ "නො ගන්ථා ධම්මා": "No ganthā dhammā"
+});
