@@ -84,7 +84,7 @@
     return h;
   }
 
-  PMAtlas.create({ items: items, bands: BANDS, pickers: PICKERS, unit: 'රූප', hash: 'r', detail: detail, onReady: buildReading });
+  PMAtlas.create({ items: items, bands: BANDS, pickers: PICKERS, unit: 'රූප', hash: 'r', mapClass: 'ca-map--cet ca-map--rupa', detail: detail, onReady: buildReading });
 
   // ---------- කියවීමේ කොටස් ----------
   function buildReading(api) {
