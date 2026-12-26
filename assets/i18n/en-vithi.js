@@ -1394,3 +1394,5 @@ MX_I18N.add({
  "E. මරණාසන්න වීථි": "E. Near-death vīthis",
  "F. රූපවීථි": "F. Rūpa-vīthi"
 }, 'en');
+/* දුරකථන වීථි සටහන් (pages/citta-vithi.js) */
+MX_I18N.add({"පියවරෙන් පියවර": "Step by step", "චක්ඛුවිඤ්ඤාණ": "Eye-consciousness (cakkhuviññāṇa)"}, 'en');

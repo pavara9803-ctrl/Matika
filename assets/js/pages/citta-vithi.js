@@ -6,6 +6,96 @@
    ============================================================ */
 (function () {
   'use strict';
+  /* ---------- දුරකථන: වීථි සටහන් තිරයට සම්පූර්ණයෙන් පෙනෙන සේ ----------
+     පුළුල් වගුව (.vg-tw) වෙනුවට: වීථියේ තීරුව (වර්ණ කොටස්) + සිත් පිළිවෙළින් පියවර ලැයිස්තුව.
+     දත්ත ගන්නේ template එකේ මුල් සිංහල වගුවෙන්ම (පරිවර්තනය i18n මගින්); පෙන්වන්නේ 1024px ට අඩු තිරවල පමණි (CSS) */
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function kind(c) { var m = /(?:^| )vg-(\w+)/.exec(c.className); return m ? m[1] : 'bh'; }
+  function columns(tr) {
+    var o = [];
+    Array.prototype.forEach.call(tr.cells, function (c) { for (var i = 0; i < c.colSpan; i++) o.push(i ? null : c); });
+    return o;
+  }
+  // අනුයාත එකම සිත් එක් කොටසකට: { k, ab, name, n: [චිත්තක්ෂණ අංක], w: තීරු ගණන }
+  function segments(cells, nums, from, names) {
+    var out = [], last = null;
+    for (var i = from; i < cells.length; i++) {
+      var c = cells[i]; if (!c) { if (last) last.w++; continue; }
+      var ab = c.textContent.trim(), k = kind(c), no = nums[i] ? nums[i].textContent.trim() : '';
+      if (!ab) { last = { k: 'none', w: 1, n: [] }; out.push(last); continue; }
+      if (last && last.k === k && last.ab === ab && k !== 'sp') { last.w++; last.n.push(no); continue; }
+      last = { k: k, ab: ab, name: names[ab] || '', n: [no], w: 1 }; out.push(last);
+    }
+    return out;
+  }
+  function bar(segs) {
+    var b = el('div', 'vgm-bar'); b.setAttribute('aria-hidden', 'true');
+    segs.forEach(function (s) {
+      var x = el('span', 'k-' + s.k); x.style.flexGrow = s.w;
+      if (s.k === 'sp') x.textContent = '…';
+      else if (s.k !== 'none') { x.appendChild(el('span', '', s.ab)); if (s.w > 2) x.appendChild(el('small', '', '×' + s.w)); }
+      b.appendChild(x);
+    });
+    return b;
+  }
+  function steps(segs) {
+    var ol = el('ol', 'vgm-steps');
+    segs.forEach(function (s) {
+      if (s.k === 'none') return;
+      var li = el('li', 'k-' + s.k + (s.n.length > 3 ? ' is-long' : ''));
+      li.appendChild(el('span', 'vgm-ab', s.k === 'sp' ? '…' : s.ab));
+      li.appendChild(el('span', 'vgm-nm', s.k === 'sp' ? s.ab : s.name));
+      if (s.k === 'sp') { ol.appendChild(li); return; }
+      var m = el('span', 'vgm-ks');
+      s.n.forEach(function (n) { var q = el('span', 'vgm-k' + (n ? '' : ' is-out')); q.appendChild(el('b', '', n || '–')); q.appendChild(el('i', '', 'ooo')); m.appendChild(q); });
+      li.appendChild(m); ol.appendChild(li);
+    });
+    return ol;
+  }
+  function chart(table, names) {
+    var rows = Array.prototype.slice.call(table.rows), nums = columns(rows[1]), box = el('div', 'vgm');
+    var body = rows.slice(2), many = body.length > 1;
+    if (many) box.className += ' vgm--many';
+    body.forEach(function (tr) {
+      var cells = columns(tr), lab = /(^| )vg-l( |$)/.test(cells[0].className), segs = segments(cells, nums, lab ? 1 : 0, names);
+      if (!many) { box.appendChild(bar(segs)); box.appendChild(steps(segs)); return; }
+      var d = el('details', 'vgm-v'), h = el('summary'), top = el('span', 'vgm-top');
+      top.appendChild(el('b', 'vgm-no', lab ? cells[0].textContent.trim() : ''));
+      top.appendChild(el('span', 'vgm-hint', 'පියවරෙන් පියවර'));
+      h.appendChild(top); h.appendChild(bar(segs));
+      d.appendChild(h); d.appendChild(steps(segs)); box.appendChild(d);
+    });
+    return box;
+  }
+  // තීරු 4ක පෙළ වගු: පේළියකට කාඩ්පතක්
+  function cards(table) {
+    var rows = Array.prototype.slice.call(table.rows), heads = Array.prototype.slice.call(rows[0].cells), box = el('div', 'vgm-cards');
+    rows.slice(1).forEach(function (tr) {
+      var dl = el('dl');
+      Array.prototype.forEach.call(tr.cells, function (c, i) {
+        var r = el('div'); r.appendChild(el('dt', '', heads[i].textContent.trim()));
+        var dd = el('dd'); dd.innerHTML = c.innerHTML; r.appendChild(dd); dl.appendChild(r);
+      });
+      box.appendChild(dl);
+    });
+    return box;
+  }
+  function phoneCharts(sec) {
+    var tpl = document.getElementById('pmv-citta'), src = tpl && tpl.content && tpl.content.querySelector('#sec-vithi'); if (!src) return;
+    var q = 'table.vg-t, table.vt-tbl', a = sec.querySelectorAll(q), b = src.querySelectorAll(q), names = {};
+    if (a.length !== b.length) return;
+    Array.prototype.forEach.call(src.querySelectorAll('.vg-leg tr'), function (tr) { names[tr.cells[0].textContent.trim()] = tr.cells[1].textContent.trim(); });
+    names['ච'] = 'චක්ඛුවිඤ්ඤාණ';
+    Array.prototype.forEach.call(b, function (t, i) {
+      var made = null;
+      if (t.classList.contains('vg-leg') || t.classList.contains('vt-rvt')) return;
+      if (t.classList.contains('vg-t')) made = chart(t, names);
+      else if (t.rows[0].cells.length >= 4) made = cards(t);
+      if (!made) return;
+      var w = a[i].parentNode; w.classList.add('has-vgm'); w.parentNode.insertBefore(made, w.nextSibling);
+    });
+  }
+
   function init() {
     var sec = document.getElementById('sec-vithi'); if (!sec) return;
     var $ = function (s) { return sec.querySelector(s); };
@@ -15,6 +105,8 @@
     var ids = links.map(function (a) { return a.hash.slice(1); });
     // පෙර/ඊළඟ බොත්තම්වල නම්: මුල් සිංහල පාඨය යොදා, පරිවර්තනය i18n මගින්
     var names = links.map(function (a) { return a.querySelector('.vt-tl__t'); });
+
+    phoneCharts(sec);
 
     if (window.innerWidth < 640) groups.forEach(function (d) { d.open = false; });
 
