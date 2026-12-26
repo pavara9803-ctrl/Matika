@@ -748,3 +748,33 @@ body { height: auto !important; min-height: 100vh; }
   .ca-map--rupa .ca-band--ki .ca-sub--n3 { --w: 8; }
   .ca-map--rupa .ca-band--ki .ca-sub--n4 { --w: 18; }
 }
+
+/* “රූප විසි අට (28)” පත්‍රය: 1–28 අංක ලැයිස්තුව, ඉන්පසු බෙදීම් */
+.r28-list, .r28-div { --acc: #8a5a12; --line: rgba(160, 112, 40, .28); --tint: rgba(196, 146, 72, .10); }
+.r28-list .is-ki, .r28-div.is-ki { --acc: #3a4590; --line: rgba(58, 70, 150, .26); --tint: rgba(58, 70, 150, .07); }
+:root.dark .r28-list, :root.dark .r28-div { --acc: #f0c987; --line: rgba(251, 191, 36, .26); --tint: rgba(251, 191, 36, .07); }
+:root.dark .r28-list .is-ki, :root.dark .r28-div.is-ki { --acc: #b9c3f5; --line: rgba(150, 165, 240, .28); --tint: rgba(150, 165, 240, .08); }
+.r28-list { list-style: none; margin: 10px 0 0; padding: 0; columns: 2; column-gap: 18px; }
+.r28-list li { break-inside: avoid; border-bottom: 1px solid var(--m-rule); }
+.r28-row, .r28-chip { font: inherit; color: var(--m-ink); cursor: pointer; display: flex; align-items: center; text-align: left; }
+.r28-row { width: 100%; gap: 10px; min-height: 44px; padding: 5px 4px; border: 0; background: none; font-weight: 600; line-height: 1.4; }
+.r28-row:hover { background: var(--tint); }
+.r28-row:focus-visible, .r28-chip:focus-visible { outline: 2.5px solid var(--ca-ring); outline-offset: -2px; }
+.r28-no { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--acc); color: var(--ca-panel); font-size: 12.5px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.r28-div { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.r28-div__h { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 9px 14px; background: var(--acc); color: var(--ca-panel); font-size: 15.5px; font-weight: 700; }
+.r28-div dl { margin: 0; }
+.r28-div dl > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); }
+.r28-div dl > div + div { border-top: 1px solid var(--line); }
+.r28-div dt { display: flex; justify-content: space-between; gap: 6px; padding: 12px; background: var(--tint); color: var(--acc); font-weight: 700; line-height: 1.5; }
+.r28-div dt b { white-space: nowrap; }
+.r28-div dd { display: flex; flex-wrap: wrap; gap: 7px; align-content: center; margin: 0; padding: 9px 12px; }
+.r28-chip { gap: 6px; min-height: 34px; padding: 3px 11px 3px 4px; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 14px; line-height: 1.35; }
+.r28-chip:hover { border-color: var(--acc); background: var(--tint); }
+.r28-chip .r28-no { width: 25px; height: 25px; font-size: 11.5px; }
+.r28-note { flex: 1 1 100%; margin: 0; font-size: 13px; color: var(--m-ink-soft); text-align: left; }
+@media (max-width: 479px) {
+  .r28-list { columns: 1; }
+  .r28-div dl > div { grid-template-columns: minmax(0, 1fr); }
+  .r28-div dt { justify-content: flex-start; padding: 8px 12px; }
+}
