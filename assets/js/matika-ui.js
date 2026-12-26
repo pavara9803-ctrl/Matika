@@ -157,34 +157,50 @@
         if (pin && !(e.target.closest && e.target.closest('.m-rail, .m-sheet'))) { pin = null; markCurrent(); }
       }, { passive: true });
     });
+    /* ගසක ආකෘතිය: උප කොටස් ඇති පේළිවලට ඊතලයක්; වැසූ කාණ්ඩ (folded) පිටුවේ සිටින තාක් මතකයේ රැඳේ */
+    var folded = {};
     function fillOwn(list, items, onPick) {
       var sig = items.map(function (it) { return [it.lvl, it.label, it.sub, it.on].join('|'); }).join('\n');
       list.__items = items; list.__pick = onPick;
       if (list.__sig === sig && list.firstChild) return;      // වෙනසක් නැත්නම් නැවත නොසාදයි (focus / scroll රැකේ)
-      var top = list.parentNode.scrollTop, at = $all('a', list).indexOf(document.activeElement), n = 0;
-      list.innerHTML = ''; list.__sig = sig;
+      var top = list.parentNode.scrollTop, at = $all('a', list).indexOf(document.activeElement), stack = [{ lvl: 0, ol: list }];
+      list.innerHTML = ''; list.__sig = sig; list.classList.add('m-tree');
       items.forEach(function (it, i) {
-        var li = document.createElement('li'), a = document.createElement('a'), num = document.createElement('span'), txt = document.createElement('span');
+        while (stack[stack.length - 1].lvl >= it.lvl) stack.pop();
+        var up = stack[stack.length - 1];
+        if (!up.ol) { up.ol = document.createElement('ol'); up.li.appendChild(up.ol); }
+        var li = document.createElement('li'), row = document.createElement('div'), a = document.createElement('a'), txt = document.createElement('span');
         li.className = 'lvl-' + it.lvl + (it.on ? ' is-open' : '');
+        row.className = 'm-tree__row';
+        var kids = items[i + 1] && items[i + 1].lvl > it.lvl && it.lvl > 1, key = keyOf(items, i);
+        if (kids || it.more) {
+          var c = document.createElement('button'); c.type = 'button'; c.className = 'm-tree__c';
+          c.setAttribute('aria-label', it.label);
+          var set = function () { var f = it.more || folded[key]; li.classList.toggle('is-folded', !!f); c.setAttribute('aria-expanded', String(!f)); };
+          set();
+          c.addEventListener('click', function () { if (it.more) { a.click(); return; } folded[key] = !folded[key]; set(); markCurrent(); });
+          row.appendChild(c);
+        }
         a.href = '#';
-        num.className = 'm-toc__n'; num.textContent = it.lvl === 2 ? String(++n) : '';
         txt.textContent = it.label;
         if (it.sub) { var sm = document.createElement('small'); sm.textContent = it.sub; txt.appendChild(sm); }
-        a.appendChild(num); a.appendChild(txt);
+        a.appendChild(txt);
         a.addEventListener('click', function (e) {
           e.preventDefault();
           if (list.__pick) list.__pick();
           pin = keyOf(list.__items, i);
+          if (folded[pin]) { folded[pin] = false; list.__sig = null; fillOwn(list, list.__items, list.__pick); }
           list.__items[i].go(function (el) { scrollToEl(el); setTimeout(markCurrent, 0); });
         });
-        li.appendChild(a); list.appendChild(li);
+        row.appendChild(a); li.appendChild(row); up.ol.appendChild(li);
+        stack.push({ lvl: it.lvl, li: li, ol: null });
       });
       list.parentNode.scrollTop = top;
       var f = at >= 0 && $all('a', list)[at]; if (f) f.focus({ preventScroll: true });
     }
     function fill(list, items, onPick) {
       if (items[0] && items[0].go) { fillOwn(list, items, onPick); return; }
-      list.__sig = null;
+      list.__sig = null; list.classList.remove('m-tree');
       list.innerHTML = '';
       var n = 0;
       items.forEach(function (it) {
@@ -227,7 +243,8 @@
       }
       main.style.marginLeft = ''; if (crumb) crumb.style.marginLeft = '';
       var mainW = main.getBoundingClientRect().width;
-      var railW = 272, gap = 36;
+      var gap = 36, railW = 272;
+      if (headings[0].go) railW = Math.max(272, Math.min(344, window.innerWidth - 48 - mainW - gap));
       var left = Math.max(32, Math.floor((window.innerWidth - (mainW + gap + railW)) / 2));
       if (left + mainW + gap + railW > window.innerWidth - 16) { // ඉඩ මදි
         if (railOn) { railOn = false; rail.hidden = true; html.classList.remove('m-has-rail'); }
@@ -289,10 +306,13 @@
         for (var k = 0; k < headings.length; k++) if (keyOf(headings, k) === pin) { cur = k; break; }
       }
       [sheetList, railList].forEach(function (list) {
-        $all('a', list).forEach(function (a, i) { a.classList.toggle('is-current', i === cur); });
+        var as = $all('a', list), on = as[cur];
+        // වැසූ කාණ්ඩයක් තුළ නම් එහි පෙනෙන මව් පේළිය
+        while (on && list.classList.contains('m-tree') && on.closest('.is-folded > ol')) on = on.closest('.is-folded > ol').parentNode.querySelector('a');
+        as.forEach(function (a) { a.classList.toggle('is-current', a === on); });
       });
       if (railOn && cur >= 0) {
-        var a = $all('a', railList)[cur];
+        var a = $('a.is-current', railList);
         if (a) {
           var rr = rail.getBoundingClientRect(), ar = a.getBoundingClientRect();
           if (ar.top < rr.top + 48 || ar.bottom > rr.bottom - 12) rail.scrollTop += (ar.top - rr.top) - rr.height / 2;
