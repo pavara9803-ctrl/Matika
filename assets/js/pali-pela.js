@@ -349,5 +349,19 @@
       load(bk).then(function (d) { if (host.dataset.key === key) render(host, key, d, bk); }, function () {});
     });
   });
-  window.MXPaliPela = { load: load, mount: mount, boot: boot };
+  /* පටුනෙන් (tika-app.js): කාඩ්පත විවෘත කර ග්‍රන්ථයේ අදාළ කොටස පෙන්වයි */
+  function openAt(hostId, book, part, done) {
+    load(book).then(function (d) {
+      var host = document.getElementById(hostId); if (!host || !host.dataset.key) return;
+      host.dataset.open = '1'; if (part) host.dataset.jtab = part;
+      render(host, host.dataset.key, d, book);
+      if (done) done(host);
+    }, function () {});
+  }
+  /* පදයට ඇති කොටස්: [{ w, t }] — ග්‍රන්ථය තවම පූරණය වී නැත්නම් null */
+  function partsOf(book, key) {
+    var B = BOOKS[book], d = window[B.v], e = d && (d.map[key] || {});
+    return d ? B.parts.filter(function (w) { return e[w] && e[w].length; }).map(function (w) { return { w: w, t: book === 'pali' ? KANDA[w].t : CKANDA[w].full }; }) : null;
+  }
+  window.MXPaliPela = { books: BOOKS, order: BOOK_ORDER, openAt: openAt, partsOf: partsOf, load: load, mount: mount, boot: boot };
 })();

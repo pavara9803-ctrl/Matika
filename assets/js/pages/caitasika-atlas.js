@@ -248,12 +248,9 @@
       (f.pali ? '<span class="ca-lr__pali pali-text">' + f.pali + '</span>' : '') + '</dd></div>';
   }
 
-  function openCet(id) {
-    cur = id;
-    var c = LIST[id - 1], lr = LR[id - 1] || {}, m = META[id];
-    var h = '';
-    h += '<p class="ca-d__path">' + m.rasi.name + ' › ' + m.sub.name + '</p>';
-    h += '<h2 class="ca-d__name" id="ca-d-title"><span class="ca-d__no">' + id + '</span>' + c.name + '</h2>';
+  // නමට පසුව එන විස්තරය — මෙහි විස්තර පත්‍රයේ සහ සිත් පිටුවේ (citta-atlas.js) යන දෙකෙහිම භාවිත වේ
+  function cetBody(id) {
+    var c = LIST[id - 1], lr = LR[id - 1] || {}, h = '';
     h += '<p class="ca-d__pali pali-text">' + c.pali + '</p>';
     h += '<p class="ca-d__lak">' + c.lakshana + '</p>';
     h += '<div class="ca-d__facts"><div><span>යෙදෙන සිත්</span><strong>' + (typeof c.yedena === 'number' ? 'සිත් ' + c.yedena : c.yedena) + '</strong></div>' +
@@ -265,6 +262,16 @@
       h += '<dl class="ca-lr">' + lrRow('ලක්ඛණ', lr.lakkhana) + lrRow('රස', lr.rasa) + lrRow('පච්චුපට්ඨාන', lr.paccupatthana) + lrRow('පදට්ඨාන', lr.padatthana) + '</dl>';
       if (lr.notes && lr.notes.length) h += '<ul class="ca-d__notes">' + lr.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>';
     }
+    return h;
+  }
+
+  function openCet(id) {
+    cur = id;
+    var c = LIST[id - 1], m = META[id];
+    var h = '';
+    h += '<p class="ca-d__path">' + m.rasi.name + ' › ' + m.sub.name + '</p>';
+    h += '<h2 class="ca-d__name" id="ca-d-title"><span class="ca-d__no">' + id + '</span>' + c.name + '</h2>';
+    h += cetBody(id);
     body.innerHTML = h;
     $('#ca-prev').hidden = false; $('#ca-next').hidden = false;
     $('#ca-prev').disabled = id <= 1; $('#ca-next').disabled = id >= 52;
@@ -346,7 +353,9 @@
   }
 
   function init() {
-    if (!$('#ca-map')) return;
+    var map = $('#ca-map');
+    if (!map || map.__ready) return;      // සිත් පිටුවෙන් දත්ත සඳහා පමණක් පූරණය වූ විට සිතියමක් නැත
+    map.__ready = true;
     buildMap(); buildPicker(); buildDialog(); buildSections(); paint();
     fromHash();
     document.addEventListener('pm-hash', function () { if (dlg.isConnected) fromHash(); });
@@ -375,6 +384,6 @@
     }
   }
 
-  window.CAITASIKA_ATLAS = { list: LIST, lr: LR, rasi: RASI, meta: META, breakdown: breakdown, cittaGroups: CITTA_GROUPS, openCet: function (id) { openCet(id); } };
+  window.CAITASIKA_ATLAS = { list: LIST, lr: LR, rasi: RASI, meta: META, breakdown: breakdown, cittaGroups: CITTA_GROUPS, openCet: function (id) { openCet(id); }, cittaOf: cittaOf, cetBody: cetBody };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

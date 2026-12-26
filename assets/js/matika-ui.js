@@ -116,7 +116,14 @@
       var r = el.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
     }
+    /* පිටුවම සපයන දිගු පටුන (පරිගණක තිර): window.MX_TOC_ITEMS() → [{ label, sub, lvl, el, go }] හෝ null
+       el = දැනට කියවන තැන හඳුනා ගන්නා කොටස (වසා ඇත්නම් null), go = එබූ විට කොටස විවෘත කර එහි element එක සමඟ callback */
+    function custom() {
+      if (window.innerWidth < 1024 || !window.MX_TOC_ITEMS) return null;
+      try { var l = window.MX_TOC_ITEMS(); return l && l.length ? l : null; } catch (e) { return null; }
+    }
     function collect() {
+      var own = custom(); if (own) return own;
       var all = $all('main h1, main h2, main h3, main h4').filter(function (h) {
         return visible(h) && h.textContent.replace(/\s+/g, ' ').trim().length > 1 &&
           !h.closest('.m-sheet, .m-rail, [role="dialog"], .fixed, a, button');
@@ -135,7 +142,49 @@
       return all.filter(function (h, i) { return levels[i] <= top + 1; })
         .map(function (h) { return { el: h, lvl: +h.tagName[1] === top ? 2 : 3 }; });
     }
+    function scrollToEl(el) {
+      var y = el.getBoundingClientRect().top + window.pageYOffset - stickyH() - 14;
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    /* පටුනෙන් තේරූ පේළිය: පරිශීලකයා අනුචලනය කරන තුරු ඉස්මතුව තබයි (පිටුවේ අග කොටස් ඉහළටම ගෙන යා නොහැකි බැවින්) */
+    var pin = null;
+    function keyOf(items, i) {
+      for (var j = i; j > 0 && items[i].lvl > 3 && items[j].lvl !== 3; j--);
+      return items[i].lvl + '|' + (j !== i ? items[j].label : '') + '|' + items[i].label;
+    }
+    ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (ev) {
+      window.addEventListener(ev, function (e) {
+        if (pin && !(e.target.closest && e.target.closest('.m-rail, .m-sheet'))) { pin = null; markCurrent(); }
+      }, { passive: true });
+    });
+    function fillOwn(list, items, onPick) {
+      var sig = items.map(function (it) { return [it.lvl, it.label, it.sub, it.on].join('|'); }).join('\n');
+      list.__items = items; list.__pick = onPick;
+      if (list.__sig === sig && list.firstChild) return;      // වෙනසක් නැත්නම් නැවත නොසාදයි (focus / scroll රැකේ)
+      var top = list.parentNode.scrollTop, at = $all('a', list).indexOf(document.activeElement), n = 0;
+      list.innerHTML = ''; list.__sig = sig;
+      items.forEach(function (it, i) {
+        var li = document.createElement('li'), a = document.createElement('a'), num = document.createElement('span'), txt = document.createElement('span');
+        li.className = 'lvl-' + it.lvl + (it.on ? ' is-open' : '');
+        a.href = '#';
+        num.className = 'm-toc__n'; num.textContent = it.lvl === 2 ? String(++n) : '';
+        txt.textContent = it.label;
+        if (it.sub) { var sm = document.createElement('small'); sm.textContent = it.sub; txt.appendChild(sm); }
+        a.appendChild(num); a.appendChild(txt);
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (list.__pick) list.__pick();
+          pin = keyOf(list.__items, i);
+          list.__items[i].go(function (el) { scrollToEl(el); setTimeout(markCurrent, 0); });
+        });
+        li.appendChild(a); list.appendChild(li);
+      });
+      list.parentNode.scrollTop = top;
+      var f = at >= 0 && $all('a', list)[at]; if (f) f.focus({ preventScroll: true });
+    }
     function fill(list, items, onPick) {
+      if (items[0] && items[0].go) { fillOwn(list, items, onPick); return; }
+      list.__sig = null;
       list.innerHTML = '';
       var n = 0;
       items.forEach(function (it) {
@@ -232,7 +281,12 @@
       var off = stickyH() + 48;
       var cur = -1;
       for (var i = 0; i < headings.length; i++) {
-        if (headings[i].el.getBoundingClientRect().top <= off) cur = i; else break;
+        var hl = headings[i].el;
+        if (headings[i].go && (!hl || !hl.getClientRects().length)) continue;     // වසා ඇති කොටස්
+        if (hl.getBoundingClientRect().top <= off) cur = i; else break;
+      }
+      if (pin && headings[0] && headings[0].go) {
+        for (var k = 0; k < headings.length; k++) if (keyOf(headings, k) === pin) { cur = k; break; }
       }
       [sheetList, railList].forEach(function (list) {
         $all('a', list).forEach(function (a, i) { a.classList.toggle('is-current', i === cur); });
@@ -275,6 +329,8 @@
       t = setTimeout(function () { refresh(); onScroll(); }, 250);
     });
     mo.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    document.addEventListener('mx-toc-refresh', refresh);
+    document.addEventListener('mx-lang-change', function () { setTimeout(refresh, 60); });
     setTimeout(refresh, 300);
     window.addEventListener('load', function () { setTimeout(function () { setHeaderVar(); refresh(); }, 300); });
   }

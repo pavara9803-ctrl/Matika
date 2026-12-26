@@ -172,10 +172,66 @@
     var h = '<p class="ca-d__path">' + BHUMI[c.bhumi] + ' › ' + (g.title || '') + '</p>';
     h += '<h2 class="ca-d__name" id="ca-d-title"><span class="ca-d__no">' + c.no + '</span>' + c.name + '</h2>';
     h += '<div class="ca-d__grid">' + factsOf(c).map(function (f) { return fact(f[0], f[1]); }).join('') + '</div>';
-    if (c.cet) h += '<a class="ca-d__link" href="index.html?v=caitasika#sit=' + c.cet + '">මේ සිත සමඟ යෙදෙන චෛතසික බලන්න</a>';
+    if (c.cet) h += '<div class="ca-cet" data-cet="' + c.cet + '"><button type="button" class="ca-cet__btn" aria-expanded="false" aria-controls="ca-cet-list"><span>මේ සිත සමඟ යෙදෙන චෛතසික බලන්න</span></button><div class="ca-cet__list" id="ca-cet-list" hidden></div></div>';
     var own = ownText(c);
     if (own) h += '<h3 class="ca-d__h">විස්තරය</h3><div class="ca-d__group ca-d__own">' + own + '</div>';
     return h;
+  }
+
+  // ---------- සිත සමඟ යෙදෙන චෛතසික: විස්තර පත්‍රය තුළම ----------
+  //   සම්ප්‍රයෝග දත්ත caitasika-atlas.js හිම ඇත; පළමු වරට එබූ විට පමණක් පූරණය වේ.
+  var cetOpen = false, cetWait = null;      // cetOpen: පෙර / ඊළඟ සිතට යන විටත් විවෘතව තබයි
+  function withCet(ok, fail) {
+    if (window.CAITASIKA_ATLAS) { ok(); return; }
+    if (cetWait) { cetWait.push([ok, fail]); return; }
+    cetWait = [[ok, fail]];
+    var files = ['../data/paramattha/caitasika-data.js', '../assets/js/pages/caitasika-atlas.js'];
+    (function next() {
+      var done = function () { var w = cetWait, good = !!window.CAITASIKA_ATLAS; cetWait = null; w.forEach(function (x) { x[good ? 0 : 1](); }); };
+      if (!files.length) { done(); return; }
+      var s = document.createElement('script');
+      s.src = files.shift(); s.onload = next; s.onerror = done;
+      document.body.appendChild(s);
+    })();
+  }
+  function cetHtml(key) {
+    var A = window.CAITASIKA_ATLAS, c = A.cittaOf(key), all = c.req.concat(c.opt);
+    var h = '<div class="ca-result__top"><span class="ca-result__n">' + all.length + '</span><div><div class="ca-result__t">යෙදෙන චෛතසික</div>' +
+      (c.opt.length ? '<div class="ca-cet__key"><span><i></i><span>නියතව යෙදෙන</span> <b>' + c.req.length + '</b></span><span class="is-opt"><i></i><span>විටෙක යෙදෙන</span> <b>' + c.opt.length + '</b></span></div>' : '') + '</div></div>';
+    A.rasi.forEach(function (r) {
+      r.subs.forEach(function (s) {
+        var ids = s.ids.filter(function (id) { return all.indexOf(id) >= 0; }); if (!ids.length) return;
+        h += '<section class="ca-cet__g ca-cet__g--' + r.key + '"><h4><span>' + s.name + '</span> <b>' + ids.length + '</b></h4><div class="ca-cet__tiles">' + ids.map(function (id) {
+          return '<button type="button" class="ca-cet__t' + (c.opt.indexOf(id) >= 0 ? ' is-opt' : '') + '" data-id="' + id + '" aria-expanded="false"><b>' + id + '</b><span>' + A.list[id - 1].name + '</span></button>';
+        }).join('') + '</div></section>';
+      });
+    });
+    return h;
+  }
+  function setCet(box, open) {
+    var list = box.querySelector('.ca-cet__list'), btn = box.querySelector('.ca-cet__btn');
+    cetOpen = open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (!open) { list.hidden = true; return; }
+    withCet(function () {
+      if (!list.firstChild) list.innerHTML = cetHtml(box.getAttribute('data-cet'));
+      list.hidden = btn.getAttribute('aria-expanded') !== 'true';
+    }, function () { cetOpen = false; btn.setAttribute('aria-expanded', 'false'); });
+  }
+  // චෛතසිකයක් එබූ විට: එහි විස්තරය ඒ කාණ්ඩය යටින්ම
+  function toggleCet(t) {
+    var list = t.closest('.ca-cet__list'), was = t.getAttribute('aria-expanded') === 'true', old = list.querySelector('.ca-cet__d');
+    if (old) old.parentNode.removeChild(old);
+    [].forEach.call(list.querySelectorAll('.ca-cet__t[aria-expanded="true"]'), function (x) { x.setAttribute('aria-expanded', 'false'); });
+    if (was) return;
+    t.setAttribute('aria-expanded', 'true');
+    var d = document.createElement('div'); d.className = 'ca-cet__d';
+    d.innerHTML = '<h5>' + window.CAITASIKA_ATLAS.list[+t.getAttribute('data-id') - 1].name + '</h5>' + window.CAITASIKA_ATLAS.cetBody(+t.getAttribute('data-id'));
+    t.closest('.ca-cet__g').appendChild(d);
+    setTimeout(function () {                // එබූ නම සහ විස්තරයේ ආරම්භය එකවර පෙනෙන සේ
+      var b = body.getBoundingClientRect(), over = Math.min(d.getBoundingClientRect().bottom - b.bottom + 16, t.getBoundingClientRect().top - b.top - 12);
+      if (over > 0) body.scrollTop += over;
+    }, 30);
   }
 
   // ---------- විස්තර පත්‍රය (සිත් 121 වගුවේ පේළියක් එබූ විට) ----------
@@ -188,6 +244,7 @@
     document.getElementById('ca-prev').disabled = n <= 1;
     document.getElementById('ca-next').disabled = n >= 121;
     document.getElementById('ca-pos').textContent = n + ' / 121';
+    var cb = body.querySelector('.ca-cet'); if (cb && cetOpen) setCet(cb, true);
     body.scrollTop = 0;
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
     try { history.replaceState(null, '', '#c' + n); } catch (e) {}
@@ -210,7 +267,12 @@
     var close = function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
     dlg.querySelector('.ca-d__x').addEventListener('click', close);
     dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    body.addEventListener('click', function (e) {
+      var b = e.target.closest('.ca-cet__btn'), t = e.target.closest('.ca-cet__t');
+      if (b) setCet(b.parentNode, b.getAttribute('aria-expanded') !== 'true'); else if (t) toggleCet(t);
+    });
     dlg.addEventListener('close', function () {
+      cetOpen = false;
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       var r = document.querySelector(curS >= 0 ? '.ca-namecard[data-s="' + curS + '"]' : '.ct-row[data-n="' + curN + '"]'); if (r) r.focus();
     });
