@@ -357,14 +357,19 @@ body > header > div > div:nth-child(2) { flex-shrink: 1; }
 .ct-group { scroll-margin-top: calc(var(--m-header-h, 64px) + 70px); }
 .ct-gtitle { margin: 10px 0 0; font-size: 22px; font-weight: 700; color: var(--m-lacquer); }
 :root.dark .ct-gtitle { color: #fcd34d; }
-.ct-gtitle span, .ct-ptitle span { font-variant-numeric: tabular-nums; color: var(--m-ink-soft); font-weight: 600; }
+.ct-gtitle .ct-d, .ct-ptitle .ct-d { font-variant-numeric: tabular-nums; }
 .ct-gtitle small { font-size: 13px; font-weight: 400; color: var(--m-ink-soft); }
 .ct-part { margin-top: 12px; }
-.ct-ptitle { margin: 0 0 8px; font-size: 16px; font-weight: 700; color: var(--m-ink); padding-left: 10px; border-left: 3px solid var(--ca-ring); }
+.ct-ptitle { margin: 0 0 8px; font-size: 18px; font-weight: 700; color: var(--m-ink); padding-left: 10px; border-left: 4px solid var(--ca-ring); }
 .ct-sub { border: 1px solid var(--m-rule); border-radius: 14px; background: var(--ca-panel); overflow: hidden; margin-bottom: 10px; }
-.ct-shead { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--m-leaf); border-bottom: 1px solid var(--m-rule); }
-.ct-sname { flex: none; min-width: 92px; font-weight: 700; font-size: 14px; color: var(--m-ink); }
-.ct-cols { flex: 1; display: grid; gap: 6px; font-size: 12px; color: var(--m-ink-soft); }
+/* ශීර්ෂය: නම (තද පටිය) + තීරු නම් (පේළිවල තීරුවලට හරියටම ඉහළින්; .ct-gap = නොපෙනෙන අවකාශ) */
+.ct-shead { border-bottom: 1px solid var(--m-rule); }
+.ct-sname { display: block; padding: 8px 14px; font-weight: 700; font-size: 16px; line-height: 1.6; color: #fde68a; background: #6b1318; }
+:root.dark .ct-sname { background: #4a0d11; }
+.ct-chead { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--m-leaf); }
+.ct-gap { visibility: hidden; height: 0; padding-top: 0; padding-bottom: 0; }
+.ct-cols { flex: 1; min-width: 0; display: grid; gap: 6px; font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--m-lacquer); }
+:root.dark .ct-cols { color: #fcd34d; }
 .ct-cols span { text-align: center !important; }
 .ct-c2 { grid-template-columns: repeat(2, 1fr); }
 .ct-c3 { grid-template-columns: repeat(3, 1fr); }
@@ -401,7 +406,7 @@ body > header > div > div:nth-child(2) { flex-shrink: 1; }
   .ct-frow, .ct-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .ct-frow::-webkit-scrollbar, .ct-jump::-webkit-scrollbar { display: none; }
   .ct-frow .ca-opt, .ct-jump .ca-opt { flex: none; }
-  .ct-shead .ct-cols { display: none; }
+  .ct-shead .ct-chead { display: none; }
   .ct-cells.ct-c3, .ct-cells.ct-c2 { grid-template-columns: 1fr 1fr; }
   .ct-cells.ct-c3 .ct-cell:last-child { grid-column: 1 / -1; }
   .ct-cell { font-size: 13px; padding: 4px 6px; }
