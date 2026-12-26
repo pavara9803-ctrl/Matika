@@ -429,3 +429,19 @@ MX_I18N.add({
  "අජ්ඣත්තා ධම්මා": "Ajjhattā dhammā",
  "බහිද්ධා ධම්මා": "Bahiddhā dhammā"
 });
+
+/* updates.html — හේතු ගොච්ඡකයේ ස්ථාන නාම (where) */
+MX_I18N.add({
+ "හේතු සහේතුක දුකය": "Hetu Sahetuka Duka",
+ "සහෙතුකා චෙව ධම්මා න ච හෙතූ": "Sahetukā ceva dhammā na ca hetū",
+ "සත්‍ය වශයෙන්": "By way of truths",
+ "හේතු හේතුසම්පයුත්ත දුකය": "Hetu Hetusampayutta Duka",
+ "හෙතුසම්පයුත්තා චෙව ධම්මා න ච හෙතූ": "Hetusampayuttā ceva dhammā na ca hetū",
+ "න හේතු සහේතුක දුකය": "Na Hetu Sahetuka Duka",
+ "න හෙතූ ඛො පන ධම්මා සහෙතුකාපි": "Na hetū kho pana dhammā sahetukāpi",
+ "හේතු දුකය": "Hetu Duka",
+ "න හෙතූ ධම්මා": "Na hetū dhammā",
+ "හෙතූ ධම්මා": "Hetū dhammā",
+ "අභිධෙය්‍යාර්ථ විස්තරය": "Detailed Analysis of the Denotation (Abhidheyyārtha)",
+ "ගොච්ඡක සටහන්": "Gocchaka notes"
+});

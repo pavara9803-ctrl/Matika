@@ -424,3 +424,19 @@ MX_I18N.add({
  "අජ්ඣත්තා ධම්මා": "內法（Ajjhattā dhammā）",
  "බහිද්ධා ධම්මා": "外法（Bahiddhā dhammā）"
 });
+
+/* updates.html — හේතු ගොච්ඡකයේ ස්ථාන නාම (where) */
+MX_I18N.add({
+ "හේතු සහේතුක දුකය": "因與有因二法（Hetu Sahetuka Duka）",
+ "සහෙතුකා චෙව ධම්මා න ච හෙතූ": "是有因而非因之法（Sahetukā ceva dhammā na ca hetū）",
+ "සත්‍ය වශයෙන්": "依諦而說",
+ "හේතු හේතුසම්පයුත්ත දුකය": "因與因相應二法（Hetu Hetusampayutta Duka）",
+ "හෙතුසම්පයුත්තා චෙව ධම්මා න ච හෙතූ": "與因相應而非因之法（Hetusampayuttā ceva dhammā na ca hetū）",
+ "න හේතු සහේතුක දුකය": "非因而有因二法（Na Hetu Sahetuka Duka）",
+ "න හෙතූ ඛො පන ධම්මා සහෙතුකාපි": "非因而亦有因之法（Na hetū kho pana dhammā sahetukāpi）",
+ "හේතු දුකය": "因二法（Hetu Duka）",
+ "න හෙතූ ධම්මා": "非因法（Na hetū dhammā）",
+ "හෙතූ ධම්මා": "因法（Hetū dhammā）",
+ "අභිධෙය්‍යාර්ථ විස්තරය": "所指（Abhidheyyārtha）詳析",
+ "ගොච්ඡක සටහන්": "類別註釋"
+}, "zh-Hant");
