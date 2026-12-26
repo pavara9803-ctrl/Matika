@@ -678,3 +678,8 @@ body { height: auto !important; min-height: 100vh; }
 .ca-sum dt { font-size: 15px; font-weight: 600; line-height: 1.7; color: var(--m-ink); }
 .ca-sum dd { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.7; color: var(--m-lacquer); text-align: right; }
 :root.dark .ca-sum dd { color: #fcd34d; }
+
+/* පාලි පාඨ සහ වචන තද අකුරින් (විස්තර අතර ඇති ඒවා: pages/pali-bold.js) */
+#pm-view .pb, #pm-view .pali-text, #pm-view .gatha-box p, #pm-view .ca-hero__gatha, #pm-view .vt-gatha { font-weight: 700; }
+#pm-view .ca-hero__gatha cite, #pm-view .gatha-box p > span:not(.pb-w) { font-weight: 400; }
+#pm-view .ca-d__def, #pm-view .ca-lr__pali { color: var(--m-ink); }

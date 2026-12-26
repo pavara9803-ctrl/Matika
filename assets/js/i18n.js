@@ -281,6 +281,7 @@
 
   function applyAll() {
     if (observer) observer.disconnect();
+    if (window.PALI_BOLD) window.PALI_BOLD.undo();     /* පාලි තද අකුරු (pages/pali-bold.js) ඉවත් කර මුල් පාඨය */
     var html = document.documentElement;
     html.setAttribute('lang', lang);
     LANGS.forEach(function (l) { html.classList.toggle('lang-' + l.code, lang === l.code); });
@@ -290,6 +291,7 @@
     if (applied) walk(document, undoText, undoAttrsH);
     applied = false;
     if (lang !== 'si') { walk(document, doText, doAttrsH); applied = true; }
+    if (window.PALI_BOLD) window.PALI_BOLD.apply();
     doHead();
     updateButtons();
     observe();
@@ -549,6 +551,7 @@
     /* පිටුව තුළ කොටස් මාරුව (pages/paramattha.js): අංගය මුල් පාඨයට ගෙන පිටුවෙන් ඉවත් කරයි — නැවත එක් කළ විට එවකට ඇති භාෂාවට පරිවර්තනය වේ */
     detach: function (n) {
       if (observer) observer.disconnect();
+      if (window.PALI_BOLD) window.PALI_BOLD.undo();
       if (applied) walk(n, undoText, undoAttrsH);
       if (n.parentNode) n.parentNode.removeChild(n);
       observe();
