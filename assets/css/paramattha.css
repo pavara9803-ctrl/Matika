@@ -473,9 +473,9 @@ body { height: auto !important; min-height: 100vh; }
 @media (max-width: 520px) { .vt-card { padding: 14px 12px; } .vt-p, .vt-dl dd { font-size: 15px; } }
 /* චිත්තවීථි — පොත ඇසුරින් පුළුල් කළ කොටස */
 .vt-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-.vt-jump a { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--m-rule); background: var(--ca-panel); color: var(--m-lacquer); font-size: 14px; font-weight: 600; text-decoration: none; }
-.vt-jump a:hover { border-color: var(--ca-ring); }
-:root.dark .vt-jump a { color: #fcd34d; }
+.vt-jump button { font-family: inherit; cursor: pointer; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--m-rule); background: var(--ca-panel); color: var(--m-lacquer); font-size: 14px; font-weight: 600; text-decoration: none; }
+.vt-jump button:hover { border-color: var(--ca-ring); }
+:root.dark .vt-jump button { color: #fcd34d; }
 .vt-grp { scroll-margin-top: calc(var(--m-header-h, 64px) + 80px); margin: 14px 0 0; padding: 10px 2px 6px; font-size: 20px; font-weight: 800; color: var(--m-lacquer); border-bottom: 2px solid var(--m-saffron); display: flex; flex-direction: column; gap: 2px; }
 .vt-grp span { font-size: 13px; font-weight: 500; color: var(--m-ink-soft); }
 :root.dark .vt-grp { color: #fcd34d; }
@@ -636,8 +636,44 @@ body { height: auto !important; min-height: 100vh; }
   .vt-jump, #ca-groups, #ca-options, .ca-d__chips, #up-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   #ca-groups { align-items: stretch; }
   #ca-groups[hidden], #ca-options[hidden] { display: none; }
-  .vt-jump a, #ca-groups .ca-chip, #ca-options .ca-opt, .ca-d__chips .ca-opt, #up-filters .ca-chip {
+  .vt-jump button, #ca-groups .ca-chip, #ca-options .ca-opt, .ca-d__chips .ca-opt, #up-filters .ca-chip {
     display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 40px; padding: 6px 10px;
     border-radius: 14px; text-align: center; line-height: 1.4; overflow-wrap: anywhere; }
-  .vt-jump a { justify-content: flex-start; text-align: left; padding-left: 14px; }
+  .vt-jump button { justify-content: flex-start; text-align: left; padding-left: 14px; }
 }
+
+/* චිත්තවීථි පටුන — මාතෘකාවක් එබූ විට එය පමණක් පෙන්වයි (pages/citta-vithi.js) */
+.vt-jump button[aria-pressed="true"] { background: var(--m-lacquer); border-color: var(--m-lacquer); color: #fde68a; }
+:root.dark .vt-jump button[aria-pressed="true"] { background: #fbbf24; border-color: #fbbf24; color: #3f0a0c; }
+.vt-jump button:focus-visible, .vt-toc a:focus-visible, .vt-tg > summary:focus-visible, .vt-back:focus-visible { outline: 2.5px solid var(--ca-ring); outline-offset: 2px; }
+.vt-toc { display: grid; gap: 14px; margin-bottom: 16px; }
+.vt-toc[hidden], .vt-bar[hidden], .vt-pager[hidden] { display: none; }
+.vt-toc__lead { margin: 0; font-size: 15px; color: var(--m-ink-soft); text-align: left; }
+.vt-tg { background: var(--ca-panel); border: 1px solid var(--m-rule); border-radius: 16px; overflow: hidden; min-width: 0; scroll-margin-top: calc(var(--m-header-h, 64px) + 80px); }
+.vt-tg[hidden] { display: none; }
+.vt-tg > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 12px 18px; border-radius: 16px; }
+.vt-tg[open] > summary { border-bottom: 1px solid var(--m-rule); border-radius: 16px 16px 0 0; }
+.vt-tg > summary::-webkit-details-marker { display: none; }
+.vt-tg__t { font-size: 18px; font-weight: 700; line-height: 1.6; color: var(--m-lacquer); }
+.vt-tg__d { grid-row: 2; font-size: 13.5px; line-height: 1.6; color: var(--m-ink-soft); }
+.vt-tg__n { grid-column: 2; grid-row: 1 / 3; align-self: center; min-width: 32px; padding: 3px 8px; border-radius: 999px; text-align: center; font-size: 13px; font-weight: 700; color: var(--m-lacquer); background: var(--m-leaf); border: 1px solid var(--m-rule); }
+:root.dark .vt-tg__t, :root.dark .vt-tg__n { color: #fcd34d; }
+.vt-tg ol { list-style: none; margin: 0; padding: 6px 10px 10px; columns: 2; column-gap: 14px; }
+.vt-tg ol > li { break-inside: avoid; margin: 0; line-height: 1.6; text-align: left; }
+.vt-toc a { text-decoration: none; color: var(--m-ink); border-radius: 10px; }
+.vt-toc a:hover { background: var(--m-leaf); }
+.vt-tl { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 9px 8px; font-size: 15.5px; font-weight: 600; }
+.vt-tl__n { font-size: 13px; font-weight: 700; color: var(--m-saffron); font-variant-numeric: tabular-nums; }
+.vt-tg ul { list-style: none; margin: 0 0 6px 54px; padding: 0 0 0 4px; border-left: 2px solid var(--m-rule); }
+.vt-tg ul li { text-align: left; line-height: 1.6; }
+.vt-tg ul a { display: block; padding: 5px 8px; font-size: 14px; color: var(--m-ink-soft); }
+.vt-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+.vt-back { font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 6px 16px; border-radius: 12px; border: 1px solid var(--m-rule); background: var(--ca-panel); color: var(--m-lacquer); }
+.vt-back:hover { border-color: var(--ca-ring); }
+:root.dark .vt-back { color: #fcd34d; }
+.vt-pos { font-size: 14px; font-weight: 700; color: var(--m-ink-soft); font-variant-numeric: tabular-nums; }
+.vt-wrap > .vt-card:not(.is-on), .vt-wrap > .vt-grp:not(.is-on) { display: none; }
+.vt-card [id^="vt-"] { scroll-margin-top: calc(var(--m-header-h, 64px) + 90px); }
+.vt-wrap > .is-on { content-visibility: visible !important; }
+.vt-pager { border-top: 0; padding-top: 0; }
+@media (max-width: 639px) { .vt-tg ol { columns: 1; padding: 4px 6px 8px; } .vt-tg > summary { padding: 11px 14px; } .vt-tg__t { font-size: 16.5px; } .vt-tg ul { margin-left: 52px; } .vt-tl { padding: 10px 8px; } }
