@@ -456,3 +456,13 @@ MX_I18N.add({
  "සප්පච්චය දුකය": "Sappaccaya Duka",
  "සප්පච්චයා ධම්මා": "Sappaccayā dhammā"
 });
+
+MX_I18N.add({
+ "ආසව විප්පයුත්ත සාසව දුකය": "Āsava Vippayutta Sāsava Duka",
+ "ආසවවිප්පයුත්තා ඛො පන ධම්මා සාසවාපි": "Āsavavippayuttā kho pana dhammā sāsavāpi",
+ "ආසව දුකය": "Āsava Duka",
+ "ආසවා ධම්මා": "Āsavā dhammā",
+ "නො ආසවා ධම්මා": "No āsavā dhammā",
+ "සාසව දුකය": "Sāsava Duka",
+ "සාසවා ධම්මා": "Sāsavā dhammā"
+});

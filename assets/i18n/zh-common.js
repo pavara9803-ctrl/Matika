@@ -451,3 +451,13 @@ MX_I18N.add({
  "සප්පච්චය දුකය": "有缘二法（Sappaccaya Duka）",
  "සප්පච්චයා ධම්මා": "有缘之法（Sappaccayā dhammā）"
 });
+
+MX_I18N.add({
+ "ආසව විප්පයුත්ත සාසව දුකය": "漏不相应而有漏二法（Āsava Vippayutta Sāsava Duka）",
+ "ආසවවිප්පයුත්තා ඛො පන ධම්මා සාසවාපි": "与漏不相应而亦是有漏之法（Āsavavippayuttā kho pana dhammā sāsavāpi）",
+ "ආසව දුකය": "漏二法（Āsava Duka）",
+ "ආසවා ධම්මා": "漏法（Āsavā dhammā）",
+ "නො ආසවා ධම්මා": "非漏法（No āsavā dhammā）",
+ "සාසව දුකය": "有漏二法（Sāsava Duka）",
+ "සාසවා ධම්මා": "有漏之法（Sāsavā dhammā）"
+});
