@@ -1306,3 +1306,10 @@ a, button, summary, label, select, [role="button"], [onclick],
 .mv-sw .pm-sw__a { justify-content: center; }
 :root main .mv-view > section.rounded-2xl { border-radius: var(--m-radius-lg); }
 :root.dark { --m-ring: #fbbf24; }
+
+/* දුරකථන: කුඩා ලේබල් සමාන පළල තීරුවලට */
+@media (max-width: 639px) {
+  #list-sap-tika, #list-nip-tika, .flex.mx-chipgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #list-sap-tika, #list-nip-tika { grid-template-columns: minmax(0, 1fr); gap: 6px; }   /* දිගු පාළි නම් — මැදින් නොකැඩෙන්නට */
+  #list-sap-tika > *, #list-nip-tika > *, .mx-chipgrid > * { display: flex; align-items: center; justify-content: center; min-width: 0; text-align: center; overflow-wrap: anywhere; }
+}
