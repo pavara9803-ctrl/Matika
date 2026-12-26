@@ -677,7 +677,7 @@
 }
 :root.dark .m-rail__title { color: #fcd34d; }
 .m-rail__title svg { width: 16px; height: 16px; color: var(--m-saffron); }
-.m-rail .m-toc { padding: 0; }
+.m-rail .m-toc { padding: 0; overflow: visible; overscroll-behavior: auto; }   /* අනුචලනය වන්නේ .m-rail; නැතහොත් මවුස් වීලය මෙහි නතර වේ */
 .m-rail .m-toc a {
   font-size: 13.5px; padding: 6px 10px 6px 16px; border-radius: 0 8px 8px 0;
   grid-template-columns: 1.6rem 1fr; margin-left: -1px; border-left: 2px solid transparent;
