@@ -610,3 +610,15 @@ body { height: auto !important; min-height: 100vh; }
 #sec-vithi .vt-rvt thead th { position: sticky; top: 0; background: var(--ca-panel); }
 #sec-vithi .vt-rv .vg-note { margin: 8px 12px 10px; }
 /* ==== /VITHI-FULL ==== */
+
+/* දුරකථන: ටයිල් සමාන පළල තීරු දෙකකට — නම වමට, ගණන දකුණට පෙළගස්වා */
+@media (max-width: 639px) {
+  .ca-subs { gap: 16px; }
+  .ca-sub, .ca-sub--wide { flex: 1 1 100%; }
+  .ca-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  html:not([lang="si"]) .ca-tiles { grid-template-columns: minmax(0, 1fr); }   /* පරිවර්තන නම් දිගයි — පේළියකට එකයි */
+  .ca-tile { width: 100%; min-width: 0; text-align: left; }
+  .ca-nm { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; text-align: left; }
+  .ca-ct { flex: none; margin-left: auto; }
+}
+@media (max-width: 339px) { .ca-tiles { grid-template-columns: minmax(0, 1fr); } }
