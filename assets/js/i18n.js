@@ -631,6 +631,8 @@
     'html.lang-en [lang="si"]{font-family:"Noto Serif Sinhala",serif}' +
     /* මියන්මාර්: Noto Sans Myanmar (Google Fonts) → පද්ධතියේ Myanmar Text / Padauk; රේඛා උස වැඩියෙන් */
     'html.lang-my body{font-family:"Noto Sans Myanmar","Myanmar Text","Padauk","Pyidaungsu",system-ui,sans-serif;line-height:1.9}' +
+    'html.lang-my body *{letter-spacing:normal!important}' +
+    'html.lang-my .truncate{line-height:1.9}' +      /* කපා දමන පේළිවල පහළ අකුරු කොටස් පෙනීමට */
     'html.lang-my p,html.lang-my li,html.lang-my td,html.lang-my summary{line-height:1.95}' +
     'html.lang-my h1,html.lang-my h2,html.lang-my h3,html.lang-my h4{line-height:1.6}' +
     'html.lang-zh body{font-family:"Noto Serif SC","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}' +
