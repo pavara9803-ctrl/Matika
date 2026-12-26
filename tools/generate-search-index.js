@@ -156,7 +156,7 @@ const RD = g2('rupaDetaData') || {}, RF = g2('rupaDetaFull') || {};
 Object.keys(Object.assign({}, RD, RF)).forEach(k => { const a = RD[k] || {}, f = RF[k] || {}; push('rupa', a.title || k, 'රූප › ' + (a.subtitle || 'පාඩම'), P + 'index.html?v=rupa#sec-deta', '', [['පාඩම', plain(f.html || a.content)], ['සාරාංශය', f.html ? plain(a.content) : ''], ['මූලාශ්‍රය', f.pages ? 'අභිධර්මචන්ද්‍රිකාව · පිටු ' + f.pages : '']]); });
 const RI = g2('rupaIntroData'); if (RI) push('rupa', RI.title, 'රූප › හැඳින්වීම', P + 'index.html?v=rupa#sec-lr', '', sections(RI));
 const RB = g2('rupaBhavanaMethod'); if (RB) push('rupa', RB.title, 'රූප › භාවනා ක්‍රමය', P + 'index.html?v=rupa#sec-lr', '', sections(RB));
-const VC = g2('vibhagaCategories') || {}; Object.keys(VC).forEach(k => push('rupa', VC[k].title, 'රූප › විභාග', P + 'index.html?v=rupa#sec-vibhaga', '', [['විස්තරය', plain(VC[k].desc)]]));
+const VC = g2('vibhagaCategories') || {}; Object.keys(VC).forEach(k => push('rupa', VC[k].title, 'රූප › විභාග', P + 'index.html?v=rupa#vb-' + k, '', [['විස්තරය', plain(VC[k].desc)]]));
 // නිබ්බාන (static HTML)
 {
   const html = view('nibbana');

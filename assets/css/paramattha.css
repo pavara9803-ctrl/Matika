@@ -622,3 +622,13 @@ body { height: auto !important; min-height: 100vh; }
   .ca-ct { flex: none; margin-left: auto; }
 }
 @media (max-width: 339px) { .ca-tiles { grid-template-columns: minmax(0, 1fr); } }
+
+/* නම පමණක් ඇති කාඩ්පත් (රූප විභාග / සමුට්ඨාන) — තට්ටු කළ විට විස්තරය */
+.ca-namecards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin-bottom: 20px; }
+.ca-namecard { font: inherit; font-size: 15px; font-weight: 700; line-height: 1.5; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 10px 16px; border-radius: 14px; background: var(--ca-panel); border: 1px solid var(--m-rule); color: var(--m-lacquer); transition: border-color .15s, transform .12s; }
+.ca-namecard i { flex: none; font-size: 12px; opacity: .55; }
+.ca-namecard:hover { border-color: var(--ca-ring); transform: translateY(-1px); }
+.ca-namecard:focus-visible { outline: 2.5px solid var(--ca-ring); outline-offset: 2px; }
+@media (max-width: 519px) { .ca-namecards { grid-template-columns: minmax(0, 1fr); gap: 8px; } .ca-namecard { min-height: 50px; } }
+@media (prefers-reduced-motion: reduce) { .ca-namecard { transition: none; } .ca-namecard:hover { transform: none; } }
+:root.dark .ca-namecard { color: #fcd34d; }
