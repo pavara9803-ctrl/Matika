@@ -7,6 +7,7 @@
 //     cfg.detail   : function(id, api) → html
 //     cfg.unit     : 'සිත්' / 'රූප'
 //     cfg.hash     : 'c'
+//     cfg.mapClass : සිතියමේ පෙනුම ('ca-map--cet' = කාණ්ඩ පුවරු) — විකල්ප
 //   HTML: #ca-map, #ca-q, #ca-groups, #ca-options, #ca-result, #ca-legend, #ca-clear,
 //         #ca-detail (dialog), #ca-secnav + .ca-sec
 // ============================================================
@@ -28,6 +29,7 @@
     // ---------- සිතියම ----------
     function buildMap() {
       var map = $('#ca-map'); map.innerHTML = ''; order = [];
+      if (cfg.mapClass) map.className = 'ca-map ' + cfg.mapClass;
       cfg.bands.forEach(function (b) {
         var band = el('section', 'ca-band ca-band--' + (b.cls || 'plain'));
         band.setAttribute('aria-label', b.name + (b.count != null ? ' ' + b.count : ''));
@@ -42,7 +44,7 @@
         band.appendChild(head);
         var subs = el('div', 'ca-subs');
         b.subs.forEach(function (s) {
-          var sub = el('div', 'ca-sub' + (s.cls ? ' ca-sub--' + s.cls : '') + (s.wide || s.ids.length >= 7 ? ' ca-sub--wide' : ''));
+          var sub = el('div', 'ca-sub ca-sub--n' + Math.min(s.ids.length, 7) + (s.cls ? ' ca-sub--' + s.cls : '') + (s.wide || s.ids.length >= 7 ? ' ca-sub--wide' : ''));
           if (s.name) sub.appendChild(el('div', 'ca-sub__name', s.name + (s.hideCount ? '' : ' <span>' + s.ids.length + '</span>')));
           var tiles = el('div', 'ca-tiles');
           s.ids.forEach(function (id) {

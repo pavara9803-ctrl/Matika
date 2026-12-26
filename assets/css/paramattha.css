@@ -690,9 +690,11 @@ body { height: auto !important; min-height: 100vh; }
 .ca-map--cet .ca-band { padding: 16px; overflow: hidden; }
 .ca-map--cet .ca-band--ak { --tint: rgba(122, 26, 30, .07); --line: rgba(122, 26, 30, .26); --acc: #7a1a1e; }
 .ca-map--cet .ca-band--so { --tint: rgba(58, 125, 72, .10); --line: rgba(58, 125, 72, .30); --acc: #2c6a3d; }
+.ca-map--cet .ca-band--ki { --tint: rgba(58, 70, 150, .07); --line: rgba(58, 70, 150, .26); --acc: #3a4590; }
 :root.dark .ca-map--cet { --tint: rgba(251, 191, 36, .07); --line: rgba(251, 191, 36, .26); --acc: #f0c987; --card: #2a2119; }
 :root.dark .ca-map--cet .ca-band--ak { --tint: rgba(244, 114, 114, .08); --line: rgba(244, 114, 114, .28); --acc: #f5a79b; --card: #2f1a1a; }
 :root.dark .ca-map--cet .ca-band--so { --tint: rgba(120, 200, 140, .08); --line: rgba(120, 200, 140, .28); --acc: #a5d8b0; --card: #1b2a20; }
+:root.dark .ca-map--cet .ca-band--ki { --tint: rgba(150, 165, 240, .08); --line: rgba(150, 165, 240, .28); --acc: #b9c3f5; --card: #1c2036; }
 .ca-map--cet .ca-band::before { top: 0; bottom: 0; width: 5px; border-radius: 0; background: var(--acc); }
 .ca-map--cet .ca-band__head { align-items: center; margin-bottom: 14px; }
 .ca-map--cet .ca-band__name { font-size: 21px; color: var(--acc); }
@@ -700,6 +702,7 @@ body { height: auto !important; min-height: 100vh; }
 .ca-map--cet .ca-subs { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 14px 12px; }
 .ca-map--cet .ca-sub { --n: 7; --w: 14; grid-column: span var(--w); display: flex; flex-direction: column; min-width: 0; padding: 10px 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--tint); }
 .ca-map--cet .ca-sub--n6 { --n: 6; }
+.ca-map--cet .ca-sub--n5 { --n: 5; }
 .ca-map--cet .ca-sub--n4 { --n: 4; --w: 7; }
 .ca-map--cet .ca-sub--n4:first-child { --w: 8; }
 .ca-map--cet .ca-sub--n3 { --n: 3; --w: 6; }
@@ -733,4 +736,15 @@ body { height: auto !important; min-height: 100vh; }
   .ca-map--cet .ca-tile { padding: 8px 7px 9px; }
   .ca-map--cet .ca-nm { font-size: 13.5px; letter-spacing: -.01em; }
   .ca-map--cet .ca-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* රූප 28 සිතියම: එම පුවරුම, තීරු 18ක ජාලයක — 4+5 | 4+2 | 1+1+1 · 1+2+3 | 4 */
+@media (min-width: 960px) {
+  .ca-map--rupa .ca-band .ca-subs { grid-template-columns: repeat(18, minmax(0, 1fr)); }
+  .ca-map--rupa .ca-band .ca-sub--n5 { --w: 10; }
+  .ca-map--rupa .ca-band .ca-sub--n4 { --w: 12; }
+  .ca-map--rupa .ca-band .ca-sub--n4:first-child { --w: 8; }
+  .ca-map--rupa .ca-band .ca-sub--n2, .ca-map--rupa .ca-band .ca-sub--n1 { --w: 6; }
+  .ca-map--rupa .ca-band--ki .ca-sub--n1 { --w: 4; }
+  .ca-map--rupa .ca-band--ki .ca-sub--n3 { --w: 8; }
+  .ca-map--rupa .ca-band--ki .ca-sub--n4 { --w: 18; }
 }
