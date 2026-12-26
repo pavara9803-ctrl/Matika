@@ -70,7 +70,7 @@
       p.subs.forEach(function (s) {
         var cols = s.cols || [];
         h += '<div class="ct-sub"><div class="ct-shead"><span class="ct-sname ct-t" data-no-i18n data-si="' + esc(s.name) + '" data-pa="' + esc(s.p) + '">' + tv(s.name, s.p) + '</span>' +
-          (cols.length ? '<span class="ct-cols ct-c' + cols.length + '" aria-hidden="true">' + cols.map(function (c, ci) { return '<span' + tt(c, s.pcols[ci]) + '>' + tv(c, s.pcols[ci]) + '</span>'; }).join('') + '</span>' : '') + '</div>';
+          (cols.length ? '<span class="ct-chead" aria-hidden="true"><span class="ct-n ct-d ct-gap" data-d="' + s.rows[0].n + '">' + num(s.rows[0].n) + '</span><span class="ct-cols ct-c' + cols.length + '">' + cols.map(function (c, ci) { return '<span' + tt(c, s.pcols[ci]) + '>' + tv(c, s.pcols[ci]) + '</span>'; }).join('') + '</span><span class="ct-go ct-gap"><em>විස්තරය</em><b>›</b></span></span>' : '') + '</div>';
         s.rows.forEach(function (row) {
           var multi = row.c.length > 1;
           var cells = row.c.map(function (c, ci) { return '<span class="ct-cell ct-t ' + (CLS[c] || CLS[c.replace(/ සිත$/, '')] || 'ct-name') + '" data-no-i18n data-si="' + esc(c) + '" data-pa="' + esc(row.p[ci]) + '">' + tv(c, row.p[ci]) + '</span>'; }).join('');
