@@ -106,7 +106,7 @@ CT.forEach(sec => (sec.parts || []).forEach(part => (part.subs || []).forEach(su
 (g2('cittaDetailData') || []).forEach(d => push('citta', d.title, 'සිත් › විස්තරය', P + 'index.html?v=citta#sec-essays', '', [['විස්තරය', plain(d.desc)]]));
 const c121 = g2('citta121Data') || {};
 Object.keys(c121).forEach(k => { const d = c121[k]; if (d && d.title) push('citta', d.title, 'සිත් 121 › විස්තරය', P + 'index.html?v=citta#sec-groups', '', [['විස්තරය', plain(d.desc)]]); });
-(g2('cittaData') || []).forEach(c => push('citta', c.category, 'සිත් › ' + (c.category || ''), P + 'index.html?v=citta#sec-cards', '', sections({ d: c.description, items: c.items })));
+(g2('cittaData') || []).forEach((c, ci) => push('citta', c.category, 'සිත් › ' + (c.category || ''), P + 'index.html?v=citta#cs' + ci, '', sections({ d: c.description, items: c.items })));
 // චෛතසික 52 (atlas හි අනුපිළිවෙලම: සබ්බචිත්ත → ප්‍රකීර්ණක → අකුසල → සෝභන)
 const CG = [['සර්ව චිත්ත සාධාරණ', 'sabbacittaData'], ['ප්‍රකීර්ණක', 'pakirnakaData2'], ['අකුසල', 'akusalaData2'], ['සෝභන', 'sobhanaData']];
 let cn = 0;

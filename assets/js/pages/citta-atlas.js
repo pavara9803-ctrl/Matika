@@ -179,10 +179,10 @@
   }
 
   // ---------- විස්තර පත්‍රය (සිත් 121 වගුවේ පේළියක් එබූ විට) ----------
-  var dlg = document.getElementById('ca-detail'), body = dlg && dlg.querySelector('.ca-d__body'), curN = 0;
+  var dlg = document.getElementById('ca-detail'), body = dlg && dlg.querySelector('.ca-d__body'), curN = 0, curS = -1;   // curS: වර්ගීකරණ සාරාංශයේ කාඩ්පත
   function openN(n) {
     if (!dlg || n < 1 || n > 121) return;
-    curN = n;
+    curN = n; curS = -1;
     var c = I[idOf(n)];
     body.innerHTML = detail(idOf(n)).replace('<span class="ca-d__no">' + c.no + '</span>', '<span class="ca-d__no">' + n + '</span>');
     document.getElementById('ca-prev').disabled = n <= 1;
@@ -192,17 +192,31 @@
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
     try { history.replaceState(null, '', '#c' + n); } catch (e) {}
   }
+  // වර්ගීකරණ සාරාංශය: නම පමණක් ඇති කාඩ්පතක් එබූ විට
+  function openS(i) {
+    var s = typeof cittaData !== 'undefined' && cittaData[i]; if (!dlg || !s) return;
+    curS = i; curN = 0;
+    body.innerHTML = '<h2 class="ca-d__name" id="ca-d-title">' + s.category + '</h2><p class="ca-d__desc">' + s.description + '</p>' +
+      '<dl class="ca-sum">' + s.items.map(function (it) { return '<div><dt>' + it.name + '</dt><dd>' + it.role + '</dd></div>'; }).join('') + '</dl>';
+    document.getElementById('ca-prev').disabled = i <= 0;
+    document.getElementById('ca-next').disabled = i >= cittaData.length - 1;
+    document.getElementById('ca-pos').textContent = (i + 1) + ' / ' + cittaData.length;
+    body.scrollTop = 0;
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+    try { history.replaceState(null, '', '#cs' + i); } catch (e) {}
+  }
+  function step(d) { if (curS >= 0) openS(curS + d); else openN(curN + d); }
   if (dlg) {
     var close = function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
     dlg.querySelector('.ca-d__x').addEventListener('click', close);
     dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
     dlg.addEventListener('close', function () {
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-      var r = document.querySelector('.ct-row[data-n="' + curN + '"]'); if (r) r.focus();
+      var r = document.querySelector(curS >= 0 ? '.ca-namecard[data-s="' + curS + '"]' : '.ct-row[data-n="' + curN + '"]'); if (r) r.focus();
     });
-    document.getElementById('ca-prev').addEventListener('click', function () { openN(curN - 1); });
-    document.getElementById('ca-next').addEventListener('click', function () { openN(curN + 1); });
-    dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') openN(curN + 1); if (e.key === 'ArrowLeft') openN(curN - 1); });
+    document.getElementById('ca-prev').addEventListener('click', function () { step(-1); });
+    document.getElementById('ca-next').addEventListener('click', function () { step(1); });
+    dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
   }
 
   // සිත් 121 වගුව (citta121-table.js) සඳහා
@@ -214,8 +228,14 @@
 
   function start() {
     buildReading();
-    if (window.PMAtlas) PMAtlas.sections();
-    function fromHash() { var m = dlg && dlg.isConnected !== false && /^#c(\d{1,3})$/.exec(location.hash); if (m) openN(+m[1]); }
+    var goSec = window.PMAtlas && PMAtlas.sections();
+    function fromHash() {
+      if (!dlg || dlg.isConnected === false) return;
+      var m = /^#c(s?)(\d{1,3})$/.exec(location.hash); if (!m) return;
+      if (!m[1]) { openN(+m[2]); return; }
+      if (goSec) goSec('cards', false);      // සෙවුමෙන් ආ සබැඳිය: #cs<n>
+      openS(+m[2]);
+    }
     fromHash();
     document.addEventListener('pm-hash', fromHash);
   }
@@ -242,10 +262,16 @@
     if (d) d.innerHTML = cittaDetailData.map(function (x, i) { return acc(null, x.title, x.desc, i === 0); }).join('');
     var c = document.getElementById('citta-cards');
     if (c && typeof cittaData !== 'undefined') {
-      c.innerHTML = cittaData.map(function (s) {
-        return '<div class="ca-card"><h3>' + s.category + '</h3><p>' + s.description + '</p><ul>' +
-          s.items.map(function (it) { return '<li>' + it.name + ' — <strong>' + it.role + '</strong></li>'; }).join('') + '</ul></div>';
-      }).join('');
+      // එක් එක් භූමිය (A / B / C / D) වෙනම පේළියකට; අවසානයේ සංග්‍රහ ගාථා
+      var rows = [], last = null;
+      cittaData.forEach(function (s, i) {
+        var k = (/^([A-D])\d?\. /.exec(s.category) || [0, i ? 'z' : '0'])[1];
+        if (k !== last) rows.push([]);
+        last = k;
+        rows[rows.length - 1].push('<button type="button" class="ca-namecard" data-s="' + i + '" aria-haspopup="dialog"><span>' + s.category + '</span><i class="fas fa-chevron-right" aria-hidden="true"></i></button>');
+      });
+      c.innerHTML = rows.map(function (r) { return '<div class="ca-namecards">' + r.join('') + '</div>'; }).join('');
+      c.addEventListener('click', function (e) { var b = e.target.closest('.ca-namecard'); if (b) openS(+b.getAttribute('data-s')); });
     }
   }
 })();

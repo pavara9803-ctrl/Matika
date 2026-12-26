@@ -258,18 +258,8 @@
 .ca-acc__n { flex: none; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: var(--m-leaf); border: 1.5px solid var(--ca-ring); font-size: 13px; font-variant-numeric: tabular-nums; }
 .ca-acc__body { padding: 4px 18px 18px; font-size: 15px; line-height: 1.9; }
 @media (max-width: 520px) { .ca-acc__body { padding: 4px 12px 14px; } }
-.ca-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.ca-card { border: 1px solid var(--m-rule); border-radius: 14px; padding: 14px 16px; background: var(--ca-panel); }
-.ca-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--m-lacquer); display: flex; justify-content: space-between; gap: 8px; }
-:root.dark .ca-card h3 { color: #fcd34d; }
-.ca-card h3 span { color: var(--m-ink-soft); font-weight: 600; font-variant-numeric: tabular-nums; }
-.ca-card div, .ca-card p, .ca-card li { font-size: 14px; line-height: 1.8; }
-.ca-card button { font: inherit; font-size: 13px; margin-top: 8px; color: var(--m-lacquer); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 2px 0; }
-:root.dark .ca-card button { color: #fcd34d; }
 .ca-d__name { font-size: clamp(22px, 5.2vw, 30px); }
 .ca-d__palis, .ca-d__def, .ca-lr__pali { overflow-wrap: anywhere; }
-.ca-card li, .ca-card ul { text-align: left !important; }
-.ca-card ul { list-style: none; padding: 0; margin: 4px 0 0; }
 
 /* ============================================================
    සතර පරමාර්ථ — කාඩ්පත් හතර (තිත් = සැබෑ සංයුතිය)
@@ -677,3 +667,9 @@ body { height: auto !important; min-height: 100vh; }
 .vt-wrap > .is-on { content-visibility: visible !important; }
 .vt-pager { border-top: 0; padding-top: 0; }
 @media (max-width: 639px) { .vt-tg ol { columns: 1; padding: 4px 6px 8px; } .vt-tg > summary { padding: 11px 14px; } .vt-tg__t { font-size: 16.5px; } .vt-tg ul { margin-left: 52px; } .vt-tl { padding: 10px 8px; } }
+#citta-cards .ca-namecards { margin-bottom: 14px; }
+.ca-sum { margin: 14px 0 0; display: grid; gap: 8px; }
+.ca-sum > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 14px; border: 1px solid var(--m-rule); border-radius: 12px; background: var(--m-leaf); }
+.ca-sum dt { font-size: 15px; font-weight: 600; line-height: 1.7; color: var(--m-ink); }
+.ca-sum dd { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.7; color: var(--m-lacquer); text-align: right; }
+:root.dark .ca-sum dd { color: #fcd34d; }
