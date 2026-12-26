@@ -62,12 +62,28 @@
   });
 
   var BANDS = [
-    { key: 'nip', name: 'නිප්ඵන්න රූප', count: 18, cls: 'an', more: { title: vibhagaCategories.rupa28.title, html: vibhagaCategories.rupa28.desc }, subs: [
+    { key: 'nip', name: 'නිප්ඵන්න රූප', count: 18, cls: 'an', more: { title: vibhagaCategories.rupa28.title, html: '' }, subs: [
       { name: 'මහාභූත', cls: 'vi', ids: r(1, 4) }, { name: 'පසාද', cls: 'vi', ids: r(5, 9) }, { name: 'ගෝචර', cls: 'vi', ids: r(10, 13) },
       { name: 'භාව', cls: 'vi', ids: ['14', '15'] }, { name: 'ජීවිත', cls: 'vi', ids: ['16'] }, { name: 'හදය', cls: 'vi', ids: ['17'] }, { name: 'ආහාර', cls: 'vi', ids: ['18'] } ] },
     { key: 'anip', name: 'අනිප්ඵන්න රූප', count: 10, cls: 'ki', subs: [
       { name: 'පරිච්ඡේද', cls: 'ki', ids: ['19'] }, { name: 'විඤ්ඤත්ති', cls: 'ki', ids: ['20', '21'] }, { name: 'විකාර', cls: 'ki', ids: r(22, 24) }, { name: 'ලක්ඛණ රූප', cls: 'ki', ids: r(25, 28) } ] }
   ];
+
+  // “රූප විසි අට (28)”: 1–28 අංක පිළිවෙළින් ලැයිස්තුව, ඉන්පසු නිප්ඵන්න / අනිප්ඵන්න බෙදීම්
+  function open28(id, cls, text) { return '<button type="button" class="' + cls + '" data-open="' + id + '"><span class="r28-no">' + id + '</span><span>' + text + '</span></button>'; }
+  function list28() {
+    var h = '<h3 class="ca-d__h">අංක පිළිවෙළින් රූප 28</h3><ol class="r28-list">' + r(1, 28).map(function (id) {
+      return '<li class="' + (+id > 18 ? 'is-ki' : '') + '">' + open28(id, 'r28-row', items[id].name) + '</li>';
+    }).join('') + '</ol><h3 class="ca-d__h">රූප 28 බෙදෙන ආකාරය</h3>';
+    BANDS.forEach(function (b) {
+      h += '<section class="r28-div' + (b.cls === 'ki' ? ' is-ki' : '') + '"><h4 class="r28-div__h"><span>' + b.name + '</span> <b>' + b.count + '</b></h4><dl>' + b.subs.map(function (s) {
+        return '<div><dt><span>' + s.name + '</span> <b>' + (s.name === 'ගෝචර' ? '4 (7)' : s.ids.length) + '</b></dt><dd>' + s.ids.map(function (id) { return open28(id, 'r28-chip', items[id].short); }).join('') +
+          (s.name === 'ගෝචර' ? '<p class="r28-note">ඵොට්ඨබ්බය මහාභූත 3 ට අයත් වේ</p>' : '') + '</dd></div>';
+      }).join('') + '</dl></section>';
+    });
+    return h;
+  }
+  BANDS[0].more.html = list28();
 
   function lrRow(label, v) { return v ? '<div class="ca-lr__row"><dt>' + label + '</dt><dd>' + v + '</dd></div>' : ''; }
 
@@ -105,7 +121,7 @@
         var c = vibhagaCategories[k], g = groups.filter(function (x) { return x[1].indexOf(k) >= 0; })[0];
         if (!c || !g) return;
         last = v.querySelector('[data-vb="' + k + '"]');
-        api.openHtml(c.title, c.desc + (SETS[k] ? '<p><button type="button" class="ca-opt" data-k="' + k + '">සිතියමේ පෙන්වන්න</button></p>' : ''), g[0]);
+        api.openHtml(c.title, (k === 'rupa28' ? list28() : c.desc) + (SETS[k] ? '<p><button type="button" class="ca-opt" data-k="' + k + '">සිතියමේ පෙන්වන්න</button></p>' : ''), g[0]);
       };
       v.addEventListener('click', function (e) {
         var b = e.target.closest('[data-vb]'); if (b) openVb(b.getAttribute('data-vb'));

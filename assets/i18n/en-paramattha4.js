@@ -398,3 +398,9 @@ MX_I18N.addPatterns([
   [/^සෙවුමට ගැළපෙන චෛතසික (\d+)ක් ඇත\.$/, function (m, n) { return n + ' cetasikas match the search.'; }]
 ]);
 /* ==== /TRANSLATION FIX 3 ==== */
+/* රූප 28 ලැයිස්තුව (pages/rupa-atlas.js) */
+MX_I18N.add({
+ "අංක පිළිවෙළින් රූප 28": "The 28 rūpas in numerical order",
+ "රූප 28 බෙදෙන ආකාරය": "How the 28 rūpas are divided",
+ "ඵොට්ඨබ්බය මහාභූත 3 ට අයත් වේ": "The tangible (phoṭṭhabba) belongs to the 3 great elements"
+}, 'en');
