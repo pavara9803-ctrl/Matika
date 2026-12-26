@@ -440,3 +440,24 @@ MX_I18N.add({
  "අභිධෙය්‍යාර්ථ විස්තරය": "所指（Abhidheyyārtha）详析",
  "ගොච්ඡක සටහන්": "类别注释"
 }, "zh");
+
+MX_I18N.add({
+ "සංඛත දුකය": "有为二法（Saṃkhata Duka）",
+ "සඞ්ඛතා ධම්මා": "有为法（Saṅkhatā dhammā）",
+ "සප්පටිඝ දුකය": "有对二法（Sappaṭigha Duka）",
+ "අප්පටිඝා ධම්මා": "无对之法（Appaṭighā dhammā）",
+ "සනිදස්සන දුකය": "有见二法（Sanidassana Duka）",
+ "අනිදස්සනා ධම්මා": "无见之法（Anidassanā dhammā）",
+ "සප්පච්චය දුකය": "有缘二法（Sappaccaya Duka）",
+ "සප්පච්චයා ධම්මා": "有缘之法（Sappaccayā dhammā）"
+});
+
+MX_I18N.add({
+ "ආසව විප්පයුත්ත සාසව දුකය": "漏不相应而有漏二法（Āsava Vippayutta Sāsava Duka）",
+ "ආසවවිප්පයුත්තා ඛො පන ධම්මා සාසවාපි": "与漏不相应而亦是有漏之法（Āsavavippayuttā kho pana dhammā sāsavāpi）",
+ "ආසව දුකය": "漏二法（Āsava Duka）",
+ "ආසවා ධම්මා": "漏法（Āsavā dhammā）",
+ "නො ආසවා ධම්මා": "非漏法（No āsavā dhammā）",
+ "සාසව දුකය": "有漏二法（Sāsava Duka）",
+ "සාසවා ධම්මා": "有漏之法（Sāsavā dhammā）"
+});

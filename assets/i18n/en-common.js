@@ -445,3 +445,24 @@ MX_I18N.add({
  "අභිධෙය්‍යාර්ථ විස්තරය": "Detailed Analysis of the Denotation (Abhidheyyārtha)",
  "ගොච්ඡක සටහන්": "Gocchaka notes"
 });
+
+MX_I18N.add({
+ "සංඛත දුකය": "Saṃkhata Duka",
+ "සඞ්ඛතා ධම්මා": "Saṅkhatā dhammā",
+ "සප්පටිඝ දුකය": "Sappaṭigha Duka",
+ "අප්පටිඝා ධම්මා": "Appaṭighā dhammā",
+ "සනිදස්සන දුකය": "Sanidassana Duka",
+ "අනිදස්සනා ධම්මා": "Anidassanā dhammā",
+ "සප්පච්චය දුකය": "Sappaccaya Duka",
+ "සප්පච්චයා ධම්මා": "Sappaccayā dhammā"
+});
+
+MX_I18N.add({
+ "ආසව විප්පයුත්ත සාසව දුකය": "Āsava Vippayutta Sāsava Duka",
+ "ආසවවිප්පයුත්තා ඛො පන ධම්මා සාසවාපි": "Āsavavippayuttā kho pana dhammā sāsavāpi",
+ "ආසව දුකය": "Āsava Duka",
+ "ආසවා ධම්මා": "Āsavā dhammā",
+ "නො ආසවා ධම්මා": "No āsavā dhammā",
+ "සාසව දුකය": "Sāsava Duka",
+ "සාසවා ධම්මා": "Sāsavā dhammā"
+});
