@@ -408,6 +408,7 @@
       el = qs && norm(head.textContent).indexOf(qs) >= 0 ? head : find(box, true);
     } else el = find(main, true);
     el = el || head; if (!el) return;
+    if (window.VT_REVEAL) window.VT_REVEAL(el);          // චිත්තවීථි: සැඟවුණු මාතෘකාව පෙන්වයි
     open(el);
     el.style.scrollMarginTop = '165px';
     var go = function () { el.scrollIntoView({ block: 'start', behavior: 'instant' }); };

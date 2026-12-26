@@ -14,7 +14,7 @@
   var VIEWS = {
     home:      { crumb: 'සතර පරමාර්ථ', title: 'සතර පරමාර්ථ - අභිධර්ම මාතිකා', js: [] },
     citta:     { crumb: 'චිත්ත පරමාර්ථය', title: 'අභිධර්ම චිත්ත විභාගය - අභිධර්ම මාතිකා',
-                 js: [D + 'citta-data.js', J + 'citta-atlas.js', 'assets/js/pali-script.js', D + 'citta121-table.js', J + 'citta121-table.js'] },
+                 js: [D + 'citta-data.js', J + 'citta-atlas.js', 'assets/js/pali-script.js', D + 'citta121-table.js', J + 'citta121-table.js', J + 'citta-vithi.js'] },
     caitasika: { crumb: 'චෛතසික පරමාර්ථය', title: 'චෛතසික හා සම්ප්‍රයෝග සංග්‍රහනය - අභිධර්ම මාතිකා',
                  js: [D + 'caitasika-data.js', J + 'caitasika.js', J + 'samprayoga.js', J + 'caitasika-atlas.js'] },
     rupa:      { crumb: 'රූප පරමාර්ථය', title: 'අභිධර්ම රූප විභාගය (Rupa Vibhagaya App)',
