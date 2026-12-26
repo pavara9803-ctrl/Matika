@@ -193,9 +193,7 @@
 .ca-panel > .mtab-content, .ca-panel > div:empty { display: none; }
 .ca-hero__gatha { text-align: left !important; }
 @media (max-width: 600px) {
-  #ca-groups { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: 1 1 100%; padding-bottom: 2px; }
-  #ca-groups::-webkit-scrollbar { display: none; }
-  .ca-chip { flex: none; }
+  #ca-groups { flex: 1 1 100%; }
   .ca-search { max-width: none; }
 }
 .ca-result__f, .ca-result__t, .ca-sub__name, .ca-band__name { text-align: left !important; }
@@ -632,3 +630,14 @@ body { height: auto !important; min-height: 100vh; }
 @media (max-width: 519px) { .ca-namecards { grid-template-columns: minmax(0, 1fr); gap: 8px; } .ca-namecard { min-height: 50px; } }
 @media (prefers-reduced-motion: reduce) { .ca-namecard { transition: none; } .ca-namecard:hover { transform: none; } }
 :root.dark .ca-namecard { color: #fcd34d; }
+
+/* දුරකථන: බොත්තම් පේළි සමාන පළල තීරුවලට (වීථි පටුන, සිත් තේරීම, රාශියේ චෛතසික, පෙරහන්) */
+@media (max-width: 639px) {
+  .vt-jump, #ca-groups, #ca-options, .ca-d__chips, #up-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #ca-groups { align-items: stretch; }
+  #ca-groups[hidden], #ca-options[hidden] { display: none; }
+  .vt-jump a, #ca-groups .ca-chip, #ca-options .ca-opt, .ca-d__chips .ca-opt, #up-filters .ca-chip {
+    display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 40px; padding: 6px 10px;
+    border-radius: 14px; text-align: center; line-height: 1.4; overflow-wrap: anywhere; }
+  .vt-jump a { justify-content: flex-start; text-align: left; padding-left: 14px; }
+}

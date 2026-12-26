@@ -572,15 +572,6 @@
 .pm-card:hover .pm-card__go > i { transform: translateX(3px); }
 
 /* සාරාංශ වගුව */
-.pm-table-wrap { overflow-x: auto; border: 1px solid var(--m-rule); border-radius: 14px; background: var(--m-surface); }
-.pm-table { width: 100%; font-size: 14.5px; border-collapse: collapse; }
-.pm-table th { text-align: left; padding: 12px 14px; font-size: 13px; color: #92400e; background: rgba(254,243,199,.6); border-bottom: 1px solid var(--m-rule); }
-:root.dark .pm-table th { color: #fcd34d; background: rgba(245,158,11,.08); }
-.pm-table td { padding: 12px 14px; border-bottom: 1px solid var(--m-rule); color: var(--m-ink-soft); }
-.pm-table tr:last-child td { border-bottom: 0; }
-.pm-table__name { font-weight: 700; color: var(--a) !important; white-space: nowrap; box-shadow: inset 3px 0 0 var(--a); }
-.pm-table__name i { margin-right: 6px; }
-.pm-table__n { font-weight: 700; color: var(--a) !important; text-align: center; font-variant-numeric: tabular-nums; }
 .pm-foot { text-align: center; font-size: 13px; color: var(--m-ink-soft); margin: 0; }
 .pm-foot i { color: var(--m-gold); margin-right: 6px; }
 
@@ -1315,3 +1306,10 @@ a, button, summary, label, select, [role="button"], [onclick],
 .mv-sw .pm-sw__a { justify-content: center; }
 :root main .mv-view > section.rounded-2xl { border-radius: var(--m-radius-lg); }
 :root.dark { --m-ring: #fbbf24; }
+
+/* දුරකථන: කුඩා ලේබල් සමාන පළල තීරුවලට */
+@media (max-width: 639px) {
+  #list-sap-tika, #list-nip-tika, .flex.mx-chipgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #list-sap-tika, #list-nip-tika { grid-template-columns: minmax(0, 1fr); gap: 6px; }   /* දිගු පාළි නම් — මැදින් නොකැඩෙන්නට */
+  #list-sap-tika > *, #list-nip-tika > *, .mx-chipgrid > * { display: flex; align-items: center; justify-content: center; min-width: 0; text-align: center; overflow-wrap: anywhere; }
+}
