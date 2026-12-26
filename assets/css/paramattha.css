@@ -683,3 +683,54 @@ body { height: auto !important; min-height: 100vh; }
 #pm-view .pb, #pm-view .pali-text, #pm-view .gatha-box p, #pm-view .ca-hero__gatha, #pm-view .vt-gatha { font-weight: 700; }
 #pm-view .ca-hero__gatha cite, #pm-view .gatha-box p > span:not(.pb-w) { font-weight: 400; }
 #pm-view .ca-d__def, #pm-view .ca-lr__pali { color: var(--m-ink); }
+
+/* ---------- චෛතසික සිතියම: සෑම කාණ්ඩයක්ම වෙන් වූ පුවරුවක් (හිස + සමාන කාඩ්පත්) ----------
+   තීරු 14ක ජාලය (--w = පුවරුවේ පළල, --n = එහි කාඩ්පත් තීරු) — පේළි දෙපස සමව පිරේ */
+.ca-map--cet { gap: 20px; --tint: rgba(196, 146, 72, .10); --line: rgba(160, 112, 40, .28); --acc: #8a5a12; --card: #fffefb; }
+.ca-map--cet .ca-band { padding: 16px; overflow: hidden; }
+.ca-map--cet .ca-band--ak { --tint: rgba(122, 26, 30, .07); --line: rgba(122, 26, 30, .26); --acc: #7a1a1e; }
+.ca-map--cet .ca-band--so { --tint: rgba(58, 125, 72, .10); --line: rgba(58, 125, 72, .30); --acc: #2c6a3d; }
+:root.dark .ca-map--cet { --tint: rgba(251, 191, 36, .07); --line: rgba(251, 191, 36, .26); --acc: #f0c987; --card: #2a2119; }
+:root.dark .ca-map--cet .ca-band--ak { --tint: rgba(244, 114, 114, .08); --line: rgba(244, 114, 114, .28); --acc: #f5a79b; --card: #2f1a1a; }
+:root.dark .ca-map--cet .ca-band--so { --tint: rgba(120, 200, 140, .08); --line: rgba(120, 200, 140, .28); --acc: #a5d8b0; --card: #1b2a20; }
+.ca-map--cet .ca-band::before { top: 0; bottom: 0; width: 5px; border-radius: 0; background: var(--acc); }
+.ca-map--cet .ca-band__head { align-items: center; margin-bottom: 14px; }
+.ca-map--cet .ca-band__name { font-size: 21px; color: var(--acc); }
+.ca-map--cet .ca-band__n { display: inline-block; min-width: 34px; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: var(--acc); color: var(--card); font-size: 15px; font-weight: 700; text-align: center; vertical-align: 2px; }
+.ca-map--cet .ca-subs { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 14px 12px; }
+.ca-map--cet .ca-sub { --n: 7; --w: 14; grid-column: span var(--w); display: flex; flex-direction: column; min-width: 0; padding: 10px 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--tint); }
+.ca-map--cet .ca-sub--n6 { --n: 6; }
+.ca-map--cet .ca-sub--n4 { --n: 4; --w: 7; }
+.ca-map--cet .ca-sub--n4:first-child { --w: 8; }
+.ca-map--cet .ca-sub--n3 { --n: 3; --w: 6; }
+.ca-map--cet .ca-sub--n2 { --n: 2; --w: 4; }
+.ca-map--cet .ca-sub--n1 { --n: 1; --w: 3; }
+.ca-map--cet .ca-band--so .ca-sub--n3 { --w: 7; }
+.ca-map--cet .ca-band--so .ca-sub--n7 { --n: 5; }
+.ca-map--cet .ca-sub__name { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 9px; font-size: 14.5px; line-height: 1.4; color: var(--acc); }
+.ca-map--cet .ca-sub__name span { flex: none; min-width: 24px; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 12.5px; font-weight: 700; line-height: 20px; text-align: center; }
+.ca-map--cet .ca-tiles { flex: 1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; }
+.ca-map--cet .ca-tile { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: 7px 6px; width: 100%; min-width: 0; padding: 8px 9px 9px; border: 1px solid var(--line) !important; border-radius: 11px !important; background: var(--card) !important; color: var(--m-ink) !important; box-shadow: 0 1px 2px rgba(60, 30, 10, .06); }
+.ca-map--cet .ca-tile:hover { transform: translateY(-2px); border-color: var(--acc) !important; box-shadow: 0 6px 14px -6px rgba(60, 30, 10, .35); }
+.ca-map--cet .ca-tile .ca-hole { background: var(--acc); color: var(--card); }
+.ca-map--cet .ca-ct { grid-column: 2; grid-row: 1; align-self: center; justify-self: end; margin: 0; font-size: 11.5px; opacity: 1; color: var(--m-ink-soft); white-space: nowrap; }
+.ca-map--cet .ca-ct b { font-weight: 700; color: var(--acc); }
+.ca-map--cet .ca-nm { grid-column: 1 / -1; grid-row: 2; font-size: 14.5px; font-weight: 700; line-height: 1.4; text-align: left; overflow-wrap: anywhere; }
+.ca-map--cet .ca-tile.is-on { box-shadow: 0 0 0 2.5px var(--ca-ring); }
+.ca-map--cet .ca-tile.is-on.is-opt { box-shadow: none; }
+@media (max-width: 959px) {
+  .ca-map--cet .ca-band .ca-sub { --w: 14; }
+  .ca-map--cet .ca-band .ca-sub--n7 { --n: 4; }
+  .ca-map--cet .ca-band .ca-sub--n6 { --n: 3; }
+  .ca-map--cet .ca-band .ca-sub--n2, .ca-map--cet .ca-band .ca-sub--n1 { --w: 7; }
+}
+@media (max-width: 639px) {
+  .ca-map--cet .ca-band { padding: 14px 10px 12px 15px; }
+  .ca-map--cet .ca-band__head, .ca-map--cet .ca-subs { padding-left: 0; }
+  .ca-map--cet .ca-subs { gap: 12px; }
+  .ca-map--cet .ca-subs .ca-sub { grid-column: 1 / -1; }
+  html .ca-map--cet .ca-band .ca-sub .ca-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ca-map--cet .ca-tile { padding: 8px 7px 9px; }
+  .ca-map--cet .ca-nm { font-size: 13.5px; letter-spacing: -.01em; }
+  .ca-map--cet .ca-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

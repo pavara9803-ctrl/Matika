@@ -119,6 +119,7 @@
   // ---------- 4. සිතියම ----------
   function buildMap() {
     var map = $('#ca-map'); if (!map) return;
+    map.classList.add('ca-map--cet');
     RASI.forEach(function (r) {
       var band = el('section', 'ca-band ca-band--' + r.key);
       band.setAttribute('aria-label', r.name + ' ' + r.count);
@@ -131,7 +132,7 @@
       band.appendChild(head);
       var subs = el('div', 'ca-subs');
       r.subs.forEach(function (s) {
-        var sub = el('div', 'ca-sub' + (s.ids.length >= 7 ? ' ca-sub--wide' : ''));
+        var sub = el('div', 'ca-sub ca-sub--n' + Math.min(s.ids.length, 7));
         sub.appendChild(el('div', 'ca-sub__name', s.name + ' <span>' + s.ids.length + '</span>'));
         var tiles = el('div', 'ca-tiles');
         s.ids.forEach(function (id) {
@@ -140,7 +141,7 @@
           b.type = 'button';
           b.dataset.id = id;
           b.setAttribute('aria-label', id + ' ' + c.name + ' — සිත් ' + CITTA_N[id] + 'ක යෙදේ');
-          b.innerHTML = '<span class="ca-hole">' + id + '</span><span class="ca-nm">' + c.name + '</span><span class="ca-ct" aria-hidden="true">' + CITTA_N[id] + '</span>';
+          b.innerHTML = '<span class="ca-hole">' + id + '</span><span class="ca-nm">' + c.name + '</span><span class="ca-ct" aria-hidden="true"><span>සිත්</span> <b>' + CITTA_N[id] + '</b></span>';
           b.addEventListener('click', function () { openCet(id); });
           tiles.appendChild(b);
         });
