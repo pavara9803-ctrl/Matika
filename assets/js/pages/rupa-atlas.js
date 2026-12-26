@@ -87,21 +87,35 @@
   PMAtlas.create({ items: items, bands: BANDS, pickers: PICKERS, unit: 'රූප', hash: 'r', detail: detail, onReady: buildReading });
 
   // ---------- කියවීමේ කොටස් ----------
-  function buildReading() {
+  function buildReading(api) {
     var v = document.getElementById('rupa-vibhaga');
     if (v) {
       var groups = [['රූප විභාගය', ['rupa28', 'ajjhattika5', 'bahira23', 'vatthu6', 'dvara7', 'indriya8', 'olarika12', 'sukhuma16', 'santike12', 'dure16', 'gocaraggahika5', 'avinibbhoga8', 'vinibbhoga20']],
         ['සමුට්ඨාන නය', ['kammaja18', 'cittaja15', 'utuja13', 'aharaja12', 'asamutthana4']],
         ['ඒකාන්ත සහ අනේකාන්ත', ['ekantaKammaja9', 'anekantaKammaja9', 'ekantaCittaja2', 'anekantaCittaja13', 'ekantaUtuja', 'anekantaUtuja13', 'ekantaAharaja', 'anekantaAharaja12', 'ekantaAharajaNovana']]];
       v.innerHTML = groups.map(function (g) {
-        return '<h3 class="ca-d__h" style="font-size:17px">' + g[0] + '</h3><div class="ca-cards">' + g[1].map(function (k) {
+        return '<h3 class="ca-d__h" style="font-size:17px">' + g[0] + '</h3><div class="ca-namecards">' + g[1].map(function (k) {
           var c = vibhagaCategories[k];
-          return '<div class="ca-card"><h3>' + c.title + '</h3><div>' + c.desc + '</div>' + (SETS[k] ? '<button type="button" data-k="' + k + '">සිතියමේ පෙන්වන්න</button>' : '') + '</div>';
+          return '<button type="button" class="ca-namecard" data-vb="' + k + '" aria-haspopup="dialog"><span>' + c.title + '</span><i class="fas fa-chevron-right" aria-hidden="true"></i></button>';
         }).join('') + '</div>';
       }).join('');
+      // නම පමණක් කාඩ්පතේ; තට්ටු කළ විට විස්තරය පත්‍රයේ
+      var dlg = document.getElementById('ca-detail'), last = null;
+      var openVb = function (k) {
+        var c = vibhagaCategories[k], g = groups.filter(function (x) { return x[1].indexOf(k) >= 0; })[0];
+        if (!c || !g) return;
+        last = v.querySelector('[data-vb="' + k + '"]');
+        api.openHtml(c.title, c.desc + (SETS[k] ? '<p><button type="button" class="ca-opt" data-k="' + k + '">සිතියමේ පෙන්වන්න</button></p>' : ''), g[0]);
+      };
       v.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-vb]'); if (b) openVb(b.getAttribute('data-vb'));
+      });
+      dlg.addEventListener('close', function () { if (last) last.focus({ preventScroll: true }); last = null; });
+      dlg.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-k]'); if (!b) return;
         var k = b.getAttribute('data-k');
+        last = null;
+        if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
         PICKERS.forEach(function (p) { p.options.forEach(function (o, i) { if (o.key === k) {
           var chip = document.querySelector('.ca-chip[data-g="' + p.key + '"]');
           if (chip && chip.getAttribute('aria-pressed') !== 'true') chip.click();
@@ -109,6 +123,13 @@
           document.querySelector('.ca-tools').scrollIntoView({ behavior: 'smooth', block: 'start' });
         } }); });
       });
+      // සෙවුමෙන් ආ සබැඳිය: #vb-<k> → ඒ කොටසේ විස්තරය
+      var fromHash = function () {
+        var m = v.isConnected && /^#vb-(\w+)$/.exec(location.hash);
+        if (m && vibhagaCategories[m[1]]) { if (api.showSection) api.showSection('vibhaga', false); openVb(m[1]); }
+      };
+      fromHash();
+      document.addEventListener('pm-hash', fromHash);
     }
     var lr = document.getElementById('rupa-lr-intro');
     if (lr && typeof rupaIntroData !== 'undefined') {
