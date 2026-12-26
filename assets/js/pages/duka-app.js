@@ -816,12 +816,13 @@ function renderBreakdown(listId, items, countId, totalCount) {
 
   var filledCount = 0;
   items.forEach(function(item) {
-    if (item.value && item.value !== 'නැත' && item.value !== '-' && item.value !== '×') {
+    // num: null = ගණනට අයත් නොවන අමතර පේළියක් (උදා: සත්‍ය විනිර්මුක්ත)
+    if (item.num != null && item.value && item.value !== 'නැත' && item.value !== '-' && item.value !== '×') {
       filledCount++;
     }
     var div = document.createElement('div');
     div.className = 'breakdown-item';
-    div.innerHTML = '<span class="num">' + item.num + '.</span><span class="name">' + item.name + '</span><span class="value">' + item.value + '</span>';
+    div.innerHTML = '<span class="num">' + (item.num != null ? item.num + '.' : '•') + '</span><span class="name">' + item.name + '</span><span class="value">' + item.value + '</span>';
     list.appendChild(div);
   });
 
