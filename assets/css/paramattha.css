@@ -877,3 +877,40 @@ body { height: auto !important; min-height: 100vh; }
   table.vg-t.has-sp:not(.vg-leg) td { min-width: 36px; }
   table.vg-t.has-sp:not(.vg-leg) .vg-sp { width: 12%; white-space: normal; overflow-wrap: normal; font-size: 13.5px; font-weight: 600; padding: 6px; }
 }
+
+/* සිතේ විස්තර පත්‍රය: යෙදෙන චෛතසික එතැනම (pages/citta-atlas.js → cetHtml) */
+.ca-cet { margin-top: 14px; }
+.ca-cet__btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 10px 16px; border: 1px solid var(--m-rule); border-radius: 12px; background: var(--m-leaf); color: var(--m-lacquer); font: inherit; font-size: 15px; font-weight: 700; line-height: 1.5; text-align: left; cursor: pointer; }
+.ca-cet__btn:hover { border-color: var(--ca-ring); }
+.ca-cet__btn::after { content: ""; flex: none; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.ca-cet__btn[aria-expanded="true"] { border-radius: 12px 12px 0 0; }
+.ca-cet__btn[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.ca-cet__btn:focus-visible, .ca-cet__t:focus-visible { outline: 2.5px solid var(--ca-ring); outline-offset: 2px; }
+:root.dark .ca-cet__btn { color: #fcd34d; }
+.ca-cet__list { padding: 14px; border: 1px solid var(--m-rule); border-top: 0; border-radius: 0 0 12px 12px; }
+.ca-cet__key { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 2px; font-size: 13.5px; color: var(--m-ink-soft); }
+.ca-cet__key > span { display: inline-flex; align-items: center; gap: 6px; }
+.ca-cet__key i { width: 16px; height: 12px; border-radius: 4px; border: 1.5px solid currentColor; }
+.ca-cet__key .is-opt i { border-style: dashed; }
+.ca-cet__key b { color: var(--m-ink); }
+.ca-cet__g { --bg: var(--ca-an-bg); --bd: var(--ca-an-bd); --fg: var(--ca-an-ink); --no: var(--ca-an-hole); margin-top: 14px; }
+.ca-cet__g--ak { --bg: var(--ca-ak-bg); --bd: var(--ca-ak-bd); --fg: var(--ca-ak-ink); --no: var(--ca-ak-hole); }
+.ca-cet__g--so { --bg: var(--ca-so-bg); --bd: var(--ca-so-bd); --fg: var(--ca-so-ink); --no: var(--ca-so-hole); }
+.ca-cet__g > h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; font-size: 14px; font-weight: 700; color: var(--m-ink-soft); text-align: left; }
+.ca-cet__g > h4 b { min-width: 24px; padding: 0 7px; border: 1px solid var(--m-rule); border-radius: 999px; font-size: 12.5px; line-height: 20px; text-align: center; color: var(--m-ink); }
+.ca-cet__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 7px; }
+.ca-cet__t { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 44px; padding: 6px 9px; border: 1.5px solid var(--bd); border-radius: 10px; background: var(--bg); color: var(--fg); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.35; text-align: left; cursor: pointer; }
+.ca-cet__t.is-opt { border-style: dashed; border-color: var(--fg); }
+.ca-cet__t > b { flex: none; min-width: 25px; height: 25px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--no); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.ca-cet__t > span { min-width: 0; overflow-wrap: anywhere; }
+.ca-cet__t[aria-expanded="true"] { box-shadow: 0 0 0 2.5px var(--ca-ring); }
+.ca-cet__d { margin-top: 9px; padding: 12px 14px 14px; border: 1px solid var(--bd); border-radius: 12px; background: var(--ca-panel); }
+.ca-cet__d h5 { margin: 0; font-size: 18px; font-weight: 700; color: var(--m-lacquer); text-align: left; }
+:root.dark .ca-cet__d h5 { color: #fcd34d; }
+.ca-cet__d .ca-d__h { font-size: 15px; }
+@media (max-width: 639px) {
+  .ca-cet__list { padding: 12px 10px; }
+  .ca-cet__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ca-cet__t { font-size: 13.5px; padding: 6px 7px; gap: 6px; }
+}
+.ca-cet__d .ca-d__pali { margin: 2px 0 0; }
