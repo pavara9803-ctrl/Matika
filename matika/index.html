@@ -1191,7 +1191,7 @@ p, li {
 }
 
 #duka-skandha-list, #duka-ayatana-list, #duka-dhatu-list, #duka-sathya-list,
-#gochhaka-list, #duka-list-container, #duka-pair-container, #duka-bookmarks-container,
+#gochhaka-list, #duka-list-container, #duka-bookmarks-container,
 #duka-list-notes, #duka-mishraka-container {
   text-align: justify;
   text-justify: inter-word;
@@ -1356,34 +1356,17 @@ th { text-align: left; }
     <div id="duka-mishraka-container" class="hidden space-y-2"></div>
   </section>
 
-  <!-- VIEW 3: පද දෙක -->
-  <section id="duka-view-pada-pair" class="hidden space-y-4 fade-in">
-    <div class="bg-amber-100/80 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex-1 min-w-0">
-          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-saffron-500 text-maroon-950">දුක මාතිකා</span>
-          <h2 id="duka-pair-title" class="text-lg sm:text-xl font-bold text-maroon-900 dark:text-saffron-200 mt-1"></h2>
-          <p id="duka-pair-subtitle" class="text-xs text-amber-800 dark:text-saffron-400"></p>
-        </div>
-        <button onclick="backToDukaList()" class="shrink-0 text-xs text-amber-900 dark:text-saffron-200 bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-700 px-3 py-1.5 rounded-lg hover:bg-amber-50 dark:hover:bg-slate-800 transition-colors">
-          <i class="fa-solid fa-arrow-left"></i> දුක ලැයිස්තුවට
-        </button>
-      </div>
-    </div>
-    <div id="duka-pair-container" class="space-y-3"></div>
-  </section>
-
-  <!-- VIEW 4: පද විස්තර -->
+  <!-- VIEW 3: පද විස්තර -->
   <section id="duka-view-pada-detail" class="hidden space-y-4 fade-in">
     <div class="bg-amber-100/80 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 rounded-2xl p-4 shadow-sm">
       <div class="flex items-center justify-between gap-3">
         <div class="flex-1 min-w-0">
-          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-saffron-500 text-maroon-950">දුක මාතිකා පදය</span>
-          <h2 class="text-lg sm:text-xl font-bold text-maroon-900 dark:text-saffron-200 mt-1">මාතිකා පද විස්තරය</h2>
-          <p class="text-xs text-amber-800 dark:text-saffron-400">ස්වරූපාර්ථ, ස්කන්ධ, ආයතන, ධාතු සහ සත්‍ය බෙදීම්</p>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-saffron-500 text-maroon-950">දුක මාතිකා</span>
+          <h2 id="duka-detail-title" class="text-lg sm:text-xl font-bold text-maroon-900 dark:text-saffron-200 mt-1"></h2>
+          <p id="duka-detail-subtitle" class="text-xs text-amber-800 dark:text-saffron-400"></p>
         </div>
-        <button onclick="backToPadaPair()" class="shrink-0 text-xs text-amber-900 dark:text-saffron-200 bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-700 px-3 py-1.5 rounded-lg hover:bg-amber-50 dark:hover:bg-slate-800 transition-colors">
-          <i class="fa-solid fa-arrow-left"></i> පද දෙකට
+        <button onclick="backToDukaList()" class="shrink-0 text-xs text-amber-900 dark:text-saffron-200 bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-700 px-3 py-1.5 rounded-lg hover:bg-amber-50 dark:hover:bg-slate-800 transition-colors">
+          <i class="fa-solid fa-arrow-left"></i> දුක ලැයිස්තුවට
         </button>
       </div>
     </div>
