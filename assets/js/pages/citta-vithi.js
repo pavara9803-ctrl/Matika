@@ -89,7 +89,7 @@
     Array.prototype.forEach.call(b, function (t, i) {
       var made = null;
       if (t.classList.contains('vg-leg') || t.classList.contains('vt-rvt')) return;
-      if (t.classList.contains('vg-t')) made = chart(t, names);
+      if (t.classList.contains('vg-t')) { made = chart(t, names); if (t.querySelector('.vg-sp')) a[i].classList.add('has-sp'); }
       else if (t.rows[0].cells.length >= 4) made = cards(t);
       if (!made) return;
       var w = a[i].parentNode; w.classList.add('has-vgm'); w.parentNode.insertBefore(made, w.nextSibling);
