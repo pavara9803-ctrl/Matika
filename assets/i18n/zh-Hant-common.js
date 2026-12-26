@@ -469,3 +469,15 @@ MX_I18N.add({
  "සංයොජනියා ධම්මා": "結所繫之法（Saṃyojaniyā dhammā）",
  "නො සංයොජනා ධම්මා": "非結法（No saṃyojanā dhammā）"
 });
+
+MX_I18N.add({
+ "ගන්ථ සම්පයුත්ත දුකය": "系相應二法（Gantha Sampayutta Duka）",
+ "ගන්ථසම්පයුත්තා ධම්මා": "Ganthasampayuttā dhammā",
+ "ගන්ථ ගන්ථසම්පයුත්ත දුකය": "系與系相應二法（Gantha Ganthasampayutta Duka）",
+ "ගන්ථා චෙව ධම්මා ගන්ථසම්පයුත්තා ච": "既是系又與系相應之法（Ganthā ceva dhammā ganthasampayuttā ca）",
+ "ගන්ථවිප්පයුත්ත ගන්ථනිය දුකය": "系不相應而系所系二法（Ganthavippayutta Ganthaniya Duka）",
+ "ගන්ථනිය දුකය": "系所系二法（Ganthaniya Duka）",
+ "ගන්ථනියා ධම්මා": "系所系之法（Ganthaniyā dhammā）",
+ "ගන්ථ දුකය": "系二法（Gantha Duka）",
+ "නො ගන්ථා ධම්මා": "非系法（No ganthā dhammā）"
+});
