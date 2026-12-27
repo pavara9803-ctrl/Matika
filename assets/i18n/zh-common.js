@@ -481,3 +481,10 @@ MX_I18N.add({
  "ගන්ථ දුකය": "系二法（Gantha Duka）",
  "නො ගන්ථා ධම්මා": "非系法（No ganthā dhammā）"
 });
+
+MX_I18N.add({
+ "ඕඝ දුකය": "暴流二法（Ogha Duka）",
+ "ඔඝා ධම්මා": "Oghā dhammā",
+ "නො ඔඝ ඔඝනිය අනොඝනිය දුකය (මිශ්‍රක)": "非暴流应被暴流淹没不应被暴流淹没二法（No Ogha Oghaniya Anoghaniya Duka）（混合）",
+ "නො ඔඝා ධම්මා": "No oghā dhammā"
+});
