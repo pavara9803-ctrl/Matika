@@ -49,7 +49,56 @@
     var el = document.createElement('div');
     el.className = 'pm-view'; el.setAttribute('data-view', v);
     el.appendChild(frag);
+    sectionPager(el);
     return (made[v] = { el: el, css: css, y: 0 });
+  }
+
+  // ---------- පෙර / ඊළඟ: පරමාර්ථයේ කොටස් පිළිවෙළින්; පළමු / අවසාන කොටසෙන් පමණක් පෙර / ඊළඟ පරමාර්ථයට ----------
+  function sectionPager(el) {
+    var nav = el.querySelector('.ca-secnav'), box = el.querySelector('.pm-next'); if (!nav || !box) return;
+    var tabs = Array.prototype.slice.call(nav.querySelectorAll('button[data-sec]'));
+    var names = tabs.map(function (b) { return b.textContent.trim(); });          // මුල් සිංහල නම්; පරිවර්තනය i18n මගින්
+    var ends = { '-1': box.children[0], '1': box.children[1] };
+    var vp = el.querySelector('.vt-pager'), sig = '';
+
+    function button(i, d) {
+      var b = document.createElement('button'), dir = document.createElement('span'), nm = document.createElement('span');
+      b.type = 'button'; b.className = 'mx-pager__btn mx-pager__btn--' + (d < 0 ? 'prev' : 'next');
+      dir.className = 'mx-pager__dir'; dir.textContent = d < 0 ? '← පෙර කොටස' : 'ඊළඟ කොටස →';
+      nm.className = 'mx-pager__name'; nm.textContent = names[i];
+      b.appendChild(dir); b.appendChild(nm);
+      b.addEventListener('click', function () {
+        tabs[i].click();
+        var sec = el.querySelector('#sec-' + tabs[i].dataset.sec);
+        if (sec) { sec.tabIndex = -1; sec.style.outline = 'none'; sec.focus({ preventScroll: true }); }
+      });
+      return b;
+    }
+    // වීථියක් විවෘතව ඇති විට එහිම පෙර / ඊළඟ බොත්තම් ඇති දිශාවට මෙතැන බොත්තමක් අනවශ්‍යය
+    function inner(k, d) {
+      if (k !== 'vithi' || !vp || vp.hidden) return false;
+      return !vp.querySelector('[data-step="' + d + '"]').disabled;
+    }
+    function paint() {
+      var i = tabs.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; }); if (i < 0) return;
+      var k = tabs[i].dataset.sec, hide = [-1, 1].map(function (d) { return inner(k, d); }), now = i + '|' + hide;
+      if (now === sig) return;
+      sig = now;
+      box.textContent = '';
+      [-1, 1].forEach(function (d, n) {
+        var x = tabs[i + d] ? button(i + d, d) : ends[d];
+        x.style.visibility = hide[n] || x.tagName === 'SPAN' ? 'hidden' : '';
+        box.appendChild(x);
+      });
+      box.hidden = hide[0] && hide[1];
+      // ලිපිනයේ #sec-… පෙර කොටසේ නම්, නැවත පූරණයේදී වත්මන් කොටසම පෙනීමට
+      if (el.isConnected && /^#sec-/.test(location.hash) && location.hash !== '#sec-' + k) {
+        try { history.replaceState(history.state, '', location.pathname + location.search + '#sec-' + k); } catch (e) {}
+      }
+    }
+    var mo = new MutationObserver(paint);
+    mo.observe(nav, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
+    if (vp) mo.observe(vp, { attributes: true, subtree: true, attributeFilter: ['hidden', 'disabled'] });
   }
 
   function place(v) {
