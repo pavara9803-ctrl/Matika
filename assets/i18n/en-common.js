@@ -600,3 +600,21 @@ MX_I18N.add({
  "02. විජ්ජූපම දුකය": "02. Vijjūpama Duka",
  "විජ්ජූපමා ධම්මා": "Vijjūpamā dhammā"
 }, "en");
+
+MX_I18N.add({
+ "17. දොවචස්සතා දුකය": "17. Dovacassatā Duka",
+ "දොවචස්සතා ච": "Dovacassatā ca",
+ "18. සොවචස්සතා දුකය": "18. Sovacassatā Duka",
+ "සොවචස්සතා ච": "Sovacassatā ca",
+ "15. අහිරික දුකය": "15. Ahirika Duka",
+ "අනොත්තප්පඤ්ච": "Anottappañca",
+ "කල්‍යාණමිත්තතා ච": "Kalyāṇamittatā ca",
+ "19. ආපත්තිකුසලතා දුකය": "19. Āpattikusalatā Duka",
+ "12. සස්සතදිට්ඨි දුකය": "12. Sassatadiṭṭhi Duka",
+ "සස්සතදිට්ඨි ච": "Sassata diṭṭhi ca",
+ "16. හිරී දුකය": "16. Hirī Duka",
+ "හිරී ච": "Hirī ca",
+ "11. භවදිට්ඨි දුකය": "11. Bhavadiṭṭhi Duka",
+ "20. සමාපත්තිකුසලතා දුකය": "20. Samāpattikusalatā Duka",
+ "සමාපත්තිකුසලතා ච": "Samāpattikusalatā ca"
+}, "en");
