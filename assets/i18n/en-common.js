@@ -581,3 +581,22 @@ MX_I18N.add({
 MX_I18N.add({
  "සංකිලිට්ඨසංකිලෙසිකා ධම්මා": "Saṃkiliṭṭhasaṃkilesikā dhammā"
 }, "en");
+
+MX_I18N.add({
+ "09. නාමරූප දුකය": "09. Nāmarūpa Duka",
+ "නාමඤ්ච": "Nāmañca",
+ "ධාතු වශයෙන්": "By way of elements",
+ "01. විජ්ජාභාගි දුකය": "01. Vijjābhāgi Duka",
+ "විජ්ජාභාගිනො ධම්මා": "Vijjābhāgino dhammā",
+ "06. අධිවචන දුකය": "06. Adhivacana Duka",
+ "අධිවචනා ධම්මා": "Adhivacanā dhammā",
+ "03. බාල දුකය": "03. Bāla Duka",
+ "බාලා ධම්මා": "Bālā dhammā",
+ "විශේෂ සටහන": "Special note",
+ "අවිජ්ජාභාගිනො ධම්මා": "Avijjābhāgino dhammā",
+ "පණ්ඩිතා ධම්මා": "Paṇḍitā dhammā",
+ "04. කණ්හ දුකය": "04. Kaṇha Duka",
+ "කණ්හා ධම්මා": "Kaṇhā dhammā",
+ "02. විජ්ජූපම දුකය": "02. Vijjūpama Duka",
+ "විජ්ජූපමා ධම්මා": "Vijjūpamā dhammā"
+}, "en");
