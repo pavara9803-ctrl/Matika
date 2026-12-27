@@ -1329,7 +1329,6 @@ ol.m-toc.m-tree .m-tree__row > a.is-current { font-weight: 700; color: var(--m-l
 ol.m-toc.m-tree .m-tree__row > a:focus-visible, .m-tree__c:focus-visible { outline: 2.5px solid #f59e0b; outline-offset: -2px; }
 :root.dark ol.m-toc.m-tree .m-tree__row > a:hover, :root.dark ol.m-toc.m-tree .m-tree__row > a.is-current { background: rgba(252, 211, 77, .12); }
 :root.dark ol.m-toc.m-tree .m-tree__row > a.is-current, :root.dark ol.m-toc.m-tree li.lvl-1 > .m-tree__row > a { color: #fcd34d; }
-html[lang="my"] .m-rail__title, html[lang="my"] .m-sheet__title { font-family: inherit; }
 .m-tree__c { position: absolute; z-index: 1; left: 0; top: 4px; width: 28px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--m-ink-soft); cursor: pointer; border-radius: 6px; }
 .m-tree__c::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 2.2px 2.2px 0 0; transform: translateY(-3px) rotate(135deg); transition: transform .15s ease; }
 .m-tree li.is-folded > .m-tree__row > .m-tree__c::before { transform: translateX(-2px) rotate(45deg); }
