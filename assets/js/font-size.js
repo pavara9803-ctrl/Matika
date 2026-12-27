@@ -12,6 +12,7 @@
     try { if (N && N.setTextZoom) N.setTextZoom(p); else document.documentElement.style.fontSize = p + '%'; } catch (e) {}
     try { localStorage.setItem('mx_zoom', String(p)); } catch (e) {}
     var el = document.getElementById('mx-zoom-val'); if (el) el.textContent = p + '%';
+    document.dispatchEvent(new CustomEvent('mx-font-size'));      // matika-ui.js: පටුනේ ස්ථානය නැවත ගණනය
   }
   function init() {
     if (!(N && N.setTextZoom)) { var s = cur(); if (s !== 100) document.documentElement.style.fontSize = s + '%'; }
