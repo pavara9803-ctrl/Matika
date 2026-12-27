@@ -7,9 +7,10 @@
    ============================================================ */
 (function () {
   'use strict';
-  /* ---------- දුරකථන: වීථි සටහන් තිරයට සම්පූර්ණයෙන් පෙනෙන සේ ----------
-     පුළුල් වගුව (.vg-tw) වෙනුවට: වීථියේ තීරුව (වර්ණ කොටස්) + සිත් පිළිවෙළින් පියවර ලැයිස්තුව.
-     දත්ත ගන්නේ template එකේ මුල් සිංහල වගුවෙන්ම (පරිවර්තනය i18n මගින්); පෙන්වන්නේ 1024px ට අඩු තිරවල පමණි (CSS) */
+  /* ---------- වීථි සටහන් සහ වගු ----------
+     වීථි සටහන් (.vg-t): මුල් වගුව වෙනුවට ඕනෑම තිරයකට ගැළපෙන සටහන (citta-vithi-charts.js — “වීථි සටහන්” කොටසේ ආකාරයම).
+     තීරු 4ක පෙළ වගු: 1024px ට අඩු තිරවල පේළියකට කාඩ්පතක්.
+     දත්ත ගන්නේ template එකේ මුල් සිංහල වගුවෙන්ම (පරිවර්තනය i18n මගින්). */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function kind(c) { var m = /(?:^| )vg-(\w+)/.exec(c.className); return m ? m[1] : 'bh'; }
   function columns(tr) {
@@ -39,35 +40,6 @@
     });
     return b;
   }
-  function steps(segs) {
-    var ol = el('ol', 'vgm-steps');
-    segs.forEach(function (s) {
-      if (s.k === 'none') return;
-      var li = el('li', 'k-' + s.k + (s.n.length > 3 ? ' is-long' : ''));
-      li.appendChild(el('span', 'vgm-ab', s.k === 'sp' ? '…' : s.ab));
-      li.appendChild(el('span', 'vgm-nm', s.k === 'sp' ? s.ab : s.name));
-      if (s.k === 'sp') { ol.appendChild(li); return; }
-      var m = el('span', 'vgm-ks');
-      s.n.forEach(function (n) { var q = el('span', 'vgm-k' + (n ? '' : ' is-out')); q.appendChild(el('b', '', n || '–')); q.appendChild(el('i', '', 'ooo')); m.appendChild(q); });
-      li.appendChild(m); ol.appendChild(li);
-    });
-    return ol;
-  }
-  function chart(table, names) {
-    var rows = Array.prototype.slice.call(table.rows), nums = columns(rows[1]), box = el('div', 'vgm');
-    var body = rows.slice(2), many = body.length > 1;
-    if (many) box.className += ' vgm--many';
-    body.forEach(function (tr) {
-      var cells = columns(tr), lab = /(^| )vg-l( |$)/.test(cells[0].className), segs = segments(cells, nums, lab ? 1 : 0, names);
-      if (!many) { box.appendChild(bar(segs)); box.appendChild(steps(segs)); return; }
-      var d = el('details', 'vgm-v'), h = el('summary'), top = el('span', 'vgm-top');
-      top.appendChild(el('b', 'vgm-no', lab ? cells[0].textContent.trim() : ''));
-      top.appendChild(el('span', 'vgm-hint', 'පියවරෙන් පියවර'));
-      h.appendChild(top); h.appendChild(bar(segs));
-      d.appendChild(h); d.appendChild(steps(segs)); box.appendChild(d);
-    });
-    return box;
-  }
   // තීරු 4ක පෙළ වගු: පේළියකට කාඩ්පතක්
   function cards(table) {
     var rows = Array.prototype.slice.call(table.rows), heads = Array.prototype.slice.call(rows[0].cells), box = el('div', 'vgm-cards');
@@ -91,15 +63,15 @@
   }
   window.VT_KIT = { el: el, kind: kind, columns: columns, segments: segments, bar: bar, source: source, symbols: symbols };
 
-  function phoneCharts(sec) {
+  function redraw(sec) {
     var src = source(); if (!src) return;
     var q = 'table.vg-t, table.vt-tbl', a = sec.querySelectorAll(q), b = src.querySelectorAll(q), names = symbols(src);
     if (a.length !== b.length) return;
     Array.prototype.forEach.call(b, function (t, i) {
       var made = null;
-      if (t.classList.contains('vg-leg') || t.classList.contains('vt-rvt')) return;
-      if (t.classList.contains('vg-t')) { made = chart(t, names); if (t.querySelector('.vg-sp')) a[i].classList.add('has-sp'); }
-      else if (t.rows[0].cells.length >= 4) made = cards(t);
+      if (t.classList.contains('vt-rvt')) return;
+      if (t.classList.contains('vg-t')) { if (window.VT_CHARTS) window.VT_CHARTS.replace(a[i], t, names); return; }
+      if (t.rows[0].cells.length >= 4) made = cards(t);
       if (!made) return;
       var w = a[i].parentNode; w.classList.add('has-vgm'); w.parentNode.insertBefore(made, w.nextSibling);
     });
@@ -115,7 +87,7 @@
     // පෙර/ඊළඟ බොත්තම්වල නම්: මුල් සිංහල පාඨය යොදා, පරිවර්තනය i18n මගින්
     var names = links.map(function (a) { return a.querySelector('.vt-tl__t'); });
 
-    phoneCharts(sec);
+    redraw(sec);
 
     // ---------- “වීථි සටහන්” ----------
     var charts = $('#vt-charts'), inCharts = false, chartsY = 0, backLabel = $('.vt-back span');
@@ -126,7 +98,7 @@
     }
     function showCharts(y) {
       if (cur) closeTopic();
-      if (!charts.querySelector('.vch-g') && window.VT_CHARTS) window.VT_CHARTS(charts);
+      if (!charts.querySelector('.vch-g') && window.VT_CHARTS) window.VT_CHARTS.gallery(charts);
       if (y == null) Array.prototype.forEach.call(charts.querySelectorAll('.vch-g'), function (d) { d.open = false; });   // කාණ්ඩ එබූ විට පමණක් විවෘත වේ
       if (!inCharts && window.MxBack) window.MxBack.add(leaveCharts);
       inCharts = true; group = null;
