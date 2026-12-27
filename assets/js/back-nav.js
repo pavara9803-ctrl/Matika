@@ -20,6 +20,9 @@
   var have = 0;           // අප විසින් history එකට එක් කළ entries ගණන
   var pending = false, pendingTimer = null, cleanTimer = null, leaving = false;
 
+  var keepY = null;
+  function stay(y) { if (Math.abs(window.pageYOffset - y) > 1) window.scrollTo({ top: y, behavior: 'instant' }); }
+
   function desired() { return overlays.length + (viewBack ? 1 : 0); }
 
   function endPending() { pending = false; clearTimeout(pendingTimer); }
@@ -49,11 +52,16 @@
     if (n <= 0) return;
     have -= n;
     startPending();
-    try { history.go(-n); } catch (e) { endPending(); }
+    keepY = window.pageYOffset;           // පැරණි entry එකේ scroll ස්ථානයට බ්‍රවුසරය ගෙන යාම වැළැක්වීමට
+    try { history.go(-n); } catch (e) { endPending(); keepY = null; }
   }
 
   window.addEventListener('popstate', function () {
-    if (pending) { endPending(); sync(); return; }
+    if (pending) {
+      endPending();
+      if (keepY != null) { var y = keepY; keepY = null; stay(y); requestAnimationFrame(function () { stay(y); }); }
+      sync(); return;
+    }
     if (have <= 0) return;               // අපේ entry එකක් නොවේ
     have--;
     if (overlays.length) {
