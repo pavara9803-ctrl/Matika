@@ -637,3 +637,25 @@ MX_I18N.add({
  "26. සාඛල්‍ය දුකය": "26. Sākhalya Duka",
  "පටිසන්ථාරො ච": "Paṭisanthāro ca"
 }, "en");
+
+MX_I18N.add({
+ "35. සීල විපත්ති දුකය": "35. Sīla Vipatti Duka",
+ "දිට්ඨිවිපත්ති ච": "Diṭṭhivipatti ca",
+ "41. විජ්ජා දුකය": "41. Vijjā Duka",
+ "විජ්ජා ච": "Vijjā ca",
+ "31. පටිසංඛාන දුකය": "31. Paṭisaṃkhāna Duka",
+ "පටිසඞ්ඛානබලඤ්ච": "Paṭisaṃkhāna balañca",
+ "36. සීලසම්පදා දුකය": "36. Sīlasampadā Duka",
+ "දිට්ඨිසම්පදා ච": "Diṭṭhisampadā ca",
+ "32. සමථ දුකය": "32. Samatha Duka",
+ "33. සමථනිමිත්ත දුකය": "33. Samathanimitta Duka",
+ "පග්ගාහනිමිත්තඤ්ච": "Paggāhanimittañca",
+ "38. දිට්ඨි විසුද්ධි දුකය": "38. Diṭṭhi Visuddhi Duka",
+ "යථාදිට්ඨිස්ස ච පධානං": "yathādiṭṭhissa ca padhānaṃ",
+ "42. ඛයෙ ඤාණ දුකය": "42. Khaye Ñāṇa Duka",
+ "අනුප්පාදෙ ඤාණං": "anuppāde ñāṇaṃ",
+ "37. සීලවිසුද්ධි දුකය": "37. Sīlavisuddhi Duka",
+ "දිට්ඨිවිසුද්ධි ච": "Diṭṭhivisuddhi ca",
+ "සීලවිසුද්ධි ච": "Sīlavisuddhi ca",
+ "විමුත්ති ච": "Vimutti ca"
+}, "en");
