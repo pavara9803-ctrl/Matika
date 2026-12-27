@@ -58,7 +58,6 @@
   function symbols(src) {
     var names = {};
     Array.prototype.forEach.call(src.querySelectorAll('.vg-leg tr'), function (tr) { names[tr.cells[0].textContent.trim()] = tr.cells[1].textContent.trim(); });
-    names['ච'] = 'චක්ඛුවිඤ්ඤාණ';
     return names;
   }
   window.VT_KIT = { el: el, kind: kind, columns: columns, segments: segments, bar: bar, source: source, symbols: symbols };

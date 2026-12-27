@@ -1426,3 +1426,23 @@ MX_I18N.add({
  "අරමුණු: විභූත, අවිභූත": "Objects: clear (vibhūta), obscure (avibhūta)",
  "වීථි සඞ්ග්‍රහය අවසානයේ මරණාසන්න වීථි සහ පරිනිර්වාණ වීථි දැක්වේ.": "Near-death processes and parinibbāna processes are shown at the end of the vīthi compendium."
 }, 'en');
+/* කෙටි සලකුණු (A5) */
+MX_I18N.add({
+ "සෝ": "So",
+ "ඝා": "Ghā",
+ "ජි": "Ji",
+ "කා": "Kā",
+ "සෝතවිඤ්ඤාණ": "Ear-consciousness (sotaviññāṇa)",
+ "ඝානවිඤ්ඤාණ": "Nose-consciousness (ghānaviññāṇa)",
+ "ජිව්හාවිඤ්ඤාණ": "Tongue-consciousness (jivhāviññāṇa)",
+ "කායවිඤ්ඤාණ": "Body-consciousness (kāyaviññāṇa)",
+ "භවංග සිත්": "Bhavaṅga cittas",
+ "ආවර්ජන සිත්": "Adverting cittas",
+ "පඤ්ච විඤ්ඤාණ සිත්": "Fivefold sense-consciousness",
+ "සම්පටිච්ඡන ආදී සිත්": "Receiving and following cittas",
+ "ජවන සහ තදාරම්මණ සිත්": "Javana and registration cittas",
+ "අර්පණා වීථිවල සිත්": "Cittas of absorption processes",
+ "චුති සහ පටිසන්ධි සිත්": "Death and rebirth-linking cittas",
+ "ඵල සිත": "Fruition (phala)",
+ "සිතක කුඩා ක්ෂණ තුන": "The three sub-moments of a citta"
+}, 'en');
