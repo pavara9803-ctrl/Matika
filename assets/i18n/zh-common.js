@@ -542,3 +542,15 @@ MX_I18N.add({
  "නො උපාදාන උපාදානිය අනුපාදානිය දුකය (මිශ්‍රක)": "非取可取非可取二法（No Upādāna Upādāniya Anupādāniya Duka）（混合）",
  "නො උපාදානා ධම්මා": "非取法（No upādānā dhammā）"
 }, "zh");
+
+MX_I18N.add({
+ "සංකිලෙසික දුකය": "可染污二法（Saṃkilesika Duka）",
+ "සංකිලෙසිකා ධම්මා": "能杂染之法（Saṃkilesikā dhammā）",
+ "සංකිලිට්ඨ දුකය": "杂染二法（Saṃkiliṭṭha Duka）",
+ "සංකිලිට්ඨා ධම්මා": "被杂染之法（Saṃkiliṭṭhā dhammā）",
+ "කිලෙස සංකිලෙසික දුකය": "烦恼与能杂染二法（Kilesa Saṃkilesika Duka）",
+ "සංකිලෙසිකා චෙව ධම්මා නො ච කිලෙසා": "是能杂染而非烦恼之法（Saṃkilesikā ceva dhammā no ca kilesā）",
+ "කිලෙස දුකය": "烦恼二法（Kilesa Duka）",
+ "නො කිලෙසා ධම්මා": "非烦恼法（No kilesā dhammā）",
+ "නො කිලෙස සංකිලෙසික අසංකිලෙසික දුකය (මිශ්‍රක)": "非烦恼能染污非能染污二法（No Kilesa Saṃkilesika Asaṃkilesika Duka）（混合）"
+}, "zh");

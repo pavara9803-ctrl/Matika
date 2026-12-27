@@ -547,3 +547,15 @@ MX_I18N.add({
  "නො උපාදාන උපාදානිය අනුපාදානිය දුකය (මිශ්‍රක)": "No Upādāna Upādāniya Anupādāniya Duka (Mixed)",
  "නො උපාදානා ධම්මා": "No upādānā dhammā"
 }, "en");
+
+MX_I18N.add({
+ "සංකිලෙසික දුකය": "Saṃkilesika Duka",
+ "සංකිලෙසිකා ධම්මා": "Saṃkilesikā dhammā",
+ "සංකිලිට්ඨ දුකය": "Saṃkiliṭṭha Duka",
+ "සංකිලිට්ඨා ධම්මා": "Saṃkiliṭṭhā dhammā",
+ "කිලෙස සංකිලෙසික දුකය": "Kilesa Saṃkilesika Duka",
+ "සංකිලෙසිකා චෙව ධම්මා නො ච කිලෙසා": "Saṃkilesikā ceva dhammā no ca kilesā",
+ "කිලෙස දුකය": "Kilesa Duka",
+ "නො කිලෙසා ධම්මා": "No kilesā dhammā",
+ "නො කිලෙස සංකිලෙසික අසංකිලෙසික දුකය (මිශ්‍රක)": "No Kilesa Saṃkilesika Asaṃkilesika Duka (Mixed)"
+}, "en");
