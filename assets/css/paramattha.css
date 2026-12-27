@@ -673,7 +673,6 @@ body { height: auto !important; min-height: 100vh; }
 .vt-wrap > .is-on { content-visibility: visible !important; }
 .vt-pager { border-top: 0; padding-top: 0; }
 @media (max-width: 639px) { .vt-tg ol { columns: 1; padding: 4px 6px 8px; } .vt-tg > summary { padding: 11px 14px; } .vt-tg__t { font-size: 16.5px; } .vt-tg ul { margin-left: 52px; } .vt-tl { padding: 10px 8px; } }
-#citta-cards .ca-namecards { margin-bottom: 14px; }
 .ca-sum { margin: 14px 0 0; display: grid; gap: 8px; }
 .ca-sum > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 14px; border: 1px solid var(--m-rule); border-radius: 12px; background: var(--m-leaf); }
 .ca-sum dt { font-size: 15px; font-weight: 600; line-height: 1.7; color: var(--m-ink); }
@@ -915,3 +914,82 @@ body { height: auto !important; min-height: 100vh; }
   .ca-cet__t { font-size: 13.5px; padding: 6px 7px; gap: 6px; }
 }
 .ca-cet__d .ca-d__pali { margin: 2px 0 0; }
+
+/* ---------- සිත් වර්ගීකරණ රුක් සටහන (pages/citta-tree.js) ----------
+   පටු ඉඩක: පහළට විහිදෙන රුක. පළල් ඉඩක (container ≥ 860px): වමේ සිට දකුණට විහිදෙන රුක. */
+#citta-cards { container-type: inline-size; --ctr-line: #c9a36a; --c-ak: #7a1a1e; --c-ku: #23683a; --c-vi: #2f4a94; --c-ki: #7a4f0c; }
+:root.dark #citta-cards { --ctr-line: #7c5c35; --c-ak: #a8343a; --c-ku: #2c7a47; --c-vi: #4561b8; --c-ki: #94641a; }
+.ctr-ms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+.ctr-ms button { font: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.5; min-height: 46px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--m-rule); background: var(--ca-panel); color: var(--m-ink); cursor: pointer; }
+.ctr-ms button:hover { border-color: var(--ca-ring); }
+.ctr-ms button[aria-pressed="true"] { background: var(--m-lacquer); border-color: var(--m-lacquer); color: #fde68a; }
+:root.dark .ctr-ms button[aria-pressed="true"] { background: #fbbf24; border-color: #fbbf24; color: #3f0a0c; }
+.ctr-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin: 0 0 16px; }
+.ctr-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--m-ink); }
+.ctr-key > span { display: inline-flex; align-items: center; gap: 7px; }
+.ctr-key .ctr-c { min-width: 18px; width: 18px; height: 18px; border-radius: 6px; }
+.ctr-all { font: inherit; font-size: 14px; font-weight: 600; min-height: 42px; padding: 6px 16px; border-radius: 12px; border: 1px solid var(--m-rule); background: var(--ca-panel); color: var(--m-lacquer); cursor: pointer; }
+.ctr-all[aria-pressed="true"] { border-color: var(--ca-ring); box-shadow: inset 0 0 0 1px var(--ca-ring); }
+:root.dark .ctr-all { color: #fcd34d; }
+.ctr ul { list-style: none; margin: 0; padding: 0; }
+.ctr li { position: relative; text-align: left; min-width: 0; }
+.ctr-n { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.ctr-b { font: inherit; font-size: 15.5px; font-weight: 700; line-height: 1.45; text-align: left; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 6px 12px; border-radius: 12px; border: 1.5px solid var(--ctr-line); background: var(--ca-panel); color: var(--m-lacquer); }
+:root.dark .ctr-b { color: #fcd34d; }
+.ctr-b b { flex: none; font-size: 14px; font-weight: 700; line-height: 1.4; padding: 1px 9px; border-radius: 999px; background: #fbe6b8; color: #6b2a08; font-variant-numeric: tabular-nums; white-space: nowrap; }
+:root.dark .ctr-b b { background: #4a3512; color: #fde68a; }
+.ctr-b:hover { border-color: var(--ca-ring); }
+.ctr-root > li > .ctr-n > .ctr-b { background: var(--m-lacquer); border-color: var(--m-lacquer); color: #fde68a; font-size: 17px; }
+:root.dark .ctr-root > li > .ctr-n > .ctr-b { background: #5a1518; border-color: #8a2a2e; }
+.is-shut > .ctr-n > .ctr-b { border-style: dashed; }
+.is-shut > ul { display: none; }
+.ctr-i { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--m-ink-soft); font-size: 13px; cursor: pointer; }
+.ctr-i i { font: italic 700 15px/1 Georgia, serif; }
+.ctr-i:hover { background: var(--m-leaf); color: var(--m-lacquer); }
+.is-leaf .ctr-b { font-size: 14.5px; font-weight: 600; min-height: 34px; padding: 2px 6px; gap: 8px; border: 0; background: none; color: var(--m-ink); border-radius: 8px; }
+.is-leaf .ctr-b:hover { background: var(--m-leaf); }
+.is-leaf .ctr-b b { font-size: 13px; }
+.ctr-g { border: 1px solid var(--m-rule); border-radius: 12px; background: var(--ca-panel); padding: 6px 8px 9px; min-width: 0; }
+.ctr-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 4px 0; }
+.ctr-c { font: inherit; font-size: 14px; font-weight: 700; line-height: 1; font-style: normal; font-variant-numeric: tabular-nums; min-width: 40px; height: 38px; padding: 0 4px; display: inline-grid; place-items: center; border: 0; border-radius: 9px; color: #fff; }
+.ctr-c.is-ak { background: var(--c-ak); } .ctr-c.is-ku { background: var(--c-ku); } .ctr-c.is-vi { background: var(--c-vi); } .ctr-c.is-ki { background: var(--c-ki); }
+button.ctr-c { cursor: pointer; transition: transform .12s; }
+button.ctr-c:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--ca-ring); }
+.ctr-r { font: inherit; width: 100%; display: flex; align-items: center; gap: 10px; padding: 5px 4px; border: 0; border-radius: 10px; background: none; color: var(--m-ink); font-size: 14.5px; line-height: 1.55; text-align: left; cursor: pointer; }
+.ctr-r .ctr-c { flex: none; min-width: 36px; height: 32px; font-size: 13.5px; }
+.ctr-r:hover { background: var(--m-leaf); }
+.ctr button:focus-visible, .ctr-ms button:focus-visible, .ctr-all:focus-visible { outline: 2.5px solid var(--ca-ring); outline-offset: 2px; }
+.ctr-gatha { margin: 22px 0 0; }
+/* රේඛා: පහළට විහිදෙන රුක (--x = අතු පරතරය, --y = නමේ මැද) */
+.ctr { --x: 16px; --y: 27px; }
+.ctr li > ul { padding-left: var(--x); margin-left: 10px; }
+.ctr li li { padding-top: 6px; }
+.ctr li li::before { content: ""; position: absolute; left: calc(var(--x) * -1); top: 0; width: var(--x); height: var(--y); border-left: 2px solid var(--ctr-line); border-bottom: 2px solid var(--ctr-line); border-bottom-left-radius: 9px; }
+.ctr li li:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--x) * -1); top: 0; bottom: 0; border-left: 2px solid var(--ctr-line); }
+@container (min-width: 620px) { .ctr-ms { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (min-width: 860px) {
+  .ctr { --x: 20px; }
+  .ctr li { display: flex; align-items: center; }
+  .ctr li > ul { flex: 1; position: relative; margin-left: 0; padding-left: calc(var(--x) * 2); min-width: 0; }
+  .ctr li li { padding: 4px 0; }
+  .ctr li > ul::before { content: ""; position: absolute; left: 0; top: calc(50% - 1px); width: var(--x); border-top: 2px solid var(--ctr-line); }
+  .ctr li li::before { left: calc(var(--x) * -1); top: calc(50% - 1px); height: 0; border-left: 0; border-bottom: 0; border-top: 2px solid var(--ctr-line); border-radius: 0; }
+  .ctr li li::after, .ctr li li:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--x) * -1); top: 0; bottom: 0; border-left: 2px solid var(--ctr-line); }
+  .ctr li li:first-child::after { top: calc(50% - 1px); }
+  .ctr li li:last-child::after { bottom: calc(50% - 1px); }
+  .ctr li li:only-child::after { display: none; }
+  .is-branch > .ctr-n { flex: none; width: 138px; flex-direction: column; align-items: stretch; gap: 0; position: relative; }
+  .ctr-root > li > .ctr-n { width: 104px; }
+  .is-branch > .ctr-n > .ctr-b { flex-direction: column; gap: 5px; text-align: center; padding: 9px 8px; }
+  .is-branch > .ctr-n > .ctr-i { position: absolute; right: -9px; top: -11px; width: 26px; height: 26px; font-size: 11px; background: var(--ca-panel); border: 1px solid var(--ctr-line); }
+  .ctr-g { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 5px 8px; }
+  .ctr-g > .ctr-n { flex: 0 0 164px; }
+  .ctr-root > li > ul > li > ul > .is-leaf > .ctr-g > .ctr-n { flex-basis: 262px; }
+  .ctr-chips { flex: 1 1 200px; gap: 3px; padding: 0; }
+  .ctr-chips .ctr-c { min-width: 32px; padding: 0 3px; height: 32px; font-size: 13.5px; }
+  .ctr-names { flex: 1 1 100%; }
+  .ctr-names li { display: block; padding: 0; }
+}
+.ctr .ctr-names li { padding-top: 0; }
+.ctr .ctr-names li::before, .ctr .ctr-names li::after { display: none !important; }
+@media (prefers-reduced-motion: reduce) { button.ctr-c { transition: none; } button.ctr-c:hover { transform: none; } }

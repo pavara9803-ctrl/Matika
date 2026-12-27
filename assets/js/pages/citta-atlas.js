@@ -249,7 +249,7 @@
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
     try { history.replaceState(null, '', '#c' + n); } catch (e) {}
   }
-  // වර්ගීකරණ සාරාංශය: නම පමණක් ඇති කාඩ්පතක් එබූ විට
+  // වර්ගීකරණ සාරාංශය: රුක් සටහනේ (i) හෝ සංග්‍රහ ගාථා කාඩ්පතක් එබූ විට
   function openS(i) {
     var s = typeof cittaData !== 'undefined' && cittaData[i]; if (!dlg || !s) return;
     curS = i; curN = 0;
@@ -274,7 +274,9 @@
     dlg.addEventListener('close', function () {
       cetOpen = false;
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-      var r = document.querySelector(curS >= 0 ? '.ca-namecard[data-s="' + curS + '"]' : '.ct-row[data-n="' + curN + '"]'); if (r) r.focus();
+      var r = curS >= 0 ? document.querySelector('#citta-cards [data-s="' + curS + '"]') :
+        [].filter.call(document.querySelectorAll('.ct-row[data-n="' + curN + '"], #citta-cards [data-n="' + curN + '"]'), function (x) { return x.getClientRects().length; })[0];
+      if (r) r.focus({ preventScroll: !!r.closest('#citta-cards') });
     });
     document.getElementById('ca-prev').addEventListener('click', function () { step(-1); });
     document.getElementById('ca-next').addEventListener('click', function () { step(1); });
@@ -284,8 +286,9 @@
   // සිත් 121 වගුව (citta121-table.js) සඳහා
   window.CITTA_ATLAS = {
     open: openN,
+    summary: openS,          // වර්ගීකරණ සාරාංශ කාඩ්පත (citta-tree.js)
     describe: function (n) { var c = I[idOf(n)]; return c ? { name: c.name, group: (citta121Data[c.grp] || {}).title || '', facts: factsOf(c) } : null; },
-    info: function (n) { var c = I[idOf(n)]; return c ? { jati: c.jati, hetu: c.hetu, ved: c.ved, bhumi: c.bhumi } : null; }
+    info: function (n) { var c = I[idOf(n)]; return c ? { jati: c.jati, hetu: c.hetu, ved: c.ved, bhumi: c.bhumi, name: c.name, grp: c.grp, path: c.path, jh: c.jh, sankhara: c.sankhara } : null; }
   };
 
   function start() {
@@ -322,18 +325,5 @@
     }
     var d = document.getElementById('citta-essays');
     if (d) d.innerHTML = cittaDetailData.map(function (x, i) { return acc(null, x.title, x.desc, i === 0); }).join('');
-    var c = document.getElementById('citta-cards');
-    if (c && typeof cittaData !== 'undefined') {
-      // එක් එක් භූමිය (A / B / C / D) වෙනම පේළියකට; අවසානයේ සංග්‍රහ ගාථා
-      var rows = [], last = null;
-      cittaData.forEach(function (s, i) {
-        var k = (/^([A-D])\d?\. /.exec(s.category) || [0, i ? 'z' : '0'])[1];
-        if (k !== last) rows.push([]);
-        last = k;
-        rows[rows.length - 1].push('<button type="button" class="ca-namecard" data-s="' + i + '" aria-haspopup="dialog"><span>' + s.category + '</span><i class="fas fa-chevron-right" aria-hidden="true"></i></button>');
-      });
-      c.innerHTML = rows.map(function (r) { return '<div class="ca-namecards">' + r.join('') + '</div>'; }).join('');
-      c.addEventListener('click', function (e) { var b = e.target.closest('.ca-namecard'); if (b) openS(+b.getAttribute('data-s')); });
-    }
   }
 })();
