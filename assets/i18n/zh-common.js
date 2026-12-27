@@ -512,3 +512,20 @@ MX_I18N.add({
  "නො පරාමාස පරාමට්ඨ අපරාමට්ඨ දුකය (මිශ්‍රක)": "非执取被执取非被执取二法（No Parāmāsa Parāmaṭṭha Aparāmaṭṭha Duka）（混合）",
  "නො පරාමාසා ධම්මා": "非执取法（No parāmāsā dhammā）"
 });
+
+MX_I18N.add({
+ "උපාදින්න දුකය": "执受二法（Upādinna Duka）",
+ "අනුපාදින්නා ධම්මා": "非执受之法（Anupādinnā dhammā）",
+ "චිත්තසමුට්ඨාන දුකය": "心等起二法（Cittasamuṭṭhāna Duka）",
+ "චිත්තසමුට්ඨානා ධම්මා": "心等起之法（Cittasamuṭṭhānā dhammā）",
+ "චිත්තසංසට්ඨසමුට්ඨාන දුකය": "心和合等起二法（Cittasaṃsaṭṭhasamuṭṭhāna Duka）",
+ "චිත්තසංසට්ඨසමුට්ඨානා ධම්මා": "心和合等起之法（Cittasaṃsaṭṭhasamuṭṭhānā dhammā）",
+ "චිත්තසංසට්ඨසමුට්ඨානානුපරිවත්ති දුකය": "心和合等起随转二法（Cittasaṃsaṭṭhasamuṭṭhānānuparivatti Duka）",
+ "චිත්තසංසට්ඨසමුට්ඨානානුපරිවත්තිනො ධම්මා": "心和合等起且随转之法（Cittasaṃsaṭṭhasamuṭṭhānānuparivattino dhammā）",
+ "සාරම්මණ දුකය": "有所缘二法（Sārammaṇa Duka）",
+ "සාරම්මණා ධම්මා": "有所缘之法（Sārammaṇā dhammā）",
+ "චිත්ත දුකය": "心二法（Citta Duka）",
+ "චිත්තා ධම්මා": "心法（Cittā dhammā）",
+ "අජ්ඣත්තික දුකය": "内二法（Ajjhattika Duka）",
+ "අජ්ඣත්තිකා ධම්මා": "内法（Ajjhattikā dhammā）"
+});

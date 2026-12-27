@@ -517,3 +517,20 @@ MX_I18N.add({
  "නො පරාමාස පරාමට්ඨ අපරාමට්ඨ දුකය (මිශ්‍රක)": "No Parāmāsa Parāmaṭṭha Aparāmaṭṭha Duka (Mixed)",
  "නො පරාමාසා ධම්මා": "No parāmāsā dhammā"
 });
+
+MX_I18N.add({
+ "උපාදින්න දුකය": "Upādinna Duka",
+ "අනුපාදින්නා ධම්මා": "Anupādinnā dhammā",
+ "චිත්තසමුට්ඨාන දුකය": "Cittasamuṭṭhāna Duka",
+ "චිත්තසමුට්ඨානා ධම්මා": "Cittasamuṭṭhānā dhammā",
+ "චිත්තසංසට්ඨසමුට්ඨාන දුකය": "Cittasaṃsaṭṭhasamuṭṭhāna Duka",
+ "චිත්තසංසට්ඨසමුට්ඨානා ධම්මා": "Cittasaṃsaṭṭhasamuṭṭhānā dhammā",
+ "චිත්තසංසට්ඨසමුට්ඨානානුපරිවත්ති දුකය": "Cittasaṃsaṭṭhasamuṭṭhānānuparivatti Duka",
+ "චිත්තසංසට්ඨසමුට්ඨානානුපරිවත්තිනො ධම්මා": "Cittasaṃsaṭṭhasamuṭṭhānānuparivattino dhammā",
+ "සාරම්මණ දුකය": "Sārammaṇa Duka",
+ "සාරම්මණා ධම්මා": "Sārammaṇā dhammā",
+ "චිත්ත දුකය": "Citta Duka",
+ "චිත්තා ධම්මා": "Cittā dhammā",
+ "අජ්ඣත්තික දුකය": "Ajjhattika Duka",
+ "අජ්ඣත්තිකා ධම්මා": "Ajjhattikā dhammā"
+});
