@@ -97,7 +97,6 @@
       var k = g.id.slice(3), list = src.querySelectorAll('.vt-card[data-g="' + k + '"] figure.vg, .vt-card[data-g="' + k + '"] .vt-rv');
       if (!list.length) return;
       var d = K.el('details', 'vt-tg vch-g'), s = K.el('summary'), n = K.el('span', 'vt-tg__n', String(list.length)), b = K.el('div', 'vch-list');
-      d.open = window.innerWidth >= 640 || !host.querySelector('.vch-g');       // දුරකථනයේදී පළමු කාණ්ඩය පමණක් විවෘතව
       n.setAttribute('data-no-i18n', '');
       s.appendChild(K.el('span', 'vt-tg__t', g.querySelector('.vt-tg__t').textContent)); s.appendChild(n); d.appendChild(s);
       Array.prototype.forEach.call(list, function (f) { b.appendChild(chart(K, f, names)); });

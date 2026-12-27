@@ -127,6 +127,7 @@
     function showCharts(y) {
       if (cur) closeTopic();
       if (!charts.querySelector('.vch-g') && window.VT_CHARTS) window.VT_CHARTS(charts);
+      if (y == null) Array.prototype.forEach.call(charts.querySelectorAll('.vch-g'), function (d) { d.open = false; });   // කාණ්ඩ එබූ විට පමණක් විවෘත වේ
       if (!inCharts && window.MxBack) window.MxBack.add(leaveCharts);
       inCharts = true; group = null;
       charts.hidden = false; toc.hidden = true;
