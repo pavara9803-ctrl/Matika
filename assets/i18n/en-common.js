@@ -501,3 +501,12 @@ MX_I18N.add({
  "යෝග දුකය": "Yoga Duka",
  "නො යොගා ධම්මා": "No yogā dhammā"
 });
+
+MX_I18N.add({
+ "නීවරණ දුකය": "Nīvaraṇa Duka",
+ "නීවරණා ධම්මා": "Nīvaraṇā dhammā",
+ "නීවරණිය දුකය": "Nīvaraṇiya Duka",
+ "නීවරණියා ධම්මා": "Nīvaraṇiyā dhammā",
+ "නො නීවරණ නීවරණිය අනීවරණිය දුකය (මිශ්‍රක)": "No Nīvaraṇa Nīvaraṇiya Anīvaraṇiya Duka (Mixed)",
+ "නො නීවරණා ධම්මා": "No nīvaraṇā dhammā"
+});
