@@ -1046,7 +1046,7 @@ button.ctr-c:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--ca
   #sec-vithi .vch--rv .vt-rvt th, #sec-vithi .vch--rv .vt-rvt td { padding: 4px 2px; font-size: 12px; overflow-wrap: anywhere; white-space: normal; min-width: 0; }
 }
 
-/* ---------- පඤ්චද්වාර වීථි 95 — බෙදීමේ රුක් සටහන (#vt-b1); රේඛා: .ctr ---------- */
+/* ---------- වීථි බෙදීමේ රුක් සටහන්: චිත්තවීථි (#vt-a4), පඤ්චද්වාර වීථි 95 (#vt-b1); රේඛා: .ctr ---------- */
 .vtr { container-type: inline-size; margin: 16px 0 0; --ctr-line: #c9a36a; }
 :root.dark .vtr { --ctr-line: #7c5c35; }
 .vtr .ctr-b { cursor: default; flex-wrap: wrap; gap: 3px 10px; }
@@ -1065,4 +1065,9 @@ button.ctr-c:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--ca
   .vtr .ctr-b small { order: 0; flex: none; }
   .vtr .ctr-root > li > ul > li > ul > li > ul > li > .ctr-n { width: 132px; }
   .vtr .ctr-root > li > ul > li > ul > li > ul > li > ul > li > .ctr-n, .vtr .o2 > ul > li > .ctr-n { width: 168px !important; }
+}
+@container (min-width: 860px) {
+  .vtr--all .ctr .ctr-root > li > ul > li > .ctr-n { width: 200px; }
+  .vtr--all .ctr .ctr-root > li > ul > li > ul > li > .ctr-n { width: 176px; }
+  .vtr--all .ctr .ctr-root > li > ul > li > ul > li > ul > li > .ctr-n { width: 220px; }
 }

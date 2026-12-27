@@ -1416,3 +1416,13 @@ MX_I18N.add({
  "අතීත භවඞ්ග 10 සිට 15 දක්වා": "Past bhavaṅga: 10 to 15",
  "චක්ඛුද්වාරයේ මෙන් සෙසු ද්වාර සතරෙහි ද වීථි 19 බැගින් ලැබේ. මේ අනුව මුළු පඤ්චද්වාරික චිත්තවීථි ගණන 95 කි (19 × 5).": "As at the eye-door, 19 vīthis are obtained at each of the other four doors. The five-door cognitive processes therefore total 95 (19 × 5)."
 }, 'en');
+/* චිත්තවීථි වර්ග බෙදීම — රුක් සටහන */
+MX_I18N.add({
+ "මනෝද්වාරික වීථි": "Mind-door processes",
+ "කාමජවන වීථි": "Sense-sphere javana processes",
+ "අභිඥා වීථි": "Direct-knowledge (abhiññā) processes",
+ "චක්ඛුද්වාරික ආදී වීථි": "Eye-door and other processes",
+ "අරමුණු: අතිමහන්ත, මහන්ත, පරිත්ත, අතිපරිත්ත": "Objects: very great, great, slight, very slight",
+ "අරමුණු: විභූත, අවිභූත": "Objects: clear (vibhūta), obscure (avibhūta)",
+ "වීථි සඞ්ග්‍රහය අවසානයේ මරණාසන්න වීථි සහ පරිනිර්වාණ වීථි දැක්වේ.": "Near-death processes and parinibbāna processes are shown at the end of the vīthi compendium."
+}, 'en');
