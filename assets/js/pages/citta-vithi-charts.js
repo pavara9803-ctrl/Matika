@@ -95,16 +95,27 @@
     return box;
   }
 
+  // කෙටි සලකුණු: වීථියේ සිත් පහළ වන පිළිවෙළට කාණ්ඩ කර
+  var LEGEND = [['භවංග සිත්', 'භ තී න ද ආ'], ['ආවර්ජන සිත්', 'ප ම', ' is-one'], ['පඤ්ච විඤ්ඤාණ සිත්', 'ච සෝ ඝා ජි කා'],
+    ['සම්පටිච්ඡන ආදී සිත්', 'සං ණ වො'], ['ජවන සහ තදාරම්මණ සිත්', 'ජ ත'], ['අර්පණා වීථිවල සිත්', 'පරි උප අනු ගෝ වෝ ඣා අභි මාර් ඵල'],
+    ['චුති සහ පටිසන්ධි සිත්', 'චු ප්‍රති'], ['සිතක කුඩා ක්ෂණ තුන', 'ooo', ' is-one']];
+
   // මාතෘකාවක් තුළ ඇති වගුවක් (live) වෙනුවට සටහන; t = එහි මුල් සිංහල වගුව
   function replace(live, t, names) {
     var K = window.VT_KIT, wrap = live.parentNode, box = K.el('div', 'vch');
     if (t.classList.contains('vg-leg')) {                         // A5: කෙටි සලකුණු
-      var ul = K.el('ul', 'vch-key vch-key--all');
-      Array.prototype.forEach.call(t.rows, function (tr) {
-        var li = K.el('li', 'k-' + K.kind(tr.cells[0]));
-        li.appendChild(K.el('b', '', tr.cells[0].textContent.trim())); li.appendChild(K.el('span', '', tr.cells[1].textContent.trim())); ul.appendChild(li);
+      var row = {}, dl = K.el('dl', 'vch-leg');
+      Array.prototype.forEach.call(t.rows, function (tr) { row[tr.cells[0].textContent.trim()] = tr; });
+      LEGEND.forEach(function (g) {
+        var d = K.el('div'), dd = K.el('dd'), ul = K.el('ul', 'vch-key' + (g[2] || ''));
+        g[1].split(' ').forEach(function (ab) {
+          var tr = row[ab]; if (!tr) return;
+          var li = K.el('li', 'k-' + K.kind(tr.cells[0]));
+          li.appendChild(K.el('b', '', ab)); li.appendChild(K.el('span', '', tr.cells[1].textContent.trim())); ul.appendChild(li);
+        });
+        dd.appendChild(ul); d.appendChild(K.el('dt', '', g[0])); d.appendChild(dd); dl.appendChild(d);
       });
-      box.appendChild(ul); wrap.parentNode.replaceChild(box, wrap);
+      box.appendChild(dl); wrap.parentNode.replaceChild(box, wrap);
       return;
     }
     var fig = live.closest('figure.vg'), from = t.closest('figure.vg'); if (!fig || !from) return;
