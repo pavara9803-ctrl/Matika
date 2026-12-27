@@ -572,3 +572,7 @@ MX_I18N.add({
  "න දස්සනෙන පහාතබ්බා ධම්මා": "Na dassanena pahātabbā dhammā",
  "අවිතක්කා ධම්මා": "无寻之法（Avitakkā dhammā）"
 }, "zh");
+
+MX_I18N.add({
+ "සංකිලිට්ඨසංකිලෙසිකා ධම්මා": "杂染且可杂染之法（Saṃkiliṭṭhasaṃkilesikā dhammā）"
+}, "zh");

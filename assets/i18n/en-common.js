@@ -577,3 +577,7 @@ MX_I18N.add({
  "න දස්සනෙන පහාතබ්බා ධම්මා": "Na dassanena pahātabbā dhammā",
  "අවිතක්කා ධම්මා": "Avitakkā dhammā"
 }, "en");
+
+MX_I18N.add({
+ "සංකිලිට්ඨසංකිලෙසිකා ධම්මා": "Saṃkiliṭṭhasaṃkilesikā dhammā"
+}, "en");
