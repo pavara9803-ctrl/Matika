@@ -1092,3 +1092,24 @@ button.ctr-c:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--ca
   .vch--rv { padding: 0; }
   #sec-vithi .vch--rv .vt-rvt th, #sec-vithi .vch--rv .vt-rvt td { padding: 4px 2px; font-size: 12px; overflow-wrap: anywhere; white-space: normal; min-width: 0; }
 }
+
+/* ---------- පඤ්චද්වාර වීථි 95 — බෙදීමේ රුක් සටහන (#vt-b1); රේඛා: .ctr ---------- */
+.vtr { container-type: inline-size; margin: 16px 0 0; --ctr-line: #c9a36a; }
+:root.dark .vtr { --ctr-line: #7c5c35; }
+.vtr .ctr-b { cursor: default; flex-wrap: wrap; gap: 3px 10px; }
+.vtr .ctr-b:hover { border-color: var(--ctr-line); }
+.vtr .ctr-b small { order: 3; flex: 0 0 100%; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--m-ink-soft); }
+.vtr li:not(.is-branch) > .ctr-n > .ctr-b { font-size: 15px; font-weight: 600; }
+.vtr .o1 > .ctr-n > .ctr-b { background: #fff3c4; } .vtr .o2 > .ctr-n > .ctr-b { background: #e4f0d8; }
+.vtr .o3 > .ctr-n > .ctr-b { background: #dcebf7; } .vtr .o4 > .ctr-n > .ctr-b { background: #f7e0dc; }
+:root.dark .vtr .o1 > .ctr-n > .ctr-b { background: #40350f; } :root.dark .vtr .o2 > .ctr-n > .ctr-b { background: #1f3521; }
+:root.dark .vtr .o3 > .ctr-n > .ctr-b { background: #182f42; } :root.dark .vtr .o4 > .ctr-n > .ctr-b { background: #431f1c; }
+@container (min-width: 860px) {
+  .vtr .ctr li > .ctr-n { width: 184px; flex: none; }
+  .vtr .ctr-root > li > .ctr-n { width: 122px; }
+  .vtr .ctr-root > li > ul > li > .ctr-n { width: 140px; }
+  .vtr .ctr-b { width: 100%; flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 4px; padding: 9px 8px; text-align: center; }
+  .vtr .ctr-b small { order: 0; flex: none; }
+  .vtr .ctr-root > li > ul > li > ul > li > ul > li > .ctr-n { width: 132px; }
+  .vtr .ctr-root > li > ul > li > ul > li > ul > li > ul > li > .ctr-n, .vtr .o2 > ul > li > .ctr-n { width: 168px !important; }
+}
