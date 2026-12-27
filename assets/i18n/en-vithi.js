@@ -1396,3 +1396,5 @@ MX_I18N.add({
 }, 'en');
 /* දුරකථන වීථි සටහන් (pages/citta-vithi.js) */
 MX_I18N.add({"පියවරෙන් පියවර": "Step by step", "චක්ඛුවිඤ්ඤාණ": "Eye-consciousness (cakkhuviññāṇa)"}, 'en');
+/* “වීථි සටහන්” කොටස (pages/citta-vithi-charts.js) */
+MX_I18N.add({"වීථි සටහන්": "Vīthi charts", "සියලු වීථි සටහන් එක තැනක": "All the vīthi charts in one place", "වීථි සටහන් පමණක්. එක් කොටුවක් = එක් චිත්තක්ෂණයක්; පාට සහ සංකේත සටහනට යටින් දැක්වේ.": "Vīthi charts only. One box = one mind-moment; the colours and symbols are explained under each chart.", "විස්තරය කියවන්න": "Read the explanation", "සටහන ගැන": "About this chart"}, 'en');

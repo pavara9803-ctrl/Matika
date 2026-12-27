@@ -2,6 +2,7 @@
    citta-vithi.js — චිත්තවීථි පටුන (paramattha/index.html?v=citta#sec-vithi)
    • මුලින් පෙනෙන්නේ පටුන පමණි; මාතෘකාවක් එබූ විට ඒ මාතෘකාව පමණක් පෙන්වයි
    • A–F බොත්තම්: පටුනේ ඒ කාණ්ඩය පමණක් (නැවත එබූ විට සියල්ල)
+   • “වීථි සටහන්” (#vt-charts): සටහන් පමණක් — citta-vithi-charts.js
    • ලිපිනය: #vt-b (කාණ්ඩය) | #vt-b3 (මාතෘකාව) | #vt-b3-1 (උප මාතෘකාව)
    ============================================================ */
 (function () {
@@ -80,12 +81,20 @@
     });
     return box;
   }
-  function phoneCharts(sec) {
-    var tpl = document.getElementById('pmv-citta'), src = tpl && tpl.content && tpl.content.querySelector('#sec-vithi'); if (!src) return;
-    var q = 'table.vg-t, table.vt-tbl', a = sec.querySelectorAll(q), b = src.querySelectorAll(q), names = {};
-    if (a.length !== b.length) return;
+  // මුල් සිංහල පිටපත (template) සහ සංකේතවල නම්
+  function source() { var tpl = document.getElementById('pmv-citta'); return tpl && tpl.content && tpl.content.querySelector('#sec-vithi'); }
+  function symbols(src) {
+    var names = {};
     Array.prototype.forEach.call(src.querySelectorAll('.vg-leg tr'), function (tr) { names[tr.cells[0].textContent.trim()] = tr.cells[1].textContent.trim(); });
     names['ච'] = 'චක්ඛුවිඤ්ඤාණ';
+    return names;
+  }
+  window.VT_KIT = { el: el, kind: kind, columns: columns, segments: segments, bar: bar, source: source, symbols: symbols };
+
+  function phoneCharts(sec) {
+    var src = source(); if (!src) return;
+    var q = 'table.vg-t, table.vt-tbl', a = sec.querySelectorAll(q), b = src.querySelectorAll(q), names = symbols(src);
+    if (a.length !== b.length) return;
     Array.prototype.forEach.call(b, function (t, i) {
       var made = null;
       if (t.classList.contains('vg-leg') || t.classList.contains('vt-rvt')) return;
@@ -108,6 +117,29 @@
 
     phoneCharts(sec);
 
+    // ---------- “වීථි සටහන්” ----------
+    var charts = $('#vt-charts'), inCharts = false, chartsY = 0, backLabel = $('.vt-back span');
+    function closeTopic() {
+      if (window.MxBack) window.MxBack.remove(back);
+      cur = null; bar.hidden = true; pager.hidden = true;
+      $$('.vt-card.is-on, .vt-grp.is-on').forEach(function (x) { x.classList.remove('is-on'); });
+    }
+    function showCharts(y) {
+      if (cur) closeTopic();
+      if (!charts.querySelector('.vch-g') && window.VT_CHARTS) window.VT_CHARTS(charts);
+      if (!inCharts && window.MxBack) window.MxBack.add(leaveCharts);
+      inCharts = true; group = null;
+      charts.hidden = false; toc.hidden = true;
+      paintGroup(); url('vt-charts');
+      if (y == null) toTop($('.vt-jump')); else to(y);
+    }
+    function leaveCharts() { toToc(); }
+    $('.vt-charts-link').addEventListener('click', function () { showCharts(); });
+    charts.addEventListener('click', function (e) {
+      var a = e.target.closest('a.vch-go'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); chartsY = window.pageYOffset; open(a.hash.slice(1));
+    });
+
     if (window.innerWidth < 640) groups.forEach(function (d) { d.open = false; });
 
     function url(h) { try { history.replaceState(history.state, '', location.pathname + location.search + '#' + h); } catch (e) {} }
@@ -116,8 +148,8 @@
     function toTop(el) { to(el.getBoundingClientRect().top + window.pageYOffset - offset()); }
 
     function paintGroup() {
-      jump.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.g === group)); });
-      if (cur) return;
+      jump.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.g === (inCharts ? 'charts' : group))); });
+      if (cur || inCharts) return;
       groups.forEach(function (d) { d.hidden = !!group && d.id !== 'vt-' + group; if (group && !d.hidden) d.open = true; });
     }
     function setNames() {
@@ -135,6 +167,7 @@
       if (!was) { backY = window.pageYOffset; if (window.MxBack) window.MxBack.add(back); }
       cur = id; group = card.dataset.g;
       $$('.vt-card, .vt-grp').forEach(function (x) { x.classList.toggle('is-on', x === card || (x.classList.contains('vt-grp') && x.dataset.g === group)); });
+      charts.hidden = true; backLabel.textContent = inCharts ? 'වීථි සටහන්' : 'පටුනට';
       toc.hidden = true; bar.hidden = false; pager.hidden = false;
       $('.vt-pos').textContent = card.id.slice(3).toUpperCase() + ' · ' + (ids.indexOf(id) + 1) + ' / ' + ids.length;
       paintGroup(); setNames(); url(sub || id);
@@ -143,9 +176,10 @@
       if (t) { var d = t.closest('details'); if (d) d.open = true; toTop(t); } else toTop($('.vt-jump'));
     }
     // පටුනට ආපසු (බොත්තම හෝ උපාංගයේ Back)
-    function back() { toToc(null, true); }
+    function back() { if (inCharts) showCharts(chartsY); else toToc(null, true); }
     function toToc(g, restore) {
       var last = cur;
+      if (inCharts) { inCharts = false; charts.hidden = true; if (window.MxBack) window.MxBack.remove(leaveCharts); }
       if (window.MxBack) window.MxBack.remove(back);
       cur = null; group = g;
       $$('.vt-card.is-on, .vt-grp.is-on').forEach(function (x) { x.classList.remove('is-on'); });
@@ -165,7 +199,10 @@
       var h = a.hash.slice(1), m = /^(vt-[a-f]\d+)(-\d+)?$/.exec(h);
       open(m[1], m[2] ? h : null);
     });
-    jump.forEach(function (b) { b.addEventListener('click', function () { toToc(!cur && group === b.dataset.g ? null : b.dataset.g); }); });
+    jump.forEach(function (b) { b.addEventListener('click', function () {
+      if (b.dataset.g === 'charts') { if (inCharts && !cur) toToc(); else showCharts(); return; }
+      toToc(!cur && group === b.dataset.g ? null : b.dataset.g);
+    }); });
     $('.vt-back').addEventListener('click', back);
     pager.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-step]'); if (!b) return;
@@ -174,7 +211,7 @@
     // වෙනත් කොටසකට ගිය විට / “චිත්තවීථි” නැවත එබූ විට පටුනට
     var nav = document.getElementById('ca-secnav');
     if (nav) nav.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-sec]'); if (!b || (!cur && !group)) return;
+      var b = e.target.closest('button[data-sec]'); if (!b || (!cur && !group && !inCharts)) return;
       var y = window.pageYOffset; toToc(null, true); to(y);
       if (b.dataset.sec !== 'vithi') url('sec-' + b.dataset.sec);
     });
@@ -187,6 +224,10 @@
     };
 
     function fromHash() {
+      if (sec.isConnected && location.hash === '#vt-charts') {
+        var vb = nav && nav.querySelector('[data-sec="vithi"]'); if (sec.hidden && vb) vb.click();
+        showCharts(); return;
+      }
       var m = sec.isConnected && /^#(vt-([a-f])(\d+)?)(-\d+)?$/.exec(location.hash); if (!m) return;
       var h = location.hash.slice(1), b = nav && nav.querySelector('[data-sec="vithi"]');
       if (sec.hidden && b) b.click();
