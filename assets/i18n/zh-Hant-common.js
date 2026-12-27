@@ -488,3 +488,11 @@ MX_I18N.add({
  "නො ඔඝ ඔඝනිය අනොඝනිය දුකය (මිශ්‍රක)": "非暴流應被暴流淹沒不應被暴流淹沒二法（No Ogha Oghaniya Anoghaniya Duka）（混合）",
  "නො ඔඝා ධම්මා": "No oghā dhammā"
 });
+
+MX_I18N.add({
+ "යෝග සම්පයුත්ත දුකය": "軛相應二法（Yoga Sampayutta Duka）",
+ "යොගසම්පයුත්තා ධම්මා": "Yogasampayuttā dhammā",
+ "නො යොග යොගනිය අයොගනිය දුකය (මිශ්‍රක)": "非軛軛所繫非軛所繫二法（No Yoga Yoganiya Ayoganiya Duka）（混合）",
+ "යෝග දුකය": "軛二法（Yoga Duka）",
+ "නො යොගා ධම්මා": "No yogā dhammā"
+});

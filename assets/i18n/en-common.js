@@ -493,3 +493,11 @@ MX_I18N.add({
  "නො ඔඝ ඔඝනිය අනොඝනිය දුකය (මිශ්‍රක)": "No Ogha Oghaniya Anoghaniya Duka (Mixed)",
  "නො ඔඝා ධම්මා": "No oghā dhammā"
 });
+
+MX_I18N.add({
+ "යෝග සම්පයුත්ත දුකය": "Yoga Sampayutta Duka",
+ "යොගසම්පයුත්තා ධම්මා": "Yogasampayuttā dhammā",
+ "නො යොග යොගනිය අයොගනිය දුකය (මිශ්‍රක)": "No Yoga Yoganiya Ayoganiya Duka (Mixed)",
+ "යෝග දුකය": "Yoga Duka",
+ "නො යොගා ධම්මා": "No yogā dhammā"
+});
