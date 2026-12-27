@@ -534,3 +534,16 @@ MX_I18N.add({
  "අජ්ඣත්තික දුකය": "Ajjhattika Duka",
  "අජ්ඣත්තිකා ධම්මා": "Ajjhattikā dhammā"
 });
+
+MX_I18N.add({
+ "උපාදාන දුකය": "Upādāna Duka",
+ "උපාදානා ධම්මා": "Upādānā dhammā",
+ "උපාදාන උපාදානිය දුකය": "Upādāna Upādāniya Duka",
+ "උපාදානියා චෙව ධම්මා නො ච උපාදානා": "Upādāniyā ceva dhammā no ca upādānā",
+ "උපාදානිය දුකය": "Upādāniya Duka",
+ "අනුපාදානියා ධම්මා": "Anupādāniyā dhammā",
+ "උපාදානවිප්පයුත්ත උපාදානිය දුකය": "Upādānavippayutta Upādāniya Duka",
+ "උපාදානවිප්පයුත්තා ඛො පන ධම්මා උපාදානියාපි": "Upādānavippayuttā kho pana dhammā upādāniyāpi",
+ "නො උපාදාන උපාදානිය අනුපාදානිය දුකය (මිශ්‍රක)": "No Upādāna Upādāniya Anupādāniya Duka (Mixed)",
+ "නො උපාදානා ධම්මා": "No upādānā dhammā"
+}, "en");
