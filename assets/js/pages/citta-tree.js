@@ -1,11 +1,35 @@
 // ============================================================
 // citta-tree.js — සිත් පිටුව: "වර්ගීකරණ සාරාංශය" රුක් සටහන
 //   සිත් 121 ම (අංකය = සිත් 121 වගුවේ අංකය) බෙදීම් ක්‍රම 8 අනුව. අංකයක් එබූ විට එම සිතේ විස්තර පත්‍රය විවෘත වේ.
-//   පළල් තිරයක: වමේ සිට දකුණට විහිදෙන රුකක්; පටු තිරයක: පහළට විහිදෙන රුකක් (CSS container query).
+//   සෑම තිරයකම වමේ සිට දකුණට විහිදෙන රුකකි; පටු තිරයක කුඩා අකුරින් සම්පූර්ණයෙන් පෙනේ (CSS container query),
+//   “විශාල කර බලන්න” බොත්තමෙන් පූර්ණ ප්‍රමාණයට. එම රාමුව චිත්තවීථි රුක් සටහන්වලටත් (.vtr) මෙහිදීම යෙදේ.
 //   දත්ත: citta-atlas.js (CITTA_ATLAS.info) — ගණන් සියල්ල සිත් වලින්ම ගණනය වේ.
 // ============================================================
 (function () {
   'use strict';
+  // .ctr → .ctr-view > .ctr-fit > .ctr සහ ඊට ඉහළින් විශාල කිරීමේ බොත්තම (ඉඩ පටු විට පමණක්)
+  function frame(t) {
+    var view = document.createElement('div'), fit = document.createElement('div'), b = document.createElement('button'), big = false;
+    view.className = 'ctr-view'; fit.className = 'ctr-fit'; b.className = 'ctr-zoom'; b.type = 'button';
+    t.parentNode.insertBefore(b, t); t.parentNode.insertBefore(view, t); view.appendChild(fit); fit.appendChild(t);
+    function paint() {
+      b.textContent = big ? 'තිරයට ගළපන්න' : 'විශාල කර බලන්න';
+      b.setAttribute('aria-pressed', String(big)); view.classList.toggle('is-big', big);
+      if (big) { view.tabIndex = 0; } else { view.removeAttribute('tabindex'); view.scrollLeft = 0; }
+    }
+    b.addEventListener('click', function () {
+      big = !big; paint();
+      if (!big) return;
+      // ඉහළම ඇති අග කොටුව පෙනෙන තැනට (වම් කෙළවරේ ඉහළ හිස් නිසා)
+      var leaf = t.querySelector('li:not(.is-branch)');
+      if (leaf) view.scrollLeft = Math.max(0, leaf.getBoundingClientRect().left - fit.getBoundingClientRect().left - view.clientWidth * .4);
+    });
+    paint();
+    if (!window.ResizeObserver) { b.classList.add('is-on'); return; }
+    new ResizeObserver(function () { if (view.clientWidth) b.classList.toggle('is-on', view.clientWidth < 860); }).observe(view);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.vtr .ctr'), frame);
+
   var A = window.CITTA_ATLAS, box = document.getElementById('citta-cards');
   if (!A || !box) return;
 
@@ -117,6 +141,7 @@
     [].forEach.call(box.querySelectorAll('.ctr-ms button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === state.m)); });
   }
   draw();
+  frame(tree);
 
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
