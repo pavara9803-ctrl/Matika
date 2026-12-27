@@ -424,3 +424,84 @@ MX_I18N.add({
  "අජ්ඣත්තා ධම්මා": "內法（Ajjhattā dhammā）",
  "බහිද්ධා ධම්මා": "外法（Bahiddhā dhammā）"
 });
+
+/* updates.html — හේතු ගොච්ඡකයේ ස්ථාන නාම (where) */
+MX_I18N.add({
+ "හේතු සහේතුක දුකය": "因與有因二法（Hetu Sahetuka Duka）",
+ "සහෙතුකා චෙව ධම්මා න ච හෙතූ": "是有因而非因之法（Sahetukā ceva dhammā na ca hetū）",
+ "සත්‍ය වශයෙන්": "依諦而說",
+ "හේතු හේතුසම්පයුත්ත දුකය": "因與因相應二法（Hetu Hetusampayutta Duka）",
+ "හෙතුසම්පයුත්තා චෙව ධම්මා න ච හෙතූ": "與因相應而非因之法（Hetusampayuttā ceva dhammā na ca hetū）",
+ "න හේතු සහේතුක දුකය": "非因而有因二法（Na Hetu Sahetuka Duka）",
+ "න හෙතූ ඛො පන ධම්මා සහෙතුකාපි": "非因而亦有因之法（Na hetū kho pana dhammā sahetukāpi）",
+ "හේතු දුකය": "因二法（Hetu Duka）",
+ "න හෙතූ ධම්මා": "非因法（Na hetū dhammā）",
+ "හෙතූ ධම්මා": "因法（Hetū dhammā）",
+ "අභිධෙය්‍යාර්ථ විස්තරය": "所指（Abhidheyyārtha）詳析",
+ "ගොච්ඡක සටහන්": "類別註釋"
+}, "zh-Hant");
+
+MX_I18N.add({
+ "සංඛත දුකය": "有為二法（Saṃkhata Duka）",
+ "සඞ්ඛතා ධම්මා": "有為法（Saṅkhatā dhammā）",
+ "සප්පටිඝ දුකය": "有對二法（Sappaṭigha Duka）",
+ "අප්පටිඝා ධම්මා": "無對之法（Appaṭighā dhammā）",
+ "සනිදස්සන දුකය": "有見二法（Sanidassana Duka）",
+ "අනිදස්සනා ධම්මා": "無見之法（Anidassanā dhammā）",
+ "සප්පච්චය දුකය": "有緣二法（Sappaccaya Duka）",
+ "සප්පච්චයා ධම්මා": "有緣之法（Sappaccayā dhammā）"
+});
+
+MX_I18N.add({
+ "ආසව විප්පයුත්ත සාසව දුකය": "漏不相應而有漏二法（Āsava Vippayutta Sāsava Duka）",
+ "ආසවවිප්පයුත්තා ඛො පන ධම්මා සාසවාපි": "與漏不相應而亦是有漏之法（Āsavavippayuttā kho pana dhammā sāsavāpi）",
+ "ආසව දුකය": "漏二法（Āsava Duka）",
+ "ආසවා ධම්මා": "漏法（Āsavā dhammā）",
+ "නො ආසවා ධම්මා": "非漏法（No āsavā dhammā）",
+ "සාසව දුකය": "有漏二法（Sāsava Duka）",
+ "සාසවා ධම්මා": "有漏之法（Sāsavā dhammā）"
+});
+
+MX_I18N.add({
+ "සංයෝජන දුකය": "結二法（Saṃyojana Duka）",
+ "සංයොජනා ධම්මා": "結法（Saṃyojanā dhammā）",
+ "සංයෝජනිය දුකය": "結所繫二法（Saṃyojaniya Duka）",
+ "සංයොජනියා ධම්මා": "結所繫之法（Saṃyojaniyā dhammā）",
+ "නො සංයොජනා ධම්මා": "非結法（No saṃyojanā dhammā）"
+});
+
+MX_I18N.add({
+ "ගන්ථ සම්පයුත්ත දුකය": "系相應二法（Gantha Sampayutta Duka）",
+ "ගන්ථසම්පයුත්තා ධම්මා": "Ganthasampayuttā dhammā",
+ "ගන්ථ ගන්ථසම්පයුත්ත දුකය": "系與系相應二法（Gantha Ganthasampayutta Duka）",
+ "ගන්ථා චෙව ධම්මා ගන්ථසම්පයුත්තා ච": "既是系又與系相應之法（Ganthā ceva dhammā ganthasampayuttā ca）",
+ "ගන්ථවිප්පයුත්ත ගන්ථනිය දුකය": "系不相應而系所系二法（Ganthavippayutta Ganthaniya Duka）",
+ "ගන්ථනිය දුකය": "系所系二法（Ganthaniya Duka）",
+ "ගන්ථනියා ධම්මා": "系所系之法（Ganthaniyā dhammā）",
+ "ගන්ථ දුකය": "系二法（Gantha Duka）",
+ "නො ගන්ථා ධම්මා": "非系法（No ganthā dhammā）"
+});
+
+MX_I18N.add({
+ "ඕඝ දුකය": "暴流二法（Ogha Duka）",
+ "ඔඝා ධම්මා": "Oghā dhammā",
+ "නො ඔඝ ඔඝනිය අනොඝනිය දුකය (මිශ්‍රක)": "非暴流應被暴流淹沒不應被暴流淹沒二法（No Ogha Oghaniya Anoghaniya Duka）（混合）",
+ "නො ඔඝා ධම්මා": "No oghā dhammā"
+});
+
+MX_I18N.add({
+ "යෝග සම්පයුත්ත දුකය": "軛相應二法（Yoga Sampayutta Duka）",
+ "යොගසම්පයුත්තා ධම්මා": "Yogasampayuttā dhammā",
+ "නො යොග යොගනිය අයොගනිය දුකය (මිශ්‍රක)": "非軛軛所繫非軛所繫二法（No Yoga Yoganiya Ayoganiya Duka）（混合）",
+ "යෝග දුකය": "軛二法（Yoga Duka）",
+ "නො යොගා ධම්මා": "No yogā dhammā"
+});
+
+MX_I18N.add({
+ "නීවරණ දුකය": "蓋二法（Nīvaraṇa Duka）",
+ "නීවරණා ධම්මා": "蓋法（Nīvaraṇā dhammā）",
+ "නීවරණිය දුකය": "蓋所繫二法（Nīvaraṇiya Duka）",
+ "නීවරණියා ධම්මා": "蓋所繫之法（Nīvaraṇiyā dhammā）",
+ "නො නීවරණ නීවරණිය අනීවරණිය දුකය (මිශ්‍රක)": "非蓋蓋所繫非蓋所繫二法（No Nīvaraṇa Nīvaraṇiya Anīvaraṇiya Duka）（混合）",
+ "නො නීවරණා ධම්මා": "非蓋法（No nīvaraṇā dhammā）"
+});

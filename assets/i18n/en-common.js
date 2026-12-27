@@ -429,3 +429,84 @@ MX_I18N.add({
  "අජ්ඣත්තා ධම්මා": "Ajjhattā dhammā",
  "බහිද්ධා ධම්මා": "Bahiddhā dhammā"
 });
+
+/* updates.html — හේතු ගොච්ඡකයේ ස්ථාන නාම (where) */
+MX_I18N.add({
+ "හේතු සහේතුක දුකය": "Hetu Sahetuka Duka",
+ "සහෙතුකා චෙව ධම්මා න ච හෙතූ": "Sahetukā ceva dhammā na ca hetū",
+ "සත්‍ය වශයෙන්": "By way of truths",
+ "හේතු හේතුසම්පයුත්ත දුකය": "Hetu Hetusampayutta Duka",
+ "හෙතුසම්පයුත්තා චෙව ධම්මා න ච හෙතූ": "Hetusampayuttā ceva dhammā na ca hetū",
+ "න හේතු සහේතුක දුකය": "Na Hetu Sahetuka Duka",
+ "න හෙතූ ඛො පන ධම්මා සහෙතුකාපි": "Na hetū kho pana dhammā sahetukāpi",
+ "හේතු දුකය": "Hetu Duka",
+ "න හෙතූ ධම්මා": "Na hetū dhammā",
+ "හෙතූ ධම්මා": "Hetū dhammā",
+ "අභිධෙය්‍යාර්ථ විස්තරය": "Detailed Analysis of the Denotation (Abhidheyyārtha)",
+ "ගොච්ඡක සටහන්": "Gocchaka notes"
+});
+
+MX_I18N.add({
+ "සංඛත දුකය": "Saṃkhata Duka",
+ "සඞ්ඛතා ධම්මා": "Saṅkhatā dhammā",
+ "සප්පටිඝ දුකය": "Sappaṭigha Duka",
+ "අප්පටිඝා ධම්මා": "Appaṭighā dhammā",
+ "සනිදස්සන දුකය": "Sanidassana Duka",
+ "අනිදස්සනා ධම්මා": "Anidassanā dhammā",
+ "සප්පච්චය දුකය": "Sappaccaya Duka",
+ "සප්පච්චයා ධම්මා": "Sappaccayā dhammā"
+});
+
+MX_I18N.add({
+ "ආසව විප්පයුත්ත සාසව දුකය": "Āsava Vippayutta Sāsava Duka",
+ "ආසවවිප්පයුත්තා ඛො පන ධම්මා සාසවාපි": "Āsavavippayuttā kho pana dhammā sāsavāpi",
+ "ආසව දුකය": "Āsava Duka",
+ "ආසවා ධම්මා": "Āsavā dhammā",
+ "නො ආසවා ධම්මා": "No āsavā dhammā",
+ "සාසව දුකය": "Sāsava Duka",
+ "සාසවා ධම්මා": "Sāsavā dhammā"
+});
+
+MX_I18N.add({
+ "සංයෝජන දුකය": "Saṃyojana Duka",
+ "සංයොජනා ධම්මා": "Saṃyojanā dhammā",
+ "සංයෝජනිය දුකය": "Saṃyojaniya Duka",
+ "සංයොජනියා ධම්මා": "Saṃyojaniyā dhammā",
+ "නො සංයොජනා ධම්මා": "No saṃyojanā dhammā"
+});
+
+MX_I18N.add({
+ "ගන්ථ සම්පයුත්ත දුකය": "Gantha Sampayutta Duka",
+ "ගන්ථසම්පයුත්තා ධම්මා": "Ganthasampayuttā dhammā",
+ "ගන්ථ ගන්ථසම්පයුත්ත දුකය": "Gantha Ganthasampayutta Duka",
+ "ගන්ථා චෙව ධම්මා ගන්ථසම්පයුත්තා ච": "Ganthā ceva dhammā ganthasampayuttā ca",
+ "ගන්ථවිප්පයුත්ත ගන්ථනිය දුකය": "Ganthavippayutta Ganthaniya Duka",
+ "ගන්ථනිය දුකය": "Ganthaniya Duka",
+ "ගන්ථනියා ධම්මා": "Ganthaniyā dhammā",
+ "ගන්ථ දුකය": "Gantha Duka",
+ "නො ගන්ථා ධම්මා": "No ganthā dhammā"
+});
+
+MX_I18N.add({
+ "ඕඝ දුකය": "Ogha Duka",
+ "ඔඝා ධම්මා": "Oghā dhammā",
+ "නො ඔඝ ඔඝනිය අනොඝනිය දුකය (මිශ්‍රක)": "No Ogha Oghaniya Anoghaniya Duka (Mixed)",
+ "නො ඔඝා ධම්මා": "No oghā dhammā"
+});
+
+MX_I18N.add({
+ "යෝග සම්පයුත්ත දුකය": "Yoga Sampayutta Duka",
+ "යොගසම්පයුත්තා ධම්මා": "Yogasampayuttā dhammā",
+ "නො යොග යොගනිය අයොගනිය දුකය (මිශ්‍රක)": "No Yoga Yoganiya Ayoganiya Duka (Mixed)",
+ "යෝග දුකය": "Yoga Duka",
+ "නො යොගා ධම්මා": "No yogā dhammā"
+});
+
+MX_I18N.add({
+ "නීවරණ දුකය": "Nīvaraṇa Duka",
+ "නීවරණා ධම්මා": "Nīvaraṇā dhammā",
+ "නීවරණිය දුකය": "Nīvaraṇiya Duka",
+ "නීවරණියා ධම්මා": "Nīvaraṇiyā dhammā",
+ "නො නීවරණ නීවරණිය අනීවරණිය දුකය (මිශ්‍රක)": "No Nīvaraṇa Nīvaraṇiya Anīvaraṇiya Duka (Mixed)",
+ "නො නීවරණා ධම්මා": "No nīvaraṇā dhammā"
+});
