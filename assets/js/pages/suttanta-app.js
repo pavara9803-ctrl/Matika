@@ -89,6 +89,22 @@ function scrollToSuttantaList() {
 // ============================================================
 // LIST RENDERING
 // ============================================================
+// ලැයිස්තුවට පහළින් සාමාන්‍ය සටහන් (suttanta-data-1.js: suttantaNotes)
+function renderSuttantaNotes() {
+  var box = document.getElementById('suttanta-list-notes');
+  if (!box) return;
+  var T = function(s) { return window.MX_I18N ? MX_I18N.t(s) : s; };
+  box.innerHTML = '';
+  (window.suttantaNotes || []).forEach(function(note) {
+    var div = document.createElement('div');
+    div.className = 'bg-amber-50 dark:bg-slate-900 border border-amber-200 dark:border-slate-700 rounded-lg p-3 mb-2';
+    div.innerHTML =
+      '<div class="font-bold text-sm text-maroon-900 dark:text-saffron-200 mb-1">' + formatSuttantaText(T(note.title)) + '</div>' +
+      '<p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed text-justify">' + formatSuttantaText(T(note.content)) + '</p>';
+    box.appendChild(div);
+  });
+}
+
 function renderSuttantaList() {
   mxSuttantaSync();
   var container = document.getElementById('suttanta-list-container');
@@ -118,6 +134,7 @@ function renderSuttantaList() {
     // දුක නම් පමණක් පෙන්වයි; ක්ලික් කළ විට එහි පද සහිත විස්තරය (openSuttantaMatikaDetails) පෙනේ
     container.appendChild(card);
   });
+  renderSuttantaNotes();
 }
 
 function openSuttantaMatikaDetails(matikaIndex, padaIndex) {
@@ -521,10 +538,10 @@ function renderSuttantaBreakdowns(pada) {
   var satCount = 0;
   if (pada.sathya) {
     pada.sathya.forEach(function(sat) {
-      if (sat.value && sat.value !== 'නැත' && sat.value !== '-' && sat.value !== '×' && sat.value !== 'සතය විනිර්මුක්ත') satCount++;
+      if (sat.value && sat.value !== 'නැත' && sat.value !== '-' && sat.value !== '×' && sat.num != null && sat.value !== 'සතය විනිර්මුක්ත') satCount++;
       var div = document.createElement('div');
       div.className = 'breakdown-item';
-      div.innerHTML = '<span class="num">' + sat.num + '.</span><span class="name">' + sat.name + '</span><span class="value">' + sat.value + '</span>';
+      div.innerHTML = '<span class="num">' + (sat.num != null ? sat.num + '.' : '•') + '</span><span class="name">' + sat.name + '</span><span class="value">' + sat.value + '</span>';
       satList.appendChild(div);
     });
   }
