@@ -559,3 +559,21 @@ MX_I18N.add({
  "නො කිලෙසා ධම්මා": "No kilesā dhammā",
  "නො කිලෙස සංකිලෙසික අසංකිලෙසික දුකය (මිශ්‍රක)": "No Kilesa Saṃkilesika Asaṃkilesika Duka (Mixed)"
 }, "en");
+
+MX_I18N.add({
+ "සරණ දුකය": "Saraṇa Duka",
+ "අරණා ධම්මා": "Araṇā dhammā",
+ "ස්කන්ධ වශයෙන්": "By way of aggregates",
+ "උපෙක්ඛාසහගත දුකය": "Upekkhāsahagata Duka",
+ "න උපෙක්ඛාසහගතා ධම්මා": "Na upekkhāsahagatā dhammā",
+ "භාවනාය පහාතබ්බ දුකය": "Bhāvanāya Pahātabba Duka",
+ "න භාවනාය පහාතබ්බා ධම්මා": "Na bhāvanāya pahātabbā dhammā",
+ "දස්සනෙන පහාතබ්බහෙතුක දුකය": "Dassanena Pahātabbahetuka Duka",
+ "න දස්සනෙන පහාතබ්බහෙතුකා ධම්මා": "Na dassanena pahātabbahetukā dhammā",
+ "සඋත්තර දුකය": "Sauttara Duka",
+ "සඋත්තරා ධම්මා": "Sauttarā dhammā",
+ "සවිතක්ක දුකය": "Savitakka Duka",
+ "දස්සනෙන පහාතබ්බ දුකය": "Dassanena Pahātabba Duka",
+ "න දස්සනෙන පහාතබ්බා ධම්මා": "Na dassanena pahātabbā dhammā",
+ "අවිතක්කා ධම්මා": "Avitakkā dhammā"
+}, "en");

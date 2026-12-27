@@ -554,3 +554,21 @@ MX_I18N.add({
  "නො කිලෙසා ධම්මා": "非烦恼法（No kilesā dhammā）",
  "නො කිලෙස සංකිලෙසික අසංකිලෙසික දුකය (මිශ්‍රක)": "非烦恼能染污非能染污二法（No Kilesa Saṃkilesika Asaṃkilesika Duka）（混合）"
 }, "zh");
+
+MX_I18N.add({
+ "සරණ දුකය": "有诤二法（Saraṇa Duka）",
+ "අරණා ධම්මා": "无诤之法（Araṇā dhammā）",
+ "ස්කන්ධ වශයෙන්": "依蕴而说",
+ "උපෙක්ඛාසහගත දුකය": "舍俱二法（Upekkhāsahagata Duka）",
+ "න උපෙක්ඛාසහගතා ධම්මා": "Na upekkhāsahagatā dhammā",
+ "භාවනාය පහාතබ්බ දුකය": "修所断二法（Bhāvanāya Pahātabba Duka）",
+ "න භාවනාය පහාතබ්බා ධම්මා": "非应由修所断之法（Na bhāvanāya pahātabbā dhammā）",
+ "දස්සනෙන පහාතබ්බහෙතුක දුකය": "见所断因二法（Dassanena Pahātabbahetuka Duka）",
+ "න දස්සනෙන පහාතබ්බහෙතුකා ධම්මා": "Na dassanena pahātabbahetukā dhammā",
+ "සඋත්තර දුකය": "有上二法（Sauttara Duka）",
+ "සඋත්තරා ධම්මා": "有上之法（Sauttarā dhammā）",
+ "සවිතක්ක දුකය": "有寻二法（Savitakka Duka）",
+ "දස්සනෙන පහාතබ්බ දුකය": "见所断二法（Dassanena Pahātabba Duka）",
+ "න දස්සනෙන පහාතබ්බා ධම්මා": "Na dassanena pahātabbā dhammā",
+ "අවිතක්කා ධම්මා": "无寻之法（Avitakkā dhammā）"
+}, "zh");
