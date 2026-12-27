@@ -510,3 +510,10 @@ MX_I18N.add({
  "නො නීවරණ නීවරණිය අනීවරණිය දුකය (මිශ්‍රක)": "No Nīvaraṇa Nīvaraṇiya Anīvaraṇiya Duka (Mixed)",
  "නො නීවරණා ධම්මා": "No nīvaraṇā dhammā"
 });
+
+MX_I18N.add({
+ "පරාමාස දුකය": "Parāmāsa Duka",
+ "පරාමාසා ධම්මා": "Parāmāsā dhammā",
+ "නො පරාමාස පරාමට්ඨ අපරාමට්ඨ දුකය (මිශ්‍රක)": "No Parāmāsa Parāmaṭṭha Aparāmaṭṭha Duka (Mixed)",
+ "නො පරාමාසා ධම්මා": "No parāmāsā dhammā"
+});
