@@ -486,3 +486,10 @@ MX_I18N.add({
  "ගන්ථ දුකය": "Gantha Duka",
  "නො ගන්ථා ධම්මා": "No ganthā dhammā"
 });
+
+MX_I18N.add({
+ "ඕඝ දුකය": "Ogha Duka",
+ "ඔඝා ධම්මා": "Oghā dhammā",
+ "නො ඔඝ ඔඝනිය අනොඝනිය දුකය (මිශ්‍රක)": "No Ogha Oghaniya Anoghaniya Duka (Mixed)",
+ "නො ඔඝා ධම්මා": "No oghā dhammā"
+});
