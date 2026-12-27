@@ -227,8 +227,9 @@
       store(key, k);
       if (onSection) onSection(k);
       if (scroll) {
-        var bar = nav.closest('.ca-secbar') || nav; var y = bar.getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--m-header-h')) || 64);
-        if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
+        // තීරුව (sticky) ඉහළ ඇලී තිබියදී එහි පිහිටීම වත්මන් scroll අගයම නිසා, කොටසේ මුල අනුව ගණනය කරයි
+        var bar = nav.closest('.ca-secbar') || nav, y = $('#sec-' + k).getBoundingClientRect().top + window.scrollY - bar.offsetHeight - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--m-header-h')) || 64);
+        if (window.scrollY > y) window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
       }
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.sec, true); }); });

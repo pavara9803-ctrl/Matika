@@ -420,6 +420,7 @@ body > header > div > div:nth-child(2) { flex-shrink: 1; }
    පරමාර්ථ අතර මාරුව (සියලු පරමාර්ථ පිටු)
    ============================================================ */
 .pm-next { margin-top: 36px; }
+.pm-next[hidden] { display: none; }
 a.mx-pager__btn { text-decoration: none; }
 a.mx-pager__link { color: var(--m-ink-soft); }
 /* දුරකථන තිර: “පටුන” බොත්තම + පහළට විවෘත වන ලැයිස්තුව (site-header.js) */
