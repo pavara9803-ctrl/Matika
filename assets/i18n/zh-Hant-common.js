@@ -632,3 +632,25 @@ MX_I18N.add({
  "26. සාඛල්‍ය දුකය": "26. 和藹二法（Sākhalya Duka）",
  "පටිසන්ථාරො ච": "接待（Paṭisanthāro ca）"
 }, "zh-Hant");
+
+MX_I18N.add({
+ "35. සීල විපත්ති දුකය": "35. 戒破壞二法（Sīla Vipatti Duka）",
+ "දිට්ඨිවිපත්ති ච": "見破壞（Diṭṭhivipatti ca）",
+ "41. විජ්ජා දුකය": "41. 明二法（Vijjā Duka）",
+ "විජ්ජා ච": "明（Vijjā ca）",
+ "31. පටිසංඛාන දුකය": "31. 思擇力二法（Paṭisaṃkhāna Duka）",
+ "පටිසඞ්ඛානබලඤ්ච": "思擇力（Paṭisaṃkhāna balañca）",
+ "36. සීලසම්පදා දුකය": "36. 戒具足二法（Sīlasampadā Duka）",
+ "දිට්ඨිසම්පදා ච": "見具足（Diṭṭhisampadā ca）",
+ "32. සමථ දුකය": "32. 止二法（Samatha Duka）",
+ "33. සමථනිමිත්ත දුකය": "33. 止相二法（Samathanimitta Duka）",
+ "පග්ගාහනිමිත්තඤ්ච": "策勵相（Paggāhanimittañca）",
+ "38. දිට්ඨි විසුද්ධි දුකය": "38. 見清淨二法（Diṭṭhi Visuddhi Duka）",
+ "යථාදිට්ඨිස්ස ච පධානං": "yathādiṭṭhissa ca padhānaṃ",
+ "42. ඛයෙ ඤාණ දුකය": "42. 盡智二法（Khaye Ñāṇa Duka）",
+ "අනුප්පාදෙ ඤාණං": "anuppāde ñāṇaṃ",
+ "37. සීලවිසුද්ධි දුකය": "37. 戒清淨二法（Sīlavisuddhi Duka）",
+ "දිට්ඨිවිසුද්ධි ච": "見清淨（Diṭṭhivisuddhi ca）",
+ "සීලවිසුද්ධි ච": "戒清淨（Sīlavisuddhi ca）",
+ "විමුත්ති ච": "解脫（Vimutti ca）"
+}, "zh-Hant");
