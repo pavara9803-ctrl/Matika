@@ -152,6 +152,10 @@ class MainActivity : ComponentActivity() {
                 allowContentAccess = false
                 cacheMode = WebSettings.LOAD_DEFAULT
                 textZoom = savedTextZoom()
+                // ඇඟිලි දෙකෙන් විශාල කිරීම (රුක් සටහන්, වගු); +/- බොත්තම් නොපෙන්වයි
+                setSupportZoom(true)
+                builtInZoomControls = true
+                displayZoomControls = false
             }
             addJavascriptInterface(NativeBridge(), "MatikaNative")
             webViewClient = object : WebViewClient() {

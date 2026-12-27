@@ -359,17 +359,41 @@ body > header > div > div:nth-child(2) { flex-shrink: 1; }
 :root.dark .ct-gtitle { color: #fcd34d; }
 .ct-gtitle .ct-d, .ct-ptitle .ct-d { font-variant-numeric: tabular-nums; }
 .ct-gtitle small { font-size: 13px; font-weight: 400; color: var(--m-ink-soft); }
-.ct-part { margin-top: 12px; }
-.ct-ptitle { margin: 0 0 8px; font-size: 18px; font-weight: 700; color: var(--m-ink); padding-left: 10px; border-left: 4px solid var(--ca-ring); }
+/* කාණ්ඩ 7 (අකුසල්, අහේතුක, සෝභන, රූපාවචර, අරූපාවචර, මාර්ග, ඵල): එකිනෙකට වෙනස් වර්ණ රාමු
+   --p = තද වර්ණය, --pt = පසුබිම, --pb = රාමුව, --pi = අකුරු (අඳුරු තේමාවේ ලා) */
+.ct-k0 { --p: #8a1c22; --pt: #fbeeee; --pb: #e6b9ba; }
+.ct-k1 { --p: #475569; --pt: #eff2f6; --pb: #bcc6d3; }
+.ct-k2 { --p: #1f6b3f; --pt: #ebf5ee; --pb: #a9d0b7; }
+.ct-k3 { --p: #96590a; --pt: #fcf3e3; --pb: #e3c48e; }
+.ct-k4 { --p: #3d46a0; --pt: #eef0fb; --pb: #b6bce6; }
+.ct-k5 { --p: #0b6b74; --pt: #e8f5f6; --pb: #9fd0d4; }
+.ct-k6 { --p: #6d3a94; --pt: #f5eefa; --pb: #cfb3e2; }
+:root.dark .ct-k0 { --pi: #e58a8e; --pt: #2a1617; --pb: color-mix(in srgb, #8a1c22 45%, #1c1613); }
+:root.dark .ct-k1 { --pi: #a9b8cc; --pt: #1c222b; --pb: color-mix(in srgb, #475569 45%, #1c1613); }
+:root.dark .ct-k2 { --pi: #7fcf9c; --pt: #15241b; --pb: color-mix(in srgb, #1f6b3f 45%, #1c1613); }
+:root.dark .ct-k3 { --pi: #efb95e; --pt: #2a2010; --pb: color-mix(in srgb, #96590a 45%, #1c1613); }
+:root.dark .ct-k4 { --pi: #a3adf3; --pt: #1a1d33; --pb: color-mix(in srgb, #3d46a0 45%, #1c1613); }
+:root.dark .ct-k5 { --pi: #6dcbd3; --pt: #11272a; --pb: color-mix(in srgb, #0b6b74 45%, #1c1613); }
+:root.dark .ct-k6 { --pi: #cda0ee; --pt: #241830; --pb: color-mix(in srgb, #6d3a94 45%, #1c1613); }
+.ct-part { margin: 18px 0 34px; border: 2px solid var(--pb); border-radius: 18px; background: var(--pt); }
+.ct-phead { position: sticky; top: calc(var(--m-header-h, 64px) + 64px); z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: -2px -2px 0; padding: 9px 14px; border-radius: 16px 16px 0 0; background: var(--p); color: #fff; }
+.ct-pic { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: rgba(255, 255, 255, .18); font-size: 16px; }
+.ct-ptitle { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; font-size: 20px; font-weight: 700; line-height: 1.45; color: #fff; }
+.ct-pcount { min-width: 40px; padding: 1px 10px; border-radius: 999px; background: #fff; color: var(--p); font-size: 17px; text-align: center; }
+.ct-prange { font-size: 14.5px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; opacity: .92; }
+.ct-pbody { display: grid; gap: 12px; padding: 14px; }
+.ct-pbody .ct-sub { margin: 0; border-color: var(--pb); }
+.ct-jump a i { width: 11px; height: 11px; border-radius: 4px; background: var(--p); }
+.ct-jump a { display: inline-flex; align-items: center; gap: 8px; border-color: var(--pb); }
 .ct-sub { border: 1px solid var(--m-rule); border-radius: 14px; background: var(--ca-panel); overflow: hidden; margin-bottom: 10px; }
 /* ශීර්ෂය: නම (තද පටිය) + තීරු නම් (පේළිවල තීරුවලට හරියටම ඉහළින්; .ct-gap = නොපෙනෙන අවකාශ) */
 .ct-shead { border-bottom: 1px solid var(--m-rule); }
-.ct-sname { display: block; padding: 8px 14px; font-weight: 700; font-size: 16px; line-height: 1.6; color: #fde68a; background: #6b1318; }
-:root.dark .ct-sname { background: #4a0d11; }
+.ct-sbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 14px; border-left: 6px solid var(--p); background: color-mix(in srgb, var(--p) 13%, var(--ca-panel)); }
+.ct-sname { font-weight: 700; font-size: 16px; line-height: 1.6; color: var(--pi, var(--p)); }
+.ct-scount { min-width: 28px; padding: 1px 8px; border-radius: 999px; background: var(--p); color: #fff; font-size: 13px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
 .ct-chead { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--m-leaf); }
 .ct-gap { visibility: hidden; height: 0; padding-top: 0; padding-bottom: 0; }
-.ct-cols { flex: 1; min-width: 0; display: grid; gap: 6px; font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--m-lacquer); }
-:root.dark .ct-cols { color: #fcd34d; }
+.ct-cols { flex: 1; min-width: 0; display: grid; gap: 6px; font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--pi, var(--p)); }
 .ct-cols span { text-align: center !important; }
 .ct-c2 { grid-template-columns: repeat(2, 1fr); }
 .ct-c3 { grid-template-columns: repeat(3, 1fr); }
@@ -384,13 +408,12 @@ body > header > div > div:nth-child(2) { flex-shrink: 1; }
 :root.dark .ct-go { color: #fcd34d; }
 .ct-row:hover .ct-go, .ct-row:focus-visible .ct-go { background: var(--m-lacquer); color: #fde68a; border-color: var(--m-lacquer); transform: translateX(2px); }
 :root.dark .ct-row:hover .ct-go, :root.dark .ct-row:focus-visible .ct-go { background: #fbbf24; color: #3f0a0c; border-color: #fbbf24; }
-.ct-row:hover { box-shadow: inset 3px 0 0 var(--ca-ring); }
+.ct-row:hover { box-shadow: inset 4px 0 0 var(--p); }
 .ct-row:active { background: var(--m-rule); }
 .ct-row:hover { background: var(--m-leaf); }
 .ct-row:focus-visible { outline: 2.5px solid var(--ca-ring); outline-offset: -2px; }
 .ct-row[hidden], .ct-sub[hidden], .ct-part[hidden], .ct-group[hidden] { display: none; }
-.ct-n { flex: none; min-width: 34px; height: 30px; padding: 0 6px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; background: #ffd966; color: #3b2a05; }
-:root.dark .ct-n { background: #b8860b; color: #1a1205; }
+.ct-n { flex: none; min-width: 34px; height: 30px; padding: 0 6px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; background: var(--p); color: #fff; }
 .ct-cells { flex: 1; min-width: 0; display: grid; gap: 6px; font-size: 14px; line-height: 1.4; }
 .ct-cell { padding: 5px 8px; border-radius: 8px; text-align: center !important; color: var(--ct-cellink); overflow-wrap: anywhere; }
 .ct-cells:not(.ct-c2):not(.ct-c3) .ct-cell { text-align: left !important; padding-left: 4px; font-weight: 600; }
@@ -406,15 +429,33 @@ body > header > div > div:nth-child(2) { flex-shrink: 1; }
   .ct-frow, .ct-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .ct-frow::-webkit-scrollbar, .ct-jump::-webkit-scrollbar { display: none; }
   .ct-frow .ca-opt, .ct-jump .ca-opt { flex: none; }
-  .ct-shead .ct-chead { display: none; }
-  .ct-cells.ct-c3, .ct-cells.ct-c2 { grid-template-columns: 1fr 1fr; }
-  .ct-cells.ct-c3 .ct-cell:last-child { grid-column: 1 / -1; }
-  .ct-cell { font-size: 13px; padding: 4px 6px; }
-  .ct-row { padding: 6px 8px; gap: 8px; }
-  .ct-go { padding: 2px 9px; }
+  /* දුරකථන: සිතකට එක් පේළියක් බැගින්, තීරු නම් සමඟ (පරිගණකයේ මෙන්) — අකුරු තිරයේ පළල අනුව කුඩා වේ */
+  .ct-group { --cf: clamp(7.6px, 2.52vw, 13px); }
+  .ct-gtitle { font-size: 19px; }
+  .ct-part { margin: 10px 0 20px; border-width: 1.5px; border-radius: 13px; }
+  .ct-phead { top: calc(var(--m-header-h, 64px) + 56px); margin: -1.5px -1.5px 0; padding: 5px 9px; gap: 9px; border-radius: 11px 11px 0 0; }
+  .ct-pic { width: 27px; height: 27px; border-radius: 8px; font-size: 13px; }
+  .ct-ptitle { font-size: 16px; gap: 2px 9px; }
+  .ct-pcount { font-size: 14px; min-width: 30px; padding: 0 8px; }
+  .ct-prange { font-size: 13px; }
+  .ct-pbody { padding: 6px; gap: 7px; }
+  .ct-sub { border-radius: 9px; }
+  .ct-sbar { padding: 3px 9px; border-left-width: 4px; }
+  .ct-sname { font-size: 13.5px; }
+  .ct-scount { min-width: 22px; padding: 0 6px; font-size: 11.5px; }
+  .ct-chead, .ct-row { padding: 3px 5px; gap: 5px; }
+  .ct-row { padding: 4px 5px; }
+  .ct-cols { font-size: calc(var(--cf) * 1.06); gap: 3px; }
+  .ct-cells { gap: 3px; font-size: var(--cf); }
+  .ct-n { min-width: 24px; height: 21px; padding: 0 2px; border-radius: 6px; font-size: 11.5px; }
+  .ct-cell { font-size: var(--cf); line-height: 1.35; padding: 4px 1px; border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+  .ct-cells:not(.ct-c2):not(.ct-c3) .ct-cell { justify-content: flex-start; font-size: calc(var(--cf) * 1.1); }
+  .ct-go { padding: 0; border: 0; background: none; }
   .ct-go em { display: none; }
+  .ct-go b { font-size: 16px; }
   .ct-hint { font-size: 13px; padding: 8px 10px; }
 }
+@media (max-width: 350px) { .ct-group { --cf: 7.2px; } .ct-n { min-width: 21px; } .ct-chead, .ct-row { padding-left: 3px; padding-right: 2px; gap: 3px; } }
 
 /* ============================================================
    පරමාර්ථ අතර මාරුව (සියලු පරමාර්ථ පිටු)
@@ -792,61 +833,12 @@ body { height: auto !important; min-height: 100vh; }
 :root.dark .ca-sum .is-total.is-total dt, :root.dark .ca-sum .is-total.is-total dd { color: #3f0a0c; }
 
 /* ---------- දුරකථන: වීථි සටහන් සම්පූර්ණයෙන් (pages/citta-vithi.js → phoneCharts) ---------- */
-.vgm, .vgm-cards { display: none; }
+.vgm-cards { display: none; }
 @media (max-width: 1023px) {
   .has-vgm { display: none; }
-  .vgm { display: block; padding: 10px; border: 1px solid var(--m-rule); border-radius: 0 0 12px 12px; background: var(--ca-panel); }
-  .vgm .k-bh, .vgm .k-da { --bg: #eef0f3; --fg: #1f2937; --bd: #b9c0cb; }
-  .vgm .k-ti { --bg: #fde3e3; --fg: #a80000; --bd: #eba9a9; }
-  .vgm .k-na { --bg: #dcecfa; --fg: #005a9e; --bd: #9cc5e8; }
-  .vgm .k-pa { --bg: #fbe5d6; --fg: #05702f; --bd: #e2b490; }
-  .vgm .k-ma { --bg: #fbe5d6; --fg: #00618a; --bd: #e2b490; }
-  .vgm .k-v { --bg: #e2e2e2; --fg: #111; --bd: #9a9a9a; }
-  .vgm .k-j { --bg: #fff58a; --fg: #3d3500; --bd: #d9c93a; }
-  .vgm .k-t { --bg: #cfe2f5; --fg: #12385c; --bd: #93b8dc; }
-  .vgm .k-ag { --bg: #d5ebc8; --fg: #234d12; --bd: #9cc786; }
-  .vgm .k-u { --bg: #bfe58c; --fg: #264a00; --bd: #8fc14f; }
-  .vgm .k-k { --bg: #b7dde8; --fg: #0c4250; --bd: #7fb9c9; }
-  .vgm .k-mg { --bg: #00b0f0; --fg: #00222f; --bd: #008cc0; }
-  .vgm .k-ph, .vgm .k-pr { --bg: #c6bbe3; --fg: #2b1a5a; --bd: #9c8cc9; }
-  .vgm .k-ab, .vgm .k-cu { --bg: #c2570a; --fg: #fff; --bd: #9a4405; }
-  .vgm .k-sp { --bg: transparent; --fg: var(--m-ink-soft); --bd: var(--m-rule); }
   /* තීරුව: පළල = චිත්තක්ෂණ ගණන */
-  .vgm-bar { display: flex; height: 34px; border-radius: 8px; overflow: hidden; border: 1px solid var(--m-rule); }
-  .vgm-bar > span { flex: 1 1 0; min-width: max-content; padding: 0 1px; display: flex; align-items: center; justify-content: center; gap: 2px; overflow: hidden; background: var(--bg, transparent); color: var(--fg); font-size: 10.5px; font-weight: 700; line-height: 1; white-space: nowrap; letter-spacing: -.03em; }
-  .vgm-bar > span + span { border-left: 1px solid var(--bd, transparent); }
-  .vgm-bar small { font-size: 10px; font-weight: 600; opacity: .85; }
   /* පියවර ලැයිස්තුව */
-  .vgm-steps { list-style: none; margin: 10px 0 0; padding: 0; position: relative; }
-  .vgm-steps::before { content: ""; position: absolute; left: 19px; top: 18px; bottom: 18px; width: 2px; background: var(--m-rule); }
-  .vgm-steps li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 4px 0; }
-  .vgm-ab { min-height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 9px; border: 1px solid var(--bd); background: var(--bg); color: var(--fg); font-size: 13.5px; font-weight: 700; line-height: 1.2; }
-  .k-sp > .vgm-ab { background: var(--ca-panel); border-style: dashed; }
-  .vgm-nm { font-size: 14.5px; font-weight: 600; line-height: 1.5; color: var(--m-ink); text-align: left; overflow-wrap: anywhere; }
-  .k-sp > .vgm-nm { font-size: 13.5px; font-weight: 500; font-style: normal; color: var(--m-ink-soft); }
-  .vgm-ks { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; }
-  .vgm-steps li.is-long .vgm-ab { grid-row: 1 / 3; align-self: stretch; }
-  .vgm-steps li.is-long .vgm-nm { grid-column: 2 / 4; }
-  .vgm-steps li.is-long .vgm-ks { grid-column: 2 / 4; justify-content: flex-start; }
-  .vgm-steps .k-sp .vgm-nm { grid-column: 2 / 4; }
-  .vgm-k { min-width: 26px; padding: 2px 2px 3px; border-radius: 7px; border: 1px solid var(--bd); background: var(--bg); color: var(--fg); display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
-  .vgm-k b { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .vgm-k i { font-style: normal; font-size: 8px; letter-spacing: -.3px; opacity: .8; }
-  .vgm-k.is-out { background: transparent; border-style: dashed; color: var(--m-ink-soft); }
   /* වීථි කිහිපයක් ඇති සටහන්: එක් එක් වීථිය එබූ විට පියවර */
-  .vgm--many { display: grid; gap: 8px; }
-  .vgm-v { border: 1px solid var(--m-rule); border-radius: 11px; background: var(--m-leaf); }
-  .vgm-v > summary { list-style: none; cursor: pointer; padding: 7px 6px 8px; }
-  .vgm-v > summary::-webkit-details-marker { display: none; }
-  .vgm-v .vgm-bar { border-radius: 6px; }
-  .vgm-v > .vgm-steps { margin: 0; padding: 2px 8px 8px; }
-  .vgm-v > .vgm-steps::before { left: 27px; }
-  .vgm-top { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 6px; }
-  .vgm-no { min-width: 26px; height: 24px; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--m-lacquer); color: #fde68a; font-size: 13px; }
-  .vgm-hint { font-size: 12.5px; font-weight: 600; color: var(--m-lacquer); }
-  :root.dark .vgm-hint { color: #fcd34d; }
-  .vgm-hint::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
-  .vgm-v[open] .vgm-hint::after { transform: translateY(2px) rotate(-135deg); }
   /* පෙළ වගු → කාඩ්පත් */
   .vgm-cards { display: grid; gap: 10px; margin-top: 12px; }
   .vgm-cards dl { margin: 0; border: 1px solid var(--m-rule); border-radius: 12px; overflow: hidden; background: var(--m-leaf); }
@@ -864,8 +856,6 @@ body { height: auto !important; min-height: 100vh; }
   #sec-vithi .vt-rvt thead th { writing-mode: vertical-rl; white-space: nowrap; text-align: end; vertical-align: middle; padding: 8px 0; font-size: 12px; line-height: 1.3; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
-  .vgm > .vgm-steps, .vgm-v > .vgm-steps { max-width: 560px; margin-left: auto; margin-right: auto; }
-  .vgm-v > .vgm-steps::before { left: 27px; }
   .vgm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -879,9 +869,6 @@ body { height: auto !important; min-height: 100vh; }
   table.vg-t:not(.vg-leg) .vg-n { font-size: 16px; font-weight: 600; }
   table.vg-t:not(.vg-leg) .vg-l { font-size: 15px; }
   /* පැහැදිලි කිරීමේ පුළුල් කොටුවක් ඇති සටහන්: එහි වචන නොකැඩෙන සේ තීරු පළල */
-  table.vg-t.has-sp:not(.vg-leg) { table-layout: auto; }
-  table.vg-t.has-sp:not(.vg-leg) td { min-width: 36px; }
-  table.vg-t.has-sp:not(.vg-leg) .vg-sp { width: 12%; white-space: normal; overflow-wrap: normal; font-size: 13.5px; font-weight: 600; padding: 6px; }
 }
 
 /* සිතේ විස්තර පත්‍රය: යෙදෙන චෛතසික එතැනම (pages/citta-atlas.js → cetHtml) */
@@ -922,7 +909,8 @@ body { height: auto !important; min-height: 100vh; }
 .ca-cet__d .ca-d__pali { margin: 2px 0 0; }
 
 /* ---------- සිත් වර්ගීකරණ රුක් සටහන (pages/citta-tree.js) ----------
-   පටු ඉඩක: පහළට විහිදෙන රුක. පළල් ඉඩක (container ≥ 860px): වමේ සිට දකුණට විහිදෙන රුක. */
+   සෑම තිරයකම වමේ සිට දකුණට විහිදෙන රුක; පටු ඉඩක (container < 860px) කුඩා අකුරින් සම්පූර්ණයෙන් පෙනේ,
+   “විශාල කර බලන්න” (.ctr-view.is-big) මගින් පූර්ණ ප්‍රමාණයට. */
 #citta-cards { container-type: inline-size; --ctr-line: #c9a36a; --c-ak: #7a1a1e; --c-ku: #23683a; --c-vi: #2f4a94; --c-ki: #7a4f0c; }
 :root.dark #citta-cards { --ctr-line: #7c5c35; --c-ak: #a8343a; --c-ku: #2c7a47; --c-vi: #4561b8; --c-ki: #94641a; }
 .ctr-ms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
@@ -966,36 +954,28 @@ button.ctr-c:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--ca
 .ctr-r:hover { background: var(--m-leaf); }
 .ctr button:focus-visible, .ctr-ms button:focus-visible, .ctr-all:focus-visible { outline: 2.5px solid var(--ca-ring); outline-offset: 2px; }
 .ctr-gatha { margin: 22px 0 0; }
-/* රේඛා: පහළට විහිදෙන රුක (--x = අතු පරතරය, --y = නමේ මැද) */
-.ctr { --x: 16px; --y: 27px; }
-.ctr li > ul { padding-left: var(--x); margin-left: 10px; }
-.ctr li li { padding-top: 6px; }
-.ctr li li::before { content: ""; position: absolute; left: calc(var(--x) * -1); top: 0; width: var(--x); height: var(--y); border-left: 2px solid var(--ctr-line); border-bottom: 2px solid var(--ctr-line); border-bottom-left-radius: 9px; }
-.ctr li li:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--x) * -1); top: 0; bottom: 0; border-left: 2px solid var(--ctr-line); }
 @container (min-width: 620px) { .ctr-ms { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@container (min-width: 860px) {
-  .ctr { --x: 20px; }
-  .ctr li { display: flex; align-items: center; }
-  .ctr li > ul { flex: 1; position: relative; margin-left: 0; padding-left: calc(var(--x) * 2); min-width: 0; }
-  .ctr li li { padding: 4px 0; }
-  .ctr li > ul::before { content: ""; position: absolute; left: 0; top: calc(50% - 1px); width: var(--x); border-top: 2px solid var(--ctr-line); }
-  .ctr li li::before { left: calc(var(--x) * -1); top: calc(50% - 1px); height: 0; border-left: 0; border-bottom: 0; border-top: 2px solid var(--ctr-line); border-radius: 0; }
-  .ctr li li::after, .ctr li li:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--x) * -1); top: 0; bottom: 0; border-left: 2px solid var(--ctr-line); }
-  .ctr li li:first-child::after { top: calc(50% - 1px); }
-  .ctr li li:last-child::after { bottom: calc(50% - 1px); }
-  .ctr li li:only-child::after { display: none; }
-  .is-branch > .ctr-n { flex: none; width: 138px; flex-direction: column; align-items: stretch; gap: 0; position: relative; }
-  .ctr-root > li > .ctr-n { width: 104px; }
-  .is-branch > .ctr-n > .ctr-b { flex-direction: column; gap: 5px; text-align: center; padding: 9px 8px; }
-  .is-branch > .ctr-n > .ctr-i { position: absolute; right: -9px; top: -11px; width: 26px; height: 26px; font-size: 11px; background: var(--ca-panel); border: 1px solid var(--ctr-line); }
-  .ctr-g { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 5px 8px; }
-  .ctr-g > .ctr-n { flex: 0 0 164px; }
-  .ctr-root > li > ul > li > ul > .is-leaf > .ctr-g > .ctr-n { flex-basis: 262px; }
-  .ctr-chips { flex: 1 1 200px; gap: 3px; padding: 0; }
-  .ctr-chips .ctr-c { min-width: 32px; padding: 0 3px; height: 32px; font-size: 13.5px; }
-  .ctr-names { flex: 1 1 100%; }
-  .ctr-names li { display: block; padding: 0; }
-}
+.ctr { --x: 20px; }
+.ctr li { display: flex; align-items: center; }
+.ctr li > ul { flex: 1; position: relative; margin-left: 0; padding-left: calc(var(--x) * 2); min-width: 0; }
+.ctr li li { padding: 4px 0; }
+.ctr li > ul::before { content: ""; position: absolute; left: 0; top: calc(50% - 1px); width: var(--x); border-top: 2px solid var(--ctr-line); }
+.ctr li li::before { content: ""; position: absolute; left: calc(var(--x) * -1); top: calc(50% - 1px); width: var(--x); border-top: 2px solid var(--ctr-line); }
+.ctr li li::after, .ctr li li:not(:last-child)::after { content: ""; position: absolute; left: calc(var(--x) * -1); top: 0; bottom: 0; border-left: 2px solid var(--ctr-line); }
+.ctr li li:first-child::after { top: calc(50% - 1px); }
+.ctr li li:last-child::after { bottom: calc(50% - 1px); }
+.ctr li li:only-child::after { display: none; }
+.is-branch > .ctr-n { flex: none; width: 138px; flex-direction: column; align-items: stretch; gap: 0; position: relative; }
+.ctr-root > li > .ctr-n { width: 104px; }
+.is-branch > .ctr-n > .ctr-b { flex-direction: column; gap: 5px; text-align: center; padding: 9px 8px; }
+.is-branch > .ctr-n > .ctr-i { position: absolute; right: -9px; top: -11px; width: 26px; height: 26px; font-size: 11px; background: var(--ca-panel); border: 1px solid var(--ctr-line); }
+.ctr-g { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 5px 8px; }
+.ctr-g > .ctr-n { flex: 0 0 164px; }
+.ctr-root > li > ul > li > ul > .is-leaf > .ctr-g > .ctr-n { flex-basis: 262px; }
+.ctr-chips { flex: 1 1 200px; gap: 3px; padding: 0; }
+.ctr-chips .ctr-c { min-width: 32px; padding: 0 3px; height: 32px; font-size: 13.5px; }
+.ctr-names { flex: 1 1 100%; }
+.ctr-names li { display: block; padding: 0; }
 .ctr .ctr-names li { padding-top: 0; }
 .ctr .ctr-names li::before, .ctr .ctr-names li::after { display: none !important; }
 @media (prefers-reduced-motion: reduce) { button.ctr-c { transition: none; } button.ctr-c:hover { transform: none; } }
@@ -1036,18 +1016,21 @@ button.ctr-c:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--ca
 .vch-h { margin: 0 0 12px; font-size: 16.5px; font-weight: 700; line-height: 1.6; color: var(--m-lacquer); text-align: left; }
 :root.dark .vch-h { color: #fcd34d; }
 /* එක් වීථියක්: කොටුවකට එක් චිත්තක්ෂණයක් */
-.vt-tg .vch-b { list-style: none; margin: 0; padding: 0; columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px 4px; }
-.vt-tg .vch-b li { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 1px 5px; border-radius: 9px; border: 1px solid var(--bd); background: var(--bg); color: var(--fg); line-height: 1.25; text-align: center; }
+.vch .vch-b { list-style: none; margin: 0; padding: 0; columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px 4px; }
+.vch .vch-b li { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 1px 5px; border-radius: 9px; border: 1px solid var(--bd); background: var(--bg); color: var(--fg); line-height: 1.25; text-align: center; }
 .vch-b small { font-size: 11px; font-weight: 600; opacity: .8; font-variant-numeric: tabular-nums; }
 .vch-b b { font-size: 17px; font-weight: 700; line-height: 1.4; }
 .vch-b i { font-style: normal; font-size: 9px; letter-spacing: -.4px; line-height: 1; opacity: .7; }
-.vt-tg .vch-b li.is-out { border-style: dashed; background: transparent; color: var(--m-ink-soft); }
-.vt-tg .vch-b li.k-sp { grid-column: 1 / -1; padding: 8px 12px; border-style: dashed; font-size: 14px; font-weight: 600; line-height: 1.6; }
+.vch .vch-b li.is-out { border-style: dashed; background: transparent; color: var(--m-ink-soft); }
+.vch .vch-b li.k-sp { grid-column: 1 / -1; padding: 8px 12px; border-style: dashed; font-size: 14px; font-weight: 600; line-height: 1.6; }
 /* වීථි කිහිපයක්: එකම පරිමාණයට */
 .vch-m { display: grid; gap: 7px; }
 .vch-lane { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center; }
 .vch-no { height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--m-lacquer); color: #fde68a; font-size: 13px; font-weight: 700; line-height: 1; }
 .vch-no:empty { background: none; }
+.vch .k-o { --bg: transparent; --fg: var(--m-ink-soft); --bd: var(--m-ink-soft); }
+#sec-vithi .vch .vg-note { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--m-rule); }
+#sec-vithi .vch .vg-note ~ .vg-note { padding-top: 0; border-top: 0; margin-top: 6px; }
 .vch .vgm-bar { display: flex; height: 38px; border: 1px solid var(--m-rule); border-radius: 9px; overflow: hidden; background: var(--ca-panel); }
 .vch .vgm-bar > span { flex: 1 1 0; min-width: max-content; display: flex; align-items: center; justify-content: center; gap: 2px; padding: 0 1px; overflow: hidden; background: var(--bg, transparent); color: var(--fg); font-size: 11px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
 .vch .vgm-bar > span + span { border-left: 1px solid var(--bd, transparent); }
@@ -1055,12 +1038,12 @@ button.ctr-c:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--ca
 .vch .vgm-bar small.is-2 { display: none; }
 .vch-scale { display: none; }
 @container (min-width: 620px) {
-  .vt-tg .vch-b { gap: 8px 5px; }
+  .vch .vch-b { gap: 8px 5px; }
   .vch-b b { font-size: 19px; }
-  .vt-tg .vch-b li.k-sp { grid-column: span 5; }
+  .vch .vch-b li.k-sp { grid-column: span 5; }
   .vch-scale { display: grid; }
-  #vt-charts .vch-key { display: flex; flex-wrap: wrap; gap: 7px 18px; }
-  #vt-charts .vch-key li { font-size: 14px; }
+  #sec-vithi .vch-key { display: flex; flex-wrap: wrap; gap: 7px 18px; }
+  #sec-vithi .vch-key li { font-size: 14px; }
   .vch .vgm-bar small.is-2 { display: inline; }
   .vch-scale .vgm-bar { height: 20px; border: 0; background: none; }
   .vch-scale .vgm-bar > span { color: var(--m-ink-soft); font-size: 12px; font-weight: 600; border: 0; font-variant-numeric: tabular-nums; }
@@ -1068,8 +1051,8 @@ button.ctr-c:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--ca
   .vch .vgm-bar small { font-size: 13px; }
 }
 /* සංකේත */
-.vt-tg .vch-key { list-style: none; margin: 14px 0 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 7px 12px; }
-.vt-tg .vch-key li { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; color: var(--m-ink); text-align: left; }
+.vch .vch-key { list-style: none; margin: 14px 0 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 7px 12px; }
+.vch .vch-key li { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; color: var(--m-ink); text-align: left; }
 .vch-key b { flex: none; min-width: 27px; padding: 2px 5px; border-radius: 7px; border: 1px solid var(--bd); background: var(--bg); color: var(--fg); font-size: 13px; text-align: center; }
 .vch-foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 16px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--m-rule); }
 .vch-go { margin-left: auto; display: inline-flex; align-items: center; min-height: 36px; font-size: 14.5px; font-weight: 700; color: var(--m-lacquer); text-decoration: underline; text-underline-offset: 4px; }
@@ -1091,4 +1074,94 @@ button.ctr-c:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--ca
   .vch { padding: 12px 10px; }
   .vch--rv { padding: 0; }
   #sec-vithi .vch--rv .vt-rvt th, #sec-vithi .vch--rv .vt-rvt td { padding: 4px 2px; font-size: 12px; overflow-wrap: anywhere; white-space: normal; min-width: 0; }
+}
+
+/* ---------- වීථි බෙදීමේ රුක් සටහන්: චිත්තවීථි (#vt-a4), පඤ්චද්වාර වීථි 95 (#vt-b1); රේඛා: .ctr ---------- */
+.vtr { margin: 16px 0 0; --ctr-line: #c9a36a; }
+:root.dark .vtr { --ctr-line: #7c5c35; }
+.vtr .ctr-b { cursor: default; }
+.vtr .ctr-b:hover { border-color: var(--ctr-line); }
+.vtr .ctr-b small { font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--m-ink-soft); }
+.vtr li:not(.is-branch) > .ctr-n > .ctr-b { font-size: 15px; font-weight: 600; }
+.vtr .o1 > .ctr-n > .ctr-b { background: #fff3c4; } .vtr .o2 > .ctr-n > .ctr-b { background: #e4f0d8; }
+.vtr .o3 > .ctr-n > .ctr-b { background: #dcebf7; } .vtr .o4 > .ctr-n > .ctr-b { background: #f7e0dc; }
+:root.dark .vtr .o1 > .ctr-n > .ctr-b { background: #40350f; } :root.dark .vtr .o2 > .ctr-n > .ctr-b { background: #1f3521; }
+:root.dark .vtr .o3 > .ctr-n > .ctr-b { background: #182f42; } :root.dark .vtr .o4 > .ctr-n > .ctr-b { background: #431f1c; }
+.vtr .ctr li > .ctr-n { width: 184px; flex: none; }
+.vtr .ctr-root > li > .ctr-n { width: 122px; }
+.vtr .ctr-root > li > ul > li > .ctr-n { width: 140px; }
+.vtr .ctr-b { width: 100%; flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 4px; padding: 9px 8px; text-align: center; }
+.vtr .ctr-root > li > ul > li > ul > li > ul > li > .ctr-n { width: 132px; }
+.vtr .ctr-root > li > ul > li > ul > li > ul > li > ul > li > .ctr-n, .vtr .o2 > ul > li > .ctr-n { width: 168px !important; }
+.vtr--all .ctr .ctr-root > li > ul > li > .ctr-n { width: 200px; }
+.vtr--all .ctr .ctr-root > li > ul > li > ul > li > .ctr-n { width: 176px; }
+.vtr--all .ctr .ctr-root > li > ul > li > ul > li > ul > li > .ctr-n { width: 220px; }
+
+/* වීථි රූපසටහන් කියවන ආකාරය (#vt-a5): කාණ්ඩ අනුව කෙටි සලකුණු */
+.vch-leg { margin: 0; }
+.vch-leg > div { padding: 12px 0; }
+.vch-leg > div:first-child { padding-top: 2px; } .vch-leg > div:last-child { padding-bottom: 2px; }
+.vch-leg > div + div { border-top: 1px solid var(--m-rule); }
+.vch-leg dt { margin: 0 0 9px; font-size: 14.5px; font-weight: 700; line-height: 1.5; color: var(--m-lacquer); text-align: left; }
+:root.dark .vch-leg dt { color: #fcd34d; }
+.vch-leg dd { margin: 0; min-width: 0; }
+#sec-vithi .vch-leg .vch-key { list-style: none; margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 8px; }
+#sec-vithi .vch-leg .vch-key.is-one { grid-template-columns: minmax(0, 1fr); }
+#sec-vithi .vch-leg .vch-key li { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; gap: 7px; font-size: 13.5px; line-height: 1.45; color: var(--m-ink); overflow-wrap: anywhere; }
+.vch-leg .vch-key b { min-width: 0; padding: 4px 2px; font-size: 14.5px; line-height: 1.4; }
+@container (min-width: 620px) {
+  .vch-leg > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .vch-leg dt { margin: 0; }
+  #sec-vithi .vch-leg .vch-key { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 9px 12px; }
+  #sec-vithi .vch-leg .vch-key.is-one:last-child li:only-child { grid-column: 1 / -1; }
+  #sec-vithi .vch-leg .vch-key.is-one { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  #sec-vithi .vch-leg .vch-key li { grid-template-columns: 42px minmax(0, 1fr); gap: 9px; font-size: 15px; }
+}
+@container (max-width: 290px) { #sec-vithi .vch-leg .vch-key { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- රුක් සටහන්: රාමුව සහ විශාල කිරීම (citta-tree.js) ---------- */
+.ctr-fit { container-type: inline-size; }
+.ctr-view.is-big { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 12px 0 10px; }
+.ctr-view.is-big > .ctr-fit { width: 984px; }
+.ctr-zoom { font: inherit; font-size: 14px; font-weight: 600; min-height: 42px; margin: 0 0 12px; padding: 6px 16px; display: none; align-items: center; gap: 8px; border-radius: 12px; border: 1px solid var(--ca-ring); background: var(--ca-panel); color: var(--m-lacquer); cursor: pointer; }
+.ctr-zoom.is-on { display: inline-flex; }
+:root.dark .ctr-zoom { color: #fcd34d; }
+.ctr-zoom:focus-visible { outline: 2.5px solid var(--ca-ring); outline-offset: 2px; }
+
+/* පටු ඉඩක: මුළු රුකම තිරයේ පළලට — මිනුම් cqi (රාමුවේ පළලින් %) වලින් */
+@container (max-width: 859px) {
+  .ctr { --x: 1.6cqi; --fs: clamp(5.8px, 2.28cqi, 14.5px); }
+  .ctr li li { padding: clamp(1.5px, .5cqi, 4px) 0; }
+  .ctr li > ul::before, .ctr li li::before { border-top-width: 1.5px; }
+  .ctr li li::after, .ctr li li:not(:last-child)::after { border-left-width: 1.5px; }
+  .ctr .ctr-b, .ctr .is-branch > .ctr-n > .ctr-b, .vtr .ctr .ctr-b, .vtr li:not(.is-branch) > .ctr-n > .ctr-b { font-size: var(--fs); line-height: 1.38; min-height: 0; padding: .7cqi .25cqi; gap: .4cqi; border-width: 1px; border-radius: clamp(5px, 1.4cqi, 11px); overflow-wrap: anywhere; }
+  .ctr .ctr-b b { font-size: calc(var(--fs) * .92); padding: 0 1cqi; line-height: 1.45; }
+  .vtr .ctr .ctr-b small { font-size: calc(var(--fs) * .9); line-height: 1.35; }
+  /* මුල් කොටුව: පොතේ මෙන් සිරස් අතට */
+  .ctr .ctr-root > li > .ctr-n, .vtr .ctr .ctr-root > li > .ctr-n { width: 7.4cqi; }
+  .ctr .ctr-root > li > .ctr-n > .ctr-b { writing-mode: vertical-rl; text-orientation: sideways; transform: rotate(180deg); flex-direction: row; justify-content: center; align-items: center; min-width: 100%; padding: 2.4cqi 0; gap: 1.4cqi; font-size: calc(var(--fs) * 1.15); line-height: 1.1; white-space: nowrap; }
+  .ctr .ctr-root > li > .ctr-n > .ctr-b b { padding: 1cqi 0; }
+  /* සිත් වර්ගීකරණය */
+  .is-branch > .ctr-n { width: 18.6cqi; }
+  .is-branch > .ctr-n > .ctr-i { width: 18px; height: 18px; right: -6px; top: -17px; }
+  .is-branch > .ctr-n > .ctr-i::after { content: ""; position: absolute; inset: -9px -6px -2px -14px; }      /* තට්ටු කිරීමේ ඉඩ */
+  .is-branch > .ctr-n > .ctr-i i, .is-leaf .ctr-i i { font-size: 11px; }
+  .is-leaf .ctr-i { width: 20px; height: 20px; }
+  .ctr .ctr-g { display: block; padding: .8cqi; border-radius: clamp(5px, 1.4cqi, 11px); }
+  .ctr .is-leaf .ctr-b { border: 0; padding: 0 .4cqi; gap: 1.2cqi; font-size: calc(var(--fs) * 1.14); }
+  .ctr .ctr-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(22px, 5.4cqi), 1fr)); gap: 3px; margin-top: .6cqi; }
+  .ctr .ctr-chips .ctr-c { min-width: 0; padding: 0; height: max(24px, 4.6cqi); font-size: max(10.5px, 2.4cqi); border-radius: 6px; }
+  .ctr .ctr-r { font-size: calc(var(--fs) * 1.08); gap: 1.4cqi; padding: 3px 0; line-height: 1.4; overflow-wrap: anywhere; }
+  .ctr .ctr-r .ctr-c { min-width: 24px; height: 21px; padding: 0; font-size: 10.5px; border-radius: 5px; }
+  /* පඤ්චද්වාර වීථි 95 */
+  .vtr .ctr .ctr-root > li > ul > li > .ctr-n { width: 17.6cqi; }
+  .vtr .ctr .ctr-root > li > ul > li > ul > li > .ctr-n { width: 24.6cqi; }
+  .vtr .ctr .ctr-root > li > ul > li > ul > li > ul > li > .ctr-n { width: 20.9cqi; }
+  .vtr .ctr .ctr-root > li > ul > li > ul > li > ul > li > ul > li > .ctr-n { width: 16.4cqi !important; }
+  .vtr .ctr .o2 > ul > li > .ctr-n { width: 27cqi !important; }
+  /* චිත්තවීථි වර්ග බෙදීම: අතු මට්ටම් 4 පමණක් නිසා අකුරු තරමක් විශාලයි */
+  .vtr--all .ctr { --fs: clamp(7px, 2.8cqi, 14.5px); }
+  .vtr--all .ctr .ctr-root > li > ul > li > .ctr-n { width: 27cqi; }
+  .vtr--all .ctr .ctr-root > li > ul > li > ul > li > .ctr-n { width: 23cqi; }
+  .vtr--all .ctr .ctr-root > li > ul > li > ul > li > ul > li > .ctr-n { width: 32.6cqi; }
 }

@@ -237,20 +237,26 @@
     /* laptop: දකුණු පස පටුන් තීරුව */
     var railOn = false;
     function layoutRail() {
-      var want = window.innerWidth >= RAIL_MIN && longPage() && headings.length >= 3;
+      var want = window.innerWidth >= RAIL_MIN && (longPage() || (headings[0] && headings[0].go)) && headings.length >= 3;
       if (!want) {
         if (railOn) {
           railOn = false; rail.hidden = true; html.classList.remove('m-has-rail');
-          main.style.marginLeft = ''; if (crumb) crumb.style.marginLeft = '';
+          main.style.marginLeft = ''; main.style.maxWidth = ''; if (crumb) crumb.style.marginLeft = '';
         }
         return;
       }
-      main.style.marginLeft = ''; if (crumb) crumb.style.marginLeft = '';
+      main.style.marginLeft = ''; main.style.maxWidth = ''; if (crumb) crumb.style.marginLeft = '';
       var mainW = main.getBoundingClientRect().width;
-      var gap = 36, railW = 272;
-      if (headings[0].go) railW = Math.max(272, Math.min(344, window.innerWidth - 48 - mainW - gap));
+      // අකුරු ප්‍රමාණය (font-size.js) අනුව: පටුන මඳක් පළල්, අන්තර්ගතයේ අවම පළලද වැඩි
+      var scale = (parseFloat(getComputedStyle(html).fontSize) || 16) / 16;
+      var gap = 36, minW = Math.round(272 * Math.min(1.25, Math.max(1, scale))), railW = minW;
+      // කුඩා ලැප්ටොප් තිර: දිගු පටුනට ඉඩ සැලසීමට අන්තර්ගතය මඳක් පටු කරයි
+      var fit = window.innerWidth - 48 - gap - railW;
+      if (headings[0].go && mainW > fit && fit >= 880 * Math.max(1, scale * .85)) { main.style.maxWidth = fit + 'px'; mainW = main.getBoundingClientRect().width; }
+      if (headings[0].go) railW = Math.max(minW, Math.min(Math.max(344, minW), window.innerWidth - 48 - mainW - gap));
       var left = Math.max(32, Math.floor((window.innerWidth - (mainW + gap + railW)) / 2));
       if (left + mainW + gap + railW > window.innerWidth - 16) { // ඉඩ මදි
+        main.style.maxWidth = '';
         if (railOn) { railOn = false; rail.hidden = true; html.classList.remove('m-has-rail'); }
         return;
       }
@@ -264,7 +270,7 @@
     }
 
     function refresh() {
-      headings = collect().slice(0, 90);
+      headings = collect().slice(0, 200);
       var show = longPage() && headings.length >= 3;
       layoutRail();
       tocBtn.hidden = !show || railOn;
@@ -273,7 +279,7 @@
 
     var lastFocus = null;
     function open() {
-      headings = collect().slice(0, 90);
+      headings = collect().slice(0, 200);
       fill(sheetList, headings, close);
       markCurrent();
       lastFocus = document.activeElement;
@@ -354,6 +360,13 @@
     });
     mo.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
     document.addEventListener('mx-toc-refresh', refresh);
+    function relayout() { clearTimeout(rt); rt = setTimeout(function () { setHeaderVar(); refresh(); onScroll(); }, 60); }
+    document.addEventListener('mx-font-size', relayout);
+    // අන්තර්ගතයේ පළල වෙනස් වන ඕනෑම අවස්ථාවක (අකුරු ප්‍රමාණය, අකුරු පූරණය) පටුන එය මත නොවැටෙන සේ
+    if (window.ResizeObserver) {
+      var lastW = 0;
+      new ResizeObserver(function () { var w = Math.round(main.getBoundingClientRect().width); if (w !== lastW) { lastW = w; relayout(); } }).observe(main);
+    }
     document.addEventListener('mx-lang-change', function () { setTimeout(refresh, 60); });
     setTimeout(refresh, 300);
     window.addEventListener('load', function () { setTimeout(function () { setHeaderVar(); refresh(); }, 300); });

@@ -472,3 +472,4 @@ MX_I18N.add({
  "අරහත් මග්ග සිත්": "Arahatta path cittas",
  "අරහත් ඵල සිත්": "Arahatta fruition cittas"
 });
+MX_I18N.add({"විශාල කර බලන්න": "View larger", "තිරයට ගළපන්න": "Fit to screen"});

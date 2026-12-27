@@ -227,7 +227,6 @@ MX_I18N.add({
  "වොත්ථපන වාරය": "Determining course",
  "4 සිට 9 දක්වා": "4 to 9",
  "අතිපරිත්ත": "Very slight",
- "මොඝ වාරය": "Futile course (mogha)",
  "10 සිට 15 දක්වා": "10 to 15",
  "එක් ද්වාරයකට වීථි ⟦1⟧ ක් (3+4+6+6) ලැබේ. ද්වාර පහට පඤ්චද්වාරික වීථි ⟦2⟧ කි (19 × 5).": "Each door has ⟦1⟧ processes (3+4+6+6). The five doors have ⟦2⟧ five-door processes (19 × 5).",
  "පූර්වාචාර්යවරුන් වීථි පහදන විට ජවන වාර සතක් ගෙන විස්තර කර ඇත. මෙම පොත ජවන වාර සයක් සහිතව ද වීථි පැහැදිලි කළ හැකි බව සලකා ඇති නමුත්, වීථි ගණන එයින් වෙනස් වන බව සඳහන් කරයි.": "Earlier teachers explained the processes taking seven javana courses. This book notes that the processes could also be explained with six javana courses, but that the number of processes would then change.",
@@ -1398,3 +1397,52 @@ MX_I18N.add({
 MX_I18N.add({"පියවරෙන් පියවර": "Step by step", "චක්ඛුවිඤ්ඤාණ": "Eye-consciousness (cakkhuviññāṇa)"}, 'en');
 /* “වීථි සටහන්” කොටස (pages/citta-vithi-charts.js) */
 MX_I18N.add({"වීථි සටහන්": "Vīthi charts", "සියලු වීථි සටහන් එක තැනක": "All the vīthi charts in one place", "වීථි සටහන් පමණක්. එක් කොටුවක් = එක් චිත්තක්ෂණයක්; පාට සහ සංකේත සටහනට යටින් දැක්වේ.": "Vīthi charts only. One box = one mind-moment; the colours and symbols are explained under each chart.", "විස්තරය කියවන්න": "Read the explanation", "සටහන ගැන": "About this chart"}, 'en');
+/* පඤ්චද්වාර වීථි 95 — බෙදීමේ රුක් සටහන */
+MX_I18N.add({
+ "අතිමහන්තාරම්මණ": "Very great object",
+ "මහන්තාරම්මණ": "Great object",
+ "පරිත්තාරම්මණ": "Slight object",
+ "අතිපරිත්තාරම්මණ": "Very slight object",
+ "තදාරම්මණවාරය": "Registration course",
+ "ජවනවාරය": "Javana course",
+ "වොත්ථපනවාරය": "Determining course",
+ "මෝඝවාරය": "Futile course (mogha)",
+ "ආගන්තුක භවඞ්ගය පතිත වන වාරය": "Course with adventitious bhavaṅga",
+ "ආගන්තුක භවඞ්ගය පතිත නොවන වාරය": "Course without adventitious bhavaṅga",
+ "සෝතද්වාරික ආදී වීථි": "Ear-door and other vīthis",
+ "අතීත භවඞ්ග 1": "Past bhavaṅga: 1",
+ "අතීත භවඞ්ග 2 හෝ 3": "Past bhavaṅga: 2 or 3",
+ "අතීත භවඞ්ග 4 සිට 9 දක්වා": "Past bhavaṅga: 4 to 9",
+ "අතීත භවඞ්ග 10 සිට 15 දක්වා": "Past bhavaṅga: 10 to 15",
+ "චක්ඛුද්වාරයේ මෙන් සෙසු ද්වාර සතරෙහි ද වීථි 19 බැගින් ලැබේ. මේ අනුව මුළු පඤ්චද්වාරික චිත්තවීථි ගණන 95 කි (19 × 5).": "As at the eye-door, 19 vīthis are obtained at each of the other four doors. The five-door cognitive processes therefore total 95 (19 × 5)."
+}, 'en');
+/* චිත්තවීථි වර්ග බෙදීම — රුක් සටහන */
+MX_I18N.add({
+ "මනෝද්වාරික වීථි": "Mind-door processes",
+ "කාමජවන වීථි": "Sense-sphere javana processes",
+ "අභිඥා වීථි": "Direct-knowledge (abhiññā) processes",
+ "චක්ඛුද්වාරික ආදී වීථි": "Eye-door and other processes",
+ "අරමුණු: අතිමහන්ත, මහන්ත, පරිත්ත, අතිපරිත්ත": "Objects: very great, great, slight, very slight",
+ "අරමුණු: විභූත, අවිභූත": "Objects: clear (vibhūta), obscure (avibhūta)",
+ "වීථි සඞ්ග්‍රහය අවසානයේ මරණාසන්න වීථි සහ පරිනිර්වාණ වීථි දැක්වේ.": "Near-death processes and parinibbāna processes are shown at the end of the vīthi compendium."
+}, 'en');
+/* කෙටි සලකුණු (A5) */
+MX_I18N.add({
+ "සෝ": "So",
+ "ඝා": "Ghā",
+ "ජි": "Ji",
+ "කා": "Kā",
+ "සෝතවිඤ්ඤාණ": "Ear-consciousness (sotaviññāṇa)",
+ "ඝානවිඤ්ඤාණ": "Nose-consciousness (ghānaviññāṇa)",
+ "ජිව්හාවිඤ්ඤාණ": "Tongue-consciousness (jivhāviññāṇa)",
+ "කායවිඤ්ඤාණ": "Body-consciousness (kāyaviññāṇa)",
+ "භවංග සිත්": "Bhavaṅga cittas",
+ "ආවර්ජන සිත්": "Adverting cittas",
+ "පඤ්ච විඤ්ඤාණ සිත්": "Fivefold sense-consciousness",
+ "සම්පටිච්ඡන ආදී සිත්": "Receiving and following cittas",
+ "ජවන සහ තදාරම්මණ සිත්": "Javana and registration cittas",
+ "අර්පණා වීථිවල සිත්": "Cittas of absorption processes",
+ "චුති සහ පටිසන්ධි සිත්": "Death and rebirth-linking cittas",
+ "ඵල සිත": "Fruition (phala)",
+ "සිතක කුඩා ක්ෂණ තුන": "The three sub-moments of a citta"
+}, 'en');

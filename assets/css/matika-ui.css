@@ -1318,12 +1318,12 @@ a, button, summary, label, select, [role="button"], [onclick],
 .m-tree li.lvl-1 > ol { margin-left: 0; border-left: 0; }
 .m-tree li.is-folded > ol { display: none; }
 .m-tree__row { position: relative; }
-ol.m-toc.m-tree .m-tree__row > a { display: block; margin: 1px 0; padding: 7px 10px 7px 30px; border: 0; border-radius: 6px; font-family: inherit; font-size: 15.5px; line-height: 1.55; font-weight: 400; color: var(--m-ink); text-align: left; }
+ol.m-toc.m-tree .m-tree__row > a { display: block; margin: 1px 0; padding: 7px 10px 7px 30px; border: 0; border-radius: 6px; font-family: inherit; font-size: clamp(13.5px, .97rem, 19.5px); line-height: 1.55; font-weight: 400; color: var(--m-ink); text-align: left; }
 .m-tree a > span { text-align: left; }
-.m-tree a small { display: block; font-size: 12.5px; line-height: 1.45; font-weight: 400; color: var(--m-ink-soft); }
-ol.m-toc.m-tree li.lvl-1 > .m-tree__row > a { padding-left: 12px; font-size: 16.5px; font-weight: 700; color: var(--m-lacquer); }
+.m-tree a small { display: block; font-size: .81em; line-height: 1.45; font-weight: 400; color: var(--m-ink-soft); }
+ol.m-toc.m-tree li.lvl-1 > .m-tree__row > a { padding-left: 12px; font-size: clamp(14.5px, 1.03rem, 20.5px); font-weight: 700; color: var(--m-lacquer); }
 ol.m-toc.m-tree li.is-open > .m-tree__row > a { font-weight: 700; }
-ol.m-toc.m-tree li.lvl-4 > .m-tree__row > a { padding: 5px 10px 5px 26px; font-size: 14.5px; }
+ol.m-toc.m-tree li.lvl-4 > .m-tree__row > a { padding: 5px 10px 5px 26px; font-size: clamp(13px, .906rem, 18px); }
 ol.m-toc.m-tree .m-tree__row > a:hover, ol.m-toc.m-tree .m-tree__row > a.is-current { background: rgba(120, 72, 40, .10); }
 ol.m-toc.m-tree .m-tree__row > a.is-current { font-weight: 700; color: var(--m-lacquer); }
 ol.m-toc.m-tree .m-tree__row > a:focus-visible, .m-tree__c:focus-visible { outline: 2.5px solid #f59e0b; outline-offset: -2px; }
