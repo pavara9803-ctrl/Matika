@@ -529,3 +529,16 @@ MX_I18N.add({
  "අජ්ඣත්තික දුකය": "內二法（Ajjhattika Duka）",
  "අජ්ඣත්තිකා ධම්මා": "內法（Ajjhattikā dhammā）"
 }, 'zh-Hant');
+
+MX_I18N.add({
+ "උපාදාන දුකය": "取二法（Upādāna Duka）",
+ "උපාදානා ධම්මා": "取法（Upādānā dhammā）",
+ "උපාදාන උපාදානිය දුකය": "取與取所繫二法（Upādāna Upādāniya Duka）",
+ "උපාදානියා චෙව ධම්මා නො ච උපාදානා": "是取所繫而非取之法（Upādāniyā ceva dhammā no ca upādānā）",
+ "උපාදානිය දුකය": "取所繫二法（Upādāniya Duka）",
+ "අනුපාදානියා ධම්මා": "非取所繫之法（Anupādāniyā dhammā）",
+ "උපාදානවිප්පයුත්ත උපාදානිය දුකය": "取不相應而取所繫二法（Upādānavippayutta Upādāniya Duka）",
+ "උපාදානවිප්පයුත්තා ඛො පන ධම්මා උපාදානියාපි": "Upādānavippayuttā kho pana dhammā upādāniyāpi",
+ "නො උපාදාන උපාදානිය අනුපාදානිය දුකය (මිශ්‍රක)": "非取可取非可取二法（No Upādāna Upādāniya Anupādāniya Duka）（混合）",
+ "නො උපාදානා ධම්මා": "非取法（No upādānā dhammā）"
+}, "zh-Hant");
