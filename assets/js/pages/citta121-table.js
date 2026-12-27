@@ -49,11 +49,21 @@
   }
   function tv(si, pa) { return rend(si, pa); }
 
+  // කාණ්ඩ 7: එක් එක් කාණ්ඩයට වෙන්වූ වර්ණය (.ct-k0 … .ct-k6) සහ අයිකනය
+  var ICON = ['fa-fire', 'fa-link-slash', 'fa-seedling', 'fa-gem', 'fa-cloud', 'fa-dharmachakra', 'fa-award'], PARTS = [];
+  T.forEach(function (g) { g.parts.forEach(function (p) { PARTS.push({ p: p, k: PARTS.length }); }); });
+  function range(p) {
+    var a = p.subs[0].rows[0].n, l = p.subs[p.subs.length - 1].rows, b = l[l.length - 1].n;
+    return '<span class="ct-prange" data-no-i18n><span class="ct-d" data-d="' + a + '">' + num(a) + '</span> – <span class="ct-d" data-d="' + b + '">' + num(b) + '</span></span>';
+  }
+
   // ---------- සැකිල්ල ----------
   var h = '<div class="ct-hint" role="note"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i><span><strong>ඕනෑම සිතක් එබූ විට</strong> එම සිතේ විස්තරය (භූමිය, ජාතිය, වේදනාව, හේතු, චෛතසික ආදිය) පැත්තෙන් විවෘත වේ.</span></div>';
   h += '<div class="ct-tools">';
-  h += '<div class="ct-jump" role="group" aria-label="කොටසට යන්න">' + T.map(function (g, i) {
-    return '<a href="#ct-g' + i + '" class="ca-opt ct-t" data-no-i18n data-si="' + esc(g.title + ' ' + g.count) + '" data-pa="' + esc(g.p + ' ' + g.count) + '">' + tv(g.title + ' ' + g.count, g.p + ' ' + g.count) + '</a>'; }).join('') + '</div>';
+  // කාණ්ඩ 7 ම වෙත කෙලින්ම (එක් එක් කාණ්ඩයේ වර්ණයෙන්)
+  h += '<div class="ct-jump" role="group" aria-label="කොටසට යන්න">' + PARTS.map(function (x) {
+    var t = x.p.title + ' ' + x.p.count, r = x.p.p + ' ' + x.p.count;
+    return '<a href="#ct-p' + x.k + '" class="ca-opt ct-k' + x.k + '"><i aria-hidden="true"></i><span class="ct-t" data-no-i18n data-si="' + esc(t) + '" data-pa="' + esc(r) + '">' + tv(t, r) + '</span></a>'; }).join('') + '</div>';
   h += '<label class="ca-search ct-search"><span class="sr-only">සිතක් හෝ අංකයක් සොයන්න</span><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="ct-q" type="search" placeholder="සොයන්න: අංකය (උදා: 57) හෝ නම" autocomplete="off"></label>';
   h += FILTERS.map(function (f) {
     return '<div class="ct-frow"><span class="ct-flabel">' + f.name + '</span>' + f.opts.map(function (o) {
@@ -66,10 +76,12 @@
     h += '<section class="ct-group" id="ct-g' + gi + '"><h3 class="ct-gtitle" data-no-i18n><span' + tt(g.title, g.p) + '>' + tv(g.title, g.p) + '</span> <span class="ct-d" data-d="' + g.count + '">' + num(g.count) + '</span>' +
       (g.note ? ' <small' + tt('(' + g.note + ')', '(' + g.pnote + ')') + '>' + tv('(' + g.note + ')', '(' + g.pnote + ')') + '</small>' : '') + '</h3>';
     g.parts.forEach(function (p) {
-      h += '<div class="ct-part"><h4 class="ct-ptitle" data-no-i18n><span' + tt(p.title, p.p) + '>' + tv(p.title, p.p) + '</span> <span class="ct-d" data-d="' + p.count + '">' + num(p.count) + '</span></h4>';
+      var k = PARTS.filter(function (x) { return x.p === p; })[0].k;
+      h += '<div class="ct-part ct-k' + k + '" id="ct-p' + k + '"><div class="ct-phead"><span class="ct-pic" aria-hidden="true"><i class="fa-solid ' + ICON[k] + '"></i></span>' +
+        '<h4 class="ct-ptitle" data-no-i18n><span' + tt(p.title, p.p) + '>' + tv(p.title, p.p) + '</span> <span class="ct-d ct-pcount" data-d="' + p.count + '">' + num(p.count) + '</span></h4>' + range(p) + '</div><div class="ct-pbody">';
       p.subs.forEach(function (s) {
         var cols = s.cols || [];
-        h += '<div class="ct-sub"><div class="ct-shead"><span class="ct-sname ct-t" data-no-i18n data-si="' + esc(s.name) + '" data-pa="' + esc(s.p) + '">' + tv(s.name, s.p) + '</span>' +
+        h += '<div class="ct-sub"><div class="ct-shead"><span class="ct-sbar"><span class="ct-sname ct-t" data-no-i18n data-si="' + esc(s.name) + '" data-pa="' + esc(s.p) + '">' + tv(s.name, s.p) + '</span><span class="ct-scount ct-d" data-no-i18n data-d="' + s.rows.length + '">' + num(s.rows.length) + '</span></span>' +
           (cols.length ? '<span class="ct-chead" aria-hidden="true"><span class="ct-n ct-d ct-gap" data-d="' + s.rows[0].n + '">' + num(s.rows[0].n) + '</span><span class="ct-cols ct-c' + cols.length + '">' + cols.map(function (c, ci) { return '<span' + tt(c, s.pcols[ci]) + '>' + tv(c, s.pcols[ci]) + '</span>'; }).join('') + '</span><span class="ct-go ct-gap"><em>විස්තරය</em><b>›</b></span></span>' : '') + '</div>';
         s.rows.forEach(function (row) {
           var multi = row.c.length > 1;
@@ -84,7 +96,7 @@
         });
         h += '</div>';
       });
-      h += '</div>';
+      h += '</div></div>';
     });
     h += '</section>';
   });
