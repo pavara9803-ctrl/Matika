@@ -140,7 +140,8 @@
       e.preventDefault(); chartsY = window.pageYOffset; open(a.hash.slice(1));
     });
 
-    if (window.innerWidth < 640) groups.forEach(function (d) { d.open = false; });
+    // පටුනේ කාණ්ඩ මුලින් වසා ඇත (HTML); එබූ විට පමණක් විවෘත වේ
+    function shut() { groups.forEach(function (d) { d.open = false; }); }
 
     function url(h) { try { history.replaceState(history.state, '', location.pathname + location.search + '#' + h); } catch (e) {} }
     function offset() { var b = document.querySelector('.ca-secbar'); return (b ? b.offsetHeight : 0) + (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--m-header-h')) || 64) + 12; }
@@ -186,7 +187,7 @@
       toc.hidden = false; bar.hidden = true; pager.hidden = true;
       paintGroup();
       url(g ? 'vt-' + g : 'sec-vithi');
-      if (!restore) { toTop($('.vt-jump')); return; }
+      if (!restore) { if (!g) shut(); toTop($('.vt-jump')); return; }
       var a = last && links[ids.indexOf(last)];
       if (a) a.closest('details').open = true;
       if (backY) to(backY); else toTop($('.vt-jump'));
@@ -211,8 +212,9 @@
     // වෙනත් කොටසකට ගිය විට / “චිත්තවීථි” නැවත එබූ විට පටුනට
     var nav = document.getElementById('ca-secnav');
     if (nav) nav.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-sec]'); if (!b || (!cur && !group && !inCharts)) return;
-      var y = window.pageYOffset; toToc(null, true); to(y);
+      var b = e.target.closest('button[data-sec]'); if (!b) return;
+      if (!cur && !group && !inCharts) { shut(); return; }
+      var y = window.pageYOffset; toToc(null, true); shut(); to(y);
       if (b.dataset.sec !== 'vithi') url('sec-' + b.dataset.sec);
     });
     document.addEventListener('mx-lang-change', function () { if (cur) setTimeout(setNames, 0); });
