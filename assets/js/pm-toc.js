@@ -52,6 +52,7 @@
       if (t.length < 2 || seen[lvl + t + (box ? all(FOLD, sec).indexOf(box) : '')]) return;
       seen[lvl + t + (box ? all(FOLD, sec).indexOf(box) : '')] = true;
       if (lvl === 3) head = true;
+      if (e.matches('.ct-ptitle')) e = e.closest('.ct-part');                          // හිස ඉහළ ඇලී (sticky) තිබිය හැකි නිසා කාණ්ඩයේ මුල
       add(lvl, t, e, go || function (scroll) { reveal(e); scroll(e); });
     });
   }
