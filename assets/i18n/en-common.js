@@ -618,3 +618,22 @@ MX_I18N.add({
  "20. සමාපත්තිකුසලතා දුකය": "20. Samāpattikusalatā Duka",
  "සමාපත්තිකුසලතා ච": "Samāpattikusalatā ca"
 }, "en");
+
+MX_I18N.add({
+ "30. සති දුකය": "30. Sati Duka",
+ "සති ච": "Sati ca",
+ "23. ඨානකුසලතා දුකය": "23. Ṭhānakusalatā Duka",
+ "28. ඉන්‍ද්‍රියෙසු ගුත්තද්වාරතා දුකය": "28. Indriyesu Guttadvāratā Duka",
+ "ඉන්ද්‍රියෙසු ගුත්තද්වාරතා ච": "Indriyesu guttadvāratā ca",
+ "21. ධාතුකුසලතා දුකය": "21. Dhātukusalatā Duka",
+ "මනසිකාරකුසලතා ච": "Manasikārakusalatā ca",
+ "22. ආයතනකුසලතා දුකය": "22. Āyatanakusalatā Duka",
+ "පටිච්චසමුප්පාදකුසලතා ච": "Paṭiccasamuppādakusalatāca",
+ "29. මුට්ඨසච්ච දුකය": "29. Muṭṭhasacca Duka",
+ "අසම්පජඤ්ඤඤ්ච": "Asampajaññañca",
+ "මුට්ඨසච්චඤ්ච": "Muṭṭhasaccañca",
+ "24. අජ්ජව දුකය": "24. Ajjava Duka",
+ "අජ්ජවො ච": "Ajjavo ca",
+ "26. සාඛල්‍ය දුකය": "26. Sākhalya Duka",
+ "පටිසන්ථාරො ච": "Paṭisanthāro ca"
+}, "en");

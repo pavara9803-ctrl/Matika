@@ -613,3 +613,22 @@ MX_I18N.add({
  "20. සමාපත්තිකුසලතා දුකය": "20. 入定善巧二法（Samāpattikusalatā Duka）",
  "සමාපත්තිකුසලතා ච": "入定善巧（Samāpattikusalatā ca）"
 }, "zh-Hant");
+
+MX_I18N.add({
+ "30. සති දුකය": "30. 念二法（Sati Duka）",
+ "සති ච": "念（Sati ca）",
+ "23. ඨානකුසලතා දුකය": "23. 是處善巧二法（Ṭhānakusalatā Duka）",
+ "28. ඉන්‍ද්‍රියෙසු ගුත්තද්වාරතා දුකය": "28. 根門守護二法（Indriyesu Guttadvāratā Duka）",
+ "ඉන්ද්‍රියෙසු ගුත්තද්වාරතා ච": "根門守護（Indriyesu guttadvāratā ca）",
+ "21. ධාතුකුසලතා දුකය": "21. 界善巧二法（Dhātukusalatā Duka）",
+ "මනසිකාරකුසලතා ච": "作意善巧（Manasikārakusalatā ca）",
+ "22. ආයතනකුසලතා දුකය": "22. 處善巧二法（Āyatanakusalatā Duka）",
+ "පටිච්චසමුප්පාදකුසලතා ච": "緣起善巧（Paṭiccasamuppādakusalatāca）",
+ "29. මුට්ඨසච්ච දුකය": "29. 失念二法（Muṭṭhasacca Duka）",
+ "අසම්පජඤ්ඤඤ්ච": "無正知（Asampajaññañca）",
+ "මුට්ඨසච්චඤ්ච": "失念（Muṭṭhasaccañca）",
+ "24. අජ්ජව දුකය": "24. 正直二法（Ajjava Duka）",
+ "අජ්ජවො ච": "正直（Ajjavo ca）",
+ "26. සාඛල්‍ය දුකය": "26. 和藹二法（Sākhalya Duka）",
+ "පටිසන්ථාරො ච": "接待（Paṭisanthāro ca）"
+}, "zh-Hant");
